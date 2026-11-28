@@ -281,6 +281,19 @@ describe("the findings of a reply", () => {
     expect(findings[1].title).toBe("f2")
   })
 
+  it("drops a finding whose title or text is only spaces, and keeps the next one of its fact", () => {
+    const reply = {
+      findings: [
+        { factId: "f1", title: "   ", text: "Words." },
+        { factId: "f2", title: "Title", text: " \n " },
+        { factId: "f1", title: "Kept", text: "Words." },
+      ],
+    }
+    expect(pickFindings(reply, TEN_FACTS)).toEqual([
+      { factId: "f1", title: "Kept", text: "Words.", fact: TEN_FACTS[0] },
+    ])
+  })
+
   it("accepts a reply in the shape asked for", () => {
     expect(reviewReplySchema({ findings: [{ factId: "f1", title: "T", text: "Words." }] }))
       .toEqual({ findings: [{ factId: "f1", title: "T", text: "Words." }] })

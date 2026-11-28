@@ -427,9 +427,9 @@ export const reviewReplySchema = type({
 export type ReviewReply = typeof reviewReplySchema.infer
 
 /**
- * The findings of a reply: only those about a fact the server sent, the first of each fact, at
- * most {@link REVIEW_MAX_FINDINGS}, in the model's order. Each carries the server's own fact, so
- * its numbers and filter never come from the model.
+ * The findings of a reply: only those about a fact the server sent, with a title and a text left
+ * after trimming, the first such of each fact, at most {@link REVIEW_MAX_FINDINGS}, in the model's
+ * order. Each carries the server's own fact, so its numbers and filter never come from the model.
  */
 export function pickFindings(reply: ReviewReply, facts: readonly InsightFact[]): InsightFinding[] {
   const byId = new Map(facts.map((fact) => [fact.id, fact]))
@@ -437,9 +437,11 @@ export function pickFindings(reply: ReviewReply, facts: readonly InsightFact[]):
   const seen = new Set<string>()
   for (const finding of reply.findings) {
     const fact = byId.get(finding.factId)
-    if (!fact || seen.has(fact.id)) continue
+    const title = finding.title.trim()
+    const text = finding.text.trim()
+    if (!fact || seen.has(fact.id) || !title || !text) continue
     seen.add(fact.id)
-    findings.push({ factId: fact.id, title: finding.title.trim(), text: finding.text.trim(), fact })
+    findings.push({ factId: fact.id, title, text, fact })
     if (findings.length === REVIEW_MAX_FINDINGS) break
   }
   return findings
