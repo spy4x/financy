@@ -50,6 +50,7 @@ interface TransactionSpreadsheetRow extends EntryConversionCells {
   category: string
   parentCategory: string
   note: string
+  tags: string
   amount: CsvDecimal | string
   currency: string
   baseCurrency: string
@@ -68,6 +69,8 @@ interface EntrySpreadsheetRecord {
   categoryName: string
   parentName: string | null
   memo: string
+  /** The entry's tag names, sorted and joined with `, `; empty for none. */
+  tagNames: string
   amount: string
   currency: string
   accountAmount: string
@@ -138,11 +141,13 @@ async function entryConversion(
  * Entries in a household's export file: every live entry as the server stored it, both amounts,
  * the currency paid and the conversion flag included, so an import never converts again (R4).
  * Deleted entries stay behind. On import each entry gets a new id and names the new ids of its
- * account and category, which the registry writes before it. An entry whose account or category
+ * account, category and tags, which the registry writes before it; a tag id the file has no tag
+ * for is dropped without a word, as a create ignores one. An entry whose account or category
  * the file lacks, an expense in an income category, or an entry in its account's own currency
  * whose amounts differ refuses the whole import. They count against the new household's
  * `maxTransactions`. In the spreadsheets, `transactions.csv` has a row per live entry, oldest first,
- * with names instead of ids and the amount the app's ledger counts in the base currency.
+ * with names instead of ids (its tags' too, sorted and joined with `, `) and the amount the app's
+ * ledger counts in the base currency.
  */
 export const transactionPortable = portable<TransactionExportEntry, TransactionSpreadsheetRow>({
   kind: "transactions",
@@ -158,6 +163,13 @@ export const transactionPortable = portable<TransactionExportEntry, TransactionS
         await sql`
           SELECT id, account_id, category_id, kind, account_amount::text AS account_amount,
             amount::text AS amount, currency, converted, memo, to_char(date, 'YYYY-MM-DD') AS date,
+            COALESCE(
+              (
+                SELECT array_agg(tag_id ORDER BY tag_id) FROM transaction_tags
+                WHERE transaction_id = transactions.id
+              ),
+              '{}'
+            ) AS tag_ids,
             created_at, updated_at
           FROM transactions
           WHERE group_id = ${groupId} AND deleted_at IS NULL
@@ -194,6 +206,7 @@ export const transactionPortable = portable<TransactionExportEntry, TransactionS
       { key: "accountAmount", header: "TransactionSpreadsheet.accountAmount" },
       { key: "accountCurrency", header: "TransactionSpreadsheet.accountCurrency" },
       { key: "addedBy", header: "TransactionSpreadsheet.addedBy" },
+      { key: "tags", header: "TransactionSpreadsheet.tags" },
     ],
     async *read(sql, groupId, { t }) {
       const { baseCurrency } = await new PostgresHouseholdSettingsRepository(sql).get(groupId)
@@ -212,6 +225,14 @@ export const transactionPortable = portable<TransactionExportEntry, TransactionS
           SELECT transactions.id, to_char(transactions.date, 'YYYY-MM-DD') AS date, transactions.kind,
             accounts.name AS account_name, accounts.currency AS account_currency,
             categories.name AS category_name, parents.name AS parent_name, transactions.memo,
+            COALESCE(
+              (
+                SELECT string_agg(tags.name, ', ' ORDER BY lower(tags.name), tags.name)
+                FROM transaction_tags INNER JOIN tags ON tags.id = transaction_tags.tag_id
+                WHERE transaction_tags.transaction_id = transactions.id
+              ),
+              ''
+            ) AS tag_names,
             transactions.amount::text AS amount, transactions.currency,
             transactions.account_amount::text AS account_amount,
             users.id IS NOT NULL AS is_member,
@@ -246,6 +267,7 @@ export const transactionPortable = portable<TransactionExportEntry, TransactionS
             category: entry.categoryName,
             parentCategory: entry.parentName ?? ``,
             note: entry.memo,
+            tags: entry.tagNames,
             amount: amountCell(unsigned(entry.amount), entry.currency),
             currency: entry.currency,
             ...await entryConversion(entry, baseCurrency, rateOn),
@@ -317,8 +339,19 @@ export const transactionPortable = portable<TransactionExportEntry, TransactionS
         updated_at: entry.updatedAt,
       }
     })
+    // A tag id the file has no tag for is dropped, as a create ignores one. The parse
+    // (`parseTransactionExportEntry`) already collapsed repeated ids.
+    const links = entries.flatMap((entry) =>
+      (entry.tagIds ?? []).flatMap((fileTagId) => {
+        const tagId = context.newIdOf("tags", fileTagId)
+        return tagId === undefined ? [] : [{ transaction_id: ids.get(entry.id)!, tag_id: tagId }]
+      })
+    )
     for (let start = 0; start < rows.length; start += WRITE_BATCH) {
       await sql`INSERT INTO transactions ${sql(rows.slice(start, start + WRITE_BATCH))}`
+    }
+    for (let start = 0; start < links.length; start += WRITE_BATCH) {
+      await sql`INSERT INTO transaction_tags ${sql(links.slice(start, start + WRITE_BATCH))}`
     }
     return ids
   },

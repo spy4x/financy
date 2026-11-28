@@ -67,7 +67,7 @@ five:
   keeps its row with empty conversion cells. A rate from the paid fallback provider is left out,
   because its terms forbid passing it on; the converted amount, the rate's date and its source stay.
   Adding up the rounded rows can differ slightly from a screen's total, because the ledger rounds
-  once per day and category;
+  once per day and category. The last column names the entry's tags, sorted and joined with `, `;
 - `transfers.csv`: each live transfer, oldest first, with both amounts and, between two currencies,
   how much of the received currency one unit of the sent currency bought.
 
@@ -85,7 +85,8 @@ It holds only what is about the person or made by them, never another person's d
 - the groups they belong to, by name and role, never the other members;
 - the notes and tags they created in groups they still belong to, never the ones others wrote;
 - the finance accounts, categories, entries and transfers they created in households they still
-  belong to, deleted ones included, never the ones others made;
+  belong to, deleted ones included, never the ones others made; an entry lists only the tags they
+  created;
 - the budget limits, budgeting methods and envelope moves they set in households they still belong
   to, never the ones others set;
 - the repeating entries they created in households they still belong to, deleted ones included,

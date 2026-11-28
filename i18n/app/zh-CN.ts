@@ -2190,6 +2190,7 @@ export default {
   "TransactionSpreadsheet.category": "分类",
   "TransactionSpreadsheet.parentCategory": "上级分类",
   "TransactionSpreadsheet.note": "备注",
+  "TransactionSpreadsheet.tags": "标签",
   "TransactionSpreadsheet.amount": "金额",
   "TransactionSpreadsheet.currency": "币种",
   "TransactionSpreadsheet.baseAmount": "主货币金额",

@@ -267,7 +267,7 @@ export default {
   "FeatureExport.fileBudgets":
     "budgets.csv : Mois, Catégorie, Plafond, Devise du plafond, Dépensé, Devises non comptées (pas de taux de change)",
   "FeatureExport.fileTransactions":
-    "transactions.csv : Date, Type, Compte, Catégorie, Catégorie parente, Libellé, Montant, Devise, Montant en devise principale, Devise principale, Taux de change (1 unité de la devise du compte en devise principale), Date du taux, Source du taux, Montant en devise du compte, Devise du compte, Ajouté par",
+    "transactions.csv : Date, Type, Compte, Catégorie, Catégorie parente, Libellé, Montant, Devise, Montant en devise principale, Devise principale, Taux de change (1 unité de la devise du compte en devise principale), Date du taux, Source du taux, Montant en devise du compte, Devise du compte, Ajouté par, Étiquettes",
   "FeatureExport.fileTransfers":
     "transfers.csv : Date, Compte de départ, Montant envoyé, Devise envoyée, Compte d’arrivée, Montant reçu, Devise reçue, Taux implicite (reçu pour 1 unité envoyée), Libellé",
   "FeatureExport.code": "Lire le code de l’export",

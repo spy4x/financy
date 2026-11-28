@@ -168,6 +168,12 @@ async function seed(sql: postgres.Sql) {
     converted: false,
   }, "Refund")
   await entry(entryIds[3], accountIds[0], categoryIds[0], 1, converted, "Binned", true)
+  // Tags on two live entries and on the one in the trash, which stays behind with them.
+  await sql`
+    INSERT INTO transaction_tags (transaction_id, tag_id) VALUES
+      (${entryIds[0]}, ${home}), (${entryIds[0]}, ${work}), (${entryIds[2]}, ${work}),
+      (${entryIds[3]}, ${home})
+  `
   // A converted transfer, one whose received amount the person stated, and one in the trash.
   const transferIds = [uuidV7(), uuidV7(), uuidV7()]
   const transfer = (
@@ -351,10 +357,16 @@ async function contents(sql: postgres.Sql, groupId: string) {
     WHERE c.group_id = ${groupId} ORDER BY c.name
   `
   // Entries by what they name, since their ids and those of their account and category are new.
+  // A tag counts only in the entry's own group, so a link to the source's tag shows as none.
   const entries = await sql`
     SELECT a.name AS account, c.name AS category, e.kind, e.amount::text AS amount, e.currency,
       e.account_amount::text AS account_amount, e.converted, e.memo,
-      to_char(e.date, 'YYYY-MM-DD') AS date, e.created_at
+      to_char(e.date, 'YYYY-MM-DD') AS date, e.created_at,
+      COALESCE((
+        SELECT array_agg(t.name ORDER BY t.name) FROM transaction_tags et
+        JOIN tags t ON t.id = et.tag_id AND t.group_id = e.group_id
+        WHERE et.transaction_id = e.id
+      ), '{}') AS tags
     FROM transactions e
     JOIN accounts a ON a.id = e.account_id AND a.group_id = e.group_id
     JOIN categories c ON c.id = e.category_id AND c.group_id = e.group_id
@@ -520,6 +532,7 @@ Deno.test("an export imported by another person gives the same notes, tags, acco
           converted: false,
           memo: "",
           date: "2026-11-02",
+          tags: [],
         },
         {
           account: "Main",
@@ -531,6 +544,8 @@ Deno.test("an export imported by another person gives the same notes, tags, acco
           converted: true,
           memo: "Lunch\nwith Sam",
           date: "2026-11-02",
+          // The copy's own tags, under new ids: `contents` counts a tag in the entry's group only.
+          tags: ["Home", "Work"],
         },
         {
           account: "Main",
@@ -542,6 +557,7 @@ Deno.test("an export imported by another person gives the same notes, tags, acco
           converted: false,
           memo: "Refund",
           date: "2026-11-02",
+          tags: ["Work"],
         },
       ],
     )
@@ -692,6 +708,39 @@ Deno.test("a file exported before categories had aliases imports with none", asy
       SELECT aliases FROM categories WHERE group_id = ${result.group.id}
     `
     expect(aliases.map((row) => row.aliases)).toEqual([[], [], []])
+  })
+})
+
+Deno.test("an import drops an entry's tag id the file has no tag for, and reads a file written before entries had tags", async () => {
+  await withSchema(async (sql) => {
+    const source = await seed(sql)
+    const file = await exportAs(sql, source.groupId, source.owner) as {
+      aggregates: Record<string, Record<string, unknown>[]>
+    }
+    const entries = file.aggregates.transactions
+    expect(entries.map((entry) => (entry.tagIds as string[]).length).sort()).toEqual([0, 1, 2])
+    const unknown = uuidV7()
+    const changed = entries.map(({ tagIds, ...entry }) =>
+      entry.memo === "Refund" ? { ...entry, tagIds: [unknown, ...(tagIds as string[])] } : entry
+    )
+    const importer = await insertUser(sql)
+
+    const result = await new PostgresGroupPorter(sql, PORTABLE_AGGREGATES).importGroup(
+      { file: { ...file, aggregates: { ...file.aggregates, transactions: changed } }, name: null },
+      importer,
+      NO_CAP,
+    )
+
+    const tagged = (await contents(sql, result.group.id)).entries.map(({ memo, tags }) => ({
+      memo,
+      tags,
+    }))
+    // The refund keeps its known tag; the other entries came without `tagIds`, so carry none.
+    expect(tagged).toEqual([
+      { memo: "", tags: [] },
+      { memo: "Lunch\nwith Sam", tags: [] },
+      { memo: "Refund", tags: ["Work"] },
+    ])
   })
 })
 
@@ -1784,10 +1833,13 @@ Deno.test("with the notes off, an import skips a file's notes: it writes the gro
       tags: before.tags + 2,
     })
     expect(after.accounts).toBeGreaterThan(before.accounts)
-    expect(await contents(sql, result.group.id)).toMatchObject({
+    const copied = await contents(sql, result.group.id)
+    expect(copied).toMatchObject({
       notes: [],
       tags: [{ name: "Home", color: "#1d4ed8" }, { name: "Work", color: "#b91c1c" }],
     })
+    // The tags are written before the entries, so the entries keep theirs.
+    expect(copied.entries.map(({ tags }) => tags)).toEqual([[], ["Home", "Work"], ["Work"]])
   })
 })
 
