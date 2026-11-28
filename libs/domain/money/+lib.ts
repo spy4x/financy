@@ -143,7 +143,7 @@ export interface HouseholdSettings {
   /** Whether a person saved the setting; the default does not count (the first step). */
   chosen: boolean
   /**
-   * Whether the household lets the server send its review to the AI provider (#111). Off by
+   * Whether the household lets the server send its review to the AI provider. Off by
    * default; nothing about the household is sent while it is off.
    */
   aiReview: boolean

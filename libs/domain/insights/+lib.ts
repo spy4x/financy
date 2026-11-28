@@ -12,7 +12,7 @@ import { type RecurringRule, upcomingDates } from "@domain/recurring"
 import type { Ledger } from "@domain/transactions"
 
 /**
- * The AI review of a household (#111): "where am I doing badly with money?". The app computes the
+ * The AI review of a household: "where am I doing badly with money?". The app computes the
  * facts itself from the household's own figures, in the same reads the overview and the budgets
  * use; the model only picks, ranks and words them. Every number a person sees comes from a fact
  * the server computed, never from the model's reply.

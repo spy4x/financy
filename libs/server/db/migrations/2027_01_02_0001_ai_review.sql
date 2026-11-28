@@ -1,4 +1,4 @@
--- #111: the AI review of a household (docs/settings.md, "AI").
+-- The AI review of a household (docs/settings.md, "AI").
 --
 -- `household_settings.ai_review` is the household's own switch: while it is false, no review of
 -- the household is ever sent to the server's AI provider. Off by default, and set by an admin or

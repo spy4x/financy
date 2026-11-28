@@ -8,7 +8,7 @@ import {
 /** A provider the server may send AI requests to: a preset of the ts-libs chat client. */
 export type AiProviderName = keyof typeof LLM_PRESETS
 
-/** The monthly caps of the household review (#111): per household, and for the whole server. */
+/** The monthly caps of the household review: per household, and for the whole server. */
 export interface AiReviewCaps {
   perHousehold: number
   server: number
@@ -16,7 +16,7 @@ export interface AiReviewCaps {
 
 /**
  * The server's AI provider, set by the operator in the environment, or `null` when none is set:
- * then no AI feature runs and the server makes no call. The statement AI (#101) shares it.
+ * then no AI feature runs and the server makes no call. Any later AI feature shares it.
  */
 export interface AiSetup {
   provider: AiProviderName
