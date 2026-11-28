@@ -72,8 +72,8 @@ export class GoalVersionConflictError extends GoalError {
 
 /**
  * Throws `GOAL_LIMIT_REACHED` when a household that just gained a goal holds more than
- * {@link GOAL_MAX_PER_GROUP} live ones. `count` is counted after the write, in its own transaction;
- * the caller's transaction takes the write back.
+ * {@link GOAL_MAX_PER_GROUP} live ones. `count` is counted after the write, in the write's own
+ * transaction, which then takes the write back.
  */
 export function assertGoalRoom(count: number): void {
   if (count > GOAL_MAX_PER_GROUP) {
