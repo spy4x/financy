@@ -19,6 +19,7 @@ import { CategoryError, CategoryVersionConflictError } from "@domain/categories"
 import { TransactionError, TransactionVersionConflictError } from "@domain/transactions"
 import { TransferError, TransferVersionConflictError } from "@domain/transfers"
 import { BudgetBoundError, BudgetError, BudgetVersionConflictError } from "@domain/budgets"
+import { GoalError, GoalVersionConflictError } from "@domain/goals"
 import { RecurringRuleError, RecurringRuleVersionConflictError } from "@domain/recurring"
 import { HouseholdError, HouseholdVersionConflictError } from "@domain/money"
 import { PlanError, toPlanRefusal } from "@domain/billing"
@@ -141,6 +142,15 @@ export function toRequestError(error: unknown): RealtimeRequestError | null {
       ? { code: error.code, bound: error.bound }
       : { code: error.code }
     return new RealtimeRequestError(BUDGET_ERROR_CODES[error.code], error.message, details, {
+      reason: error.code,
+      fields: error.fields,
+    })
+  }
+  if (error instanceof GoalError) {
+    const details = error instanceof GoalVersionConflictError
+      ? { code: error.code, currentVersion: error.currentVersion }
+      : { code: error.code }
+    return new RealtimeRequestError(GOAL_ERROR_CODES[error.code], error.message, details, {
       reason: error.code,
       fields: error.fields,
     })
@@ -393,6 +403,19 @@ const BUDGET_ERROR_CODES: Record<
   BUDGET_UNDER_CHILDREN: "conflict",
   CATEGORY_ARCHIVED: "conflict",
   CATEGORY_NOT_FOUND: "not_found",
+  GROUP_NOT_FOUND: "not_found",
+  ID_ALREADY_EXISTS: "conflict",
+  INVALID_REQUEST: "bad_request",
+  ROLE_INSUFFICIENT: "forbidden",
+  VERSION_CONFLICT: "conflict",
+}
+
+const GOAL_ERROR_CODES: Record<
+  GoalError["code"],
+  "bad_request" | "forbidden" | "not_found" | "conflict"
+> = {
+  GOAL_LIMIT_REACHED: "conflict",
+  GOAL_NOT_FOUND: "not_found",
   GROUP_NOT_FOUND: "not_found",
   ID_ALREADY_EXISTS: "conflict",
   INVALID_REQUEST: "bad_request",

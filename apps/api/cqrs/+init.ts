@@ -242,6 +242,16 @@ import { budgetMethodSetHandler } from "@api/cqrs/command-handlers/budget-method
 import { budgetMoveHandler } from "@api/cqrs/command-handlers/budget-move.ts"
 import { budgetMonthHandler, budgetWidgetHandler } from "@api/cqrs/query-handlers/budget-month.ts"
 import {
+  GoalCreateCommand,
+  GoalDeleteCommand,
+  GoalListQuery,
+  GoalUpdateCommand,
+} from "@domain/goals"
+import { goalCreateHandler } from "@api/cqrs/command-handlers/goal-create.ts"
+import { goalUpdateHandler } from "@api/cqrs/command-handlers/goal-update.ts"
+import { goalDeleteHandler } from "@api/cqrs/command-handlers/goal-delete.ts"
+import { goalListHandler } from "@api/cqrs/query-handlers/goal-list.ts"
+import {
   ImportCheckQuery,
   ImportCommitCommand,
   ImportCreateCommand,
@@ -422,6 +432,9 @@ commandBus.register(TransferRestoreCommand, transferRestoreHandler)
 commandBus.register(BudgetSetCommand, budgetSetHandler)
 commandBus.register(BudgetMethodSetCommand, budgetMethodSetHandler)
 commandBus.register(BudgetMoveCommand, budgetMoveHandler)
+commandBus.register(GoalCreateCommand, goalCreateHandler)
+commandBus.register(GoalUpdateCommand, goalUpdateHandler)
+commandBus.register(GoalDeleteCommand, goalDeleteHandler)
 commandBus.register(
   HouseholdUpdateSettingsCommand,
   createHouseholdUpdateSettingsHandler(householdDependencies),
@@ -465,6 +478,7 @@ queryBus.register(TransferGetQuery, transferGetHandler)
 queryBus.register(TransferListDeletedQuery, transferListDeletedHandler)
 queryBus.register(BudgetMonthQuery, budgetMonthHandler)
 queryBus.register(BudgetWidgetQuery, budgetWidgetHandler)
+queryBus.register(GoalListQuery, goalListHandler)
 queryBus.register(HouseholdSettingsQuery, createHouseholdSettingsHandler(householdDependencies))
 queryBus.register(BillingGetQuery, billingGetHandler)
 queryBus.register(BillingTrialQuery, billingTrialHandler)
