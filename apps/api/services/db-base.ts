@@ -61,6 +61,7 @@ import { budgetPortables } from "@server/budgets/budget-portable.ts"
 import { categoryMovable } from "@server/categories/category-movable.ts"
 import { categoryPortable } from "@server/categories/category-portable.ts"
 import { transactionMovable } from "@server/transactions/transaction-movable.ts"
+import { transactionTagMovable } from "@server/transactions/transaction-tag-movable.ts"
 import { payeeMemoryMovable } from "@server/transactions/payee-memory-movable.ts"
 import { payeeMemoryPortable } from "@server/transactions/payee-memory-portable.ts"
 import { transferMovable } from "@server/transfers/transfer-movable.ts"
@@ -214,9 +215,12 @@ export interface UserTotp {
  * envelope moves and payee memory are the exceptions: they defer the keys to their accounts and
  * categories to the move's commit, so they move before them (`transaction-movable.ts`,
  * `transfer-movable.ts`, `recurring-rule-movable.ts`, `budget-movable.ts`,
- * `payee-memory-movable.ts`).
+ * `payee-memory-movable.ts`). The entries' tag links come first of all: they point each link at
+ * the target's tag of the same name before the tags' move deletes the source's tag, whose foreign
+ * key would otherwise take the link with it (`transaction-tag-movable.ts`).
  */
 export const MOVABLE_AGGREGATES: readonly MovableAggregate[] = [
+  transactionTagMovable,
   tagMovable,
   noteMovable,
   transactionMovable,
