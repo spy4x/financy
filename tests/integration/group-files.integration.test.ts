@@ -717,7 +717,7 @@ Deno.test("a file exported before accounts had aliases imports with none", async
   })
 })
 
-Deno.test("an export carries the household's main currency, and the import keeps it as chosen", async () => {
+Deno.test("an export carries the household's main currency and AI review switch, and the import keeps both", async () => {
   await withSchema(async (sql) => {
     const source = await seed(sql)
     const plain = await exportAs(sql, source.groupId, source.owner) as {
@@ -726,14 +726,14 @@ Deno.test("an export carries the household's main currency, and the import keeps
     expect(plain.aggregates.household ?? []).toEqual([])
 
     await new PostgresHouseholdSettingsRepository(sql).update(
-      { groupId: source.groupId, baseCurrency: "JPY", expectedVersion: 0 },
+      { groupId: source.groupId, baseCurrency: "JPY", expectedVersion: 0, aiReview: true },
       source.owner,
     )
     const file = await exportAs(sql, source.groupId, source.owner) as {
       aggregates: Record<string, unknown[]>
     }
     expect(file.aggregates.household).toEqual([
-      { id: source.groupId, baseCurrency: "JPY", chosen: true },
+      { id: source.groupId, baseCurrency: "JPY", chosen: true, aiReview: true },
     ])
 
     const importer = await insertUser(sql)
@@ -745,6 +745,7 @@ Deno.test("an export carries the household's main currency, and the import keeps
     expect(await new PostgresHouseholdSettingsRepository(sql).get(result.group.id)).toMatchObject({
       baseCurrency: "JPY",
       chosen: true,
+      aiReview: true,
     })
   })
 })
@@ -755,6 +756,7 @@ Deno.test("a main currency nobody chose here stays unchosen through an import an
     const file = await exportAs(sql, source.groupId, source.owner) as {
       aggregates: Record<string, unknown[]>
     }
+    // A file from before the AI review switch has none; the import keeps it off.
     file.aggregates.household = [{ id: source.groupId, baseCurrency: "GBP", chosen: false }]
     const importer = await insertUser(sql)
     const result = await new PostgresGroupPorter(sql, PORTABLE_AGGREGATES).importGroup(
@@ -765,12 +767,13 @@ Deno.test("a main currency nobody chose here stays unchosen through an import an
     expect(await new PostgresHouseholdSettingsRepository(sql).get(result.group.id)).toMatchObject({
       baseCurrency: "GBP",
       chosen: false,
+      aiReview: false,
     })
     const again = await exportAs(sql, result.group.id, importer) as {
       aggregates: Record<string, unknown[]>
     }
     expect(again.aggregates.household).toEqual([
-      { id: result.group.id, baseCurrency: "GBP", chosen: false },
+      { id: result.group.id, baseCurrency: "GBP", chosen: false, aiReview: false },
     ])
   })
 })

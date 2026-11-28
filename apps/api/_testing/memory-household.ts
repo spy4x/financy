@@ -34,6 +34,7 @@ export class MemoryHouseholdSettings implements HouseholdSettingsRepository {
       baseCurrency: input.baseCurrency,
       version: before.version + 1,
       chosen: true,
+      aiReview: input.aiReview ?? before.aiReview,
       updatedAt: new Date(0),
     }
     this.saved.set(input.groupId, after)

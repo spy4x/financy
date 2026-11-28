@@ -73,10 +73,19 @@ describe("GroupPage", () => {
 
 /** A group's settings as the server sends them, never chosen yet. */
 const unchosen = {
-  settings: { groupId, baseCurrency: "EUR", version: 0, chosen: false, updatedAt: null },
+  settings: {
+    groupId,
+    baseCurrency: "EUR",
+    version: 0,
+    chosen: false,
+    aiReview: false,
+    updatedAt: null,
+  },
   rates: [],
   ratedCurrencies: ["EUR"],
   coinPrices: [],
+  aiAvailable: false,
+  aiProvider: null,
 }
 
 /**

@@ -118,6 +118,8 @@ export const HOUSEHOLD_EVENTS = {
   settingsUpdated: "household.settings_updated",
   /** The activity row, with the old and the new currency. */
   mainCurrencyChanged: "household.main_currency_changed",
+  /** The activity row of the AI review switch, with its old and new value. */
+  aiReviewChanged: "household.ai_review_changed",
 } as const
 
 /**
@@ -140,6 +142,11 @@ export interface HouseholdSettings {
   version: number
   /** Whether a person saved the setting; the default does not count (the first step). */
   chosen: boolean
+  /**
+   * Whether the household lets the server send its review to the AI provider (#111). Off by
+   * default; nothing about the household is sent while it is off.
+   */
+  aiReview: boolean
   updatedAt: Date | null
 }
 
@@ -150,6 +157,7 @@ export function defaultHouseholdSettings(groupId: string): HouseholdSettings {
     baseCurrency: DEFAULT_BASE_CURRENCY,
     version: 0,
     chosen: false,
+    aiReview: false,
     updatedAt: null,
   }
 }
@@ -165,6 +173,10 @@ export interface HouseholdSettingsView {
   rates: ExchangeRate[]
   ratedCurrencies: string[]
   coinPrices: CoinPrice[]
+  /** Whether the server has an AI provider set (`AI_PROVIDER`), so the review can run at all. */
+  aiAvailable: boolean
+  /** The provider's preset name (`openai`, `deepseek`, `gemini`, `ollama`), or `null` with none. */
+  aiProvider: string | null
 }
 
 export type HouseholdErrorCode =
@@ -204,6 +216,8 @@ export const householdUpdateSettingsPayloadSchema = type({
   ...groupIdField,
   baseCurrency: currencyCode,
   version: "number.integer >= 0",
+  /** The AI review switch; left out, it stays as it is, so an older client keeps working. */
+  "aiReview?": "boolean",
   "+": "reject",
 })
 
@@ -258,6 +272,8 @@ export interface HouseholdUpdateSettingsPayload {
   baseCurrency: string
   /** The version the person saw; `0` for the default. */
   version: number
+  /** The AI review switch; `undefined` keeps it as it is. */
+  aiReview?: boolean
   requestId?: string
   idempotencyKey?: string
 }
@@ -285,6 +301,8 @@ export interface HouseholdSettingsUpdateInput {
   groupId: string
   baseCurrency: string
   expectedVersion: number
+  /** `undefined` keeps the switch as it is. */
+  aiReview?: boolean
   requestId?: string
 }
 
@@ -322,6 +340,8 @@ export const householdExportEntrySchema = type({
   id: UUID_PATTERN,
   baseCurrency: currencyCode,
   chosen: "boolean",
+  /** The AI review switch; a file from before it has none, and the import keeps it off. */
+  "aiReview?": "boolean",
 })
 export type HouseholdExportEntry = typeof householdExportEntrySchema.infer
 
@@ -341,6 +361,7 @@ const settingsShape = type({
   baseCurrency: currencyCode,
   version: "number.integer >= 0",
   chosen: "boolean",
+  aiReview: "boolean",
   updatedAt: "string.date.iso.parse | null",
 })
 const rateShape = type({
@@ -360,6 +381,8 @@ const viewShape = type({
   rates: rateShape.array(),
   ratedCurrencies: "string[]",
   coinPrices: coinPriceShape.array(),
+  aiAvailable: "boolean",
+  aiProvider: "string | null",
 })
 
 /** The settings view the API sent, or `null` when it is not one (a client reads untrusted JSON). */
