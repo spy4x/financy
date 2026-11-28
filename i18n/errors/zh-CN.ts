@@ -62,6 +62,9 @@ export default {
   "Field.slug": "只能使用小写字母、数字和连字符。",
   "Field.sourceSlugTaken": "其他来源已在使用这个 utm_source，请换一个。",
   "Field.timeZone": "无法识别这个时区，请选择其他时区。",
+  "Field.transactionTags": {
+    "other": "一笔交易最多可以有 {count} 个标签。",
+  },
   "Field.unit": "请从选项中选择一项。",
   "Field.unknownLanguage": "商品目录不支持这种语言：{language}。",
   "Field.unknownSize": "这不是该商品的尺码。",

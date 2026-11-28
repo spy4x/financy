@@ -64,6 +64,9 @@ export default {
   "Field.slug": "小文字の英字、数字、ハイフンだけを使ってください。",
   "Field.sourceSlugTaken": "このutm_sourceは別のソースで使われています。別のものを選んでください。",
   "Field.timeZone": "このタイムゾーンは認識できません。別のものを選んでください。",
+  "Field.transactionTags": {
+    "other": "取引に付けられるタグは{count}個までです。",
+  },
   "Field.unit": "選択肢から1つ選んでください。",
   "Field.unknownLanguage": "カタログは{language}に対応していません。",
   "Field.unknownSize": "このアイテムにはないサイズです。",

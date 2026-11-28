@@ -1723,6 +1723,16 @@ CREATE INDEX idx_transactions_updated_by ON transactions (updated_by_user_id);
 CREATE UNIQUE INDEX idx_transactions_recurring_occurrence
     ON transactions (recurring_rule_id, occurrence_date) WHERE recurring_rule_id IS NOT NULL;
 
+-- #13: an entry's tags (migration 2027_01_01_0001_transaction_tags.sql). Deleting a tag removes its
+-- links and changes no entry; the tag being in the entry's household is kept by the repository.
+CREATE TABLE transaction_tags (
+    transaction_id UUID NOT NULL REFERENCES transactions(id) ON DELETE CASCADE,
+    tag_id UUID NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+    PRIMARY KEY (transaction_id, tag_id)
+);
+
+CREATE INDEX idx_transaction_tags_tag ON transaction_tags (tag_id);
+
 -- #696: records brought in from a file (docs/imports.md); see the migration for the columns.
 CREATE TABLE imports (
     id UUID PRIMARY KEY,

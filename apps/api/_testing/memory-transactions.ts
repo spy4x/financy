@@ -129,6 +129,8 @@ export class MemoryTransactionRepository implements TransactionRepository {
       currency: input.currency,
       memo: input.memo,
       date: input.date,
+      // The fake holds no tags, so it keeps every id it is given, in id order.
+      tagIds: [...input.tagIds ?? []].sort(),
       version: 1,
       changeSequence: String(this.#sequence++),
       createdByUserId: actorId,
@@ -161,6 +163,7 @@ export class MemoryTransactionRepository implements TransactionRepository {
       currency: input.currency,
       memo: input.memo,
       date: input.date,
+      tagIds: input.tagIds === undefined ? current.tagIds : [...input.tagIds].sort(),
       updatedByUserId: actorId,
     })
   }

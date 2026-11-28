@@ -75,6 +75,7 @@ async function entryFields(
     ...(data.accountAmount !== undefined && { accountAmount: data.accountAmount }),
     memo: data.memo ?? "",
     date,
+    ...(data.tagIds !== undefined && { tagIds: data.tagIds }),
   }
 }
 
@@ -124,6 +125,8 @@ export function createTransactionUpdateHandler(
         ...(data.accountAmount !== undefined && { accountAmount: data.accountAmount }),
         memo: data.memo,
         date: data.date,
+        // Left out, the entry keeps its tags.
+        ...(data.tagIds !== undefined && { tagIds: data.tagIds }),
       },
       data.actor.userId,
     )

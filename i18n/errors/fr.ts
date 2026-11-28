@@ -74,6 +74,11 @@ export default {
   "Field.slug": "Utilisez uniquement des lettres minuscules, des chiffres et des tirets.",
   "Field.sourceSlugTaken": "Une autre source utilise déjà ce utm_source. Choisissez-en un autre.",
   "Field.timeZone": "Nous ne connaissons pas ce fuseau horaire. Choisissez-en un autre.",
+  "Field.transactionTags": {
+    "one": "Une opération peut avoir jusqu’à {count} étiquette.",
+    "many": "Une opération peut avoir jusqu’à {count} étiquettes.",
+    "other": "Une opération peut avoir jusqu’à {count} étiquettes.",
+  },
   "Field.unit": "Choisissez l’une des options.",
   "Field.unknownLanguage": "Le catalogue ne prend pas en charge cette langue : {language}.",
   "Field.unknownSize": "Cette taille n’existe pas pour cet article.",
