@@ -15,6 +15,7 @@ import { createTransactionOperations } from "../features/transactions/operations
 import { createTransferOperations } from "../features/transfers/operations.ts"
 import { createBudgetOperations } from "../features/budgets/operations.ts"
 import { createHouseholdOperations } from "../features/household/operations.ts"
+import { createInsightsOperations } from "../features/insights/operations.ts"
 import { createRecurringRuleOperations } from "../features/recurring/operations.ts"
 import { createPictureOperations } from "../features/profile/picture.ts"
 import { createNotesOperations } from "../features/notes/switch.ts"
@@ -149,6 +150,7 @@ export const operations: Operations<Actor> = operationRateLimits.limit({
     updateSettings: (command) => commandBus.execute(command),
     settings: (query) => queryBus.execute(query),
   }),
+  ...createInsightsOperations({ review: (query) => queryBus.execute(query) }),
   ...createRecurringRuleOperations({
     create: (command) => commandBus.execute(command),
     update: (command) => commandBus.execute(command),

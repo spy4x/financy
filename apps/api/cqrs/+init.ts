@@ -266,6 +266,9 @@ import {
   createHouseholdUpdateSettingsHandler,
 } from "../features/household/handlers.ts"
 import { householdDependencies } from "./household-dependencies.ts"
+import { InsightsReviewQuery } from "@domain/insights"
+import { createInsightsReviewHandler } from "../features/insights/handlers.ts"
+import { insightsDependencies } from "./insights-dependencies.ts"
 import { tagUpdateHandler } from "@api/cqrs/command-handlers/tag-update.ts"
 import { tagDeleteHandler } from "@api/cqrs/command-handlers/tag-delete.ts"
 import { tagListHandler } from "@api/cqrs/query-handlers/tag-list.ts"
@@ -466,6 +469,7 @@ queryBus.register(TransferListDeletedQuery, transferListDeletedHandler)
 queryBus.register(BudgetMonthQuery, budgetMonthHandler)
 queryBus.register(BudgetWidgetQuery, budgetWidgetHandler)
 queryBus.register(HouseholdSettingsQuery, createHouseholdSettingsHandler(householdDependencies))
+queryBus.register(InsightsReviewQuery, createInsightsReviewHandler(insightsDependencies))
 queryBus.register(BillingGetQuery, billingGetHandler)
 queryBus.register(BillingTrialQuery, billingTrialHandler)
 queryBus.register(NotificationListQuery, notificationListHandler)
