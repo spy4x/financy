@@ -7,13 +7,14 @@
 -- `ai_review_counts` counts the reviews asked for each household in each calendar month (UTC),
 -- for the two monthly caps (`AI_REVIEWS_PER_HOUSEHOLD_MONTH`, `AI_REVIEWS_SERVER_MONTH`). A review
 -- is counted before its call to the provider and never given back, because a call that failed may
--- still be billed. The server's total for a month is the sum of its rows. A household's rows leave
--- with the household.
+-- still be billed. The server's total for a month is the sum of its rows. `group_id` has no foreign
+-- key on purpose: a household deleted for good leaves its rows behind, so its reviews still count
+-- against the server's cap for that month. A row holds only a group id, a month and a count.
 
 ALTER TABLE household_settings ADD COLUMN ai_review BOOLEAN DEFAULT false NOT NULL;
 
 CREATE TABLE ai_review_counts (
-    group_id UUID NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    group_id UUID NOT NULL,
     month DATE NOT NULL,
     reviews INT4 DEFAULT 0 NOT NULL,
     PRIMARY KEY (group_id, month),

@@ -2040,8 +2040,9 @@ CREATE INDEX idx_payee_memory_updated_by ON payee_memory (updated_by_user_id);
 
 -- #111: the AI review's monthly count of each household (2027_01_02_0001_ai_review.sql). A review
 -- is counted before its call and never given back; the server's total for a month sums its rows.
+-- No foreign key on `group_id`: a deleted household's rows stay, so they still count for the server.
 CREATE TABLE ai_review_counts (
-    group_id UUID NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    group_id UUID NOT NULL,
     month DATE NOT NULL,
     reviews INT4 DEFAULT 0 NOT NULL,
     PRIMARY KEY (group_id, month),

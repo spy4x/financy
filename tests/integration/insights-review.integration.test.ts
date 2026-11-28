@@ -14,6 +14,7 @@ import { PostgresAccountRepository } from "@server/accounts/postgres-account-rep
 import { PostgresBudgetRepository } from "@server/budgets/postgres-budget-repository.ts"
 import { PostgresCategoryRepository } from "@server/categories/postgres-category-repository.ts"
 import { PostgresGroupRepository } from "@server/groups/postgres-group-repository.ts"
+import { purgeDeletedGroups } from "@server/groups/purge-deleted-groups.ts"
 import { readAiSetup } from "@server/money/ai-setup.ts"
 import { PostgresHouseholdSettingsRepository } from "@server/money/postgres-household-settings-repository.ts"
 import {
@@ -60,6 +61,22 @@ Deno.test(`AI review counts: the server's cap holds across households at once, a
     expect(answers.filter((answer) => answer === `ok`).length).toBe(2)
     expect(answers.filter((answer) => answer === `server`).length).toBe(1)
     expect(await counter.reserve(groups[0], `2026-12-01`, caps)).toBe(`ok`)
+  })
+})
+
+Deno.test(`AI review counts: a household purged for good still counts against the server's cap that month`, async () => {
+  await withSchema(async (sql) => {
+    const first = (await team(sql)).groupId
+    const second = (await team(sql)).groupId
+    const counter = new PostgresAiReviewCounter(sql)
+    const caps = { perHousehold: 10, server: 2 }
+    expect(await counter.reserve(first, MONTH, caps)).toBe(`ok`)
+    expect(await counter.reserve(first, MONTH, caps)).toBe(`ok`)
+    expect(await counter.reserve(second, MONTH, caps)).toBe(`server`)
+    await sql`UPDATE groups SET deleted_at = now() - interval '30 days' WHERE id = ${first}`
+    expect(await purgeDeletedGroups(sql)).toEqual({ removed: 1, kept: 0 })
+    expect(await sql`SELECT id FROM groups WHERE id = ${first}`).toEqual([])
+    expect(await counter.reserve(second, MONTH, caps)).toBe(`server`)
   })
 })
 
