@@ -806,20 +806,21 @@ export default {
   "AlternativeMonarch.rowCurrenciesNote":
     "Monarch: يعرض كل مبلغ بالرمز ⁦$⁩، ولا ينصح إلا بحسابات بالدولار الأمريكي أو الكندي.",
   "AlternativeMonarch.rowTotal": "مجموع محوَّل إلى عملة رئيسية واحدة",
-  "AlternativeMonarch.rowTotalNote": "لا يحوّل Monarch أي عملة، لذا يعطي خلط الحسابات مجاميع مضلِّلة.",
+  "AlternativeMonarch.rowTotalNote":
+    "لا يحوّل Monarch بين العملات، لذا تصبح المجاميع مضلِّلة إذا جمعت حسابات بعملات مختلفة.",
   "AlternativeMonarch.rowEurope": "متاح في أوروبا والمملكة المتحدة",
   "AlternativeMonarch.rowEuropeNote":
     "Monarch: في الولايات المتحدة وكندا فقط. Financy: تستضيفه بنفسك في أي مكان، والسحابة لم تُفتح بعد.",
   "AlternativeMonarch.rowLogins": "يسجّل كل فرد في الأسرة الدخول بحساب المستخدم الخاص به",
   "AlternativeMonarch.rowBankSync": "مزامنة تلقائية مع البنك",
   "AlternativeMonarch.rowBankSyncNote": "Monarch: عبر Plaid وMastercard (Finicity) وMX.",
-  "AlternativeMonarch.rowInvestments": "الاستثمارات المملوكة وأداؤها",
+  "AlternativeMonarch.rowInvestments": "الحيازات الاستثمارية وأداؤها",
   "AlternativeMonarch.rowOpenSource": "مفتوح المصدر ومجاني للاستضافة الذاتية",
   "AlternativeMonarch.rowOpenSourceNote":
     "Financy بترخيص AGPL-3.0. وتمنع شروط Monarch أي محاولة لكشف شيفرته المصدرية.",
   "AlternativeMonarch.rowPrice": "التكلفة أقل من ⁦$50⁩ سنويًا",
   "AlternativeMonarch.rowPriceNote":
-    "Financy: مجاني للاستضافة الذاتية، وستكلّف السحابة ⁦$40⁩ سنويًا ولم تُفتح بعد. Monarch: من ⁦$99.99⁩ سنويًا.",
+    "Financy: مجاني للاستضافة الذاتية، وستكلّف السحابة ⁦$40⁩ سنويًا ولم تُفتح بعد. Monarch: ابتداءً من ⁦$99.99⁩ سنويًا.",
   "AlternativeMonarch.sourceCurrencies": "مساعدة Monarch: العملات",
   "AlternativeMonarch.sourceFaq": "الأسئلة الشائعة لـ Monarch",
   "AlternativeMonarch.sourceHouseholds": "مساعدة Monarch: الأسر",

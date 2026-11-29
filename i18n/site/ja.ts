@@ -809,10 +809,10 @@ export default {
     "どちらも AGPL-3.0 で、セルフホストなら無料です。Firefly III の FAQ によると、開発者はホスティング版を提供していません。Financy のクラウドは有料プランになる予定です。",
   "AlternativeMonarch.title": "ヨーロッパで使える Monarch Money 代替アプリ",
   "AlternativeMonarch.description":
-    "Monarch Money は米国とカナダ、ドルでしか使えません。Financy なら、どの通貨の口座も管理でき、為替レートのある通貨を合計します。",
+    "Monarch Money は米国とカナダ専用で、金額はドルでしか扱えません。Financy なら、どの通貨の口座も管理でき、為替レートのある通貨を合計します。",
   "AlternativeMonarch.h1": "ヨーロッパで使える Monarch Money の代替アプリ",
   "AlternativeMonarch.answer":
-    "米国かカナダに住んでいて、お金を米ドルかカナダドルで持ち、銀行との自動同期と資産運用の管理を求めるなら、Monarch Money のままがおすすめです。ヨーロッパや英国に住んでいる場合や、世帯のお金が複数の通貨にまたがっていて合計を 1 つにまとめて見たい場合は、Financy を選んでください。",
+    "米国かカナダに住んでいて、お金を米ドルかカナダドルで持ち、銀行との自動同期と資産運用の管理が必要なら、Monarch Money のままがおすすめです。ヨーロッパや英国に住んでいる場合や、世帯のお金が複数の通貨にまたがっていて合計を 1 つにまとめて見たい場合は、Financy を選んでください。",
   "AlternativeMonarch.rowCurrencies": "複数の通貨の口座",
   "AlternativeMonarch.rowCurrenciesNote":
     "Monarch：すべての金額を $ で表示し、USD か CAD の口座だけを推奨しています。",
@@ -822,7 +822,7 @@ export default {
   "AlternativeMonarch.rowEurope": "ヨーロッパと英国で使える",
   "AlternativeMonarch.rowEuropeNote":
     "Monarch：米国とカナダのみ。Financy：どこでもセルフホストでき、クラウド版はまだ公開していません。",
-  "AlternativeMonarch.rowLogins": "世帯の一人ひとりが自分のログインで入れる",
+  "AlternativeMonarch.rowLogins": "世帯の一人ひとりが自分のアカウントでログインできる",
   "AlternativeMonarch.rowBankSync": "銀行との自動同期",
   "AlternativeMonarch.rowBankSyncNote": "Monarch：Plaid、Mastercard（Finicity）、MX を使います。",
   "AlternativeMonarch.rowInvestments": "保有銘柄とその運用成績",

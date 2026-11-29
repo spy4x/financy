@@ -852,7 +852,7 @@ export default {
     "Les deux sont gratuits en auto-hébergement, sous AGPL-3.0. D’après la FAQ de Firefly III, son créateur ne propose pas de version hébergée. Le cloud de Financy sera une offre payante.",
   "AlternativeMonarch.title": "Alternative à Monarch Money pour l’Europe",
   "AlternativeMonarch.description":
-    "Monarch Money ne fonctionne qu’aux États-Unis et au Canada, en dollars. Financy tient vos comptes en toute devise et totalise celles qui ont un taux.",
+    "Monarch Money se limite aux États-Unis et au Canada, en dollars. Financy tient vos comptes en toute devise et totalise celles qui ont un taux de change.",
   "AlternativeMonarch.h1": "Une alternative à Monarch Money pour l’Europe",
   "AlternativeMonarch.answer":
     "Restez sur Monarch Money si vous vivez aux États-Unis ou au Canada, si votre argent est en dollars américains ou canadiens et si vous voulez la synchronisation bancaire automatique et le suivi de vos placements. Choisissez Financy si vous vivez en Europe ou au Royaume-Uni, ou si l’argent de votre foyer est réparti entre plusieurs devises et si vous voulez un total unique.",
@@ -861,7 +861,7 @@ export default {
     "Monarch : affiche chaque montant avec $ et ne recommande que des comptes en USD ou CAD.",
   "AlternativeMonarch.rowTotal": "Un total converti dans une devise principale",
   "AlternativeMonarch.rowTotalNote":
-    "Monarch ne convertit aucune devise : mélanger les comptes donne des totaux trompeurs.",
+    "Monarch ne convertit aucune devise : des comptes en devises différentes donnent des totaux trompeurs.",
   "AlternativeMonarch.rowEurope": "Disponible en Europe et au Royaume-Uni",
   "AlternativeMonarch.rowEuropeNote":
     "Monarch : États-Unis et Canada uniquement. Financy : auto-hébergeable partout ; le cloud n’est pas encore ouvert.",
@@ -897,7 +897,7 @@ export default {
     "Monarch Money est-il disponible en Europe ou au Royaume-Uni ?",
   "AlternativeMonarch.europeAnswer":
     "Non. D’après la FAQ de Monarch, il n’est disponible qu’aux États-Unis et au Canada. Financy fonctionne partout où vous l’hébergez ; son cloud n’est pas encore ouvert.",
-  "AlternativeMonarch.dataQuestion": "Puis-je transférer mes données Monarch dans Financy ?",
+  "AlternativeMonarch.dataQuestion": "Puis-je importer mes données Monarch dans Financy ?",
   "AlternativeMonarch.dataAnswer":
     "Pas encore. Aujourd’hui, Financy ne peut pas importer un export de Monarch.",
   "AlternativeMonarch.costQuestion": "Combien coûte chacun ?",

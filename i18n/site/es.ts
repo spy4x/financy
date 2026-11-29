@@ -848,10 +848,10 @@ export default {
     "Quédate en Monarch Money si vives en EE. UU. o Canadá, tienes tu dinero en dólares estadounidenses o canadienses y quieres sincronización automática con el banco y seguimiento de inversiones. Elige Financy si vives en Europa o en el Reino Unido, o si el dinero de tu hogar está en varias monedas y quieres un único total.",
   "AlternativeMonarch.rowCurrencies": "Cuentas en varias monedas",
   "AlternativeMonarch.rowCurrenciesNote":
-    "Monarch: muestra todo importe con $ y recomienda solo cuentas en USD o CAD.",
+    "Monarch: muestra todos los importes con $ y recomienda solo cuentas en USD o CAD.",
   "AlternativeMonarch.rowTotal": "Un total convertido a una moneda principal",
   "AlternativeMonarch.rowTotalNote":
-    "Monarch no convierte ninguna moneda, así que mezclar cuentas da totales engañosos.",
+    "Monarch no convierte ninguna moneda, así que con cuentas en distintas monedas los totales engañan.",
   "AlternativeMonarch.rowEurope": "Disponible en Europa y el Reino Unido",
   "AlternativeMonarch.rowEuropeNote":
     "Monarch: solo EE. UU. y Canadá. Financy: alójalo donde quieras; la nube aún no está abierta.",
@@ -875,18 +875,18 @@ export default {
   "AlternativeMonarch.method":
     "Cada dato sobre Monarch Money viene del centro de ayuda, la página de precios o las condiciones de Monarch, enlazados en su fila. Las filas de Financy solo indican lo que funciona hoy en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
   "AlternativeMonarch.fit":
-    "Financy no tiene sincronización automática con el banco ni seguimiento de inversiones, y todavía no tiene una pantalla para importar extractos bancarios.",
+    "Financy todavía no tiene sincronización automática con el banco, seguimiento de inversiones ni una pantalla para importar extractos bancarios.",
   "AlternativeMonarch.better":
-    "Si vives en EE. UU. o Canadá y quieres sincronización bancaria e inversiones en una sola app, quédate en <monarch>Monarch Money</monarch>. Si buscas una app de código abierto con la forma de Financy, <sure>Sure</sure> es la más cercana: también AGPL-3.0 y alojada por ti con Docker.",
+    "Si vives en EE. UU. o Canadá y quieres sincronización bancaria e inversiones en una sola app, quédate en <monarch>Monarch Money</monarch>. Si buscas una app de código abierto parecida a Financy, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
   "AlternativeMonarch.moving":
     "Financy todavía no puede importar una exportación de Monarch, así que hoy no puedes pasar tu historial a la app. Si tu historial te importa, quédate en Monarch por ahora.",
   "AlternativeMonarch.currenciesQuestion": "¿Monarch Money admite varias monedas?",
   "AlternativeMonarch.currenciesAnswer":
-    "No. Su centro de ayuda dice que muestra todos los importes con el símbolo $, que no distingue monedas ni las convierte, que recomienda conectar solo cuentas en USD o CAD y que no tiene planes de añadir otras monedas. Financy mantiene cada cuenta en su propia moneda, muestra un único total y nombra cualquier moneda para la que no tenga tipo de cambio.",
+    "No. El centro de ayuda de Monarch dice que muestra todos los importes con el símbolo $, que no distingue monedas ni las convierte, que recomienda conectar solo cuentas en USD o CAD y que no tiene planes de añadir otras monedas. Financy mantiene cada cuenta en su propia moneda, muestra un único total e indica qué monedas no tienen tipo de cambio.",
   "AlternativeMonarch.europeQuestion": "¿Monarch Money está disponible en Europa o el Reino Unido?",
   "AlternativeMonarch.europeAnswer":
     "No. La FAQ de Monarch dice que solo está disponible en EE. UU. y Canadá. Financy funciona donde lo alojes; su nube aún no está abierta.",
-  "AlternativeMonarch.dataQuestion": "¿Puedo traer mis datos de Monarch a Financy?",
+  "AlternativeMonarch.dataQuestion": "¿Puedo llevar mis datos de Monarch a Financy?",
   "AlternativeMonarch.dataAnswer":
     "Todavía no. Hoy Financy no puede importar una exportación de Monarch.",
   "AlternativeMonarch.costQuestion": "¿Cuánto cuesta cada uno?",

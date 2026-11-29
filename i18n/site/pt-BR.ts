@@ -840,13 +840,13 @@ export default {
     "Monarch: mostra todo valor com $ e recomenda só contas em USD ou CAD.",
   "AlternativeMonarch.rowTotal": "Um total convertido para uma moeda principal",
   "AlternativeMonarch.rowTotalNote":
-    "O Monarch não converte nenhuma moeda, então misturar contas gera totais enganosos.",
+    "O Monarch não converte nenhuma moeda, então contas em moedas diferentes geram totais enganosos.",
   "AlternativeMonarch.rowEurope": "Disponível na Europa e no Reino Unido",
   "AlternativeMonarch.rowEuropeNote":
     "Monarch: só EUA e Canadá. Financy: hospede você mesmo em qualquer lugar; a nuvem ainda não está aberta.",
   "AlternativeMonarch.rowLogins": "Cada pessoa da família entra com o próprio login",
   "AlternativeMonarch.rowBankSync": "Sincronização automática com o banco",
-  "AlternativeMonarch.rowBankSyncNote": "Monarch: pela Plaid, Mastercard (Finicity) e MX.",
+  "AlternativeMonarch.rowBankSyncNote": "Monarch: via Plaid, Mastercard (Finicity) e MX.",
   "AlternativeMonarch.rowInvestments": "Carteira de investimentos e rentabilidade",
   "AlternativeMonarch.rowOpenSource": "Código aberto e grátis para hospedar você mesmo",
   "AlternativeMonarch.rowOpenSourceNote":
@@ -869,9 +869,9 @@ export default {
     "Se você mora nos EUA ou no Canadá e quer sincronização com o banco e investimentos em um só app, fique no <monarch>Monarch Money</monarch>. Se você quer um app de código aberto no estilo do Financy, o <sure>Sure</sure> é o mais próximo: também AGPL-3.0, e hospedado por você com Docker.",
   "AlternativeMonarch.moving":
     "O Financy ainda não importa uma exportação do Monarch, então hoje você não consegue trazer seu histórico para o app. Se o seu histórico é importante para você, fique no Monarch por enquanto.",
-  "AlternativeMonarch.currenciesQuestion": "O Monarch Money aceita várias moedas?",
+  "AlternativeMonarch.currenciesQuestion": "O Monarch Money funciona com várias moedas?",
   "AlternativeMonarch.currenciesAnswer":
-    "Não. A central de ajuda dele diz que todo valor aparece com o símbolo $, que ele não distingue nem converte moedas, que recomenda conectar só contas em USD ou CAD e que não há planos de aceitar outras moedas. O Financy mantém cada conta na própria moeda e mostra um total único, informando o nome de qualquer moeda sem cotação.",
+    "Não. A central de ajuda do Monarch diz que todo valor aparece com o símbolo $, que ele não distingue nem converte moedas, que recomenda conectar só contas em USD ou CAD e que não há planos de aceitar outras moedas. O Financy mantém cada conta na própria moeda e mostra um total único, informando o nome de qualquer moeda sem cotação.",
   "AlternativeMonarch.europeQuestion":
     "O Monarch Money está disponível na Europa ou no Reino Unido?",
   "AlternativeMonarch.europeAnswer":

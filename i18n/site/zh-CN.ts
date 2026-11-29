@@ -760,8 +760,7 @@ export default {
   "AlternativeMonarch.rowCurrenciesNote":
     "Monarch：所有金额都用 $ 显示，只建议连接 USD 或 CAD 账户。",
   "AlternativeMonarch.rowTotal": "换算成一种主货币的总额",
-  "AlternativeMonarch.rowTotalNote":
-    "Monarch 不做任何货币换算，混用不同币种的账户会得出误导性的总额。",
+  "AlternativeMonarch.rowTotalNote": "Monarch 不做任何货币换算，账户币种不同时，总额会产生误导。",
   "AlternativeMonarch.rowEurope": "在欧洲和英国可用",
   "AlternativeMonarch.rowEuropeNote":
     "Monarch：仅限美国和加拿大。Financy：可在任何地方自托管；云服务尚未开放。",
@@ -785,7 +784,7 @@ export default {
   "AlternativeMonarch.method":
     "关于 Monarch Money 的每条信息都来自 Monarch 的帮助中心、价格页面或服务条款，并在对应行中附有链接。Financy 的各行只列出应用里现在就能用的功能。我们每三个月重新核对一次每一行，只有那时才更新日期。发现有过时的信息？请写信到 <mail>{email}</mail>。",
   "AlternativeMonarch.fit":
-    "Financy 没有自动银行同步，也没有投资跟踪，还没有导入银行对账单的界面。",
+    "Financy 没有自动银行同步，没有投资跟踪，也还没有导入银行对账单的界面。",
   "AlternativeMonarch.better":
     "如果你住在美国或加拿大，想在一个应用里管理银行同步和投资，就继续用 <monarch>Monarch Money</monarch>。如果你想找一款和 Financy 类似的开源记账应用，<sure>Sure</sure> 最接近：同样采用 AGPL-3.0，也可以用 Docker 自托管。",
   "AlternativeMonarch.moving":
