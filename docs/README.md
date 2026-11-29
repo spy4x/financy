@@ -125,6 +125,8 @@ Pick the guide that fits. New here? Start with [Get started](get-started.md). Th
   languages, next to the shared glossary in `i18n/TRANSLATING.md`.
 - [Exchange rates](financy/exchange-rates.md): where the daily rates come from, the paid
   fallback and its cap, and how a rate is chosen.
+- [The Android app](financy/android.md): its app id, name and address, and how its icon and
+  splash are made from Financy's logo.
 - [What we are building](financy/product.md): who Financy is for, the first version, the price,
   and the owner's decisions.
 - Self-hosting, also on financy.dev/docs: [install](financy/self-host.md) Financy on your own
