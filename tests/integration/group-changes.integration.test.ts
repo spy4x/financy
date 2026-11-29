@@ -177,17 +177,24 @@ Deno.test("group changes against Postgres", async (t) => {
     })
 
     await t.step(
-      "with the notes off a page holds no note or tag, and no tombstone of one",
+      "with the notes off a page holds the tags and their tombstones, and no note or tombstone of one",
       async () => {
         const off = new AppDbBase({ sql, notes: NOTES_OFF }).groupChanges
-        for (const after of [0, cursor]) {
-          const answer = page(await off.read(groupId, after))
-          // Entries, transfers and repeating rules are not notes: they stay in the pull, and this
-          // group has none.
-          expect(answer.upserts).toEqual({ transactions: [], transfers: [], recurring_rules: [] })
-          expect(answer.tombstones).toEqual([])
-          expect(answer.through).toBe(await current(sql, groupId))
-        }
+        // Entries, transfers and repeating rules are not notes: they stay in the pull, and this
+        // group has none.
+        const none = { transactions: [], transfers: [], recurring_rules: [] }
+        const fromZero = page(await off.read(groupId, 0))
+        expect(Object.keys(fromZero.upserts).sort()).toEqual([...Object.keys(none), "tags"].sort())
+        expect(fromZero.upserts).toMatchObject(none)
+        expect(ids(fromZero.upserts.tags)).toEqual([blue.id])
+        expect(fromZero.tombstones).toEqual([])
+        expect(fromZero.through).toBe(await current(sql, groupId))
+
+        const afterCursor = page(await off.read(groupId, cursor))
+        expect(afterCursor.upserts).toMatchObject(none)
+        expect(ids(afterCursor.upserts.tags)).toEqual([blue.id])
+        expect(afterCursor.tombstones).toEqual([{ kind: "tags", id: red.id }])
+        expect(afterCursor.through).toBe(await current(sql, groupId))
       },
     )
 
