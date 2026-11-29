@@ -850,6 +850,59 @@ export default {
   "AlternativeFirefly.costQuestion": "Combien coûte chacun ?",
   "AlternativeFirefly.costAnswer":
     "Les deux sont gratuits en auto-hébergement, sous AGPL-3.0. D’après la FAQ de Firefly III, son créateur ne propose pas de version hébergée. Le cloud de Financy sera une offre payante.",
+  "AlternativeMonarch.title": "Alternative à Monarch Money pour l’Europe",
+  "AlternativeMonarch.description":
+    "Monarch Money ne fonctionne qu’aux États-Unis et au Canada, en dollars. Financy tient vos comptes en toute devise et totalise celles qui ont un taux.",
+  "AlternativeMonarch.h1": "Une alternative à Monarch Money pour l’Europe",
+  "AlternativeMonarch.answer":
+    "Restez sur Monarch Money si vous vivez aux États-Unis ou au Canada, si votre argent est en dollars américains ou canadiens et si vous voulez la synchronisation bancaire automatique et le suivi de vos placements. Choisissez Financy si vous vivez en Europe ou au Royaume-Uni, ou si l’argent de votre foyer est réparti entre plusieurs devises et si vous voulez un total unique.",
+  "AlternativeMonarch.rowCurrencies": "Des comptes dans plusieurs devises",
+  "AlternativeMonarch.rowCurrenciesNote":
+    "Monarch : affiche chaque montant avec $ et ne recommande que des comptes en USD ou CAD.",
+  "AlternativeMonarch.rowTotal": "Un total converti dans une devise principale",
+  "AlternativeMonarch.rowTotalNote":
+    "Monarch ne convertit aucune devise : mélanger les comptes donne des totaux trompeurs.",
+  "AlternativeMonarch.rowEurope": "Disponible en Europe et au Royaume-Uni",
+  "AlternativeMonarch.rowEuropeNote":
+    "Monarch : États-Unis et Canada uniquement. Financy : auto-hébergeable partout ; le cloud n’est pas encore ouvert.",
+  "AlternativeMonarch.rowLogins": "Chaque membre du foyer se connecte avec son propre identifiant",
+  "AlternativeMonarch.rowBankSync": "Synchronisation bancaire automatique",
+  "AlternativeMonarch.rowBankSyncNote": "Monarch : via Plaid, Mastercard (Finicity) et MX.",
+  "AlternativeMonarch.rowInvestments": "Portefeuilles de placements et leur performance",
+  "AlternativeMonarch.rowOpenSource": "Open source et gratuit en auto-hébergement",
+  "AlternativeMonarch.rowOpenSourceNote":
+    "Financy : AGPL-3.0. Les conditions de Monarch interdisent de chercher à découvrir son code source.",
+  "AlternativeMonarch.rowPrice": "Moins de $50 par an",
+  "AlternativeMonarch.rowPriceNote":
+    "Financy : gratuit en auto-hébergement ; le cloud coûtera $40 par an et n’est pas encore ouvert. Monarch : à partir de $99,99 par an.",
+  "AlternativeMonarch.sourceCurrencies": "Aide Monarch : devises",
+  "AlternativeMonarch.sourceFaq": "FAQ de Monarch",
+  "AlternativeMonarch.sourceHouseholds": "Aide Monarch : foyers",
+  "AlternativeMonarch.sourceProviders": "Aide Monarch : fournisseurs de données",
+  "AlternativeMonarch.sourceInvestments": "Aide Monarch : placements",
+  "AlternativeMonarch.sourceTerms": "Conditions d’utilisation de Monarch",
+  "AlternativeMonarch.sourcePricing": "Tarifs de Monarch",
+  "AlternativeMonarch.method":
+    "Chaque information sur Monarch Money vient du centre d’aide, de la page des tarifs ou des conditions d’utilisation de Monarch, en lien dans sa ligne. Les lignes de Financy ne listent que ce qui fonctionne aujourd’hui dans l’application. Nous revérifions chaque ligne tous les trois mois et ne changeons la date qu’à ce moment-là. Une information est périmée ? Écrivez à <mail>{email}</mail>.",
+  "AlternativeMonarch.fit":
+    "Financy n’a ni synchronisation bancaire automatique ni suivi des placements, et n’a pas encore d’écran pour importer des relevés bancaires.",
+  "AlternativeMonarch.better":
+    "Si vous vivez aux États-Unis ou au Canada et voulez la synchronisation bancaire et vos placements dans une seule application, restez sur <monarch>Monarch Money</monarch>. Si vous cherchez une application open source conçue comme Financy, <sure>Sure</sure> est la plus proche : elle aussi sous AGPL-3.0, et auto-hébergée avec Docker.",
+  "AlternativeMonarch.moving":
+    "Financy ne peut pas encore importer un export de Monarch : vous ne pouvez donc pas transférer votre historique dans l’application aujourd’hui. Si votre historique compte pour vous, restez sur Monarch pour le moment.",
+  "AlternativeMonarch.currenciesQuestion": "Monarch Money gère-t-il plusieurs devises ?",
+  "AlternativeMonarch.currenciesAnswer":
+    "Non. Son centre d’aide indique qu’il affiche chaque montant avec le symbole $, sans distinguer ni convertir les devises, qu’il recommande de ne connecter que des comptes en USD ou CAD, et qu’aucune autre devise n’est prévue pour l’instant. Financy conserve chaque compte dans sa propre devise et affiche un total unique, en nommant toute devise pour laquelle il n’a pas de taux de change.",
+  "AlternativeMonarch.europeQuestion":
+    "Monarch Money est-il disponible en Europe ou au Royaume-Uni ?",
+  "AlternativeMonarch.europeAnswer":
+    "Non. D’après la FAQ de Monarch, il n’est disponible qu’aux États-Unis et au Canada. Financy fonctionne partout où vous l’hébergez ; son cloud n’est pas encore ouvert.",
+  "AlternativeMonarch.dataQuestion": "Puis-je transférer mes données Monarch dans Financy ?",
+  "AlternativeMonarch.dataAnswer":
+    "Pas encore. Aujourd’hui, Financy ne peut pas importer un export de Monarch.",
+  "AlternativeMonarch.costQuestion": "Combien coûte chacun ?",
+  "AlternativeMonarch.costAnswer":
+    "L’offre Core de Monarch coûte $99,99 par an ou $14,99 par mois, et l’offre Plus $199,99 par an. Financy est gratuit en auto-hébergement, sous AGPL-3.0. Son cloud coûtera $40 par an et par foyer, et n’est pas encore ouvert.",
   "ErrorPage.status": "Voir ce qui marche aujourd’hui",
   "HomeHero.notify": "Me prévenir",
   "HomeHero.selfHost": "Héberger Financy soi-même",

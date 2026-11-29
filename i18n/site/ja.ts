@@ -807,6 +807,58 @@ export default {
   "AlternativeFirefly.costQuestion": "それぞれの料金は？",
   "AlternativeFirefly.costAnswer":
     "どちらも AGPL-3.0 で、セルフホストなら無料です。Firefly III の FAQ によると、開発者はホスティング版を提供していません。Financy のクラウドは有料プランになる予定です。",
+  "AlternativeMonarch.title": "ヨーロッパで使える Monarch Money 代替アプリ",
+  "AlternativeMonarch.description":
+    "Monarch Money は米国とカナダ、ドルでしか使えません。Financy なら、どの通貨の口座も管理でき、為替レートのある通貨を合計します。",
+  "AlternativeMonarch.h1": "ヨーロッパで使える Monarch Money の代替アプリ",
+  "AlternativeMonarch.answer":
+    "米国かカナダに住んでいて、お金を米ドルかカナダドルで持ち、銀行との自動同期と資産運用の管理を求めるなら、Monarch Money のままがおすすめです。ヨーロッパや英国に住んでいる場合や、世帯のお金が複数の通貨にまたがっていて合計を 1 つにまとめて見たい場合は、Financy を選んでください。",
+  "AlternativeMonarch.rowCurrencies": "複数の通貨の口座",
+  "AlternativeMonarch.rowCurrenciesNote":
+    "Monarch：すべての金額を $ で表示し、USD か CAD の口座だけを推奨しています。",
+  "AlternativeMonarch.rowTotal": "1 つのメイン通貨に換算した合計",
+  "AlternativeMonarch.rowTotalNote":
+    "Monarch は通貨を換算しないため、通貨の違う口座を混ぜると合計が実態とずれます。",
+  "AlternativeMonarch.rowEurope": "ヨーロッパと英国で使える",
+  "AlternativeMonarch.rowEuropeNote":
+    "Monarch：米国とカナダのみ。Financy：どこでもセルフホストでき、クラウド版はまだ公開していません。",
+  "AlternativeMonarch.rowLogins": "世帯の一人ひとりが自分のログインで入れる",
+  "AlternativeMonarch.rowBankSync": "銀行との自動同期",
+  "AlternativeMonarch.rowBankSyncNote": "Monarch：Plaid、Mastercard（Finicity）、MX を使います。",
+  "AlternativeMonarch.rowInvestments": "保有銘柄とその運用成績",
+  "AlternativeMonarch.rowOpenSource": "オープンソースで、セルフホストなら無料",
+  "AlternativeMonarch.rowOpenSourceNote":
+    "Financy：AGPL-3.0。Monarch の利用規約は、ソースコードを解析しようとすることを禁じています。",
+  "AlternativeMonarch.rowPrice": "年間 $50 未満で使える",
+  "AlternativeMonarch.rowPriceNote":
+    "Financy：セルフホストなら無料。クラウド版は年 $40 の予定で、まだ公開していません。Monarch：年 $99.99 から。",
+  "AlternativeMonarch.sourceCurrencies": "Monarch ヘルプ：通貨",
+  "AlternativeMonarch.sourceFaq": "Monarch の FAQ",
+  "AlternativeMonarch.sourceHouseholds": "Monarch ヘルプ：世帯",
+  "AlternativeMonarch.sourceProviders": "Monarch ヘルプ：データプロバイダー",
+  "AlternativeMonarch.sourceInvestments": "Monarch ヘルプ：資産運用",
+  "AlternativeMonarch.sourceTerms": "Monarch の利用規約",
+  "AlternativeMonarch.sourcePricing": "Monarch の料金",
+  "AlternativeMonarch.method":
+    "Monarch Money に関する情報はすべて、Monarch のヘルプセンター、料金ページ、利用規約から取ったもので、各行にリンクがあります。Financy の行には、現在アプリで使える機能だけを載せています。各行は 3 か月ごとに確認し直し、そのときにだけ日付を更新します。古い情報に気づいたら、<mail>{email}</mail> までご連絡ください。",
+  "AlternativeMonarch.fit":
+    "Financy にはまだ、銀行との自動同期も資産運用の管理も、銀行の明細を取り込む画面もありません。",
+  "AlternativeMonarch.better":
+    "米国かカナダに住んでいて、銀行同期と資産運用を 1 つのアプリで管理したいなら、<monarch>Monarch Money</monarch> を使い続けてください。Financy に近いオープンソースのアプリなら、<sure>Sure</sure> がいちばん近い選択肢です。こちらも AGPL-3.0 で、Docker でセルフホストできます。",
+  "AlternativeMonarch.moving":
+    "Financy はまだ Monarch からエクスポートしたデータを取り込めないため、現時点では履歴をアプリに移せません。履歴が大切な場合は、当面 Monarch を使い続けてください。",
+  "AlternativeMonarch.currenciesQuestion": "Monarch Money は複数通貨に対応していますか？",
+  "AlternativeMonarch.currenciesAnswer":
+    "対応していません。Monarch のヘルプセンターによると、すべての金額を $ 記号で表示し、通貨を区別も換算もしません。USD か CAD の口座だけをつなぐよう推奨しており、ほかの通貨に対応する予定も今のところないそうです。Financy なら、口座ごとにそれぞれの通貨で管理し、為替レートのある通貨を 1 つの合計にまとめて表示します。為替レートのない通貨があれば、その通貨名を表示します。",
+  "AlternativeMonarch.europeQuestion": "Monarch Money はヨーロッパや英国で使えますか？",
+  "AlternativeMonarch.europeAnswer":
+    "使えません。Monarch の FAQ によると、使えるのは米国とカナダだけです。Financy はセルフホストすればどこでも動きます。クラウド版はまだ公開していません。",
+  "AlternativeMonarch.dataQuestion": "Monarch のデータを Financy に移せますか？",
+  "AlternativeMonarch.dataAnswer":
+    "まだできません。現時点では、Monarch からエクスポートしたデータを Financy に取り込むことはできません。",
+  "AlternativeMonarch.costQuestion": "それぞれの料金は？",
+  "AlternativeMonarch.costAnswer":
+    "Monarch の Core プランは年 $99.99 または月 $14.99、Plus プランは年 $199.99 です。Financy は AGPL-3.0 のもと、セルフホストなら無料です。クラウド版は 1 世帯あたり年 $40 の予定で、まだ公開していません。",
   "ErrorPage.status": "今できることを見る",
   "HomeHero.notify": "通知を受け取る",
   "HomeHero.selfHost": "Financy をセルフホスト",
