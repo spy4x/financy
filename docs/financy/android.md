@@ -30,7 +30,7 @@ circular `ic_launcher_round.png`.
 
 To regenerate them after the logo changes, run this from the repository root with ImageMagick 7:
 
-```sh
+```bash
 logo=apps/spa/public/favicon.svg
 res=apps/android/android/app/src/main/res
 png=(-strip -define png:exclude-chunks=date,time)
