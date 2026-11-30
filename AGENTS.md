@@ -107,20 +107,21 @@ feature; a feature it does not list needs the owner first.
 ## Production
 
 Financy runs at financy.dev (website), app.financy.dev (app) and admin.financy.dev (admin panel),
-on the `homelab` server next to Seed, behind the homelab's Traefik. Its env file is
-`infra/envs/.env.prod.age`. Woodpecker deploys every push to `main` that passes CI
-(`.woodpecker/deploy.yml`), so each merge is live minutes later. While that deploy is paused, the
-agent that merges deploys `main` by hand from a clean checkout of it: `deno task deploy`, then `deno
-task deploy infra/envs/.env.demo`. A merge is not done until its deploys finished without error and
-the push pipeline is green; a red deploy is fixed before the next merge. Release tags and images start with the
+on the homelab's `portable` server (the owner's workstation) next to Seed, behind its rostok
+Traefik and the Pangolin tunnel. Its env file is `infra/envs/.env.prod.age`. Since 2026-11-30
+Woodpecker no longer deploys (`.woodpecker/deploy.yml` is paused): CI gets no SSH key to the
+workstation. So the agent that merges deploys `main` by hand from a clean checkout of it: `deno
+task deploy`, then `deno task deploy infra/envs/.env.demo`. A merge is not done until both deploys
+finished without error and the push pipeline is green; a red deploy is fixed before the next merge.
+Release tags and images start with the
 rest of [#88](https://github.com/spy4x/financy/issues/88).
 
 The public demo runs at demo.financy.dev on the same server as a project of its own,
 `financy-demo`, with its own database and its own env file, `infra/envs/.env.demo.age`, which
-shares no secret with production; the same pipeline deploys it after production
+shares no secret with production; it is deployed right after production
 ([docs/demo.md](docs/demo.md), "Financy's demo").
 
-Backups run nightly from the homelab's backup runner (`servers/home/configs/backup/financy.backup.ts`
+Backups run nightly from the homelab's backup runner (`servers/portable/configs/backup/financy.backup.ts`
 in spy4x/homelab). Uptime checks with alerts run on the cloud server's Gatus; metrics, logs and
 Grafana run in this project's `monitoring` profile, with Grafana on `127.0.0.1:13001` on the server.
 

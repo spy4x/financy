@@ -1,12 +1,7 @@
-# Deploys `main` to the server after every push that passes `ci.yml`. It waits for `ci` alone:
-# ci-browser.yml does not run on a push to `main`, so it is not named in `depends_on`. A copy of
-# Seed's `.woodpecker/deploy.yml.example`; docs/woodpecker-ci-setup.md in Seed, "Deploy on every
-# push to main", lists the four repository secrets it needs.
-#
-# On a push to `main`, `ci.yml` runs only `check`, `secrets` and the four image builds, so the
-# deploy waits only for those, minutes rather than the 40 the slow steps took. The slow steps run
-# in the nightly cron run (docs/woodpecker-ci-setup.md, "The nightly run"), which never deploys:
-# this workflow runs on the push event only.
+# Deployed `main` to the server after every push that passed `ci.yml`; paused since 2026-11-30
+# (below), so only a manual run starts it. A copy of Seed's `.woodpecker/deploy.yml.example`;
+# docs/woodpecker-ci-setup.md in Seed, "Deploy on every push to main", lists the four repository
+# secrets it needs.
 #
 # The step runs `deno task deploy`, as a developer would: it decrypts the env files with the
 # repository's age key, copies the files to the server over SSH and starts them there, where the
@@ -25,8 +20,12 @@
 
 depends_on: [ci]
 
+# Paused on 2026-11-30: production moved to the owner's workstation, and CI gets no SSH key to
+# it, since that key would be as good as root on the machine that holds every other secret. Deploy
+# by hand with `deno task deploy` and `deno task deploy infra/envs/.env.demo`. Until a server CI may
+# reach exists again, only a manual run starts this workflow, and it fails at the SSH step.
 when:
-  - event: push
+  - event: manual
     branch: main
 
 steps:
