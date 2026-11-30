@@ -676,7 +676,7 @@ export default {
   "AlternativeActual.rowBankSync": "自动银行同步",
   "AlternativeActual.rowBankSyncNote": "Actual Budget：通过服务商实现，不同地区的服务商各不相同。",
   "AlternativeActual.rowImport": "导入银行对账单文件",
-  "AlternativeActual.rowImportNote": "Financy：应用中暂不支持。",
+  "AlternativeActual.rowImportNote": "Financy：支持 CSV、OFX、QIF、CAMT.053 和 MT940。",
   "AlternativeActual.rowNoServer": "无需服务器即可使用",
   "AlternativeActual.rowOpenSource": "免费开源",
   "AlternativeActual.rowOpenSourceNote": "Financy：AGPL-3.0。Actual Budget：MIT。",
@@ -723,7 +723,7 @@ export default {
   "AlternativeFirefly.rowDoubleEntry": "复式记账",
   "AlternativeFirefly.rowImport": "导入银行对账单文件",
   "AlternativeFirefly.rowImportNote":
-    "Financy：应用中暂不支持。Firefly III：需通过单独的 Data Importer。",
+    "Financy：应用内支持 CSV、OFX、QIF、CAMT.053 和 MT940。Firefly III：需通过单独的 Data Importer。",
   "AlternativeFirefly.rowSelfHost": "基于 AGPL-3.0，可免费自托管",
   "AlternativeFirefly.sourceFaq": "Firefly III 常见问题",
   "AlternativeFirefly.sourceCurrencies": "Firefly III 文档：货币",

@@ -720,7 +720,7 @@ export default {
   "AlternativeActual.rowBankSync": "مزامنة تلقائية مع البنك",
   "AlternativeActual.rowBankSyncNote": "Actual Budget: عبر مزوّدين يختلفون حسب المنطقة.",
   "AlternativeActual.rowImport": "استيراد ملفات كشوف الحساب البنكية",
-  "AlternativeActual.rowImportNote": "Financy: غير متاح في التطبيق بعد.",
+  "AlternativeActual.rowImportNote": "Financy: ‏CSV وOFX وQIF وCAMT.053 وMT940.",
   "AlternativeActual.rowNoServer": "يعمل بلا خادم",
   "AlternativeActual.rowOpenSource": "مجاني ومفتوح المصدر",
   "AlternativeActual.rowOpenSourceNote": "Financy بترخيص AGPL-3.0، وActual Budget بترخيص MIT.",
@@ -768,7 +768,7 @@ export default {
   "AlternativeFirefly.rowDoubleEntry": "محاسبة القيد المزدوج",
   "AlternativeFirefly.rowImport": "استيراد ملفات كشوف الحساب البنكية",
   "AlternativeFirefly.rowImportNote":
-    "Financy: غير متاح في التطبيق بعد. Firefly III: عبر أداة Data Importer المنفصلة.",
+    "Financy: ‏CSV وOFX وQIF وCAMT.053 وMT940 داخل التطبيق. Firefly III: عبر أداة Data Importer المنفصلة.",
   "AlternativeFirefly.rowSelfHost": "استضافة ذاتية مجانية بترخيص AGPL-3.0",
   "AlternativeFirefly.sourceFaq": "الأسئلة الشائعة لـ Firefly III",
   "AlternativeFirefly.sourceCurrencies": "وثائق Firefly III: العملات",

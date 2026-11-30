@@ -730,7 +730,7 @@ export default {
   "AlternativeActual.rowBankSync": "銀行との自動同期",
   "AlternativeActual.rowBankSyncNote": "Actual Budget：地域によって異なるプロバイダーを使います。",
   "AlternativeActual.rowImport": "銀行の明細ファイルの取り込み",
-  "AlternativeActual.rowImportNote": "Financy：アプリにはまだありません。",
+  "AlternativeActual.rowImportNote": "Financy：CSV、OFX、QIF、CAMT.053、MT940。",
   "AlternativeActual.rowNoServer": "サーバーなしで使える",
   "AlternativeActual.rowOpenSource": "無料のオープンソース",
   "AlternativeActual.rowOpenSourceNote": "Financy：AGPL-3.0。Actual Budget：MIT。",
@@ -780,7 +780,7 @@ export default {
   "AlternativeFirefly.rowDoubleEntry": "複式簿記",
   "AlternativeFirefly.rowImport": "銀行の明細ファイルの取り込み",
   "AlternativeFirefly.rowImportNote":
-    "Financy：アプリにはまだありません。Firefly III：別アプリの Data Importer を使います。",
+    "Financy：アプリ内で CSV、OFX、QIF、CAMT.053、MT940。Firefly III：別アプリの Data Importer を使います。",
   "AlternativeFirefly.rowSelfHost": "AGPL-3.0 のもと無料でセルフホスト",
   "AlternativeFirefly.sourceFaq": "Firefly III の FAQ",
   "AlternativeFirefly.sourceCurrencies": "Firefly III ドキュメント：通貨",
