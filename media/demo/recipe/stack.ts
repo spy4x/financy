@@ -13,7 +13,9 @@
  * - Traefik: a running `traefik` container is reused as it is. Otherwise this run starts one, and
  *   only then stops it again; the same goes for the `proxy` network.
  *
- * {@link Stack.stop} removes the containers, volumes and images it made, the temporary folder and
+ * {@link Stack.stop} first ends every command this file still has running, with the processes
+ * under it, so a `compose up --build` cut short by a signal cannot start containers after the
+ * removal. Then it removes the containers, volumes and images it made, the temporary folder and
  * whatever of Traefik it started. It is safe to call twice and after a failed start.
  */
 import { stringify } from "@std/yaml"
@@ -21,26 +23,60 @@ import { generateVapidKeyPair } from "@spy4x/integrations/push"
 import { prepareEnv } from "../../../infra/scripts/init.ts"
 import { PROXY_NETWORK } from "../../../infra/scripts/proxy-network.ts"
 
-export const PROJECT = "financy-video"
+export const PROJECT = `financy-video`
 export const HOSTS = {
   app: `http://app.${PROJECT}.localhost`,
   admin: `http://admin.${PROJECT}.localhost`,
 }
-const ROOT = new URL("../../../", import.meta.url).pathname
+const ROOT = new URL(`../../../`, import.meta.url).pathname
+
+/** The commands {@link run} has started and that have not ended yet. */
+const running = new Set<Deno.ChildProcess>()
 
 /** Runs a command and returns its standard output; throws with its error output when it fails. */
 export async function run(cmd: string[], cwd = ROOT): Promise<string> {
-  const result = await new Deno.Command(cmd[0], {
+  const child = new Deno.Command(cmd[0], {
     args: cmd.slice(1),
     cwd,
-    stdout: "piped",
-    stderr: "piped",
-  }).output()
+    stdout: `piped`,
+    stderr: `piped`,
+  }).spawn()
+  running.add(child)
+  const result = await child.output().finally(() => running.delete(child))
   const text = (bytes: Uint8Array) => new TextDecoder().decode(bytes).trim()
   if (!result.success) {
-    throw new Error(`${cmd.join(" ")} failed: ${text(result.stderr).slice(-2000)}`)
+    throw new Error(`${cmd.join(` `)} failed: ${text(result.stderr).slice(-2000)}`)
   }
   return text(result.stdout)
+}
+
+/**
+ * Sends SIGTERM to `pid` and every process under it, the deepest first: `docker` runs the
+ * `compose` plugin as a child of its own, which a signal to `docker` alone leaves running.
+ */
+async function killTree(pid: number): Promise<void> {
+  const { stdout } = await new Deno.Command(`pgrep`, {
+    args: [`-P`, String(pid)],
+    stdout: `piped`,
+    stderr: `null`,
+  }).output()
+  for (const child of new TextDecoder().decode(stdout).split(`\n`).filter(Boolean)) {
+    await killTree(Number(child))
+  }
+  try {
+    Deno.kill(pid, `SIGTERM`)
+  } catch { /* it has ended already */ }
+}
+
+/** Ends every command {@link run} still has running, and waits up to 30 s for them to exit. */
+async function endRunning(): Promise<void> {
+  const children = [...running]
+  for (const child of children) await killTree(child.pid)
+  const signal = AbortSignal.timeout(30_000)
+  await Promise.race([
+    Promise.allSettled(children.map((child) => child.status)),
+    new Promise((resolve) => signal.addEventListener(`abort`, resolve)),
+  ])
 }
 
 /** Whether `cmd` succeeds, quietly. */
@@ -48,15 +84,15 @@ async function ok(cmd: string[]): Promise<boolean> {
   const { success } = await new Deno.Command(cmd[0], {
     args: cmd.slice(1),
     cwd: ROOT,
-    stdout: "null",
-    stderr: "null",
+    stdout: `null`,
+    stderr: `null`,
   }).output()
   return success
 }
 
 /** A free TCP port on the loopback interface. */
 function freePort(): number {
-  const listener = Deno.listen({ hostname: "127.0.0.1", port: 0 })
+  const listener = Deno.listen({ hostname: `127.0.0.1`, port: 0 })
   const { port } = listener.addr as Deno.NetAddr
   listener.close()
   return port
@@ -64,11 +100,11 @@ function freePort(): number {
 
 /** Sets `key` to `value` on the last line of an env file's text that sets it. */
 function setEnv(text: string, key: string, value: string): string {
-  const lines = text.split("\n")
+  const lines = text.split(`\n`)
   const at = lines.findLastIndex((line) => line.startsWith(`${key}=`))
   if (at === -1) throw new Error(`.env.example has no ${key}`)
   lines[at] = `${key}=${value}`
-  return lines.join("\n")
+  return lines.join(`\n`)
 }
 
 /** Waits until `url` answers 200: Traefik routes a host once its service is healthy. */
@@ -97,45 +133,47 @@ export interface Stack {
  * signal during the minutes the start takes can remove what it made so far.
  */
 export async function startStack(onStop?: (stop: () => Promise<void>) => void): Promise<Stack> {
-  const names = (await run(["docker", "ps", "-a", "--format", "{{.Names}}"])).split("\n")
+  const names = (await run([`docker`, `ps`, `-a`, `--format`, `{{.Names}}`])).split(`\n`)
   if (names.some((name) => name.startsWith(`${PROJECT}-`))) {
     throw new Error(`containers named ${PROJECT}-* exist; the recording needs that name`)
   }
   const traefikRunning = (await run(
-    ["docker", "container", "inspect", "-f", "{{.State.Running}}", "traefik"],
-  ).catch(() => "")) === "true"
-  const traefikExists = names.includes("traefik")
-  const networkBefore = await ok(["docker", "network", "inspect", PROXY_NETWORK])
+    [`docker`, `container`, `inspect`, `-f`, `{{.State.Running}}`, `traefik`],
+  ).catch(() => ``)) === `true`
+  const traefikExists = names.includes(`traefik`)
+  const networkBefore = await ok([`docker`, `network`, `inspect`, PROXY_NETWORK])
 
   const work = await Deno.makeTempDir({ prefix: `${PROJECT}-` })
   const envFile = `${work}/.env`
   const override = `${work}/compose.video.yml`
   const proxyOverride = `${work}/compose.proxy.yml`
   const compose = [
-    ..."docker compose -f infra/compose/compose.shared.yml -f infra/compose/compose.dev.yml".split(" "),
-    ...["-f", override, "--env-file", envFile],
+    ...[`docker`, `compose`],
+    ...[`-f`, `infra/compose/compose.shared.yml`, `-f`, `infra/compose/compose.dev.yml`],
+    ...[`-f`, override, `--env-file`, envFile],
   ]
   const proxy = [
-    ..."docker compose -f infra/compose/compose.proxy.yml".split(" "),
-    ...["-f", proxyOverride, "--env-file", envFile],
+    ...[`docker`, `compose`, `-f`, `infra/compose/compose.proxy.yml`],
+    ...[`-f`, proxyOverride, `--env-file`, envFile],
   ]
-  let traefikStarted: "created" | "started" | null = null
+  let traefikStarted: `created` | `started` | null = null
 
   let stopped: Promise<void> | null = null
   const stop = () =>
     stopped ??= (async () => {
+      await endRunning()
       if (await Deno.stat(envFile).catch(() => null)) {
-        await ok([...compose, "--profile", "*", "down", "-v", "--rmi", "local", "--timeout", "5"])
-        if (traefikStarted === "created") await ok([...proxy, "down"])
+        await ok([...compose, `--profile`, `*`, `down`, `-v`, `--rmi`, `local`, `--timeout`, `5`])
+        if (traefikStarted === `created`) await ok([...proxy, `down`])
       }
-      if (traefikStarted === "started") await ok(["docker", "stop", "traefik"])
-      const images = await run(["docker", "images", "-q", `${PROJECT}/*`]).catch(() => "")
-      for (const image of new Set(images.split("\n").filter(Boolean))) {
-        await ok(["docker", "rmi", "-f", image])
+      if (traefikStarted === `started`) await ok([`docker`, `stop`, `traefik`])
+      const images = await run([`docker`, `images`, `-q`, `${PROJECT}/*`]).catch(() => ``)
+      for (const image of new Set(images.split(`\n`).filter(Boolean))) {
+        await ok([`docker`, `rmi`, `-f`, image])
       }
-      if (!networkBefore) await ok(["docker", "network", "rm", PROXY_NETWORK])
+      if (!networkBefore) await ok([`docker`, `network`, `rm`, PROXY_NETWORK])
       // The database container writes its files as its own user.
-      await ok(["sudo", "-n", "find", work, "-delete"])
+      await ok([`sudo`, `-n`, `find`, work, `-delete`])
       await Deno.remove(work, { recursive: true }).catch(() => {})
     })()
   onStop?.(stop)
@@ -145,20 +183,20 @@ export async function startStack(onStop?: (stop: () => Promise<void>) => void): 
     let env = prepareEnv(example, undefined, PROJECT).text
     for (
       const [key, value] of [
-        ["DOMAIN", new URL(HOSTS.app).host],
-        ["ADMIN_DOMAIN", new URL(HOSTS.admin).host],
-        ["COMPOSE_PROFILES", "admin"],
+        [`DOMAIN`, new URL(HOSTS.app).host],
+        [`ADMIN_DOMAIN`, new URL(HOSTS.admin).host],
+        [`COMPOSE_PROFILES`, `admin`],
         // No file store: nothing on camera uploads, and the API reports a missing one unhealthy.
-        ["FILES", "false"],
-        ["DB_HOST_PORT", `127.0.0.1:${freePort()}`],
-        ["KV_HOST_PORT", `127.0.0.1:${freePort()}`],
-        ["GRAFANA_HOST_PORT", `127.0.0.1:${freePort()}`],
+        [`FILES`, `false`],
+        [`DB_HOST_PORT`, `127.0.0.1:${freePort()}`],
+        [`KV_HOST_PORT`, `127.0.0.1:${freePort()}`],
+        [`GRAFANA_HOST_PORT`, `127.0.0.1:${freePort()}`],
       ]
     ) env = setEnv(env, key, value)
     await Deno.writeTextFile(envFile, env)
     const { keys } = await generateVapidKeyPair()
     await Deno.writeTextFile(`${work}/vapid.json`, JSON.stringify(keys))
-    for (const dir of ["postgres18", "kv", "traefik"]) {
+    for (const dir of [`postgres18`, `kv`, `traefik`]) {
       await Deno.mkdir(`${work}/volumes/${dir}`, { recursive: true })
       // The database runs as its own user; the temporary folder above keeps others out.
       await Deno.chmod(`${work}/volumes/${dir}`, 0o777)
@@ -172,10 +210,10 @@ export async function startStack(onStop?: (stop: () => Promise<void>) => void): 
           kv: { volumes: [`${work}/volumes/kv:/data:Z`] },
           api: {
             volumes: [{
-              type: "bind",
+              type: `bind`,
               source: `${work}/vapid.json`,
-              target: "/app/vapid.json",
-              bind: { create_host_path: false, selinux: "z" },
+              target: `/app/vapid.json`,
+              bind: { create_host_path: false, selinux: `z` },
             }],
           },
         },
@@ -186,26 +224,26 @@ export async function startStack(onStop?: (stop: () => Promise<void>) => void): 
       stringify({ services: { traefik: { volumes: [`${work}/volumes/traefik:/letsencrypt`] } } }),
     )
 
-    if (!networkBefore) await run(["docker", "network", "create", PROXY_NETWORK])
+    if (!networkBefore) await run([`docker`, `network`, `create`, PROXY_NETWORK])
     if (!traefikRunning) {
       if (traefikExists) {
-        await run(["docker", "start", "traefik"])
-        traefikStarted = "started"
+        await run([`docker`, `start`, `traefik`])
+        traefikStarted = `started`
       } else {
-        traefikStarted = "created"
-        await run([...proxy, "up", "-d"])
+        traefikStarted = `created`
+        await run([...proxy, `up`, `-d`])
       }
     }
     console.log(`building and starting the stack (${PROJECT})…`)
-    await run([...compose, "build", "deno-base"])
-    await run([...compose, "up", "-d", "--build"])
+    await run([...compose, `build`, `deno-base`])
+    await run([...compose, `up`, `-d`, `--build`])
     await waitFor(`${HOSTS.app}/api/health`, 900)
     await waitFor(`${HOSTS.app}/sign-in`, 900)
     await waitFor(`${HOSTS.admin}/sign-in`, 900)
     return { work, stop }
   } catch (error) {
     // What the services said, before they are removed with their logs.
-    console.error(await run([...compose, "logs", "--tail", "40", "--no-color"]).catch(String))
+    console.error(await run([...compose, `logs`, `--tail`, `40`, `--no-color`]).catch(String))
     await stop()
     throw error
   }

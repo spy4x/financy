@@ -3,7 +3,7 @@
 The recipe of `media/demo/`: about a minute of Financy's app in the light theme, with the
 website's sample household (four people, accounts in euros, pounds, baht and dollars). It shows the
 accounts and their total in euros, a transfer from euros to baht at the day's rate, a dinner in baht
-added with the `t` shortcut, a partner's entry arriving live, the month's budgets and the overview.
+added with the `t` shortcut, a partner's entry arriving live, the overview and the month's budgets.
 
 ## Remake it
 
