@@ -503,6 +503,75 @@ export default {
   "ImportNotes.showRemoved": "Mostrar notas excluídas",
   "ImportNotes.goTo": "Ir para as notas",
   "ImportNotes.viewerTitle": "Você não pode importar notas aqui",
+  "ImportStatement.title": "Importar extrato bancário",
+  "ImportStatement.fieldDate": "Data",
+  "ImportStatement.fieldAmount": "Valor",
+  "ImportStatement.fieldCurrency": "Moeda",
+  "ImportStatement.fieldPayee": "Favorecido",
+  "ImportStatement.fieldMemo": "Descrição",
+  "ImportStatement.fieldReference": "Referência",
+  "ImportStatement.fieldCategory": "Categoria",
+  "ImportStatement.fieldTransfer": "Transferência",
+  "ImportStatement.submit": {
+    "one": "Importar {count} lançamento",
+    "many": "Importar {count} lançamentos",
+    "other": "Importar {count} lançamentos",
+  },
+  "ImportStatement.committing": {
+    "one": "Importando {count} lançamento…",
+    "many": "Importando {count} lançamentos…",
+    "other": "Importando {count} lançamentos…",
+  },
+  "ImportStatement.committingUncounted": "Importando os lançamentos…",
+  "ImportStatement.committed": {
+    "one": "{count} lançamento importado",
+    "many": "{count} lançamentos importados",
+    "other": "{count} lançamentos importados",
+  },
+  "ImportStatement.undoTitle": {
+    "one": "Excluir o lançamento desta importação?",
+    "many": "Excluir os {count} lançamentos desta importação?",
+    "other": "Excluir os {count} lançamentos desta importação?",
+  },
+  "ImportStatement.undoText": {
+    "one":
+      "Eles vão para os lançamentos excluídos, onde qualquer pessoa do grupo pode restaurá-los por {count} dia. Os lançamentos que você editou depois da importação também são excluídos.",
+    "many":
+      "Eles vão para os lançamentos excluídos, onde qualquer pessoa do grupo pode restaurá-los por {count} dias. Os lançamentos que você editou depois da importação também são excluídos.",
+    "other":
+      "Eles vão para os lançamentos excluídos, onde qualquer pessoa do grupo pode restaurá-los por {count} dias. Os lançamentos que você editou depois da importação também são excluídos.",
+  },
+  "ImportStatement.undoConfirm": {
+    "one": "Excluir {count} lançamento",
+    "many": "Excluir {count} lançamentos",
+    "other": "Excluir {count} lançamentos",
+  },
+  "ImportStatement.undone": {
+    "one": "{count} lançamento foi para os lançamentos excluídos.",
+    "many": "{count} lançamentos foram para os lançamentos excluídos.",
+    "other": "{count} lançamentos foram para os lançamentos excluídos.",
+  },
+  "ImportStatement.showRemoved": "Mostrar lançamentos excluídos",
+  "ImportStatement.goTo": "Ir para lançamentos",
+  "ImportStatement.viewerTitle": "Você não pode importar extratos aqui",
+  "ImportStatement.account": "Conta",
+  "ImportStatement.accountHint": "A conta deste extrato. A moeda precisa ser a mesma.",
+  "ImportStatement.chooseAccount": "Escolha uma conta",
+  "ImportStatement.expenseCategory": "Categoria para saídas",
+  "ImportStatement.incomeCategory": "Categoria para entradas",
+  "ImportStatement.categoryHint":
+    "Usada nas linhas cujo favorecido ainda não tem categoria. Você pode mudar qualquer linha antes de importar.",
+  "ImportStatement.chooseCategory": "Escolha uma categoria",
+  "ImportStatement.noAccounts":
+    "Adicione primeiro uma conta bancária ou um cartão e depois importe o extrato.",
+  "ImportStatement.addAccount": "Adicionar conta",
+  "ImportStatement.noCategories":
+    "Adicione primeiro pelo menos uma categoria de despesa e uma de receita, para que toda linha tenha categoria.",
+  "ImportStatement.addCategory": "Adicionar categoria",
+  "ImportStatement.defaultCategory": "{category} (padrão)",
+  "ImportStatement.defaultCategoryUnknown": "Categoria padrão",
+  "ImportStatement.transferWith": "Transferência com {account}",
+  "ImportStatement.transferUnknown": "Salvar como transferência",
   "GroupInvitations.viewersOnly":
     "No plano deste grupo, os convites só podem adicionar leitores. Mude para um plano pago para convidar editores e administradores também.",
   "GroupInvitations.copyNow": "Copie este link agora. Ele não vai aparecer de novo.",
@@ -2606,6 +2675,7 @@ export default {
   "Accounts.clearDefault": "Deixar de usar como padrão",
   "Accounts.defaultBadge": "Padrão",
   "Accounts.delete": "Excluir",
+  "Accounts.importStatement": "Importar extrato…",
   "Accounts.edit": "Editar conta",
   "Accounts.empty": "Adicione sua primeira conta",
   "Accounts.emptyHint":

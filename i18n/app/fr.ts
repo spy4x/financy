@@ -525,6 +525,75 @@ export default {
   "ImportNotes.showRemoved": "Afficher les notes supprimées",
   "ImportNotes.goTo": "Aller aux notes",
   "ImportNotes.viewerTitle": "Vous ne pouvez pas importer de notes ici",
+  "ImportStatement.title": "Importer un relevé bancaire",
+  "ImportStatement.fieldDate": "Date",
+  "ImportStatement.fieldAmount": "Montant",
+  "ImportStatement.fieldCurrency": "Devise",
+  "ImportStatement.fieldPayee": "Bénéficiaire",
+  "ImportStatement.fieldMemo": "Libellé",
+  "ImportStatement.fieldReference": "Référence",
+  "ImportStatement.fieldCategory": "Catégorie",
+  "ImportStatement.fieldTransfer": "Virement",
+  "ImportStatement.submit": {
+    "one": "Importer {count} opération",
+    "many": "Importer {count} opérations",
+    "other": "Importer {count} opérations",
+  },
+  "ImportStatement.committing": {
+    "one": "Import de {count} opération…",
+    "many": "Import de {count} opérations…",
+    "other": "Import de {count} opérations…",
+  },
+  "ImportStatement.committingUncounted": "Import des opérations…",
+  "ImportStatement.committed": {
+    "one": "{count} opération importée",
+    "many": "{count} opérations importées",
+    "other": "{count} opérations importées",
+  },
+  "ImportStatement.undoTitle": {
+    "one": "Supprimer l’opération de cet import ?",
+    "many": "Supprimer les {count} opérations de cet import ?",
+    "other": "Supprimer les {count} opérations de cet import ?",
+  },
+  "ImportStatement.undoText": {
+    "one":
+      "Elles passent dans les opérations supprimées, où tout membre du groupe peut les restaurer pendant {count} jour. Les opérations modifiées depuis l’import sont aussi supprimées.",
+    "many":
+      "Elles passent dans les opérations supprimées, où tout membre du groupe peut les restaurer pendant {count} jours. Les opérations modifiées depuis l’import sont aussi supprimées.",
+    "other":
+      "Elles passent dans les opérations supprimées, où tout membre du groupe peut les restaurer pendant {count} jours. Les opérations modifiées depuis l’import sont aussi supprimées.",
+  },
+  "ImportStatement.undoConfirm": {
+    "one": "Supprimer {count} opération",
+    "many": "Supprimer {count} opérations",
+    "other": "Supprimer {count} opérations",
+  },
+  "ImportStatement.undone": {
+    "one": "{count} opération déplacée dans les opérations supprimées.",
+    "many": "{count} opérations déplacées dans les opérations supprimées.",
+    "other": "{count} opérations déplacées dans les opérations supprimées.",
+  },
+  "ImportStatement.showRemoved": "Afficher les opérations supprimées",
+  "ImportStatement.goTo": "Aller aux opérations",
+  "ImportStatement.viewerTitle": "Vous ne pouvez pas importer de relevés ici",
+  "ImportStatement.account": "Compte",
+  "ImportStatement.accountHint": "Le compte de ce relevé. Sa devise doit correspondre.",
+  "ImportStatement.chooseAccount": "Choisissez un compte",
+  "ImportStatement.expenseCategory": "Catégorie des sorties d’argent",
+  "ImportStatement.incomeCategory": "Catégorie des entrées d’argent",
+  "ImportStatement.categoryHint":
+    "Utilisée pour les lignes dont le bénéficiaire n’a pas encore de catégorie. Vous pouvez modifier chaque ligne avant l’import.",
+  "ImportStatement.chooseCategory": "Choisissez une catégorie",
+  "ImportStatement.noAccounts":
+    "Ajoutez d’abord un compte bancaire ou une carte, puis importez son relevé.",
+  "ImportStatement.addAccount": "Ajouter un compte",
+  "ImportStatement.noCategories":
+    "Ajoutez d’abord au moins une catégorie de dépenses et une de revenus, pour que chaque ligne ait une catégorie.",
+  "ImportStatement.addCategory": "Ajouter une catégorie",
+  "ImportStatement.defaultCategory": "{category} (par défaut)",
+  "ImportStatement.defaultCategoryUnknown": "Catégorie par défaut",
+  "ImportStatement.transferWith": "Virement avec {account}",
+  "ImportStatement.transferUnknown": "Enregistrer comme virement",
   "GroupInvitations.viewersOnly":
     "Avec le forfait de ce groupe, les invitations ne peuvent ajouter que des lecteurs. Passez à un forfait payant pour inviter aussi des éditeurs et des administrateurs.",
   "GroupInvitations.copyNow": "Copiez ce lien maintenant. Vous ne pourrez plus le revoir.",
@@ -2693,6 +2762,7 @@ export default {
   "Accounts.clearDefault": "Ne plus utiliser par défaut",
   "Accounts.defaultBadge": "Par défaut",
   "Accounts.delete": "Supprimer",
+  "Accounts.importStatement": "Importer un relevé…",
   "Accounts.edit": "Modifier le compte",
   "Accounts.empty": "Ajoutez votre premier compte",
   "Accounts.emptyHint":

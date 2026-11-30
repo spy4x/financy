@@ -428,6 +428,59 @@ export default {
   "ImportNotes.showRemoved": "削除したメモを表示",
   "ImportNotes.goTo": "メモへ移動",
   "ImportNotes.viewerTitle": "ここではメモをインポートできません",
+  "ImportStatement.title": "銀行の明細をインポート",
+  "ImportStatement.fieldDate": "日付",
+  "ImportStatement.fieldAmount": "金額",
+  "ImportStatement.fieldCurrency": "通貨",
+  "ImportStatement.fieldPayee": "取引先",
+  "ImportStatement.fieldMemo": "摘要",
+  "ImportStatement.fieldReference": "参照番号",
+  "ImportStatement.fieldCategory": "カテゴリ",
+  "ImportStatement.fieldTransfer": "振替",
+  "ImportStatement.submit": {
+    "other": "{count}件の取引をインポート",
+  },
+  "ImportStatement.committing": {
+    "other": "{count}件の取引をインポート中…",
+  },
+  "ImportStatement.committingUncounted": "取引をインポート中…",
+  "ImportStatement.committed": {
+    "other": "{count}件の取引をインポートしました",
+  },
+  "ImportStatement.undoTitle": {
+    "other": "このインポートの{count}件の取引を削除しますか？",
+  },
+  "ImportStatement.undoText": {
+    "other":
+      "削除した取引に移り、グループの誰でも {count} 日間は復元できます。インポート後に編集した取引も削除されます。",
+  },
+  "ImportStatement.undoConfirm": {
+    "other": "{count}件の取引を削除",
+  },
+  "ImportStatement.undone": {
+    "other": "{count}件の取引を削除した取引に移しました。",
+  },
+  "ImportStatement.showRemoved": "削除した取引を表示",
+  "ImportStatement.goTo": "取引へ",
+  "ImportStatement.viewerTitle": "ここでは明細をインポートできません",
+  "ImportStatement.account": "口座",
+  "ImportStatement.accountHint": "この明細の口座です。通貨が一致している必要があります。",
+  "ImportStatement.chooseAccount": "口座を選択",
+  "ImportStatement.expenseCategory": "出金のカテゴリ",
+  "ImportStatement.incomeCategory": "入金のカテゴリ",
+  "ImportStatement.categoryHint":
+    "取引先のカテゴリがまだない行に使います。インポート前にどの行も変更できます。",
+  "ImportStatement.chooseCategory": "カテゴリを選択",
+  "ImportStatement.noAccounts":
+    "先に銀行口座かカードの口座を追加してから、その明細をインポートしてください。",
+  "ImportStatement.addAccount": "口座を追加",
+  "ImportStatement.noCategories":
+    "すべての行にカテゴリが付くよう、先に支出と収入のカテゴリを1つずつ以上追加してください。",
+  "ImportStatement.addCategory": "カテゴリを追加",
+  "ImportStatement.defaultCategory": "{category}（既定）",
+  "ImportStatement.defaultCategoryUnknown": "既定のカテゴリ",
+  "ImportStatement.transferWith": "{account}との振替",
+  "ImportStatement.transferUnknown": "振替として保存",
   "GroupInvitations.viewersOnly":
     "このグループのプランでは、招待で追加できるのは閲覧者のみです。編集者や管理者も招待するには、有料プランにアップグレードしてください。",
   "GroupInvitations.copyNow": "今すぐこのリンクをコピーしてください。二度と表示されません。",
@@ -2322,6 +2375,7 @@ export default {
   "Accounts.clearDefault": "メインから外す",
   "Accounts.defaultBadge": "メイン",
   "Accounts.delete": "削除",
+  "Accounts.importStatement": "明細をインポート…",
   "Accounts.edit": "口座を編集",
   "Accounts.empty": "最初の口座を追加しましょう",
   "Accounts.emptyHint":
