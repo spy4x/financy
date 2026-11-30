@@ -14,14 +14,14 @@ people's financial data. Financy's demo is a deployment of its own at demo.finan
 ## Financy's demo
 
 demo.financy.dev is a second Compose project, `financy-demo`, on the same server as production. Its
-env file is `infra/envs/.env.demo.age`, and `.woodpecker/deploy.yml` deploys it after production on
-every push to `main`, so the demo always runs the code production runs. The worker wipes and seeds
+env file is `infra/envs/.env.demo.age`. It is deployed by hand right after production, with `deno
+task deploy infra/envs/.env.demo`, so the demo runs the code production runs. The worker wipes and seeds
 it every night.
 
 Why it is safe next to production:
 
 - **Another database.** The project has its own directory on the server
-  (`/home/spy4x/ssd-2tb/apps/anton/financy-demo`), so its own data under `.volumes/`, and its own
+  (`/home/spy4x/apps/financy-demo`), so its own data under `.volumes/`, and its own
   Postgres, Valkey and file store on its own network ([several projects](several-projects.md)).
 - **Another env file, no shared secret.** Every password, key and secret in `.env.demo` was made
   for the demo. Mail, billing, Google, GitHub, Telegram and analytics are off: it calls no provider
