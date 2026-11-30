@@ -399,6 +399,25 @@ describe("TransactionsScreen", () => {
     expect(has("[data-e2e=transaction-conflict-discard]")).toBe(false)
   })
 
+  it("shows and announces T on New transaction while its key works", async () => {
+    await mount(<TransactionsScreen {...listDefaults} />)
+    const action = document.querySelector("[data-e2e=transaction-new]")!
+    expect(action.getAttribute("aria-keyshortcuts")).toBe("T")
+    expect(action.querySelector("[data-hotkey-hint]")?.textContent).toBe("T")
+  })
+
+  it("shows and announces no key on New transaction where its key does nothing", async () => {
+    await mount(<TransactionsScreen {...listDefaults} newKey={undefined} />)
+    const action = document.querySelector("[data-e2e=transaction-new]")!
+    expect(action.hasAttribute("aria-keyshortcuts")).toBe(false)
+    expect(action.querySelector("[data-hotkey-hint]")).toBe(null)
+  })
+
+  it("offers a viewer no New transaction, so no key either, while the key works", async () => {
+    await mount(<TransactionsScreen {...listDefaults} group={viewerOfHome} />)
+    expect(document.querySelectorAll("[data-hotkey-hint], [aria-keyshortcuts]").length).toBe(0)
+  })
+
   it("offers an editor Add transaction and the deleted view, and a viewer neither", async () => {
     await mount(<TransactionsScreen {...listDefaults} />)
     expect(has("[data-e2e=transaction-new]")).toBe(true)
