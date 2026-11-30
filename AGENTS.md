@@ -110,9 +110,10 @@ Financy runs at financy.dev (website), app.financy.dev (app) and admin.financy.d
 on the homelab's `portable` server (the owner's workstation) next to Seed, behind its rostok
 Traefik and the Pangolin tunnel. Its env file is `infra/envs/.env.prod.age`. Since 2026-11-30
 Woodpecker no longer deploys (`.woodpecker/deploy.yml` is paused): CI gets no SSH key to the
-workstation. Agents never deploy by hand. A
-merge is not done until its push pipeline, deploy included, is green on the Woodpecker page of
-that push; a red deploy is fixed before the next merge. Release tags and images start with the
+workstation. So the agent that merges deploys `main` by hand from a clean checkout of it: `deno
+task deploy`, then `deno task deploy infra/envs/.env.demo`. A merge is not done until both deploys
+finished without error and the push pipeline is green; a red deploy is fixed before the next merge.
+Release tags and images start with the
 rest of [#88](https://github.com/spy4x/financy/issues/88).
 
 The public demo runs at demo.financy.dev on the same server as a project of its own,
