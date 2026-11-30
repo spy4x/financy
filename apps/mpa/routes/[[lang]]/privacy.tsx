@@ -158,6 +158,10 @@ export default define.page(function Privacy({ state }) {
           received, the date, the memo and who added it.
         </li>
         <li>Categories, monthly budgets and recurring transactions.</li>
+        <li>
+          Savings goals: the name, the target, the amount saved so far, the currency, the target
+          date and who added it. A deleted goal is kept until its household is deleted.
+        </li>
       </ul>
       <h3 class={GROUP}>Imports</h3>
       <ul>
@@ -183,10 +187,10 @@ export default define.page(function Privacy({ state }) {
 
       <h2 id="who-sees">Who can see your data</h2>
       <p>
-        Everyone in your household sees its accounts, transactions, transfers, categories and
-        budgets. What each member may change depends on their role, which the household's owner
-        sets. Members see each other's name, profile picture and role; the owner and admins also see
-        each member's email address and when they were last active.
+        Everyone in your household sees its accounts, transactions, transfers, categories, budgets
+        and savings goals. What each member may change depends on their role, which the household's
+        owner sets. Members see each other's name, profile picture and role; the owner and admins
+        also see each member's email address and when they were last active.
       </p>
       <p>
         To run the service and answer support, the operators can see in the admin panel each

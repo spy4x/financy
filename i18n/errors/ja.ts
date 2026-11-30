@@ -278,6 +278,9 @@ export default {
   "ImportPlace.categoriesEntry": "カテゴリ{index}",
   "Reason.BUDGET_INCOME_CATEGORY": "予算を設定できるのは支出カテゴリーだけです。",
   "Reason.BUDGET_OVER_PARENT": "この上限は、親カテゴリーの上限の残りを超えています。",
+  "Reason.GOAL_LIMIT_REACHED":
+    "この世帯にはこれ以上目標を追加できません。先に1つ削除してください。",
+  "Reason.GOAL_NOT_FOUND": "この目標はもう存在しません。",
   "Reason.BUDGET_UNDER_CHILDREN": "この上限は、サブカテゴリーの上限の合計を下回っています。",
   "Reason.CATEGORY_ARCHIVED":
     "このカテゴリーはアーカイブ済みです。予算を設定するには、アーカイブを解除してください。",

@@ -297,6 +297,8 @@ export default {
   "Reason.BUDGET_INCOME_CATEGORY": "Solo una categoría de gastos puede tener presupuesto.",
   "Reason.BUDGET_OVER_PARENT":
     "Este límite supera lo que deja el límite de su categoría principal.",
+  "Reason.GOAL_LIMIT_REACHED": "Este hogar no admite más metas. Elimina una primero.",
+  "Reason.GOAL_NOT_FOUND": "Esta meta ya no existe.",
   "Reason.BUDGET_UNDER_CHILDREN":
     "Este límite es menor que la suma de los límites de sus subcategorías.",
   "Reason.CATEGORY_ARCHIVED":

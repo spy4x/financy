@@ -100,16 +100,18 @@ describe("the comparison pages", () => {
     for (const page of KEYED) {
       expect(listed.get(`/alternatives/${page.slug}`), page.slug).toBe(page.checked)
     }
-    expect(ALTERNATIVES_UPDATED).toBe(`2026-11-19`)
-    expect(KEYED.map(({ checked }) => checked)).toEqual([`2026-11-19`, `2026-11-19`, `2026-11-18`])
+    expect(ALTERNATIVES_UPDATED).toBe(`2026-11-29`)
+    expect(KEYED.map(({ checked }) => checked)).toEqual(
+      [`2026-11-19`, `2026-11-19`, `2026-11-18`, `2026-11-29`],
+    )
   })
 
-  it("lists YNAB, then Actual Budget, then Firefly III on the hub", async () => {
+  it("lists YNAB, then Actual Budget, then Firefly III, then Monarch Money on the hub", async () => {
     const { html } = await get(`/alternatives`)
     const list = html.match(/data-e2e="alternatives-list"[\s\S]*?<\/ul>/)?.[0] ?? ``
 
     expect([...list.matchAll(/href="\/alternatives\/([^"]+)"/g)].map((match) => match[1])).toEqual(
-      [`ynab-multiple-currencies`, `actual-budget`, `firefly-iii`],
+      [`ynab-multiple-currencies`, `actual-budget`, `firefly-iii`, `monarch-money-europe`],
     )
   })
 
@@ -123,6 +125,8 @@ describe("the comparison pages", () => {
         `AlternativeYnab.rowPriceNote`,
         `AlternativeYnab.costAnswer`,
         `AlternativeActual.costAnswer`,
+        `AlternativeMonarch.rowPriceNote`,
+        `AlternativeMonarch.costAnswer`,
       ]
     ) {
       expect(english.t(key), key).toContain(`${price} a year`)

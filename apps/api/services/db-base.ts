@@ -58,6 +58,7 @@ import { recurringRulePortable } from "@server/recurring/recurring-rule-portable
 import { PostgresBudgetRepository } from "@server/budgets/postgres-budget-repository.ts"
 import { budgetMovable, budgetMoveMovable } from "@server/budgets/budget-movable.ts"
 import { budgetPortables } from "@server/budgets/budget-portable.ts"
+import { PostgresGoalRepository } from "@server/goals/postgres-goal-repository.ts"
 import { categoryMovable } from "@server/categories/category-movable.ts"
 import { categoryPortable } from "@server/categories/category-portable.ts"
 import { transactionMovable } from "@server/transactions/transaction-movable.ts"
@@ -448,6 +449,11 @@ export class AppDbBase extends DbServiceBase {
   /** The monthly category limits. Built per access, like `note`. */
   get budget(): PostgresBudgetRepository {
     return new PostgresBudgetRepository(this.sql)
+  }
+
+  /** The savings goals. Built per access, like `note`. */
+  get goal(): PostgresGoalRepository {
+    return new PostgresGoalRepository(this.sql)
   }
 
   /** A household's main currency. Built per access, like `note`. */

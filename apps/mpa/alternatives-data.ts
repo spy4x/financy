@@ -98,6 +98,21 @@ const ACTUAL = {
   readme: `https://github.com/actualbudget/actual`,
 } as const
 
+/** Monarch Money's own website, help center and terms, the pages each row and answer was read on. */
+const MONARCH = {
+  site: `https://www.monarch.com/`,
+  pricing: `https://www.monarch.com/pricing`,
+  terms: `https://www.monarch.com/terms`,
+  currencies:
+    `https://help.monarch.com/hc/en-us/articles/360048393552-International-Accounts-and-Currency`,
+  faq: `https://help.monarch.com/hc/en-us/articles/19985735202068-Monarch-FAQs`,
+  providers:
+    `https://help.monarch.com/hc/en-us/articles/33707613533972-Understanding-Data-Providers-and-Connections`,
+  households:
+    `https://help.monarch.com/hc/en-us/articles/20926382202004-Monarch-for-Couples-and-Households`,
+  investments: `https://help.monarch.com/hc/en-us/articles/41855507661076-Investments-in-Monarch`,
+} as const
+
 /** Sure's repository: the open-source tracker closest to Financy, named on every comparison. */
 const SURE = `https://github.com/we-promise/sure`
 
@@ -105,7 +120,8 @@ const SURE = `https://github.com/we-promise/sure`
  * The comparisons, in the order the hub lists them: the largest search first. Each YNAB and Actual
  * Budget fact was read on that tool's own pages on 2026-11-19 (financy#381 has each quote), each
  * Firefly III fact in Firefly III's docs and README on 2026-11-18 (financy#107 has each quote),
- * and each Financy row in the app on the day its page was checked.
+ * each Monarch Money fact on Monarch's help center, pricing page and terms on 2026-11-29
+ * (financy#435 has each quote), and each Financy row in the app on the day its page was checked.
  */
 export const ALTERNATIVES: readonly Alternative[] = [
   {
@@ -344,6 +360,91 @@ export const ALTERNATIVES: readonly Alternative[] = [
     ],
     features: [`households`, `multi-currency`],
     checked: `2026-11-18`,
+  },
+  {
+    slug: `monarch-money-europe`,
+    competitor: `Monarch Money`,
+    title: `AlternativeMonarch.title`,
+    description: `AlternativeMonarch.description`,
+    h1: `AlternativeMonarch.h1`,
+    answer: `AlternativeMonarch.answer`,
+    rows: [
+      {
+        capability: `AlternativeMonarch.rowCurrencies`,
+        values: [`yes`, `no`],
+        note: `AlternativeMonarch.rowCurrenciesNote`,
+        source: { label: `AlternativeMonarch.sourceCurrencies`, href: MONARCH.currencies },
+      },
+      {
+        capability: `AlternativeMonarch.rowTotal`,
+        values: [`yes`, `no`],
+        note: `AlternativeMonarch.rowTotalNote`,
+        source: { label: `AlternativeMonarch.sourceCurrencies`, href: MONARCH.currencies },
+      },
+      {
+        capability: `AlternativeMonarch.rowEurope`,
+        values: [`yes`, `no`],
+        note: `AlternativeMonarch.rowEuropeNote`,
+        source: { label: `AlternativeMonarch.sourceFaq`, href: MONARCH.faq },
+      },
+      {
+        capability: `AlternativeMonarch.rowLogins`,
+        values: [`yes`, `yes`],
+        source: { label: `AlternativeMonarch.sourceHouseholds`, href: MONARCH.households },
+      },
+      {
+        capability: `AlternativeMonarch.rowBankSync`,
+        values: [`no`, `yes`],
+        note: `AlternativeMonarch.rowBankSyncNote`,
+        source: { label: `AlternativeMonarch.sourceProviders`, href: MONARCH.providers },
+      },
+      {
+        capability: `AlternativeMonarch.rowInvestments`,
+        values: [`no`, `yes`],
+        source: { label: `AlternativeMonarch.sourceInvestments`, href: MONARCH.investments },
+      },
+      {
+        capability: `AlternativeMonarch.rowOpenSource`,
+        values: [`yes`, `no`],
+        note: `AlternativeMonarch.rowOpenSourceNote`,
+        source: { label: `AlternativeMonarch.sourceTerms`, href: MONARCH.terms },
+      },
+      {
+        capability: `AlternativeMonarch.rowPrice`,
+        values: [`yes`, `no`],
+        note: `AlternativeMonarch.rowPriceNote`,
+        source: { label: `AlternativeMonarch.sourcePricing`, href: MONARCH.pricing },
+      },
+    ],
+    method: `AlternativeMonarch.method`,
+    fit: `AlternativeMonarch.fit`,
+    better: `AlternativeMonarch.better`,
+    betterLinks: { monarch: MONARCH.site, sure: SURE },
+    moving: `AlternativeMonarch.moving`,
+    questions: [
+      {
+        id: `faq-multiple-currencies`,
+        question: `AlternativeMonarch.currenciesQuestion`,
+        answer: `AlternativeMonarch.currenciesAnswer`,
+      },
+      {
+        id: `faq-europe`,
+        question: `AlternativeMonarch.europeQuestion`,
+        answer: `AlternativeMonarch.europeAnswer`,
+      },
+      {
+        id: `faq-bring-data`,
+        question: `AlternativeMonarch.dataQuestion`,
+        answer: `AlternativeMonarch.dataAnswer`,
+      },
+      {
+        id: `faq-cost`,
+        question: `AlternativeMonarch.costQuestion`,
+        answer: `AlternativeMonarch.costAnswer`,
+      },
+    ],
+    features: [`multi-currency`, `self-hosting`],
+    checked: `2026-11-29`,
   },
 ]
 

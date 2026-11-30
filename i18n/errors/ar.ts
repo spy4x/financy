@@ -305,6 +305,8 @@ export default {
   "ImportPlace.categoriesEntry": "الفئة {index}",
   "Reason.BUDGET_INCOME_CATEGORY": "يمكن تحديد ميزانية لفئة مصروفات فقط.",
   "Reason.BUDGET_OVER_PARENT": "هذا الحد أكبر مما يتركه حد الفئة الرئيسية.",
+  "Reason.GOAL_LIMIT_REACHED": "لا يمكن إضافة المزيد من الأهداف إلى هذه الأسرة. احذف هدفًا أولًا.",
+  "Reason.GOAL_NOT_FOUND": "هذا الهدف لم يعد موجودًا.",
   "Reason.BUDGET_UNDER_CHILDREN": "هذا الحد أقل من مجموع حدود فئاتها الفرعية.",
   "Reason.CATEGORY_ARCHIVED": "هذه الفئة في الأرشيف. أخرجها من الأرشيف لتحديد ميزانية.",
 } satisfies Catalog

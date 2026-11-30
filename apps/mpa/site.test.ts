@@ -1003,6 +1003,7 @@ describe("the public website", () => {
     // Every language of a page carries the English page's date: the translation says the same.
     expect(lastmods["/de/subscribe"]).toBe("2026-11-04T00:00:00.000Z")
     expect(lastmods["/ar"]).toBe("2026-11-16T00:00:00.000Z")
+    expect(lastmods["/ar/alternatives/monarch-money-europe"]).toBe("2026-11-29T00:00:00.000Z")
     expect(Object.values(lastmods)).not.toContain(undefined)
     const english = Object.fromEntries(
       Object.entries(lastmods).filter(([path]) => pathLanguage(path).language === "en"),
@@ -1074,6 +1075,7 @@ describe("the public website", () => {
         `A deleted transaction is kept for 30 days so it can be restored, then removed for good`,
         `Every transfer between your accounts: the two accounts, the amount sent and the amount`,
         `Categories, monthly budgets and recurring transactions`,
+        `Savings goals: the name, the target, the amount saved so far, the currency, the target`,
         `A bank statement you upload, until its import is saved or abandoned`,
         `your Telegram account&#39;s id`,
         `Stripe&#39;s customer and subscription numbers`,

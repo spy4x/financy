@@ -14,6 +14,7 @@ import { createCategoryOperations } from "../features/categories/operations.ts"
 import { createTransactionOperations } from "../features/transactions/operations.ts"
 import { createTransferOperations } from "../features/transfers/operations.ts"
 import { createBudgetOperations } from "../features/budgets/operations.ts"
+import { createGoalOperations } from "../features/goals/operations.ts"
 import { createHouseholdOperations } from "../features/household/operations.ts"
 import { createRecurringRuleOperations } from "../features/recurring/operations.ts"
 import { createPictureOperations } from "../features/profile/picture.ts"
@@ -153,6 +154,12 @@ export const operations: Operations<Actor> = operationRateLimits.limit({
     move: (command) => commandBus.execute(command),
     month: (query) => queryBus.execute(query),
     widget: (query) => queryBus.execute(query),
+  }),
+  ...createGoalOperations({
+    create: (command) => commandBus.execute(command),
+    update: (command) => commandBus.execute(command),
+    delete: (command) => commandBus.execute(command),
+    list: (query) => queryBus.execute(query),
   }),
   ...createHouseholdOperations({
     updateSettings: (command) => commandBus.execute(command),

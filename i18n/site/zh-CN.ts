@@ -750,6 +750,56 @@ export default {
   "AlternativeFirefly.costQuestion": "两者各要多少钱？",
   "AlternativeFirefly.costAnswer":
     "两者都基于 AGPL-3.0，可免费自托管。根据 Firefly III 的常见问题，它的作者不提供托管版本。Financy 的云服务将是付费套餐。",
+  "AlternativeMonarch.title": "适合欧洲用户的 Monarch Money 替代方案",
+  "AlternativeMonarch.description":
+    "Monarch Money 只在美国和加拿大可用，只认美元和加元。Financy 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
+  "AlternativeMonarch.h1": "适合欧洲用户的 Monarch Money 替代方案",
+  "AlternativeMonarch.answer":
+    "如果你住在美国或加拿大，钱都是美元或加元，又想要自动银行同步和投资跟踪，就继续用 Monarch Money。如果你住在欧洲或英国，或者你家的钱分布在多种货币里，又想看到一个总额，就选 Financy。",
+  "AlternativeMonarch.rowCurrencies": "多种货币的账户",
+  "AlternativeMonarch.rowCurrenciesNote":
+    "Monarch：所有金额都用 $ 显示，只建议连接 USD 或 CAD 账户。",
+  "AlternativeMonarch.rowTotal": "换算成一种主货币的总额",
+  "AlternativeMonarch.rowTotalNote": "Monarch 不做任何货币换算，账户币种不同时，总额会产生误导。",
+  "AlternativeMonarch.rowEurope": "在欧洲和英国可用",
+  "AlternativeMonarch.rowEuropeNote":
+    "Monarch：仅限美国和加拿大。Financy：可在任何地方自托管；云服务尚未开放。",
+  "AlternativeMonarch.rowLogins": "家里每个人都用自己的账号登录",
+  "AlternativeMonarch.rowBankSync": "自动银行同步",
+  "AlternativeMonarch.rowBankSyncNote": "Monarch：通过 Plaid、Mastercard（Finicity）和 MX。",
+  "AlternativeMonarch.rowInvestments": "投资持仓及其收益表现",
+  "AlternativeMonarch.rowOpenSource": "开源，可免费自托管",
+  "AlternativeMonarch.rowOpenSourceNote":
+    "Financy：AGPL-3.0。Monarch 的服务条款禁止试图获取其源代码。",
+  "AlternativeMonarch.rowPrice": "每年费用低于 $50",
+  "AlternativeMonarch.rowPriceNote":
+    "Financy：可免费自托管；云服务将每年 $40，目前尚未开放。Monarch：每年 $99.99 起。",
+  "AlternativeMonarch.sourceCurrencies": "Monarch 帮助：货币",
+  "AlternativeMonarch.sourceFaq": "Monarch 常见问题",
+  "AlternativeMonarch.sourceHouseholds": "Monarch 帮助：家庭",
+  "AlternativeMonarch.sourceProviders": "Monarch 帮助：数据提供商",
+  "AlternativeMonarch.sourceInvestments": "Monarch 帮助：投资",
+  "AlternativeMonarch.sourceTerms": "Monarch 服务条款",
+  "AlternativeMonarch.sourcePricing": "Monarch 价格",
+  "AlternativeMonarch.method":
+    "关于 Monarch Money 的每条信息都来自 Monarch 的帮助中心、价格页面或服务条款，并在对应行中附有链接。Financy 的各行只列出应用里现在就能用的功能。我们每三个月重新核对一次每一行，只有那时才更新日期。发现有过时的信息？请写信到 <mail>{email}</mail>。",
+  "AlternativeMonarch.fit":
+    "Financy 没有自动银行同步，没有投资跟踪，也还没有导入银行对账单的界面。",
+  "AlternativeMonarch.better":
+    "如果你住在美国或加拿大，想在一个应用里管理银行同步和投资，就继续用 <monarch>Monarch Money</monarch>。如果你想找一款和 Financy 类似的开源记账应用，<sure>Sure</sure> 最接近：同样采用 AGPL-3.0，也可以用 Docker 自托管。",
+  "AlternativeMonarch.moving":
+    "Financy 目前还不能导入 Monarch 的导出文件，所以现在无法把你的历史记录迁移到应用中。如果你很看重历史记录，就先继续用 Monarch 吧。",
+  "AlternativeMonarch.currenciesQuestion": "Monarch Money 支持多种货币吗？",
+  "AlternativeMonarch.currenciesAnswer":
+    "不支持。Monarch 的帮助中心说，它所有金额都用 $ 符号显示，不区分也不换算货币，建议只连接 USD 或 CAD 账户，目前也没有支持其他货币的计划。Financy 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
+  "AlternativeMonarch.europeQuestion": "Monarch Money 在欧洲或英国能用吗？",
+  "AlternativeMonarch.europeAnswer":
+    "不能。Monarch 的常见问题说，它目前只在美国和加拿大可用。Financy 部署在哪里都能运行；它的云服务尚未开放。",
+  "AlternativeMonarch.dataQuestion": "我能把 Monarch 的数据迁移到 Financy 吗？",
+  "AlternativeMonarch.dataAnswer": "暂时不行。目前 Financy 还不能导入 Monarch 的导出文件。",
+  "AlternativeMonarch.costQuestion": "两者各要多少钱？",
+  "AlternativeMonarch.costAnswer":
+    "Monarch 的 Core 套餐每年 $99.99 或每月 $14.99，Plus 套餐每年 $199.99。Financy 基于 AGPL-3.0，可免费自托管。它的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
   "ErrorPage.status": "看看现在有哪些功能可用",
   "HomeHero.notify": "上线时通知我",
   "HomeHero.selfHost": "自托管 Financy",

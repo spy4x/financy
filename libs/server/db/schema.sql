@@ -1723,7 +1723,7 @@ CREATE INDEX idx_transactions_updated_by ON transactions (updated_by_user_id);
 CREATE UNIQUE INDEX idx_transactions_recurring_occurrence
     ON transactions (recurring_rule_id, occurrence_date) WHERE recurring_rule_id IS NOT NULL;
 
--- #13: an entry's tags (migration 2027_01_01_0001_transaction_tags.sql). Deleting a tag removes its
+-- #13: an entry's tags (migration 2027_01_02_0001_transaction_tags.sql). Deleting a tag removes its
 -- links and changes no entry; the tag being in the entry's household is kept by the repository.
 CREATE TABLE transaction_tags (
     transaction_id UUID NOT NULL REFERENCES transactions(id) ON DELETE CASCADE,
@@ -2044,3 +2044,33 @@ CREATE TABLE payee_memory (
 
 CREATE INDEX idx_payee_memory_category ON payee_memory (category_id);
 CREATE INDEX idx_payee_memory_updated_by ON payee_memory (updated_by_user_id);
+
+-- Savings goals (migration 2027_01_01_0001_goals.sql explains each column).
+CREATE TABLE goals (
+    id UUID PRIMARY KEY,
+    group_id UUID NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    name VARCHAR(80) NOT NULL,
+    target_amount BIGINT NOT NULL,
+    saved_amount BIGINT DEFAULT 0 NOT NULL,
+    currency TEXT NOT NULL,
+    target_date DATE,
+    version INT4 DEFAULT 1 NOT NULL,
+    change_sequence BIGINT NOT NULL,
+    created_by_user_id INT4 REFERENCES users(id) ON DELETE SET NULL,
+    updated_by_user_id INT4 REFERENCES users(id) ON DELETE SET NULL,
+    created_at TIMESTAMPTZ(3) DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMPTZ(3) DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    deleted_at TIMESTAMPTZ(3),
+    CONSTRAINT goals_name_check CHECK (length(btrim(name)) BETWEEN 1 AND 80),
+    CONSTRAINT goals_target_amount_check CHECK (target_amount BETWEEN 1 AND 9007199254740991),
+    CONSTRAINT goals_saved_amount_check CHECK (saved_amount BETWEEN 0 AND 9007199254740991),
+    CONSTRAINT goals_currency_check CHECK (currency ~ '^[A-Z]{3}$'),
+    CONSTRAINT goals_version_check CHECK (version >= 1),
+    CONSTRAINT goals_change_sequence_check CHECK (change_sequence >= 1)
+);
+
+-- The list: a household's live goals.
+CREATE INDEX idx_goals_group_live ON goals (group_id) WHERE deleted_at IS NULL;
+CREATE INDEX idx_goals_group_change_sequence ON goals (group_id, change_sequence);
+CREATE INDEX idx_goals_created_by ON goals (created_by_user_id);
+CREATE INDEX idx_goals_updated_by ON goals (updated_by_user_id);
