@@ -28,6 +28,7 @@ export default {
   "NewsletterForm.email": "Adresse e-mail",
   "NewsletterForm.placeholder": "vous@exemple.fr",
   "NewsletterForm.submit": "S’abonner",
+  "NewsletterForm.honeypot": "Laissez ce champ vide",
   "LegalPage.englishOnly": "Cette page n’est disponible qu’en anglais.",
   "LegalPage.updated": "Dernière mise à jour : {date}",
   "LegalPage.noticeTitle": "Un point de départ, pas un conseil juridique",
@@ -255,11 +256,20 @@ export default {
   "FeatureExport.nav": "Export",
   "FeatureExport.title": "Vos données partent avec vous",
   "FeatureExport.lead":
-    "Le propriétaire peut à tout moment exporter un foyer dans un fichier JSON ouvert, puis l’importer plus tard comme nouveau foyer. L’import n’écrase jamais l’original.",
+    "Le propriétaire peut à tout moment exporter un foyer dans un fichier JSON ouvert, puis l’importer plus tard comme nouveau foyer. L’import n’écrase jamais l’original. Il peut aussi le télécharger en feuilles de calcul : un ZIP de fichiers CSV pour un tableur ou un comptable, avec les en-têtes dans sa langue.",
   "FeatureExport.fact1":
     "Tout le fichier est vérifié avant la moindre écriture, puis importé en une seule étape",
   "FeatureExport.fact2":
     "Chaque enregistrement reçoit un nouvel id, donc un import n’entre jamais en conflit avec l’existant",
+  "FeatureExport.fileAccounts":
+    "accounts.csv : Nom, Type, Devise, Solde initial, Solde du jour, Archivé",
+  "FeatureExport.fileCategories": "categories.csv : Nom, Type, Catégorie parente, Archivée",
+  "FeatureExport.fileBudgets":
+    "budgets.csv : Mois, Catégorie, Plafond, Devise du plafond, Dépensé, Devises non comptées (pas de taux de change)",
+  "FeatureExport.fileTransactions":
+    "transactions.csv : Date, Type, Compte, Catégorie, Catégorie parente, Libellé, Montant, Devise, Montant en devise principale, Devise principale, Taux de change (1 unité de la devise du compte en devise principale), Date du taux, Source du taux, Montant en devise du compte, Devise du compte, Ajouté par",
+  "FeatureExport.fileTransfers":
+    "transfers.csv : Date, Compte de départ, Montant envoyé, Devise envoyée, Compte d’arrivée, Montant reçu, Devise reçue, Taux implicite (reçu pour 1 unité envoyée), Libellé",
   "FeatureExport.code": "Lire le code de l’export",
   "FeatureLanguages.nav": "Langues",
   "FeatureLanguages.title": "En neuf langues",
@@ -283,6 +293,22 @@ export default {
   "FeatureLiveSync.notYetRates": "Des taux de change consultables hors ligne",
   "FeatureLiveSync.notYetStores": "Des apps sur Google Play et l’App Store",
   "FeatureLiveSync.code": "Lire la conception du temps réel",
+  "FeatureTelegramBot.nav": "Bot Telegram",
+  "FeatureTelegramBot.title": "Ajoutez une dépense depuis une conversation Telegram",
+  "FeatureTelegramBot.lead":
+    "Associez votre compte Telegram une seule fois, puis envoyez /expense ou /income pour ajouter une opération, ou /balance et /month pour consulter vos chiffres. Le bot agit en votre nom, avec votre rôle dans le foyer.",
+  "FeatureTelegramBot.fact1":
+    "/expense 12,50 enregistre la dépense aussitôt si la précédente fournit la catégorie",
+  "FeatureTelegramBot.fact2":
+    "/balance et /month ne modifient rien, et un lecteur peut aussi les utiliser",
+  "FeatureTelegramBot.fact3":
+    "/expense, /income, /balance et /month ne fonctionnent qu’en conversation privée. Dans un groupe, le bot vous invite à lui écrire en privé",
+  "FeatureTelegramBot.fact4": "L’association passe par un code à usage unique valable 10 minutes",
+  "FeatureTelegramBot.notYetTransfer": "Enregistrer un virement depuis le bot",
+  "FeatureTelegramBot.notYetVoice":
+    "Des notes vocales et des photos de tickets transformées en opérations",
+  "FeatureTelegramBot.notYetSentences": "Écrire une phrase entière au lieu d’une commande",
+  "FeatureTelegramBot.code": "Lire le code source du bot",
   "FeatureDeploy.nav": "Auto-hébergement",
   "FeatureDeploy.title": "Tourne sur votre propre serveur",
   "FeatureDeploy.lead":
@@ -312,21 +338,21 @@ export default {
   "FeatureVisuals.deployCaption":
     "Version abrégée : la sortie de rsync et de Compose entre les étapes est omise.",
   "FeatureVisuals.services": "Services sur le serveur",
-  "Loops.realtimeName": "Synchronisation en temps réel",
+  "Loops.realtimeName": "Synchronisation en direct",
   "Loops.realtimeTitle":
-    "Une note enregistrée dans la fenêtre de gauche apparaît dans celle de droite en moins d’une seconde, sans rechargement.",
+    "Une dépense de €64.50 ajoutée dans la fenêtre de gauche fait passer le budget Travel, dans la fenêtre de droite, de €171.80 à €236.30, sans rechargement.",
   "Loops.realtimeCaption":
-    "Deux fenêtres, un même compte utilisateur. Enregistrez dans l’une, l’autre se met à jour d’elle-même.",
-  "Loops.offlineName": "Modification hors ligne",
+    "Deux personnes, un même foyer. Une dépense ajoutée sur un écran met à jour le budget sur l’autre.",
+  "Loops.offlineName": "Saisie hors ligne",
   "Loops.offlineTitle":
-    "L’application passe hors ligne, une note est modifiée, et à la reconnexion le choix de conflit demande quelle version garder.",
+    "Sans connexion, une dépense de 240 bahts est ajoutée et attend dans la liste. Une fois la connexion revenue, elle est envoyée et convertie en euros.",
   "Loops.offlineCaption":
-    "Les modifications hors ligne attendent dans une file d’envoi. Si quelqu’un a changé la même note, vous choisissez la version à garder.",
+    "Ajoutez des opérations sans connexion. Elles attendent sur cet appareil et partent dès que vous êtes reconnecté.",
   "Loops.shortcutsName": "Raccourcis clavier",
   "Loops.shortcutsTitle":
-    "Ctrl+K ouvre la palette de commandes. Une recherche avec une faute de frappe, une en cyrillique et une dans la mauvaise disposition de clavier trouvent chacune la même action, qui s’exécute ensuite.",
+    "T puis Enter ajoutent une opération. Ctrl+K retrouve ensuite un paiement d’hôtel à partir d’un mot mal orthographié, d’un mot en cyrillique et d’un mot tapé avec la mauvaise disposition de clavier, et Enter l’ouvre.",
   "Loops.shortcutsCaption":
-    "Appuyez sur Ctrl+K (⌘K sur Mac). La recherche pardonne les fautes de frappe, le cyrillique et la mauvaise disposition de clavier.",
+    "Appuyez sur T pour ajouter une opération et sur Ctrl+K (⌘K sur Mac) pour en retrouver une. La recherche pardonne les fautes de frappe, le cyrillique et la mauvaise disposition de clavier.",
   "Outbox.change": "La modification",
   "Outbox.changeNote": "une note, un membre",
   "Outbox.event": "Son événement",
@@ -460,6 +486,10 @@ export default {
     "Financy a-t-il un taux quotidien pour chaque devise ?",
   "FeaturePageMultiCurrency.everyCurrencyAnswer":
     "Non. Les taux quotidiens gratuits de la Banque centrale européenne couvrent une trentaine de devises. Les autres, comme le dong vietnamien, demandent une source de taux payante que le propriétaire du serveur active ; sans elle, les totaux laissent ces montants de côté et le signalent.",
+  "FeaturePageMultiCurrency.alt":
+    "L’écran des comptes de Financy avec un total en euros au-dessus de quatre comptes d’exemple : Bangkok account THB 104,750.00, London account £1,840.00, Salary account €5,965.80 et Dollar savings US$12,500.00.",
+  "FeaturePageMultiCurrency.caption":
+    "Données d’exemple. Chaque compte garde sa devise, et le total s’affiche en euros.",
   "FeaturePageHouseholds.name": "Foyers",
   "FeaturePageHouseholds.title": "Budget partagé en couple, chacun son identifiant",
   "FeaturePageHouseholds.description":
@@ -485,6 +515,10 @@ export default {
   "FeaturePageHouseholds.restoreQuestion": "Peut-on récupérer un foyer supprimé ?",
   "FeaturePageHouseholds.restoreAnswer":
     "Oui. Seul le propriétaire peut supprimer un foyer, et il peut le restaurer pendant 30 jours.",
+  "FeaturePageHouseholds.alt":
+    "L’écran des membres de Financy avec quatre adultes d’exemple : Ada Lovelace est propriétaire, Grace Hopper administratrice, Margaret Hamilton éditrice et Linus Torvalds lecteur.",
+  "FeaturePageHouseholds.caption":
+    "Données d’exemple. Chacun a son propre identifiant et son rôle.",
   "FeaturePageLiveSync.name": "Synchro en direct",
   "FeaturePageLiveSync.title": "Budget synchronisé en direct sur vos appareils",
   "FeaturePageLiveSync.description":
@@ -514,6 +548,10 @@ export default {
   "FeaturePageLiveSync.storesQuestion": "Financy est-il sur l’App Store ou Google Play ?",
   "FeaturePageLiveSync.storesAnswer":
     "Pas encore. Aujourd’hui, vous installez Financy depuis votre navigateur sur un téléphone ou un ordinateur, et il s’ouvre hors ligne.",
+  "FeaturePageLiveSync.alt":
+    "L’écran des opérations de Financy avec, en haut de la liste, l’opération Farmers market de €18.40 saisie par Grace Hopper.",
+  "FeaturePageLiveSync.caption":
+    "Données d’exemple. L’opération de Grace est arrivée sur cet écran ouvert sans rechargement.",
   "FeaturePageSelfHosting.name": "Auto-hébergement",
   "FeaturePageSelfHosting.title": "Auto-héberger une appli de budget sur son serveur",
   "FeaturePageSelfHosting.description":
@@ -544,6 +582,112 @@ export default {
   "FeaturePageSelfHosting.installerQuestion": "Existe-t-il un installateur en un clic ?",
   "FeaturePageSelfHosting.installerAnswer":
     "Pas encore. Vous installez Financy depuis votre ordinateur avec Deno, rsync et git, et une seule commande le déploie. Le guide d’auto-hébergement détaille chaque étape.",
+  "FeaturePageSelfHosting.alt":
+    "La page Système du panneau d’administration de Financy indique que tout fonctionne, avec la base de données et le cache marqués OK.",
+  "FeaturePageSelfHosting.caption":
+    "Serveur d’exemple. Le panneau d’administration montre l’état du serveur que vous gérez.",
+  "FeaturePageTransfers.name": "Virements",
+  "FeaturePageTransfers.title": "Virements entre comptes en devises différentes",
+  "FeaturePageTransfers.description":
+    "Enregistrez l’argent déplacé entre vos propres comptes dans deux devises. Financy garde le montant envoyé et le montant reçu.",
+  "FeaturePageTransfers.h1":
+    "Puis-je enregistrer un virement entre des comptes en devises différentes ?",
+  "FeaturePageTransfers.answer":
+    "Oui. Ajoutez un virement, choisissez les deux comptes et saisissez le montant envoyé. Indiquez aussi le montant reçu, ou laissez le champ vide : Financy convertit alors au taux de la date du virement. Les deux montants sont gardés, chacun dans la devise de son compte.",
+  "FeaturePageTransfers.summary":
+    "Enregistrez l’argent déplacé entre vos comptes, avec les deux montants conservés.",
+  "FeaturePageTransfers.how1":
+    "Choisissez le compte de départ et le compte d’arrivée, puis saisissez le montant envoyé. Entre deux devises, un second champ demande le montant reçu. Saisissez-le pour garder le taux appliqué par votre banque, ou laissez-le vide pour convertir au taux de la date du virement. Si Financy n’a pas de taux pour cette date, il vous demande de saisir le montant.",
+  "FeaturePageTransfers.how2":
+    "Le solde de chaque compte évolue de son propre montant. Un virement n’a pas de catégorie : vos revenus, vos dépenses et vos budgets ne bougent donc pas.",
+  "FeaturePageTransfers.spendingQuestion":
+    "Un virement compte-t-il comme une dépense ou un revenu ?",
+  "FeaturePageTransfers.spendingAnswer":
+    "Non. Un virement n’a pas de catégorie et n’entre dans aucun chiffre de revenus ou de dépenses, budgets compris. Seuls les soldes des deux comptes changent.",
+  "FeaturePageTransfers.ownAmountQuestion": "Puis-je saisir le montant réellement reçu ?",
+  "FeaturePageTransfers.ownAmountAnswer":
+    "Oui. Saisissez ce que le compte d’arrivée a reçu : Financy enregistre ce montant tel quel, sans le convertir. Le taux appliqué par votre banque est ainsi conservé.",
+  "FeaturePageTransfers.feeQuestion": "Puis-je enregistrer des frais bancaires sur un virement ?",
+  "FeaturePageTransfers.feeAnswer":
+    "Non. Un virement n’a pas de champ pour les frais, seulement le montant envoyé et le montant reçu. Ajoutez les frais facturés par votre banque à part, comme une dépense.",
+  "FeaturePageTransfers.repeatQuestion": "Un virement peut-il se répéter chaque mois ?",
+  "FeaturePageTransfers.repeatAnswer":
+    "Pas encore. Une opération récurrente ne peut être qu’une dépense ou un revenu : pour l’instant, vous ajoutez donc chaque virement vous-même.",
+  "FeaturePageTransfers.statementQuestion":
+    "Financy peut-il repérer les virements dans mon relevé bancaire ?",
+  "FeaturePageTransfers.statementAnswer":
+    "Pas encore. L’app n’a aucun écran pour importer un relevé bancaire, et ne peut donc pas vous proposer de virements à partir d’un relevé.",
+  "FeaturePageTransfers.alt":
+    "L’écran de virement de Financy : 500.00 EUR envoyés depuis Salary account et 18250.00 THB reçus sur Bangkok account, à votre propre taux de 1 EUR = 36.5 THB.",
+  "FeaturePageTransfers.caption":
+    "Données d’exemple. Un virement garde les deux montants, chacun dans la devise de son compte.",
+  "FeaturePageBudgets.name": "Budgets",
+  "FeaturePageBudgets.title": "Fixer un plafond de budget mensuel par catégorie",
+  "FeaturePageBudgets.description":
+    "Fixez un plafond de dépenses mensuel par catégorie et suivez-le en direct avec votre foyer. Il reste en vigueur jusqu’à ce que vous le changiez.",
+  "FeaturePageBudgets.h1": "Puis-je fixer un plafond mensuel par catégorie ?",
+  "FeaturePageBudgets.answer":
+    "Oui. Fixez un plafond mensuel sur n’importe quelle catégorie de dépenses : Financy montre ce qui a été dépensé par rapport à ce plafond, en direct pour tout le foyer. Le plafond reste en vigueur les mois suivants, jusqu’à ce que vous le changiez.",
+  "FeaturePageBudgets.summary": "Un plafond mensuel par catégorie, en direct pour tout le foyer.",
+  "FeaturePageBudgets.how1":
+    "Ouvrez Budgets, choisissez une catégorie de dépenses et saisissez son plafond. Il s’applique à partir de ce mois-là, et les mois précédents gardent leurs plafonds. La dépense du mois, ce sont ses dépenses moins les remboursements.",
+  "FeaturePageBudgets.how2":
+    "La barre vous alerte dès 80 % du plafond et montre de combien vous l’avez dépassé. Le plafond d’une sous-catégorie ne peut pas dépasser ce qu’il reste du plafond de sa catégorie parente.",
+  "FeaturePageBudgets.rollOverQuestion":
+    "L’argent non dépensé est-il reporté sur le mois suivant ?",
+  "FeaturePageBudgets.rollOverAnswer":
+    "Non. Chaque mois est comparé à son propre plafond : l’argent que vous n’avez pas dépensé ne s’ajoute pas au mois suivant.",
+  "FeaturePageBudgets.currenciesQuestion":
+    "Les dépenses dans une autre devise comptent-elles dans le plafond ?",
+  "FeaturePageBudgets.currenciesAnswer":
+    "Oui. Financy les convertit dans la devise du plafond. Une devise qui n’a pas encore de taux de change est nommée à l’écran, au lieu d’être écartée en silence.",
+  "FeaturePageBudgets.warningQuestion": "Financy me prévient-il quand je dépasse un plafond ?",
+  "FeaturePageBudgets.warningAnswer":
+    "Non. Financy n’envoie aucun message au sujet des budgets. L’écran Budgets montre de combien une catégorie a dépassé son plafond.",
+  "FeaturePageBudgets.envelopesQuestion":
+    "Puis-je gérer mon budget avec la méthode des enveloppes ?",
+  "FeaturePageBudgets.envelopesAnswer":
+    "Pas encore. Aujourd’hui, chaque catégorie a un plafond mensuel. Les écrans pour répartir l’argent dans des enveloppes et le déplacer de l’une à l’autre n’existent pas encore.",
+  "FeaturePageBudgets.planQuestion": "Les budgets nécessitent-ils un forfait payant ?",
+  "FeaturePageBudgets.planAnswer":
+    "Oui. Sur le cloud Financy, fixer un plafond demande le forfait Household ; consulter les budgets et retirer un plafond, jamais. Sur votre propre serveur, avec la facturation désactivée, chaque foyer peut fixer des plafonds.",
+  "FeaturePageBudgets.alt":
+    "L’écran des budgets de Financy pour ce mois-ci : Groceries €286.40 sur €250.00, €36.40 au-dessus du plafond ; Rent €1,100.00 sur €1,200.00, proche du plafond avec €100.00 restants ; Travel sous son plafond de €400.00.",
+  "FeaturePageBudgets.caption": "Données d’exemple. La barre vous alerte dès 80 % du plafond.",
+  "FeaturePageTelegramBot.name": "Bot Telegram",
+  "FeaturePageTelegramBot.title": "Notez vos dépenses, voyez vos soldes sur Telegram",
+  "FeaturePageTelegramBot.description":
+    "Ajoutez une dépense ou un revenu dans une conversation Telegram privée, et consultez vos soldes et l’argent du mois. Tout arrive dans votre foyer.",
+  "FeaturePageTelegramBot.h1": "Puis-je ajouter une dépense depuis Telegram ?",
+  "FeaturePageTelegramBot.answer":
+    "Oui. Associez votre compte Telegram depuis votre profil Financy, puis envoyez /expense dans une conversation privée. Le bot demande le montant, affiche le compte et la catégorie, et enregistre l’opération quand vous appuyez sur « Enregistrer ».",
+  "FeaturePageTelegramBot.summary":
+    "Ajoutez des opérations et consultez vos soldes depuis une conversation privée.",
+  "FeaturePageTelegramBot.how1":
+    "Sur votre profil Financy, appuyez sur « Associer Telegram » et ouvrez la conversation. Le code fonctionne une seule fois, pendant 10 minutes, et le bot vous indique le compte utilisateur concerné avant que vous appuyiez sur « Associer ».",
+  "FeaturePageTelegramBot.how2":
+    "Envoyez /expense ou /income, et le bot demande le montant. Des boutons changent le compte ou la catégorie, et « Enregistrer » ajoute l’opération. /balance et /month affichent vos chiffres sans rien modifier.",
+  "FeaturePageTelegramBot.selfHostQuestion":
+    "Le bot fonctionne-t-il sur un serveur que j’héberge moi-même ?",
+  "FeaturePageTelegramBot.selfHostAnswer":
+    "Oui. Créez un bot avec BotFather, l’outil de Telegram, et ajoutez son jeton, son nom d’utilisateur et un secret de webhook aux paramètres de votre serveur. Tant qu’aucun jeton n’est défini, le bot reste désactivé et le reste de Financy fonctionne sans lui.",
+  "FeaturePageTelegramBot.groupQuestion": "Puis-je utiliser le bot dans un groupe Telegram ?",
+  "FeaturePageTelegramBot.groupAnswer":
+    "Non. /expense, /income, /balance et /month ne fonctionnent qu’en conversation privée, car une réponse montrerait les chiffres de votre foyer à tout le groupe.",
+  "FeaturePageTelegramBot.transferQuestion": "Puis-je enregistrer un virement depuis le bot ?",
+  "FeaturePageTelegramBot.transferAnswer":
+    "Pas encore. Le bot ajoute des dépenses et des revenus. Pour enregistrer un virement entre comptes, passez par l’app Financy.",
+  "FeaturePageTelegramBot.voiceQuestion":
+    "Puis-je envoyer une note vocale ou la photo d’un ticket de caisse ?",
+  "FeaturePageTelegramBot.voiceAnswer":
+    "Pas encore. Le bot lit les montants saisis et les appuis sur ses boutons : une note vocale ou une photo n’ajoute donc rien.",
+  "FeaturePageTelegramBot.costQuestion": "Le bot est-il facturé en supplément ?",
+  "FeaturePageTelegramBot.costAnswer":
+    "Non. Le bot n’est pas une option payante. Une opération ajoutée depuis la conversation compte comme une opération ajoutée dans l’app : si le forfait d’un foyer n’a plus de place pour d’autres opérations, elle est refusée aux deux endroits.",
+  "FeaturePageTelegramBot.alt":
+    "La fenêtre Associer Telegram de Financy, avec un bouton Ouvrir Telegram, un message d’association à usage unique à copier et une note précisant que le code fonctionne une fois, pendant 10 minutes.",
+  "FeaturePageTelegramBot.caption":
+    "Écran d’exemple. Associez Telegram une seule fois ici, puis ajoutez vos opérations depuis le chat.",
   "FeaturePageMissing.title": "Cette page de fonctionnalité est introuvable",
   "FeaturePageMissing.description":
     "Elle a peut-être changé d’adresse. Toutes les fonctionnalités sont sur la page des fonctionnalités.",
@@ -556,7 +700,7 @@ export default {
     "Financy comparé à d’autres applis de suivi des dépenses. Chaque page dit quand l’autre outil vous convient mieux, avec des faits sourcés et datés.",
   "Alternatives.h1": "Financy comparé aux outils que vous connaissez",
   "Alternatives.lead":
-    "Chaque page dit d’abord quand l’autre outil vous convient mieux, et relie chaque fait le concernant à sa propre documentation.",
+    "Chaque page dit d’abord quand l’autre outil vous convient mieux, et relie chaque fait le concernant aux pages de cet outil.",
   "Alternative.checked": "Vérifié le <time>{date}</time>",
   "Alternative.glance": "En un coup d’œil",
   "Alternative.caption": "Financy et {name}, côte à côte",
@@ -566,6 +710,99 @@ export default {
   "Alternative.demo": "Essayer la démo",
   "Alternative.selfHost": "Lire le guide d’auto-hébergement",
   "Alternative.all": "Toutes les comparaisons",
+  "AlternativeYnab.title": "Alternative multidevises à YNAB",
+  "AlternativeYnab.description":
+    "YNAB se limite à une seule devise par plan de dépenses. Financy tient vos comptes en toute devise et totalise celles qui ont un taux de change.",
+  "AlternativeYnab.h1": "Une alternative à YNAB pour gérer plusieurs devises",
+  "AlternativeYnab.answer":
+    "Restez sur YNAB si votre budget tient dans une seule devise et si votre banque est compatible avec son import direct. Choisissez Financy si l’argent de votre foyer est réparti entre plusieurs devises et si vous voulez un total unique.",
+  "AlternativeYnab.rowCurrencies": "Plusieurs devises dans un même budget",
+  "AlternativeYnab.rowCurrenciesNote": "YNAB : une seule devise par plan.",
+  "AlternativeYnab.rowTotal": "Un total converti dans une devise principale",
+  "AlternativeYnab.rowTotalNote": "YNAB recommande un budget distinct pour chaque devise.",
+  "AlternativeYnab.rowSharing": "Ouvrir vos finances à votre foyer sans partager de mot de passe",
+  "AlternativeYnab.rowBankImport": "Importer les opérations directement depuis votre banque",
+  "AlternativeYnab.rowBankImportNote":
+    "YNAB : certaines banques des États-Unis, du Canada, du Royaume-Uni et de l’UE.",
+  "AlternativeYnab.rowPrice": "Moins de $50 par an",
+  "AlternativeYnab.rowPriceNote":
+    "Financy : gratuit en auto-hébergement ; le cloud coûtera $40 par an et n’est pas encore ouvert. YNAB : $109 par an, plus taxes le cas échéant.",
+  "AlternativeYnab.sourceFaq": "FAQ des tarifs de YNAB",
+  "AlternativeYnab.sourceCurrencies": "Aide YNAB : plusieurs devises",
+  "AlternativeYnab.sourceTogether": "YNAB Together",
+  "AlternativeYnab.sourcePricing": "Tarifs de YNAB",
+  "AlternativeYnab.method":
+    "Chaque fait sur YNAB provient du site de YNAB, en lien dans sa ligne. Les lignes de Financy ne listent que ce qui fonctionne déjà dans l’appli. Nous revérifions chaque ligne tous les trois mois et ne changeons la date qu’à ce moment-là. Une info dépassée ? Écrivez à <mail>{email}</mail>.",
+  "AlternativeYnab.fit":
+    "Financy n’a ni synchronisation bancaire automatique ni budget par enveloppes, et n’a pas encore d’écran pour importer des relevés bancaires.",
+  "AlternativeYnab.better":
+    "Si votre budget tient dans une seule devise, restez sur <ynab>YNAB</ynab>. Pour un budget par enveloppes gratuit que vous hébergez vous-même, regardez <actual>Actual Budget</actual>. Si vous cherchez une appli open source pensée comme Financy, la plus proche est <sure>Sure</sure> : elle aussi sous AGPL-3.0, et auto-hébergée avec Docker.",
+  "AlternativeYnab.moving":
+    "L’application Financy n’a pas encore d’écran pour importer un export de YNAB : vous ne pouvez donc pas transférer votre historique depuis l’application aujourd’hui. Si votre historique compte pour vous, restez sur YNAB pour le moment.",
+  "AlternativeYnab.currenciesQuestion": "YNAB gère-t-il plusieurs devises ?",
+  "AlternativeYnab.currenciesAnswer":
+    "Pas dans un même plan. La page des tarifs de YNAB indique qu’on ne peut pas utiliser plusieurs devises ensemble dans un seul plan de dépenses, et son aide recommande un budget distinct pour chaque devise. Financy conserve chaque compte dans sa propre devise et affiche un total unique, en nommant toute devise pour laquelle il n’a pas de taux de change.",
+  "AlternativeYnab.householdQuestion":
+    "Mon foyer peut-il partager Financy comme avec YNAB Together ?",
+  "AlternativeYnab.householdAnswer":
+    "Oui. Dans un foyer Financy, chacun se connecte avec son propre identifiant et son rôle, et voit les mêmes comptes. YNAB Together ne demande pas non plus de mot de passe partagé.",
+  "AlternativeYnab.dataQuestion": "Puis-je importer mes données YNAB dans Financy ?",
+  "AlternativeYnab.dataAnswer":
+    "Pas depuis l’application pour le moment. Aujourd’hui, l’application Financy n’a pas d’écran pour importer un export de YNAB.",
+  "AlternativeYnab.costQuestion": "Combien coûte chacun ?",
+  "AlternativeYnab.costAnswer":
+    "YNAB coûte $109 par an, plus taxes le cas échéant. Financy est gratuit en auto-hébergement, sous AGPL-3.0. Son cloud coûtera $40 par an et par foyer, et n’est pas encore ouvert.",
+  "AlternativeActual.title": "Alternative multidevises à Actual Budget",
+  "AlternativeActual.description":
+    "Actual Budget ne gère pas encore plusieurs devises. Financy tient vos comptes en toute devise et totalise celles qui ont un taux de change.",
+  "AlternativeActual.h1": "Une alternative à Actual Budget pour gérer plusieurs devises",
+  "AlternativeActual.answer":
+    "Restez sur Actual Budget si vous voulez un budget par enveloppes, la synchronisation bancaire ou une appli qui fonctionne sans serveur. Choisissez Financy si l’argent de votre foyer est réparti entre plusieurs devises et si vous voulez un total unique.",
+  "AlternativeActual.rowCurrencies": "Des comptes dans plusieurs devises",
+  "AlternativeActual.rowCurrenciesNote":
+    "Actual Budget : sa documentation indique que des personnes travaillent à la prise en charge des devises.",
+  "AlternativeActual.rowTotal": "Un total converti dans une devise principale",
+  "AlternativeActual.rowTotalNote":
+    "Actual Budget : une solution de contournement expérimentale, à base de modèles de règles.",
+  "AlternativeActual.rowLogins": "Chacun se connecte avec son propre identifiant",
+  "AlternativeActual.rowLoginsNote": "Actual Budget : nécessite un fournisseur OpenID.",
+  "AlternativeActual.rowEnvelopes": "Budget par enveloppes",
+  "AlternativeActual.rowBankSync": "Synchronisation bancaire automatique",
+  "AlternativeActual.rowBankSyncNote":
+    "Actual Budget : via des fournisseurs qui varient selon la région.",
+  "AlternativeActual.rowImport": "Importer des relevés bancaires en fichier",
+  "AlternativeActual.rowImportNote": "Financy : pas encore dans l’application.",
+  "AlternativeActual.rowNoServer": "Fonctionne sans serveur",
+  "AlternativeActual.rowOpenSource": "Gratuit et open source",
+  "AlternativeActual.rowOpenSourceNote": "Financy : AGPL-3.0. Actual Budget : MIT.",
+  "AlternativeActual.sourceCurrencies": "Docs Actual : plusieurs devises",
+  "AlternativeActual.sourceMultiUser": "Docs Actual : multi-utilisateur",
+  "AlternativeActual.sourceSite": "Site d’Actual Budget",
+  "AlternativeActual.sourceBankSync": "Docs Actual : synchronisation bancaire",
+  "AlternativeActual.sourceImporting": "Docs Actual : importer des données",
+  "AlternativeActual.sourceInstall": "Docs Actual : installation",
+  "AlternativeActual.sourceReadme": "README d’Actual Budget",
+  "AlternativeActual.method":
+    "Chaque fait sur Actual Budget provient de son site, de sa documentation ou de son dépôt, en lien dans sa ligne. Les lignes de Financy ne listent que ce qui fonctionne déjà dans l’appli. Nous revérifions chaque ligne tous les trois mois et ne changeons la date qu’à ce moment-là. Une info dépassée ? Écrivez à <mail>{email}</mail>.",
+  "AlternativeActual.fit":
+    "Financy n’a ni budget par enveloppes ni synchronisation bancaire automatique, n’a pas encore d’écran pour importer des relevés bancaires et nécessite un serveur.",
+  "AlternativeActual.better":
+    "Pour un budget par enveloppes dans une seule devise, restez sur <actual>Actual Budget</actual>. Si vous cherchez une appli open source pensée comme Financy, la plus proche est <sure>Sure</sure> : elle aussi sous AGPL-3.0, et auto-hébergée avec Docker.",
+  "AlternativeActual.moving":
+    "L’application Financy n’a pas encore d’écran pour importer un export d’Actual Budget : vous ne pouvez donc pas transférer votre historique depuis l’application aujourd’hui. Si votre historique compte pour vous, restez sur Actual Budget pour le moment.",
+  "AlternativeActual.currenciesQuestion": "Actual Budget gère-t-il plusieurs devises ?",
+  "AlternativeActual.currenciesAnswer":
+    "Pas encore. Sa documentation indique qu’il ne prend pas en charge le multidevises, que des personnes y travaillent, et décrit une solution de contournement expérimentale, à base de modèles de règles. Financy conserve chaque compte dans sa propre devise et affiche un total unique, en nommant toute devise pour laquelle il n’a pas de taux de change.",
+  "AlternativeActual.envelopesQuestion":
+    "Financy est-il un budget par enveloppes comme Actual Budget ?",
+  "AlternativeActual.envelopesAnswer":
+    "Non. L’appli Financy ne propose pas de budget par enveloppes aujourd’hui. Pour les enveloppes, restez sur Actual Budget.",
+  "AlternativeActual.dataQuestion": "Puis-je importer mes données Actual Budget dans Financy ?",
+  "AlternativeActual.dataAnswer":
+    "Pas depuis l’application pour le moment. Aujourd’hui, l’application Financy n’a pas d’écran pour importer un export d’Actual Budget.",
+  "AlternativeActual.costQuestion": "Combien coûte chacun ?",
+  "AlternativeActual.costAnswer":
+    "Les deux sont gratuits en auto-hébergement. Actual Budget est sous licence MIT et Financy sous AGPL-3.0. Le cloud de Financy coûtera $40 par an et par foyer, et n’est pas encore ouvert.",
   "AlternativeFirefly.title": "Alternative à Firefly III pour les couples",
   "AlternativeFirefly.description":
     "Firefly III donne un seul identifiant par administration. Avec Financy, un couple partage un foyer, chacun avec son identifiant, en toutes devises.",
@@ -715,6 +952,7 @@ export default {
     "La dépense, ce sont les dépenses moins les remboursements ; une devise sans taux de change est nommée, pas écartée en silence",
   "FeatureBudgets.fact3":
     "Fixer un plafond demande le forfait Household ; lire les budgets et retirer un plafond, jamais, et le serveur le vérifie",
+  "FeatureBudgets.notYetEnvelopes": "Des écrans pour gérer son budget par enveloppes",
   "FeatureBudgets.code": "Lire le code source des budgets",
   "HomeStatus.recurring": "Des opérations récurrentes pour le loyer, le salaire et les abonnements",
   "FeatureRecurring.nav": "Opérations récurrentes",
@@ -752,4 +990,181 @@ export default {
   "FeatureTransactions.fact3": "Un revenu dans une catégorie de dépenses est un remboursement",
   "FeatureTransactions.fact4": "Une opération supprimée peut être restaurée pendant 30 jours",
   "FeatureTransactions.code": "Lire le code source des opérations",
+  "FeatureTransfers.nav": "Virements",
+  "FeatureTransfers.title": "L’argent déplacé entre vos propres comptes",
+  "FeatureTransfers.lead":
+    "Enregistrez l’argent qui passe d’un compte à un autre, dans une seule devise ou entre deux. Chaque compte garde son propre montant : le taux réellement appliqué par votre banque reste ainsi enregistré.",
+  "FeatureTransfers.fact1":
+    "Entre deux devises, un montant reçu laissé vide est converti au taux de la date du virement",
+  "FeatureTransfers.fact2":
+    "Un virement n’a pas de catégorie et n’entre dans aucun chiffre de revenus ou de dépenses",
+  "FeatureTransfers.fact3":
+    "Un virement ajouté hors ligne attend sur votre appareil et part au retour de la connexion",
+  "FeatureTransfers.fact4": "Un virement supprimé peut être restauré pendant 30 jours",
+  "FeatureTransfers.notYetStatement":
+    "Des virements proposés à partir d’un relevé bancaire importé",
+  "FeatureTransfers.notYetRepeating": "Des virements récurrents",
+  "FeatureTransfers.code": "Lire le code source des virements",
+  "AudiencePage.demo": "Essayer la démo",
+  "AudiencePage.demoNote": "Données d’exemple, aucun compte utilisateur requis.",
+  "AudiencePage.limits": "Ce que Financy ne fait pas",
+  "AudiencePage.also": "Également pour",
+  "AudiencePage.listTitle": "Financy selon votre situation",
+  "AudienceExpats.name": "Expatriés",
+  "AudienceExpats.title": "Budget d’expatrié : gérer deux devises",
+  "AudienceExpats.description":
+    "Revenus dans une devise, dépenses dans une autre ? Financy garde chaque compte dans sa devise et affiche un seul total dans votre devise principale.",
+  "AudienceExpats.h1":
+    "Budget d’expatrié : gagnez dans une devise, dépensez dans une autre, voyez un seul total",
+  "AudienceExpats.answer":
+    "Vous gagnez dans une devise et dépensez dans une autre : aucun solde ne vous dit à lui seul où vous en êtes. Financy garde chaque compte dans sa devise et les additionne dans la devise principale de votre foyer.",
+  "AudienceExpats.how1":
+    "Ajoutez un compte pour chaque endroit où se trouve votre argent, par exemple un compte salaire en euros et un compte local en bahts thaïlandais. Chacun garde sa devise, et les totaux s’affichent dans la devise principale de votre foyer.",
+  "AudienceExpats.how2":
+    "Quand vous payez dans une autre devise, l’opération garde les deux montants. Saisissez-les vous-même, et Financy conserve le taux réellement appliqué par votre banque. Un taux plus récent ne le réécrit jamais, et un virement entre deux devises enregistre les deux côtés.",
+  "AudienceExpats.how3":
+    "Les totaux convertis utilisent un taux quotidien publié : ils peuvent donc différer légèrement de ce que votre banque a débité.",
+  "AudienceExpats.blockTitle": "Les devises converties automatiquement",
+  "AudienceExpats.blockBody":
+    "Les taux quotidiens de la Banque centrale européenne couvrent ces devises : {codes}.",
+  "AudienceExpats.limit1": "Se connecter à votre banque : vous saisissez vous-même vos opérations.",
+  "AudienceExpats.limit2": "Importer des relevés bancaires, pour l’instant.",
+  "AudienceExpats.limit3": "Donner des conseils financiers ou fiscaux.",
+  "AudienceExpats.q1": "Puis-je enregistrer le taux réellement appliqué par ma banque ?",
+  "AudienceExpats.a1":
+    "Oui. Saisissez les deux montants d’une opération dans une autre devise, et Financy conserve le taux réellement appliqué par votre banque.",
+  "AudienceExpats.q2": "Un nouveau taux de change modifie-t-il mes anciennes opérations ?",
+  "AudienceExpats.a2":
+    "Non. Une opération dans une autre devise garde les deux montants, et un taux plus récent ne la réécrit jamais.",
+  "AudienceExpats.q3": "Financy convertit-il toutes les devises ?",
+  "AudienceExpats.a3":
+    "Non. Les taux quotidiens de la Banque centrale européenne couvrent une trentaine de devises.",
+  "AudienceExpats.q4": "Puis-je importer mes relevés bancaires dans Financy ?",
+  "AudienceExpats.a4":
+    "Pas encore. Pour l’instant, vous saisissez vous-même vos opérations, et les opérations récurrentes couvrent celles qui reviennent régulièrement.",
+  "AudienceExpats.alt":
+    "L’écran des comptes de Financy avec des comptes d’exemple, chacun dans sa devise, sous un seul total.",
+  "AudienceExpats.caption": "Données d’exemple. Chaque compte garde sa devise.",
+  "AudienceCouples.name": "Couples",
+  "AudienceCouples.title": "Budget de couple : argent commun et argent séparé",
+  "AudienceCouples.description":
+    "Une partie de l’argent en commun, l’autre séparée ? Utilisez un foyer Financy à deux et un second pour votre argent à vous, avec un seul identifiant.",
+  "AudienceCouples.h1":
+    "Budget de couple : suivez l’argent commun et l’argent séparé dans une seule appli",
+  "AudienceCouples.answer":
+    "Vous partagez une partie de votre argent avec votre conjoint et gardez le reste séparé. Dans Financy, cela veut dire deux foyers : chaque membre d’un foyer voit tous les comptes et toutes les opérations de ce foyer, donc l’argent séparé va dans un second foyer dont votre conjoint n’est pas membre. Un seul identifiant permet de passer de l’un à l’autre.",
+  "AudienceCouples.how1":
+    "Créez un foyer pour l’argent que vous partagez et invitez votre conjoint par un lien, comme administrateur, pour que vous puissiez le gérer tous les deux. Vous voyez les mêmes comptes et les mêmes budgets, et les changements s’affichent en direct sur chaque appareil ouvert.",
+  "AudienceCouples.how2":
+    "Fixez un plafond mensuel pour chaque catégorie commune et ajoutez des opérations récurrentes pour les dépenses régulières. Dans l’app, un foyer s’appelle un groupe.",
+  "AudienceCouples.blockTitle": "À nous, à moi, à toi",
+  "AudienceCouples.oursTerm": "À nous",
+  "AudienceCouples.oursDetail": "Un foyer dont vous êtes membres tous les deux.",
+  "AudienceCouples.mineTerm": "À moi",
+  "AudienceCouples.mineDetail": "Un foyer à vous.",
+  "AudienceCouples.yoursTerm": "À toi",
+  "AudienceCouples.yoursDetail": "Un foyer à votre conjoint.",
+  "AudienceCouples.blockNote":
+    "Sur le cloud Financy, chaque foyer a son propre forfait, à {monthly} par mois ou {yearly} par an. Les inscriptions au cloud ne sont pas encore ouvertes. L’auto-hébergement est gratuit.",
+  "AudienceCouples.limit1": "Cacher un compte dans un foyer partagé.",
+  "AudienceCouples.limit2": "Répartir les dépenses ou calculer qui doit combien à qui.",
+  "AudienceCouples.limit3":
+    "Se connecter à votre banque : vous saisissez vous-même vos opérations.",
+  "AudienceCouples.q1": "Puis-je cacher un compte à mon conjoint dans un foyer partagé ?",
+  "AudienceCouples.a1":
+    "Non. Chaque membre d’un foyer voit tous les comptes et toutes les opérations de ce foyer. Gardez l’argent séparé dans un second foyer, et passez-y avec le même identifiant.",
+  "AudienceCouples.q2": "Un second foyer cache-t-il mon argent à mon conjoint ?",
+  "AudienceCouples.a2":
+    "Non. Il garde cet argent en dehors de votre foyer commun, mais ce n’est pas un endroit sûr pour ce que votre conjoint ne doit pas découvrir. Toute personne qui a accès à un appareil où votre session est ouverte peut passer sur ce foyer.",
+  "AudienceCouples.q3": "Un second foyer coûte-t-il plus cher sur le cloud Financy ?",
+  "AudienceCouples.a3":
+    "Oui. Chaque foyer a son propre forfait, à {monthly} par mois ou {yearly} par an. Inviter votre conjoint dans un foyer ne coûte rien de plus.",
+  "AudienceCouples.q4": "Financy répartit-il les dépenses entre nous ?",
+  "AudienceCouples.a4":
+    "Non. Financy ne propose pas de partage des dépenses. Il montre à chaque membre d’un foyer les mêmes comptes et les mêmes opérations.",
+  "AudienceCouples.alt":
+    "La vue d’ensemble de Financy pour le mois d’un foyer partagé, avec les revenus, les dépenses et ce qui reste.",
+  "AudienceCouples.caption": "Données d’exemple. Vous voyez tous les deux le même mois.",
+  "AudienceFamilies.name": "Familles",
+  "AudienceFamilies.title": "Budget familial : une appli auto-hébergée",
+  "AudienceFamilies.description":
+    "Le budget de votre famille sur un serveur que vous contrôlez ? Financy tourne avec Docker Compose sous AGPL‑3.0, complet et sans limite de membres.",
+  "AudienceFamilies.h1": "Budget familial : une appli auto-hébergée, partagée par toute la famille",
+  "AudienceFamilies.answer":
+    "Votre famille veut un seul budget, sur un serveur que vous contrôlez. Financy tourne avec Docker Compose, avec toutes les fonctionnalités et sans limite de membres, et chacun se connecte avec son propre identifiant et son rôle.",
+  "AudienceFamilies.how1":
+    "Une personne fait tourner Financy sur votre propre serveur avec Docker Compose et s’occupe de ses sauvegardes. Les autres n’ont qu’à se connecter.",
+  "AudienceFamilies.how2":
+    "Fixez des plafonds mensuels par catégorie, regroupez des catégories sous une catégorie parente et ajoutez des opérations récurrentes pour les factures régulières. Financy s’installe depuis le navigateur et s’ouvre hors ligne, et les opérations ajoutées hors ligne partent dès le retour du réseau. Dans l’app, un foyer s’appelle un groupe.",
+  "AudienceFamilies.blockTitle": "Qui peut faire quoi",
+  "AudienceFamilies.editorTerm": "Éditeur",
+  "AudienceFamilies.editorDetail": "Ajoute et modifie les comptes, les opérations et les budgets.",
+  "AudienceFamilies.adminTerm": "Administrateur",
+  "AudienceFamilies.adminDetail": "Gère aussi les membres.",
+  "AudienceFamilies.ownerTerm": "Propriétaire",
+  "AudienceFamilies.ownerDetail": "Peut aussi transférer le foyer.",
+  "AudienceFamilies.limit1": "Proposer des comptes enfants ou de l’argent de poche.",
+  "AudienceFamilies.limit2": "Cacher des comptes aux autres membres.",
+  "AudienceFamilies.limit3":
+    "Se connecter à votre banque : vous saisissez vous-même vos opérations.",
+  "AudienceFamilies.q1": "Manque-t-il des fonctionnalités à Financy en auto-hébergement ?",
+  "AudienceFamilies.a1":
+    "Non. C’est le même code, avec toutes les fonctionnalités et sans limite de membres.",
+  "AudienceFamilies.q2": "Mon enfant peut-il avoir son propre compte ou de l’argent de poche ?",
+  "AudienceFamilies.a2":
+    "Non. Financy ne propose ni comptes enfants ni argent de poche. Toute personne qui rejoint le foyer est un membre ordinaire, et même le rôle de lecteur montre tous les comptes et toutes les opérations du foyer : décidez en connaissance de cause.",
+  "AudienceFamilies.q3": "Plus de six personnes peuvent-elles rejoindre un même foyer ?",
+  "AudienceFamilies.a3":
+    "Oui, sur votre propre serveur, où Financy n’a aucune limite de membres. Le cloud Financy accepte jusqu’à 6 membres par foyer.",
+  "AudienceFamilies.q4": "Puis-je déplacer notre foyer du cloud Financy vers mon propre serveur ?",
+  "AudienceFamilies.a4":
+    "Oui. Le propriétaire du foyer l’exporte dans un fichier, et vous importez ce fichier sur votre serveur comme un nouveau foyer.",
+  "AudienceFamilies.alt":
+    "L’écran des membres de Financy avec des adultes d’exemple, chacun avec son rôle.",
+  "AudienceFamilies.caption": "Données d’exemple. Chacun a son propre identifiant et son rôle.",
+  "AudienceSmallBusiness.name": "Petites entreprises",
+  "AudienceSmallBusiness.title": "Dépenses multidevises pour freelances et TPE",
+  "AudienceSmallBusiness.description":
+    "Dépenses communes en plusieurs devises. Financy n’est pas un logiciel comptable : ni grand livre en partie double, ni factures, ni rapports fiscaux.",
+  "AudienceSmallBusiness.h1":
+    "Suivez vos dépenses de freelance ou de petite entreprise en plusieurs devises",
+  "AudienceSmallBusiness.answer":
+    "Vous êtes freelance ou dirigez une petite entreprise, et vos dépenses passent d’une devise à l’autre. Financy réunit ces dépenses au même endroit, avec un seul total.",
+  "AudienceSmallBusiness.notAccounting":
+    "Financy n’est pas un logiciel de comptabilité : il n’a ni grand livre en partie double, ni factures, ni rapports fiscaux. Pour cela, gardez l’outil de votre comptable.",
+  "AudienceSmallBusiness.how1":
+    "Toutes les personnes avec qui vous travaillez partagent un même groupe. Invitez-les par un lien et donnez un rôle à chacune.",
+  "AudienceSmallBusiness.how2":
+    "Chaque compte garde sa devise, et les totaux s’affichent dans la devise principale du groupe. Un paiement dans une autre devise garde les deux montants, et saisir les deux conserve le taux réellement appliqué par la banque.",
+  "AudienceSmallBusiness.how3":
+    "Fixez un plafond mensuel pour chaque catégorie de dépenses et ajoutez des opérations récurrentes pour les frais réguliers. Le propriétaire du groupe peut l’exporter dans un fichier à tout moment.",
+  "AudienceSmallBusiness.blockTitle": "Là où Financy a sa place",
+  "AudienceSmallBusiness.useTitle": "Utilisez Financy pour",
+  "AudienceSmallBusiness.use1": "Les dépenses communes en plusieurs devises",
+  "AudienceSmallBusiness.use2": "Les plafonds mensuels par catégorie",
+  "AudienceSmallBusiness.keepTitle": "Gardez l’outil de votre comptable pour",
+  "AudienceSmallBusiness.keep1": "Votre grand livre",
+  "AudienceSmallBusiness.keep2": "Les factures",
+  "AudienceSmallBusiness.keep3": "Les rapports fiscaux",
+  "AudienceSmallBusiness.limit1": "Tenir un grand livre en partie double.",
+  "AudienceSmallBusiness.limit2": "Envoyer des factures.",
+  "AudienceSmallBusiness.limit3": "Préparer des rapports fiscaux.",
+  "AudienceSmallBusiness.limit4":
+    "Se connecter à votre banque : vous saisissez vous-même vos opérations.",
+  "AudienceSmallBusiness.q1": "Financy peut-il remplacer mon logiciel de comptabilité ?",
+  "AudienceSmallBusiness.a1":
+    "Non. Financy n’est pas un logiciel de comptabilité : il n’a ni grand livre en partie double, ni factures, ni rapports fiscaux. Pour cela, gardez l’outil de votre comptable.",
+  "AudienceSmallBusiness.q2": "Un collègue peut-il voir nos dépenses sans les modifier ?",
+  "AudienceSmallBusiness.a2":
+    "Oui. Donnez-lui le rôle de lecteur, qui permet seulement de consulter.",
+  "AudienceSmallBusiness.q3": "Puis-je séparer l’argent de l’entreprise de mon argent personnel ?",
+  "AudienceSmallBusiness.a3":
+    "Oui. Mettez chacun dans son propre groupe, et un seul identifiant permet de passer de l’un à l’autre. Chaque membre d’un groupe voit tous les comptes et toutes les opérations de ce groupe.",
+  "AudienceSmallBusiness.q4": "Financy se connecte-t-il à notre banque ?",
+  "AudienceSmallBusiness.a4":
+    "Non. Financy n’a pas de synchronisation bancaire : vous saisissez vous-même vos opérations. Les opérations récurrentes couvrent celles qui reviennent régulièrement.",
+  "AudienceSmallBusiness.alt":
+    "L’écran des opérations de Financy avec des dépenses d’exemple, dont un paiement dans une autre devise avec ses deux montants.",
+  "AudienceSmallBusiness.caption":
+    "Données d’exemple. Un paiement dans une autre devise garde les deux montants.",
 } satisfies Catalog

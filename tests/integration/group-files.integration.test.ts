@@ -2,7 +2,15 @@
 import { expect } from "@std/expect"
 import postgres from "postgres"
 import { PlanError } from "@domain/billing"
-import { GROUP_EXPORT_VERSION, GroupError, GroupImportError, GroupRole } from "@domain/groups"
+import {
+  type AuditDetails,
+  GROUP_EXPORT_VERSION,
+  GROUP_FILE_EVENTS,
+  GroupError,
+  GroupImportError,
+  GroupRole,
+} from "@domain/groups"
+import { writeAuditEvent } from "@server/groups/audit.ts"
 import { PostgresGroupRepository } from "@server/groups/postgres-group-repository.ts"
 import { PostgresGroupPorter } from "@server/groups/postgres-group-porter.ts"
 import { readAdminGroup } from "@server/groups/admin-groups.ts"
@@ -820,7 +828,15 @@ Deno.test("the owner's spreadsheets hold the live notes under headings in the as
   await withSchema(async (sql) => {
     const source = await seed(sql)
     const files = await spreadsheetsAs(sql, source.groupId, source.owner, "ru")
-    expect(Object.keys(files).sort()).toEqual(["README.txt", "notes.csv"])
+    expect(Object.keys(files).sort()).toEqual([
+      "README.txt",
+      "accounts.csv",
+      "budgets.csv",
+      "categories.csv",
+      "notes.csv",
+      "transactions.csv",
+      "transfers.csv",
+    ])
     expect(files["README.txt"]).toContain("\n- tags\n")
     expect(files["notes.csv"].startsWith("\uFEFF")).toBe(true)
     const parsed = parseCsv(files["notes.csv"])
@@ -1674,42 +1690,85 @@ Deno.test("a former owner who handed the group over and was removed cannot expor
 /** The group files of an API that runs with `NOTES=false`, as its database service builds them. */
 const notesOffPorter = (sql: postgres.Sql) => new AppDbBase({ sql, notes: NOTES_OFF }).groupFiles
 
-Deno.test("with the notes off, a group's export file and spreadsheets hold no note or tag", async () => {
+Deno.test("the admin page lists a group's newest exports, each format as recorded, and no other group's", async () => {
   await withSchema(async (sql) => {
     const { owner, groupId } = await seed(sql)
+    const other = await seed(sql)
+    const exported = (groupId: string, actorId: number, details: AuditDetails) =>
+      writeAuditEvent(sql, { eventKind: GROUP_FILE_EVENTS.exported, actorId, groupId, details })
+
+    expect(await readAdminGroup(sql, groupId)).toMatchObject({ exports: [], exportsMore: false })
+
+    await exported(other.groupId, other.owner, { format: "json" })
+    expect((await readAdminGroup(sql, groupId))?.exports).toEqual([])
+
+    await exported(groupId, owner, { format: "json" })
+    await exported(groupId, owner, { format: "csv" })
+    await exported(groupId, owner, {})
+    await exported(groupId, owner, { format: "<b>" })
+    const formats = await readAdminGroup(sql, groupId)
+    expect(formats?.exports.map((row) => row.format)).toEqual([null, null, "csv", "json"])
+    expect(formats?.exports[0].actor.userId).toBe(owner)
+
+    // Ten fit the list; the eleventh pushes the oldest off and says older ones exist.
+    for (let row = 0; row < 6; row++) await exported(groupId, owner, { format: "csv" })
+    const ten = await readAdminGroup(sql, groupId)
+    expect(ten?.exports).toHaveLength(10)
+    expect(ten?.exportsMore).toBe(false)
+
+    await exported(groupId, owner, { format: "json" })
+    const eleven = await readAdminGroup(sql, groupId)
+    expect(eleven?.exports).toHaveLength(10)
+    expect(eleven?.exportsMore).toBe(true)
+    expect(eleven?.exports[0].format).toBe("json")
+  })
+})
+
+Deno.test("with the notes off, a group's export file holds its tags and no note, and its spreadsheets no note", async () => {
+  await withSchema(async (sql) => {
+    const { owner, groupId, tagIds } = await seed(sql)
     const porter = notesOffPorter(sql)
 
     let text = ""
     for await (const piece of (await porter.exportGroup(groupId, owner)).chunks) text += piece
     const file = JSON.parse(text)
     expect(file.group.name).toBe("Family")
-    // Financy's own aggregates stay; only the notes example's leave.
+    // Financy's own aggregates stay, and so do the tags; only the notes leave.
     expect(Object.keys(file.aggregates)).toContain("accounts")
     expect(Object.keys(file.aggregates)).not.toContain("notes")
-    expect(Object.keys(file.aggregates)).not.toContain("tags")
+    expect(file.aggregates.tags.map((tag: { id: string }) => tag.id).sort()).toEqual(
+      [...tagIds].sort(),
+    )
 
     const sheets = await porter.exportGroup(groupId, owner, undefined, { format: "csv" })
     const pieces: BlobPart[] = []
     for await (const piece of sheets.chunks) pieces.push(piece as BlobPart)
     const zip = unzipSync(new Uint8Array(await new Blob(pieces).arrayBuffer()))
-    expect(Object.keys(zip)).toEqual(["README.txt"])
+    expect(Object.keys(zip).sort()).toEqual([
+      "README.txt",
+      "accounts.csv",
+      "budgets.csv",
+      "categories.csv",
+      "transactions.csv",
+      "transfers.csv",
+    ])
   })
 })
 
-Deno.test("with the notes off, an import skips a file's notes and tags: it writes the group, no note or tag, and lists no part", async () => {
+Deno.test("with the notes off, an import skips a file's notes: it writes the group and its tags, no note, and lists the tags only", async () => {
   await withSchema(async (sql) => {
     const source = await seed(sql)
     const file = await exportAs(sql, source.groupId, source.owner)
     const before = await counts(sql)
     const porter = notesOffPorter(sql)
 
-    // Financy's own parts are still listed and written; only the notes example's are skipped.
+    // Financy's own parts and the tags are still listed and written; only the notes are skipped.
     const kinds = (parts: { kind: string }[]) => parts.map(({ kind }) => kind)
     const checked = porter.check(file, NO_CAP)
     expect(checked.name).toBe("Family")
     expect(kinds(checked.parts)).toContain("accounts")
     expect(kinds(checked.parts)).not.toContain("notes")
-    expect(kinds(checked.parts)).not.toContain("tags")
+    expect(checked.parts.find((part) => part.kind === "tags")?.count).toBe(2)
     const importer = await insertUser(sql)
     const result = await porter.importGroup(
       { file, name: null, requestId: "req-import" },
@@ -1722,10 +1781,13 @@ Deno.test("with the notes off, an import skips a file's notes and tags: it write
     expect(after).toMatchObject({
       groups: before.groups + 1,
       notes: before.notes,
-      tags: before.tags,
+      tags: before.tags + 2,
     })
     expect(after.accounts).toBeGreaterThan(before.accounts)
-    expect(await contents(sql, result.group.id)).toMatchObject({ notes: [], tags: [] })
+    expect(await contents(sql, result.group.id)).toMatchObject({
+      notes: [],
+      tags: [{ name: "Home", color: "#1d4ed8" }, { name: "Work", color: "#b91c1c" }],
+    })
   })
 })
 

@@ -155,17 +155,22 @@ provider with the product's translator.
 | ------------------------ | ----------------------------------------- | -------------------------------------------- |
 | Website screenshots      | `static/shots/`                           | `screenshots/capture.ts`                     |
 | The admin video          | `media/video/admin-panel.*`, `static/video/admin-panel-*` | `deno task video:admin`      |
-| The three feature loops  | `media/video/*-loop-*`, `static/video/*-loop-*` | `deno task loops` in `apps/mpa` (`screenshots/loops.ts`) |
-| README pictures          | `docs/screenshots/`                       | `docs/screenshots/record.ts`                 |
+| The three feature loops  | `media/video/*-loop-light.*`, `static/video/*-loop-light-*` | `deno task loops` in `apps/mpa` (`screenshots/loops.ts`) |
+| README pictures          | `docs/screenshots/*.png`, `*.webp`, `*.gif` | `docs/screenshots/record.ts`               |
 
 `deno task video:admin`, run from the repository's root, records the video with
 `docs/screenshots/admin-video.ts`. It prints the files' length and sizes: write them, the date and
 the transcript into `admin-video.ts` (this one under `apps/mpa/`), which the website reads for the
 line under the player and the structured data.
 
-The feature loops show Seed's own app. `loops.ts` names them and `components/feature-loop.tsx`
-draws them on the website: replace both with the product's own clips, or delete them with the
-`loops` task and their uses. The GitHub social preview says `seedsaas.com` too; replace it.
+The feature loops show Financy's own app: a shared household's live budget, an expense added
+offline, and the keyboard shortcuts with search. `screenshots/loops.ts` records them, `loops.ts`
+names them and `components/feature-loop.tsx` draws them on the website.
+
+`docs/screenshots/record.ts` photographs the README's stills and GIF on the website's sample
+household, with the helpers of `screenshots/capture.ts`, and draws the GitHub social preview
+(`social-preview-1280.png`) from the website's home card. GitHub has no API for the preview: upload
+it by hand in the repository's settings, "Social preview".
 
 ## The product's name, icon and colour in the apps
 
@@ -175,6 +180,7 @@ draws them on the website: replace both with the product's own clips, or delete 
 | `apps/spa/index.html`     | `<title>` and `apple-mobile-web-app-title`                             |
 | `apps/admin/index.html`   | `<title>`                                                              |
 | `libs/ui/frame.tsx`       | The `Icon` of the `BrandMark`                                          |
+| `apps/android/`           | The Android app's name and app id ([The Android app](android.md#make-it-the-products-app)) |
 
 The browser specs read `PRODUCT_NAME`, so they pass unchanged after a rename. These unit tests
 check the name: `libs/ui/admin-frame.test.tsx` and `libs/ui/account.test.tsx`.
@@ -187,6 +193,7 @@ The pictures carry no mark. Replace each with the product's own, at the same siz
 | The home screen icons         | `apps/spa/public/apple-touch-icon.png`, `img/android/`, `img/pwa/` |
 | The admin app's favicon       | `apps/admin/public/favicon.svg`                                |
 | The website's favicon         | `apps/mpa/static/favicon.svg`                                  |
+| The Android app's icon        | `apps/android/android/app/src/main/res/mipmap-*/` ([how](android.md#make-it-the-products-app)) |
 
 **The brand colour.** Seed's purple, hue 305°, is `--color-primary` and `--color-accent` in
 `libs/ui/brand.css`, which the app, the admin app and the website all load. Set the product's own
@@ -199,6 +206,7 @@ there.
 | Set    | The crawler policy                       | `ROBOTS_POLICY` in `apps/mpa/config.ts`                 |
 | Set    | Analytics ids ([Analytics](analytics.md)) | `MPA_UMAMI_ORIGIN`, `MPA_UMAMI_WEBSITE_ID` in the env file |
 | Set    | Domains and the demo ([demo](demo.md))   | `MPA_DOMAIN`, `DOMAIN`, `DEMO_MODE` in the env file     |
+| Set    | The address the Android app opens        | `server.url` in `apps/android/capacitor.config.json`: `https://` and `DOMAIN` |
 | Set    | A website with no customers              | `SPA=false` ([Without the SPA](apps.md#without-the-spa)) |
 | Set    | A product without the notes example      | `NOTES=false` and `SPA_NOTES=false` (below)             |
 | Set    | Where release images go                  | `IMAGE_PREFIX` in `.woodpecker/release.yml`             |
@@ -206,15 +214,18 @@ there.
 | Set    | The Stats guide link                     | `ADMIN_STATS_SETUP_URL` in `libs/ui/admin-stats-screen.tsx` |
 
 `NOTES=false` turns the notes example off while its files stay as Seed has them, so later syncs
-merge cleanly. The API then answers 404 to every note, tag and attachment route and to the
+merge cleanly. The API then answers 404 to every note and attachment route and to the
 personal-token API (`/api/v1`), which serves notes only, and refuses their operations over the
-socket and `/api/call` as unknown ones. The changes pull leaves
-them out too, and the admin app's group page shows no note widgets, no Files tab and no note, tag
+socket and `/api/call` as unknown ones. Tags stay on: a product tags its own records without the
+notes, so `/api/groups/:groupId/tags` and the `tag.*` operations keep working (a tag's note count is
+0). The changes pull leaves the notes out too, and the admin app's group page shows no note
+widgets, no Files tab and no note, tag
 or file counts ([admin-modules.md](admin-modules.md#what-an-operator-may-see)); its dashboard
 shows no Notes card, the group list no Notes column, and the audit log's event filter offers no
-note, tag or file event. Moving a group's data leaves
-notes and tags where they are, and a new account gets no welcome note. A person's data export, a group's export
-file and spreadsheets leave them out, and a group import skips them (the worker reads `NOTES` too,
+note, tag or file event. Moving a group's data moves its tags and leaves
+its notes where they are, and a new account gets no welcome note. A person's data export, a group's export
+file and spreadsheets leave the notes and attachments out but keep the tags, and a group import
+writes a file's tags and skips its notes (the worker reads `NOTES` too,
 for the data export and the welcome note). The website reads it as well: `/docs/api`, the personal-token API's
 reference, answers 404 in every language, and no footer, docs card, guide, sitemap or `llms.txt`
 links it. The tables and migrations stay, as the catalog's do. Unset or anything but

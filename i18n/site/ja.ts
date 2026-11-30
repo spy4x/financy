@@ -28,6 +28,7 @@ export default {
   "NewsletterForm.email": "メールアドレス",
   "NewsletterForm.placeholder": "you@example.com",
   "NewsletterForm.submit": "購読する",
+  "NewsletterForm.honeypot": "この欄は空欄のままにしてください",
   "LegalPage.englishOnly": "このページは英語のみでご覧いただけます。",
   "LegalPage.updated": "最終更新日：{date}",
   "LegalPage.noticeTitle": "法的助言ではなく、たたき台です",
@@ -245,10 +246,19 @@ export default {
   "FeatureExport.nav": "書き出し",
   "FeatureExport.title": "データは自分のもの",
   "FeatureExport.lead":
-    "オーナーはいつでも世帯をオープンな JSON ファイルに書き出し、あとで新しい世帯として取り込めます。取り込みで元の世帯が上書きされることはありません。",
+    "オーナーはいつでも世帯をオープンな JSON ファイルに書き出し、あとで新しい世帯として取り込めます。取り込みで元の世帯が上書きされることはありません。表計算ファイルとしてダウンロードすることもできます。表計算アプリや会計士向けに CSV ファイルをまとめた ZIP で、見出しは利用中の言語になります。",
   "FeatureExport.fact1": "何かを書き込む前にファイル全体を確認し、1ステップで取り込みます",
   "FeatureExport.fact2":
     "各レコードに新しい id が付くので、取り込みが既存のデータとぶつかることはありません",
+  "FeatureExport.fileAccounts":
+    "accounts.csv：名前、種類、通貨、開始残高、今日の残高、アーカイブ済み",
+  "FeatureExport.fileCategories": "categories.csv：名前、種類、親カテゴリ、アーカイブ済み",
+  "FeatureExport.fileBudgets":
+    "budgets.csv：月、カテゴリ、上限、上限の通貨、使った額、含まれていない通貨（為替レートなし）",
+  "FeatureExport.fileTransactions":
+    "transactions.csv：日付、種類、口座、カテゴリ、親カテゴリ、摘要、金額、通貨、メイン通貨換算額、メイン通貨、為替レート（口座通貨1単位あたりのメイン通貨額）、レート基準日、レートの出典、口座の入出金額、口座通貨、登録者",
+  "FeatureExport.fileTransfers":
+    "transfers.csv：日付、振替元の口座、送金額、送金通貨、振替先の口座、受取額、受取通貨、実質レート（送金通貨1単位あたりの受取額）、摘要",
   "FeatureExport.code": "エクスポートのコードを読む",
   "FeatureLanguages.nav": "言語",
   "FeatureLanguages.title": "9言語に対応",
@@ -270,6 +280,20 @@ export default {
   "FeatureLiveSync.notYetRates": "ネットワークなしで見られる為替レート",
   "FeatureLiveSync.notYetStores": "Google Play と App Store のアプリ",
   "FeatureLiveSync.code": "リアルタイム同期の設計を読む",
+  "FeatureTelegramBot.nav": "Telegram ボット",
+  "FeatureTelegramBot.title": "Telegram のチャットから支出を追加",
+  "FeatureTelegramBot.lead":
+    "Telegram アカウントを一度連携すれば、/expense や /income を送って記録を追加でき、/balance や /month で数字を確認できます。ボットは本人として動き、世帯でのロールもそのまま適用されます。",
+  "FeatureTelegramBot.fact1":
+    "/expense 1200 と送ると、直前の支出からカテゴリがわかる場合はすぐに保存します",
+  "FeatureTelegramBot.fact2": "/balance と /month は何も変更しないので、閲覧者も使えます",
+  "FeatureTelegramBot.fact3":
+    "/expense、 /income、 /balance、 /month を使えるのは個別チャットだけで、グループではボットが個別チャットへ案内します",
+  "FeatureTelegramBot.fact4": "連携には、10分間有効なワンタイムコードを使います",
+  "FeatureTelegramBot.notYetTransfer": "ボットからの振替の記録",
+  "FeatureTelegramBot.notYetVoice": "音声メッセージやレシートの写真からの記録",
+  "FeatureTelegramBot.notYetSentences": "コマンドの代わりに文章で入力すること",
+  "FeatureTelegramBot.code": "ボットのコードを読む",
   "FeatureDeploy.nav": "セルフホスト",
   "FeatureDeploy.title": "あなたのサーバーで動く",
   "FeatureDeploy.lead":
@@ -299,19 +323,19 @@ export default {
   "FeatureVisuals.services": "サーバー上のサービス",
   "Loops.realtimeName": "リアルタイム同期",
   "Loops.realtimeTitle":
-    "左のウィンドウで保存したメモが、再読み込みなしで1秒以内に右のウィンドウに表示されます。",
+    "左のウィンドウで €64.50 の支出を追加すると、右のウィンドウの Travel の予算が再読み込みなしで €171.80 から €236.30 に増えます。",
   "Loops.realtimeCaption":
-    "2つのウィンドウ、1つのアカウント。片方で保存すると、もう片方が自動で更新されます。",
-  "Loops.offlineName": "オフライン編集",
+    "2人で1つの世帯。片方の画面で追加した支出が、もう片方の画面の予算に反映されます。",
+  "Loops.offlineName": "オフラインでの記録",
   "Loops.offlineTitle":
-    "アプリがオフラインになり、メモを編集し、再接続すると競合の選択画面がどちらのバージョンを残すかを尋ねます。",
+    "接続がない状態で 240 バーツの支出を追加すると、一覧で送信を待ちます。オンラインに戻ると送信され、ユーロに換算されます。",
   "Loops.offlineCaption":
-    "オフラインの編集は送信待ちの箱で待機します。誰かが同じメモを変更していたら、残すバージョンを選べます。",
+    "接続がなくても取引を追加できます。この端末で待機し、再接続すると送信されます。",
   "Loops.shortcutsName": "キーボードショートカット",
   "Loops.shortcutsTitle":
-    "Ctrl+Kでコマンドパレットが開きます。打ち間違えた検索、キリル文字の検索、間違ったキーボード配列での検索が、どれも同じアクションを見つけて実行します。",
+    "T と Enter で取引を追加します。続いて Ctrl+K で、打ち間違えた語、キリル文字の語、間違ったキーボード配列で打った語からホテルの支払いを見つけ、Enter で開きます。",
   "Loops.shortcutsCaption":
-    "Ctrl+K（Macでは⌘K）を押します。検索は打ち間違い、キリル文字、間違ったキーボード配列も受け付けます。",
+    "T で取引を追加し、Ctrl+K（Macでは⌘K）で取引を探せます。検索は打ち間違い、キリル文字、間違ったキーボード配列も受け付けます。",
   "Outbox.change": "変更",
   "Outbox.changeNote": "メモ、メンバーなど",
   "Outbox.event": "そのイベント",
@@ -438,6 +462,10 @@ export default {
     "Financy はすべての通貨の為替レートを毎日取得できますか？",
   "FeaturePageMultiCurrency.everyCurrencyAnswer":
     "いいえ。欧州中央銀行の無料の日次レートが対応するのは約30通貨です。ベトナムドンなどほかの通貨には、サーバーの運営者が有効にする有料のレート提供元が必要です。それがない場合、その金額は合計から外し、そのことを表示します。",
+  "FeaturePageMultiCurrency.alt":
+    "Financy の口座画面。ユーロの合計の下に、サンプルの口座が4つ並んでいます。Bangkok account THB 104,750.00、London account £1,840.00、Salary account €5,965.80、Dollar savings US$12,500.00。",
+  "FeaturePageMultiCurrency.caption":
+    "サンプルデータです。口座はそれぞれの通貨のままで、合計はユーロで表示します。",
   "FeaturePageHouseholds.name": "世帯",
   "FeaturePageHouseholds.title": "夫婦で共有できる家計簿、それぞれ自分のアカウントで",
   "FeaturePageHouseholds.description":
@@ -462,6 +490,10 @@ export default {
   "FeaturePageHouseholds.restoreQuestion": "削除した世帯は元に戻せますか？",
   "FeaturePageHouseholds.restoreAnswer":
     "はい。世帯を削除できるのはオーナーだけで、オーナーは30日以内なら復元できます。",
+  "FeaturePageHouseholds.alt":
+    "Financy のメンバー画面。サンプルの大人が4人並び、Ada Lovelace はオーナー、Grace Hopper は管理者、Margaret Hamilton は編集者、Linus Torvalds は閲覧者です。",
+  "FeaturePageHouseholds.caption":
+    "サンプルデータです。一人ひとりに自分のログインとロールがあります。",
   "FeaturePageLiveSync.name": "リアルタイム同期",
   "FeaturePageLiveSync.title": "家計簿をすべてのデバイスでリアルタイム同期",
   "FeaturePageLiveSync.description":
@@ -489,6 +521,10 @@ export default {
   "FeaturePageLiveSync.storesQuestion": "Financy は App Store や Google Play にありますか？",
   "FeaturePageLiveSync.storesAnswer":
     "まだです。今はブラウザから Financy をスマホやパソコンにインストールでき、ネットワークがなくても開けます。",
+  "FeaturePageLiveSync.alt":
+    "Financy の取引画面。リストの一番上に、Grace Hopper が追加した €18.40 の取引「Farmers market」があります。",
+  "FeaturePageLiveSync.caption":
+    "サンプルデータです。Grace の取引は、開いたままのこの画面に再読み込みなしで届きました。",
   "FeaturePageSelfHosting.name": "セルフホスト",
   "FeaturePageSelfHosting.title": "家計簿アプリを自分のサーバーでセルフホスト",
   "FeaturePageSelfHosting.description":
@@ -518,6 +554,102 @@ export default {
   "FeaturePageSelfHosting.installerQuestion": "ワンクリックでインストールできますか？",
   "FeaturePageSelfHosting.installerAnswer":
     "まだです。Deno、rsync、git を使って自分のパソコンから Financy をセットアップし、コマンドひとつでデプロイします。セルフホストガイドで、すべての手順を説明しています。",
+  "FeaturePageSelfHosting.alt":
+    "Financy の管理パネルのシステムページ。すべて正常に動作していると表示され、データベースとキャッシュにそれぞれ OK の印が付いています。",
+  "FeaturePageSelfHosting.caption":
+    "サンプルのサーバーです。管理パネルで、運用中のサーバーの状態を確認できます。",
+  "FeaturePageTransfers.name": "振替",
+  "FeaturePageTransfers.title": "通貨の違う口座間の振替を記録できる家計簿",
+  "FeaturePageTransfers.description":
+    "通貨の違う自分の口座の間で動かしたお金を記録できます。Financy は送金額と受取額の両方を残します。",
+  "FeaturePageTransfers.h1": "通貨の違う口座の間の振替を記録できますか？",
+  "FeaturePageTransfers.answer":
+    "はい。振替を追加して2つの口座を選び、送金額を入力します。受取額も入力するか、空欄のままにすれば Financy が振替の日付の為替レートで換算します。どちらの金額も、それぞれの口座の通貨で保存されます。",
+  "FeaturePageTransfers.summary": "口座間の資金移動を記録し、両方の金額を残せます。",
+  "FeaturePageTransfers.how1":
+    "お金を出した口座と受け取った口座を選び、送金額を入力します。通貨が違う場合は、受取額を入れる欄がもうひとつ表示されます。入力すれば銀行で適用されたレートがそのまま残り、空欄のままなら振替の日付のレートで換算します。その日付のレートが Financy にないときは、受取額を入力するよう案内します。",
+  "FeaturePageTransfers.how2":
+    "各口座の残高は、それぞれの金額の分だけ動きます。振替にはカテゴリがないため、収入、支出、予算は変わりません。",
+  "FeaturePageTransfers.spendingQuestion": "振替は支出や収入として数えられますか？",
+  "FeaturePageTransfers.spendingAnswer":
+    "いいえ。振替にはカテゴリがなく、予算を含め、収入や支出の数字には一切入りません。変わるのは2つの口座の残高だけです。",
+  "FeaturePageTransfers.ownAmountQuestion": "実際に受け取った金額を入力できますか？",
+  "FeaturePageTransfers.ownAmountAnswer":
+    "はい。受け取った口座に入った金額を入力すると、Financy は換算せず、入力したとおりに保存します。銀行で適用されたレートも記録に残ります。",
+  "FeaturePageTransfers.feeQuestion": "振替に銀行の手数料を記録できますか？",
+  "FeaturePageTransfers.feeAnswer":
+    "いいえ。振替にあるのは送金額と受取額だけで、手数料の欄はありません。銀行に支払った手数料は、別の支出として追加してください。",
+  "FeaturePageTransfers.repeatQuestion": "振替を毎月自動で繰り返せますか？",
+  "FeaturePageTransfers.repeatAnswer":
+    "まだです。定期取引で作られるのは支出か収入だけなので、今は振替をその都度追加してください。",
+  "FeaturePageTransfers.statementQuestion": "Financy は銀行明細から振替を見つけられますか？",
+  "FeaturePageTransfers.statementAnswer":
+    "まだです。銀行明細を取り込む画面がないため、明細から振替を提案することはできません。",
+  "FeaturePageTransfers.alt":
+    "Financy の振替画面。Salary account から 500.00 EUR を送り、Bangkok account で 18250.00 THB を受け取っています。レートは自分で決めた 1 EUR = 36.5 THB です。",
+  "FeaturePageTransfers.caption":
+    "サンプルデータです。振替では両方の金額を、それぞれの口座の通貨で記録します。",
+  "FeaturePageBudgets.name": "予算",
+  "FeaturePageBudgets.title": "カテゴリごとに月の予算上限を設定できる家計簿",
+  "FeaturePageBudgets.description":
+    "支出カテゴリごとに月の上限を設定し、世帯の全員でリアルタイムに確認できます。上限は変更するまで翌月以降も続きます。",
+  "FeaturePageBudgets.h1": "カテゴリごとに月の予算の上限を設定できますか？",
+  "FeaturePageBudgets.answer":
+    "はい。どの支出カテゴリにも月の上限を設定でき、Financy が上限に対して使った額を世帯の全員にリアルタイムで表示します。上限は、変更するまで翌月以降も引き継がれます。",
+  "FeaturePageBudgets.summary": "カテゴリごとの月の上限を、世帯の全員でリアルタイムに。",
+  "FeaturePageBudgets.how1":
+    "「予算」を開き、支出カテゴリを選んで上限を入力します。上限はその月から適用され、それより前の月の上限はそのまま残ります。使った額は、その月の支出から返金を差し引いた金額です。",
+  "FeaturePageBudgets.how2":
+    "上限の80%に達するとバーが警告し、超えた場合はいくら超過したかを表示します。サブカテゴリの上限は、親カテゴリの上限の残りを超えて設定できません。",
+  "FeaturePageBudgets.rollOverQuestion": "使わなかった予算は翌月に繰り越されますか？",
+  "FeaturePageBudgets.rollOverAnswer":
+    "いいえ。毎月それぞれの上限で計算するので、使わなかった分が翌月に加算されることはありません。",
+  "FeaturePageBudgets.currenciesQuestion": "別の通貨の支出も上限に含まれますか？",
+  "FeaturePageBudgets.currenciesAnswer":
+    "はい。Financy が上限の通貨に換算します。まだ為替レートがない通貨は、黙って除外せず、画面に通貨名を表示します。",
+  "FeaturePageBudgets.warningQuestion": "上限を超えたら Financy から通知が届きますか？",
+  "FeaturePageBudgets.warningAnswer":
+    "いいえ。Financy は予算についての通知を送りません。カテゴリが上限をどれだけ超えたかは、「予算」画面に表示されます。",
+  "FeaturePageBudgets.envelopesQuestion": "袋分け（封筒式）で予算を管理できますか？",
+  "FeaturePageBudgets.envelopesAnswer":
+    "まだです。今はカテゴリごとに月の上限を設定できます。お金を袋に振り分けたり、袋の間で移したりする画面はまだありません。",
+  "FeaturePageBudgets.planQuestion": "予算機能には有料プランが必要ですか？",
+  "FeaturePageBudgets.planAnswer":
+    "はい。Financy のクラウド版では、上限の設定に Household プランが必要です。予算の閲覧と上限の削除には必要ありません。課金をオフにした自分のサーバーなら、すべての世帯が上限を設定できます。",
+  "FeaturePageBudgets.alt":
+    "Financy の今月の予算画面。Groceries は €250.00 のうち €286.40 で €36.40 超過、Rent は €1,200.00 のうち €1,100.00 で上限間近、残り €100.00、Travel は上限 €400.00 の範囲内です。",
+  "FeaturePageBudgets.caption": "サンプルデータです。上限の80%に達すると、バーでお知らせします。",
+  "FeaturePageTelegramBot.name": "Telegram ボット",
+  "FeaturePageTelegramBot.title": "Telegram から支出を追加、残高も確認できる家計簿",
+  "FeaturePageTelegramBot.description":
+    "Telegram の個別チャットから支出や収入を追加し、残高や今月の収支を確認できます。記録はそのまま世帯に反映されます。",
+  "FeaturePageTelegramBot.h1": "Telegram から支出を追加できますか？",
+  "FeaturePageTelegramBot.answer":
+    "はい。Financy のプロフィールで Telegram アカウントを連携し、個別チャットで /expense を送ります。ボットが金額を尋ねて口座とカテゴリを表示し、「保存」を押すと記録します。",
+  "FeaturePageTelegramBot.summary": "個別チャットで記録を追加し、残高を確認できます。",
+  "FeaturePageTelegramBot.how1":
+    "Financy のプロフィールで「Telegramと連携」を押し、チャットを開きます。コードは10分間、1回だけ有効です。「連携する」を押す前に、ボットが連携先のアカウントを表示します。",
+  "FeaturePageTelegramBot.how2":
+    "/expense か /income を送ると、ボットが金額を尋ねます。ボタンで口座やカテゴリを変更でき、「保存」で記録します。/balance と /month は数字を表示するだけで、何も変更しません。",
+  "FeaturePageTelegramBot.selfHostQuestion": "セルフホストしたサーバーでもボットを使えますか？",
+  "FeaturePageTelegramBot.selfHostAnswer":
+    "はい。Telegram の BotFather でボットを作成し、そのトークン、ユーザー名、Webhook シークレットをサーバーの設定に追加します。トークンを設定するまでボットはオフのままで、Financy のほかの機能はボットなしで動きます。",
+  "FeaturePageTelegramBot.groupQuestion": "グループチャットでボットを使えますか？",
+  "FeaturePageTelegramBot.groupAnswer":
+    "いいえ。/expense、 /income、 /balance、 /month を使えるのは個別チャットだけです。グループで返信すると、世帯の数字が全員に見えてしまうためです。",
+  "FeaturePageTelegramBot.transferQuestion": "ボットから振替を記録できますか？",
+  "FeaturePageTelegramBot.transferAnswer":
+    "まだです。ボットで追加できるのは支出と収入です。口座の間の振替は Financy のアプリで記録してください。",
+  "FeaturePageTelegramBot.voiceQuestion": "音声メッセージやレシートの写真を送って記録できますか？",
+  "FeaturePageTelegramBot.voiceAnswer":
+    "まだです。ボットが読み取るのは入力した金額とボタン操作だけなので、音声メッセージや写真を送っても記録は追加されません。",
+  "FeaturePageTelegramBot.costQuestion": "ボットの利用に追加料金はかかりますか？",
+  "FeaturePageTelegramBot.costAnswer":
+    "いいえ。ボットは有料のアドオンではありません。チャットからの記録はアプリからの記録と同じように数えられるため、プランの取引数に空きがない世帯は、どちらからも追加できません。",
+  "FeaturePageTelegramBot.alt":
+    "Financy の「Telegramと連携」ダイアログ。「Telegramを開く」ボタン、コピーできる1回限りの連携メッセージ、コードは10分間、1回だけ使えるという案内があります。",
+  "FeaturePageTelegramBot.caption":
+    "サンプル画面です。ここで一度連携すれば、あとは Telegram のチャットから記録できます。",
   "FeaturePageMissing.title": "この機能ページは見つかりません",
   "FeaturePageMissing.description":
     "ページが移動した可能性があります。すべての機能は機能ページにまとめています。",
@@ -530,7 +662,7 @@ export default {
     "Financy と他の家計簿アプリを並べて比較します。どの比較も、相手のツールのほうが合う場合を先に書き、出典と日付つきの事実だけを載せています。",
   "Alternatives.h1": "Financy と、よく知られたツールの比較",
   "Alternatives.lead":
-    "どのページも、相手のツールのほうが合う場合をまず書き、そのツールについての事実はすべて公式ドキュメントにリンクしています。",
+    "どのページも、相手のツールのほうが合う場合をまず書き、そのツールについての事実はすべて、そのツール自身のページにリンクしています。",
   "Alternative.checked": "<time>{date}</time> に確認",
   "Alternative.glance": "ひと目で比較",
   "Alternative.caption": "Financy と {name} の比較",
@@ -540,6 +672,96 @@ export default {
   "Alternative.demo": "デモを試す",
   "Alternative.selfHost": "セルフホストのガイドを読む",
   "Alternative.all": "すべての比較",
+  "AlternativeYnab.title": "複数通貨対応の YNAB 代替アプリ",
+  "AlternativeYnab.description":
+    "YNAB は 1 つの予算計画につき通貨が 1 つです。Financy なら、どの通貨の口座も管理でき、為替レートのある通貨を合計します。",
+  "AlternativeYnab.h1": "複数通貨に対応した YNAB 代替アプリ",
+  "AlternativeYnab.answer":
+    "1 つの通貨で予算を立てていて、お使いの銀行が直接取り込みに対応しているなら、YNAB のままがおすすめです。世帯のお金が複数の通貨にまたがっていて、合計を 1 つにまとめて見たいなら、Financy を選んでください。",
+  "AlternativeYnab.rowCurrencies": "1 つの予算で複数の通貨を管理",
+  "AlternativeYnab.rowCurrenciesNote": "YNAB：1 つの予算計画につき通貨は 1 つです。",
+  "AlternativeYnab.rowTotal": "1 つのメイン通貨に換算した合計",
+  "AlternativeYnab.rowTotalNote": "YNAB は通貨ごとに別々の予算を作ることをすすめています。",
+  "AlternativeYnab.rowSharing": "パスワードを共有せずに、世帯でお金の情報を共有",
+  "AlternativeYnab.rowBankImport": "銀行から取引を直接取り込む",
+  "AlternativeYnab.rowBankImportNote":
+    "YNAB：米国、カナダ、英国、EU の一部の銀行に対応しています。",
+  "AlternativeYnab.rowPrice": "年間 $50 未満で使える",
+  "AlternativeYnab.rowPriceNote":
+    "Financy：セルフホストなら無料です。クラウド版は年 $40 の予定で、まだ公開していません。YNAB：年 $109（該当する場合は別途税金がかかります）。",
+  "AlternativeYnab.sourceFaq": "YNAB の料金に関する FAQ",
+  "AlternativeYnab.sourceCurrencies": "YNAB ヘルプ：複数の通貨",
+  "AlternativeYnab.sourceTogether": "YNAB Together",
+  "AlternativeYnab.sourcePricing": "YNAB の料金",
+  "AlternativeYnab.method":
+    "YNAB についての事実は、すべて YNAB 自身のウェブサイトから取り、各行にリンクしています。Financy の行には、今日アプリで動くものだけを載せています。各行は 3 か月ごとに確認し直し、日付はそのときだけ変えます。古くなった情報を見つけたら、<mail>{email}</mail> までお知らせください。",
+  "AlternativeYnab.fit":
+    "Financy にはまだ、銀行との自動同期も袋分け予算の機能も、銀行の明細を取り込む画面もありません。",
+  "AlternativeYnab.better":
+    "1 つの通貨で予算を立てるなら、<ynab>YNAB</ynab> のままがおすすめです。自分でホストできる無料の袋分け予算アプリなら、<actual>Actual Budget</actual> を検討してください。Financy に近い形のオープンソースアプリなら、いちばん近いのは <sure>Sure</sure> です。こちらも AGPL-3.0 で、Docker でセルフホストします。",
+  "AlternativeYnab.moving":
+    "Financy のアプリには、YNAB からエクスポートしたデータを取り込む画面がまだないため、現時点ではアプリから履歴を移せません。履歴が大切な場合は、当面 YNAB を使い続けてください。",
+  "AlternativeYnab.currenciesQuestion": "YNAB は複数通貨に対応していますか？",
+  "AlternativeYnab.currenciesAnswer":
+    "1 つの予算計画の中では対応していません。YNAB の料金ページには、1 つの支出計画で複数の通貨を一緒に使うことはできないと書かれており、ヘルプでは通貨ごとに別々の予算を作ることをすすめています。Financy なら、口座ごとにそれぞれの通貨で管理し、為替レートのある通貨を 1 つの合計にまとめて表示します。為替レートのない通貨があれば、その通貨名を表示します。",
+  "AlternativeYnab.householdQuestion": "YNAB Together のように、Financy を世帯で共有できますか？",
+  "AlternativeYnab.householdAnswer":
+    "はい。Financy では、世帯の全員が自分のログインとロールで入り、同じ口座を見られます。YNAB Together も、パスワードを共有せずに使えます。",
+  "AlternativeYnab.dataQuestion": "YNAB のデータを Financy に移せますか？",
+  "AlternativeYnab.dataAnswer":
+    "アプリからはまだ移せません。Financy のアプリには、YNAB からエクスポートしたデータを取り込む画面が今のところありません。",
+  "AlternativeYnab.costQuestion": "それぞれの料金は？",
+  "AlternativeYnab.costAnswer":
+    "YNAB は年 $109 で、該当する場合は別途税金がかかります。Financy は AGPL-3.0 のもと、セルフホストなら無料です。クラウド版は 1 世帯あたり年 $40 の予定で、まだ公開していません。",
+  "AlternativeActual.title": "複数通貨対応の Actual Budget 代替アプリ",
+  "AlternativeActual.description":
+    "Actual Budget はまだ複数通貨に対応していません。Financy なら、どの通貨の口座も管理でき、為替レートのある通貨を合計します。",
+  "AlternativeActual.h1": "複数通貨に対応した Actual Budget 代替アプリ",
+  "AlternativeActual.answer":
+    "袋分け予算や銀行との自動同期、サーバーなしで動くアプリを求めているなら、Actual Budget のままがおすすめです。世帯のお金が複数の通貨にまたがっていて、合計を 1 つにまとめて見たいなら、Financy を選んでください。",
+  "AlternativeActual.rowCurrencies": "複数の通貨の口座",
+  "AlternativeActual.rowCurrenciesNote":
+    "Actual Budget：ドキュメントには、通貨対応に取り組んでいる人たちがいると書かれています。",
+  "AlternativeActual.rowTotal": "1 つのメイン通貨に換算した合計",
+  "AlternativeActual.rowTotalNote": "Actual Budget：ルールテンプレートを使った実験的な回避策です。",
+  "AlternativeActual.rowLogins": "一人ひとりが自分のログインで入れる",
+  "AlternativeActual.rowLoginsNote": "Actual Budget：OpenID プロバイダーが必要です。",
+  "AlternativeActual.rowEnvelopes": "袋分け（封筒式）の予算管理",
+  "AlternativeActual.rowBankSync": "銀行との自動同期",
+  "AlternativeActual.rowBankSyncNote": "Actual Budget：地域によって異なるプロバイダーを使います。",
+  "AlternativeActual.rowImport": "銀行の明細ファイルの取り込み",
+  "AlternativeActual.rowImportNote": "Financy：アプリにはまだありません。",
+  "AlternativeActual.rowNoServer": "サーバーなしで使える",
+  "AlternativeActual.rowOpenSource": "無料のオープンソース",
+  "AlternativeActual.rowOpenSourceNote": "Financy：AGPL-3.0。Actual Budget：MIT。",
+  "AlternativeActual.sourceCurrencies": "Actual Budget ドキュメント：複数の通貨",
+  "AlternativeActual.sourceMultiUser": "Actual Budget ドキュメント：マルチユーザー",
+  "AlternativeActual.sourceSite": "Actual Budget のウェブサイト",
+  "AlternativeActual.sourceBankSync": "Actual Budget ドキュメント：銀行との同期",
+  "AlternativeActual.sourceImporting": "Actual Budget ドキュメント：データの取り込み",
+  "AlternativeActual.sourceInstall": "Actual Budget ドキュメント：インストール",
+  "AlternativeActual.sourceReadme": "Actual Budget の README",
+  "AlternativeActual.method":
+    "Actual Budget についての事実は、すべて Actual Budget 自身のウェブサイト、ドキュメント、リポジトリから取り、各行にリンクしています。Financy の行には、今日アプリで動くものだけを載せています。各行は 3 か月ごとに確認し直し、日付はそのときだけ変えます。古くなった情報を見つけたら、<mail>{email}</mail> までお知らせください。",
+  "AlternativeActual.fit":
+    "Financy にはまだ、袋分け予算の機能も銀行との自動同期も、銀行の明細を取り込む画面もありません。また、動かすにはサーバーが必要です。",
+  "AlternativeActual.better":
+    "1 つの通貨で袋分け予算を使うなら、<actual>Actual Budget</actual> のままがおすすめです。Financy に近い形のオープンソースアプリなら、いちばん近いのは <sure>Sure</sure> です。こちらも AGPL-3.0 で、Docker でセルフホストします。",
+  "AlternativeActual.moving":
+    "Financy のアプリには、Actual Budget からエクスポートしたデータを取り込む画面がまだないため、現時点ではアプリから履歴を移せません。履歴が大切な場合は、当面 Actual Budget を使い続けてください。",
+  "AlternativeActual.currenciesQuestion": "Actual Budget は複数通貨に対応していますか？",
+  "AlternativeActual.currenciesAnswer":
+    "まだ対応していません。Actual Budget のドキュメントには、複数通貨には対応していないこと、対応に取り組んでいる人たちがいることが書かれており、ルールテンプレートを使った実験的な回避策も紹介されています。Financy なら、口座ごとにそれぞれの通貨で管理し、為替レートのある通貨を 1 つの合計にまとめて表示します。為替レートのない通貨があれば、その通貨名を表示します。",
+  "AlternativeActual.envelopesQuestion":
+    "Financy は Actual Budget のような袋分け予算のアプリですか？",
+  "AlternativeActual.envelopesAnswer":
+    "いいえ。Financy のアプリには、今のところ袋分け予算の機能はありません。袋分け予算を使いたいなら、Actual Budget のままがおすすめです。",
+  "AlternativeActual.dataQuestion": "Actual Budget のデータを Financy に移せますか？",
+  "AlternativeActual.dataAnswer":
+    "アプリからはまだ移せません。Financy のアプリには、Actual Budget からエクスポートしたデータを取り込む画面が今のところありません。",
+  "AlternativeActual.costQuestion": "それぞれの料金は？",
+  "AlternativeActual.costAnswer":
+    "どちらもセルフホストなら無料です。Actual Budget は MIT ライセンス、Financy は AGPL-3.0 です。Financy のクラウド版は 1 世帯あたり年 $40 の予定で、まだ公開していません。",
   "AlternativeFirefly.title": "夫婦で使える Firefly III 代替アプリ",
   "AlternativeFirefly.description":
     "Firefly III は帳簿 1 つにつきログインが 1 つです。Financy なら家計簿を共有し、夫婦それぞれが自分のログインで、複数の通貨を扱えます。",
@@ -681,6 +903,7 @@ export default {
     "支出は出費から払い戻しを引いた額です。まだ為替レートのない通貨は黙って除かず、名前を表示します",
   "FeatureBudgets.fact3":
     "上限の設定には Household プランが必要です。予算の閲覧と上限の削除には不要で、サーバーが確認します",
+  "FeatureBudgets.notYetEnvelopes": "袋分け（封筒式）で予算を管理する画面",
   "FeatureBudgets.code": "予算のコードを読む",
   "HomeStatus.recurring": "家賃・給料・サブスクの定期取引",
   "FeatureRecurring.nav": "定期取引",
@@ -715,4 +938,171 @@ export default {
   "FeatureTransactions.fact3": "支出カテゴリに入れた収入は返金になります",
   "FeatureTransactions.fact4": "削除した取引は 30 日間は元に戻せます",
   "FeatureTransactions.code": "取引のコードを読む",
+  "FeatureTransfers.nav": "振替",
+  "FeatureTransfers.title": "自分の口座の間でお金を移す",
+  "FeatureTransfers.lead":
+    "ある口座から別の口座へのお金の移動を、同じ通貨でも2つの通貨の間でも記録できます。口座ごとにそれぞれの金額が残るので、銀行で実際に適用されたレートも記録に残ります。",
+  "FeatureTransfers.fact1":
+    "2つの通貨の間で受取額を空欄にすると、振替の日付の為替レートで換算します",
+  "FeatureTransfers.fact2": "振替にはカテゴリがなく、収入にも支出にも数えません",
+  "FeatureTransfers.fact3":
+    "オフラインで追加した振替はデバイスで待機し、オンラインに戻ると送信されます",
+  "FeatureTransfers.fact4": "削除した振替は 30 日間は元に戻せます",
+  "FeatureTransfers.notYetStatement": "取り込んだ銀行明細からの振替の提案",
+  "FeatureTransfers.notYetRepeating": "スケジュールどおりに繰り返す振替",
+  "FeatureTransfers.code": "振替のコードを読む",
+  "AudiencePage.demo": "デモを試す",
+  "AudiencePage.demoNote": "サンプルデータで動き、アカウント登録は不要です。",
+  "AudiencePage.limits": "Financy にできないこと",
+  "AudiencePage.also": "こんな方にも",
+  "AudiencePage.listTitle": "状況に合わせて使える Financy",
+  "AudienceExpats.name": "海外在住の方",
+  "AudienceExpats.title": "海外在住の家計簿：複数の通貨をまとめて管理",
+  "AudienceExpats.description":
+    "収入と支出で通貨が違う方へ。Financy は口座ごとの通貨をそのまま保ち、メイン通貨でひとつの合計を表示します。",
+  "AudienceExpats.h1": "海外在住の家計簿：収入と支出の通貨が違っても、合計はひとつ",
+  "AudienceExpats.answer":
+    "収入はある通貨、支出は別の通貨。これでは、どの残高を見ても家計の全体がつかめません。Financy は口座ごとの通貨をそのまま保ち、世帯のメイン通貨で合計します。",
+  "AudienceExpats.how1":
+    "お金を置いている場所ごとに口座を追加します。たとえば、ユーロの給与口座とタイバーツの現地口座です。口座はそれぞれの通貨のままで、合計は世帯のメイン通貨で表示されます。",
+  "AudienceExpats.how2":
+    "別の通貨で支払うと、取引には両方の金額が残ります。両方を自分で入力すれば、銀行が実際に適用したレートをそのまま残せます。あとのレートで書き換わることはなく、通貨をまたぐ振替では両側の金額を記録します。",
+  "AudienceExpats.how3":
+    "換算後の合計には公表されている日次レートを使うため、銀行で実際に請求された額とは少し異なる場合があります。",
+  "AudienceExpats.blockTitle": "自動で換算できる通貨",
+  "AudienceExpats.blockBody":
+    "欧州中央銀行の日次レートが対応している通貨は次のとおりです：{codes}。",
+  "AudienceExpats.limit1": "銀行との連携。取引はご自身で入力します。",
+  "AudienceExpats.limit2": "銀行明細の取り込み（まだ対応していません）。",
+  "AudienceExpats.limit3": "金融や税金に関するアドバイス。",
+  "AudienceExpats.q1": "銀行で実際に適用されたレートを記録できますか？",
+  "AudienceExpats.a1":
+    "はい。別の通貨の取引で両方の金額を入力すると、銀行が実際に適用したレートをそのまま残せます。",
+  "AudienceExpats.q2": "為替レートが変わると、過去の取引も変わりますか？",
+  "AudienceExpats.a2":
+    "いいえ。別の通貨の取引には両方の金額が残り、あとのレートで書き換わることはありません。",
+  "AudienceExpats.q3": "Financy はすべての通貨を換算できますか？",
+  "AudienceExpats.a3": "いいえ。欧州中央銀行の日次レートが対応しているのは約30通貨です。",
+  "AudienceExpats.q4": "銀行明細を Financy に取り込めますか？",
+  "AudienceExpats.a4":
+    "まだできません。現在は取引をご自身で入力します。繰り返す取引は、定期取引で記録できます。",
+  "AudienceExpats.alt":
+    "Financy の口座画面。サンプルの口座がそれぞれの通貨で並び、その上にひとつの合計が表示されています。",
+  "AudienceExpats.caption": "サンプルデータです。口座はそれぞれの通貨のままです。",
+  "AudienceCouples.name": "夫婦・カップル",
+  "AudienceCouples.title": "夫婦の家計簿：共通のお金と個人のお金を分ける",
+  "AudienceCouples.description":
+    "共有するお金と分けておきたいお金がある方へ。Financy なら、2人の世帯と自分用の世帯をひとつのログインで使い分けられます。",
+  "AudienceCouples.h1": "夫婦の家計簿：共通のお金と個人のお金を、ひとつのアプリで分けて管理",
+  "AudienceCouples.answer":
+    "パートナーと共有するお金もあれば、分けておきたいお金もあります。Financy では、これを2つの世帯で管理します。世帯のメンバーは全員、その世帯のすべての口座と取引を見られるので、分けておくお金は、パートナーがメンバーになっていない別の世帯に入れます。ひとつのログインで切り替えられます。",
+  "AudienceCouples.how1":
+    "共有するお金の世帯を作り、パートナーをリンクで管理者として招待すれば、2人とも世帯を管理できます。同じ口座と予算を見られ、変更は開いているすべてのデバイスにすぐ反映されます。",
+  "AudienceCouples.how2":
+    "共有するカテゴリごとに月の上限を設定し、決まった支出は定期取引に登録します。アプリでは世帯を「グループ」と呼びます。",
+  "AudienceCouples.blockTitle": "2人のお金、自分のお金、相手のお金",
+  "AudienceCouples.oursTerm": "2人のお金",
+  "AudienceCouples.oursDetail": "2人ともメンバーになっている世帯。",
+  "AudienceCouples.mineTerm": "自分のお金",
+  "AudienceCouples.mineDetail": "自分だけがメンバーの世帯。",
+  "AudienceCouples.yoursTerm": "相手のお金",
+  "AudienceCouples.yoursDetail": "パートナーだけがメンバーの世帯。",
+  "AudienceCouples.blockNote":
+    "Financy のクラウドでは、世帯ごとにプランが必要で、料金は月 {monthly} または年 {yearly} です。クラウドの新規登録はまだ受け付けていません。セルフホストは無料です。",
+  "AudienceCouples.limit1": "共有の世帯の中で、特定の口座を隠すこと。",
+  "AudienceCouples.limit2": "割り勘や、誰がいくら払うべきかの計算。",
+  "AudienceCouples.limit3": "銀行との連携。取引はご自身で入力します。",
+  "AudienceCouples.q1": "共有の世帯で、パートナーに口座を隠せますか？",
+  "AudienceCouples.a1":
+    "いいえ。世帯のメンバーは全員、その世帯のすべての口座と取引を見られます。分けておきたいお金は別の世帯に入れ、同じログインで切り替えてください。",
+  "AudienceCouples.q2": "別の世帯に入れておけば、パートナーに知られずに済みますか？",
+  "AudienceCouples.a2":
+    "いいえ。そのお金を共有の世帯から分けることはできますが、パートナーに絶対に見つかってはいけないものを置く安全な場所ではありません。ログインしたままのデバイスを開ける人なら、誰でもその世帯に切り替えられます。",
+  "AudienceCouples.q3": "Financy のクラウドでは、2つ目の世帯に追加料金がかかりますか？",
+  "AudienceCouples.a3":
+    "はい。世帯ごとにプランが必要で、料金は月 {monthly} または年 {yearly} です。世帯にパートナーを招待しても、追加料金はかかりません。",
+  "AudienceCouples.q4": "Financy で割り勘はできますか？",
+  "AudienceCouples.a4":
+    "いいえ。Financy に割り勘の機能はありません。世帯の全員に、同じ口座と取引を表示します。",
+  "AudienceCouples.alt":
+    "共有の世帯の1か月を示す Financy の概要画面。収入、支出、残りの金額が表示されています。",
+  "AudienceCouples.caption": "サンプルデータです。2人とも同じ月の内容を見られます。",
+  "AudienceFamilies.name": "家族",
+  "AudienceFamilies.title": "家族で使える家計簿アプリをセルフホスト",
+  "AudienceFamilies.description":
+    "家族の家計を自分で管理するサーバーに置きたい方へ。Financy は AGPL-3.0 で、Docker Compose で動きます。すべての機能が使え、メンバー数の上限もありません。",
+  "AudienceFamilies.h1": "家族みんなで使える家計簿アプリを、自分のサーバーでセルフホスト",
+  "AudienceFamilies.answer":
+    "家族でひとつの家計を、自分で管理するサーバーで扱いたい。Financy は Docker Compose で動き、すべての機能が使えてメンバー数の上限もなく、一人ひとりが自分のログインとロールで利用します。",
+  "AudienceFamilies.how1":
+    "1人が自分たちのサーバーで Docker Compose を使って Financy を動かし、バックアップを管理します。ほかの人はログインするだけです。",
+  "AudienceFamilies.how2":
+    "カテゴリごとに月の上限を設定し、カテゴリを親カテゴリの下にまとめ、決まった支払いは定期取引に登録します。Financy はブラウザからインストールでき、オフラインでも開けます。オフラインで追加した取引は、再接続したときに送信されます。アプリでは世帯を「グループ」と呼びます。",
+  "AudienceFamilies.blockTitle": "ロールごとにできること",
+  "AudienceFamilies.editorTerm": "編集者",
+  "AudienceFamilies.editorDetail": "口座、取引、予算の追加と変更ができます。",
+  "AudienceFamilies.adminTerm": "管理者",
+  "AudienceFamilies.adminDetail": "メンバーの管理もできます。",
+  "AudienceFamilies.ownerTerm": "オーナー",
+  "AudienceFamilies.ownerDetail": "世帯の譲渡もできます。",
+  "AudienceFamilies.limit1": "子ども用アカウントやお小遣いの機能。",
+  "AudienceFamilies.limit2": "ほかのメンバーから口座を隠すこと。",
+  "AudienceFamilies.limit3": "銀行との連携。取引はご自身で入力します。",
+  "AudienceFamilies.q1": "セルフホスト版の Financy に足りない機能はありますか？",
+  "AudienceFamilies.a1": "いいえ。同じコードで、すべての機能が使え、メンバー数の上限もありません。",
+  "AudienceFamilies.q2": "子どもに専用のアカウントを持たせたり、お小遣いを管理したりできますか？",
+  "AudienceFamilies.a2":
+    "いいえ。Financy に子ども用アカウントやお小遣いの機能はありません。参加した人は通常のメンバーとなり、閲覧者のロールでも世帯のすべての口座と取引が見えます。その点を踏まえて判断してください。",
+  "AudienceFamilies.q3": "1つの世帯に7人以上で参加できますか？",
+  "AudienceFamilies.a3":
+    "はい。自分のサーバーなら、Financy にメンバー数の上限はありません。Financy のクラウドでは、1世帯あたり最大6人までです。",
+  "AudienceFamilies.q4": "世帯を Financy のクラウドから自分のサーバーに移せますか？",
+  "AudienceFamilies.a4":
+    "はい。世帯のオーナーがファイルに書き出し、そのファイルを自分のサーバーで新しい世帯として取り込みます。",
+  "AudienceFamilies.alt":
+    "Financy のメンバー画面。サンプルの大人がそれぞれのロールとともに並んでいます。",
+  "AudienceFamilies.caption": "サンプルデータです。一人ひとりに自分のログインとロールがあります。",
+  "AudienceSmallBusiness.name": "小規模事業",
+  "AudienceSmallBusiness.title": "フリーランスと小規模事業の外貨支出管理",
+  "AudienceSmallBusiness.description":
+    "複数の通貨にまたがる共有の支出を記録できます。Financy は会計ソフトではなく、複式簿記の帳簿、請求書、税務レポートの機能はありません。",
+  "AudienceSmallBusiness.h1": "フリーランスと小規模事業の外貨支出を、複数の通貨のまま管理",
+  "AudienceSmallBusiness.answer":
+    "フリーランスや小規模事業で、支出が複数の通貨にまたがっている。Financy なら、その支出をひとつの場所にまとめ、ひとつの合計で確認できます。",
+  "AudienceSmallBusiness.notAccounting":
+    "Financy は会計ソフトではありません。複式簿記の帳簿、請求書、税務レポートの機能はありません。これらには、会計担当者が使うツールをお使いください。",
+  "AudienceSmallBusiness.how1":
+    "一緒に仕事をする全員で、ひとつのグループを共有します。リンクで招待し、一人ひとりにロールを割り当てます。",
+  "AudienceSmallBusiness.how2":
+    "口座はそれぞれの通貨のままで、合計はグループのメイン通貨で表示されます。別の通貨での支払いには両方の金額が残り、両方を入力すれば、銀行が実際に適用したレートをそのまま残せます。",
+  "AudienceSmallBusiness.how3":
+    "支出カテゴリごとに月の上限を設定し、決まった支出は定期取引に登録します。グループのオーナーは、いつでもグループをファイルに書き出せます。",
+  "AudienceSmallBusiness.blockTitle": "Financy の使いどころ",
+  "AudienceSmallBusiness.useTitle": "Financy で管理するもの",
+  "AudienceSmallBusiness.use1": "複数の通貨にまたがる共有の支出",
+  "AudienceSmallBusiness.use2": "カテゴリごとの月の上限",
+  "AudienceSmallBusiness.keepTitle": "会計担当者のツールで管理するもの",
+  "AudienceSmallBusiness.keep1": "帳簿",
+  "AudienceSmallBusiness.keep2": "請求書",
+  "AudienceSmallBusiness.keep3": "税務レポート",
+  "AudienceSmallBusiness.limit1": "複式簿記の帳簿をつけること。",
+  "AudienceSmallBusiness.limit2": "請求書の送付。",
+  "AudienceSmallBusiness.limit3": "税務レポートの作成。",
+  "AudienceSmallBusiness.limit4": "銀行との連携。取引はご自身で入力します。",
+  "AudienceSmallBusiness.q1": "Financy は会計ソフトの代わりになりますか？",
+  "AudienceSmallBusiness.a1":
+    "いいえ。Financy は会計ソフトではありません。複式簿記の帳簿、請求書、税務レポートの機能はありません。これらには、会計担当者が使うツールをお使いください。",
+  "AudienceSmallBusiness.q2": "同僚に、変更はできない形で支出を見てもらえますか？",
+  "AudienceSmallBusiness.a2":
+    "はい。閲覧者のロールを割り当ててください。閲覧者は見ることだけができます。",
+  "AudienceSmallBusiness.q3": "事業のお金と個人のお金を分けて管理できますか？",
+  "AudienceSmallBusiness.a3":
+    "はい。それぞれを別のグループに入れれば、ひとつのログインで切り替えられます。グループのメンバーは全員、そのグループのすべての口座と取引を見られます。",
+  "AudienceSmallBusiness.q4": "Financy は銀行と連携しますか？",
+  "AudienceSmallBusiness.a4":
+    "いいえ。Financy に銀行との同期機能はないため、取引はご自身で入力します。繰り返す取引は、定期取引で記録できます。",
+  "AudienceSmallBusiness.alt":
+    "Financy の取引画面。サンプルの支出が並び、別の通貨での支払いには両方の金額が表示されています。",
+  "AudienceSmallBusiness.caption":
+    "サンプルデータです。別の通貨での支払いには両方の金額が残ります。",
 } satisfies Catalog

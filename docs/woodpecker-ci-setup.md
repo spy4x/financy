@@ -13,7 +13,7 @@ requires both.
 
 `ci.yml` runs on every pull request, every push to `main`, every release tag `v<digit>*` and the
 nightly run on `main` (below); `ci-browser.yml` on all of them but a push to `main`. A tag
-`ci-image-<n>` runs only `ci-image.yml` ([The CI image](#the-ci-image)). A push to `main` runs only `check`, `secrets` and the four image steps: its pull
+`ci-image-<n>` runs only `ci-image.yml` ([The CI image](#the-ci-image)). A push to `main` runs only `check`, `secrets`, the four image steps and `android`: its pull
 request already ran the rest. A push to any other branch runs nothing: open a pull request to run
 the pipeline. This is the one list of CI's steps; other pages link here.
 
@@ -42,6 +42,7 @@ check ──┬── integration                     browser (build,          e
         └── runtimes                        lighthouse (website changes, nightly, tag)
 image-node, image-bun,                                 │
 image-mpa-node, image-mpa-bun               e2e-full (nightly)
+android (Android app changes, main)
 ```
 
 `browser` and `e2e-smoke` start together, and `lighthouse` starts when both have ended. A pull
@@ -113,8 +114,12 @@ the host with it.
   a pull request only when it changes what decides whether an image builds: the four Dockerfiles,
   `.dockerignore`, `deno.jsonc`, `deno.lock` and `ci.yml` (`image_when` under `variables` in
   `ci.yml`). A source change that breaks a bundle is caught by the push to `main` after the merge
-  ([ringmaster#296](https://github.com/spy4x/ringmaster/issues/296)), to save CPU on the shared CI
+  ([ringmaster-prototype#296](https://github.com/spy4x/ringmaster-prototype/issues/296)), to save CPU on the shared CI
   host.
+- `android` builds the Android app's debug APK with `deno task android:build`
+  ([The Android app](android.md)), in the Android SDK image, signing nothing. A push to `main`
+  always builds it, the nightly run and a tag never, and a pull request only when it changes
+  `apps/android`, `deno.jsonc` or `ci.yml`.
 - `e2e-smoke` runs the product's smoke set on every pull request (except one that changes only
   Markdown, above) and tag:
   `deno task e2e:local --smoke --max-failures=3`, the script a developer runs, against the Postgres
@@ -152,27 +157,29 @@ Every Deno step runs `deno install --frozen` first, so a `deno.lock` that does n
 A cron run on `main` every night runs both workflows: `check`, `secrets`, the stack's steps
 (`integration`, `backup-restore`, `alert-rules`, `runtimes`), and in `ci-browser.yml` `browser`,
 the full `lighthouse` run and `e2e-full`. It skips the images, which the push to `main` built, and `e2e-smoke`, whose specs
-`e2e-full` runs too. The slow steps, `e2e-full` (about 27 minutes) and the full Lighthouse run
-(about 13), run here rather than on each push to `main` for two reasons: the repository cancels a
+`e2e-full` runs too. The slow steps, `e2e-full` (about 40 minutes) and the full Lighthouse run
+(about 15), run here rather than on each push to `main` for two reasons: the repository cancels a
 running push or pull-request pipeline when a newer one starts, but never a cron one, so the run
-finishes; and a merge, and a deploy that waits for `ci.yml`, no longer waits about 40 minutes. A red
+finishes; and a merge, and a deploy that waits for `ci.yml`, no longer waits about 55 minutes. A red
 nightly run is the sign that a merge broke something pull requests do not test. It blocks nothing.
 
 Woodpecker keeps crons on the server, not in the workflow files, so create it once per repository:
 
 - In the web interface: the repository's settings, **Crons**, name `nightly`, branch `main`,
-  schedule `0 2 * * *` (02:00 UTC every day).
+  schedule `0 3 * * *` (03:00 UTC every day).
 - Or with the API and a personal access token:
 
   ```sh
   curl -fsS -X POST -H "Authorization: Bearer $WOODPECKER_TOKEN" -H 'Content-Type: application/json' \
-    -d '{"name":"nightly","branch":"main","schedule":"0 2 * * *"}' \
+    -d '{"name":"nightly","branch":"main","schedule":"0 3 * * *"}' \
     "$WOODPECKER_SERVER/api/repos/<repo id>/cron"
   ```
 
 The schedule takes five fields (minute, hour, day of month, month, day of week) or a descriptor such
 as `@daily`, with no seconds field, in the cron's time zone, UTC unless set. A product that copies
-`ci.yml` and `ci-browser.yml` creates its own cron the same way.
+`ci.yml` and `ci-browser.yml` creates its own cron the same way. Each repository on the shared CI
+agent takes its own hour, so the nightly suites, about 55 minutes each, never run at once and time
+out.
 
 ## Deploy on every push to main
 

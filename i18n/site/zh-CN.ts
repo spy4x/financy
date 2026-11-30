@@ -28,6 +28,7 @@ export default {
   "NewsletterForm.email": "邮箱",
   "NewsletterForm.placeholder": "you@example.com",
   "NewsletterForm.submit": "订阅",
+  "NewsletterForm.honeypot": "请将此栏留空",
   "LegalPage.englishOnly": "此页面仅提供英文版。",
   "LegalPage.updated": "最后更新于{date}",
   "LegalPage.noticeTitle": "仅供参考，不构成法律意见",
@@ -223,9 +224,17 @@ export default {
   "FeatureExport.nav": "导出",
   "FeatureExport.title": "你的数据，随你带走",
   "FeatureExport.lead":
-    "所有者可以随时把家庭导出为开放的 JSON 文件，之后再作为新家庭导入。导入从不覆盖原有家庭。",
+    "所有者可以随时把家庭导出为开放的 JSON 文件，之后再作为新家庭导入。导入从不覆盖原有家庭。也可以下载为电子表格：一个包含 CSV 文件的 ZIP 压缩包，适合表格软件或会计使用，表头使用界面语言。",
   "FeatureExport.fact1": "写入任何内容之前先检查整个文件，然后一步导入",
   "FeatureExport.fact2": "每条记录都会获得新的 id，因此导入不会与现有数据冲突",
+  "FeatureExport.fileAccounts": "accounts.csv：名称、类型、币种、初始余额、今日余额、已归档",
+  "FeatureExport.fileCategories": "categories.csv：名称、类型、上级分类、已归档",
+  "FeatureExport.fileBudgets":
+    "budgets.csv：月份、分类、限额、限额币种、已支出、未计入的币种（无汇率）",
+  "FeatureExport.fileTransactions":
+    "transactions.csv：日期、类型、账户、分类、上级分类、备注、金额、币种、主货币金额、主货币、汇率（1 单位账户币种折合主货币）、汇率日期、汇率来源、账户币种金额、账户币种、添加人",
+  "FeatureExport.fileTransfers":
+    "transfers.csv：日期、转出账户、转出金额、转出币种、转入账户、到账金额、到账币种、隐含汇率（每 1 单位转出币种的到账金额）、备注",
   "FeatureExport.code": "阅读导出代码",
   "FeatureLanguages.nav": "多语言",
   "FeatureLanguages.title": "支持九种语言",
@@ -246,6 +255,19 @@ export default {
   "FeatureLiveSync.notYetRates": "离线查看汇率",
   "FeatureLiveSync.notYetStores": "Google Play 和 App Store 中的应用",
   "FeatureLiveSync.code": "阅读实时同步设计",
+  "FeatureTelegramBot.nav": "Telegram 机器人",
+  "FeatureTelegramBot.title": "在 Telegram 聊天里记一笔支出",
+  "FeatureTelegramBot.lead":
+    "只需关联一次 Telegram 账号，之后发送 /expense 或 /income 就能记一笔，发送 /balance 或 /month 就能查看你的余额和本月收支。机器人以你的身份操作，权限与你在家庭中的角色相同。",
+  "FeatureTelegramBot.fact1": "上一笔支出能确定分类时，/expense 12.50 会立即保存",
+  "FeatureTelegramBot.fact2": "/balance 和 /month 不会改动任何内容，查看者也能使用",
+  "FeatureTelegramBot.fact3":
+    "/expense、 /income、 /balance 和 /month 只能在私聊中使用，在群聊中机器人会提示你改用私聊",
+  "FeatureTelegramBot.fact4": "关联码只能使用一次，10 分钟内有效",
+  "FeatureTelegramBot.notYetTransfer": "通过机器人记录转账",
+  "FeatureTelegramBot.notYetVoice": "把语音消息和小票照片变成交易",
+  "FeatureTelegramBot.notYetSentences": "直接输入一整句话，不用命令",
+  "FeatureTelegramBot.code": "阅读机器人代码",
   "FeatureDeploy.nav": "自托管",
   "FeatureDeploy.title": "运行在你自己的服务器上",
   "FeatureDeploy.lead":
@@ -271,17 +293,18 @@ export default {
   "FeatureVisuals.deployCaption": "已精简：省略了各步骤之间 rsync 和 Compose 的输出。",
   "FeatureVisuals.services": "服务器上的服务",
   "Loops.realtimeName": "实时同步",
-  "Loops.realtimeTitle": "在左边窗口保存的笔记，一秒内就出现在右边窗口，无需刷新。",
-  "Loops.realtimeCaption": "两个窗口，同一个账户。在一个窗口保存，另一个会自动更新。",
-  "Loops.offlineName": "离线编辑",
-  "Loops.offlineTitle": "应用断网后编辑一条笔记，重新连接时，冲突选择器会询问保留哪个版本。",
-  "Loops.offlineCaption":
-    "离线编辑会在发件箱里排队。如果有人改了同一条笔记，由你选择保留哪个版本。",
+  "Loops.realtimeTitle":
+    "在左侧窗口添加一笔 €64.50 的支出后，右侧窗口的 Travel 预算无需刷新，就从 €171.80 变为 €236.30。",
+  "Loops.realtimeCaption": "两个人，同一个家庭。在一个屏幕上添加的支出，会更新另一个屏幕上的预算。",
+  "Loops.offlineName": "离线记账",
+  "Loops.offlineTitle":
+    "没有网络时添加一笔 240 泰铢的支出，它会在列表中等待。恢复联网后，它会发送出去并换算成欧元。",
+  "Loops.offlineCaption": "没有网络也能添加交易。它们会在这台设备上等待，重新联网后再发送。",
   "Loops.shortcutsName": "键盘快捷键",
   "Loops.shortcutsTitle":
-    "Ctrl+K 打开命令面板。拼错的搜索、西里尔字母的搜索和用错键盘布局的搜索，都能找到同一个操作，然后执行它。",
+    "按 T 再按 Enter 即可添加一笔交易。随后按 Ctrl+K，无论输入拼错的词、西里尔字母的词，还是用错键盘布局打出的词，都能找到同一笔酒店付款，再按 Enter 打开。",
   "Loops.shortcutsCaption":
-    "按 Ctrl+K（Mac 上为 ⌘K）。搜索能容忍拼写错误、西里尔字母和用错的键盘布局。",
+    "按 T 添加交易，按 Ctrl+K（Mac 上为 ⌘K）查找交易。搜索能容忍拼写错误、西里尔字母和用错的键盘布局。",
   "Outbox.change": "更改",
   "Outbox.changeNote": "一条笔记、一位成员",
   "Outbox.event": "它的事件",
@@ -402,6 +425,9 @@ export default {
   "FeaturePageMultiCurrency.everyCurrencyQuestion": "Financy 每种货币都有每日汇率吗？",
   "FeaturePageMultiCurrency.everyCurrencyAnswer":
     "不是。欧洲央行免费提供的每日汇率覆盖约 30 种货币。其他货币，比如越南盾，需要服务器所有者开启付费汇率源；没有的话，合计会排除这些金额并加以说明。",
+  "FeaturePageMultiCurrency.alt":
+    "Financy 的账户页面，以欧元显示的总额下方是四个示例账户：Bangkok account THB 104,750.00、London account £1,840.00、Salary account €5,965.80 和 Dollar savings US$12,500.00。",
+  "FeaturePageMultiCurrency.caption": "示例数据。每个账户保留自己的币种，总额以欧元显示。",
   "FeaturePageHouseholds.name": "家庭",
   "FeaturePageHouseholds.title": "情侣共享预算：一起记账，每人独立账号",
   "FeaturePageHouseholds.description":
@@ -425,6 +451,9 @@ export default {
     "可以。所有者可以把另一位成员设为所有者。所有记录都保持原样。",
   "FeaturePageHouseholds.restoreQuestion": "删除的家庭还能恢复吗？",
   "FeaturePageHouseholds.restoreAnswer": "可以。只有所有者能删除家庭，并且可以在 30 天内恢复。",
+  "FeaturePageHouseholds.alt":
+    "Financy 的成员页面，有四位示例成年人：Ada Lovelace 是所有者，Grace Hopper 是管理员，Margaret Hamilton 是编辑者，Linus Torvalds 是查看者。",
+  "FeaturePageHouseholds.caption": "示例数据。每个人都有自己的账号和角色。",
   "FeaturePageLiveSync.name": "实时同步",
   "FeaturePageLiveSync.title": "预算在每台设备上实时同步",
   "FeaturePageLiveSync.description":
@@ -449,6 +478,9 @@ export default {
   "FeaturePageLiveSync.storesQuestion": "App Store 或 Google Play 上有 Financy 吗？",
   "FeaturePageLiveSync.storesAnswer":
     "还没有。目前你可以在手机或电脑上通过浏览器安装 Financy，没有网络也能打开。",
+  "FeaturePageLiveSync.alt":
+    "Financy 的交易页面，列表最上方是 Grace Hopper 的一笔 €18.40 交易，备注为 Farmers market。",
+  "FeaturePageLiveSync.caption": "示例数据。Grace 添加的交易无需刷新就出现在这个打开的页面上。",
   "FeaturePageSelfHosting.name": "自托管",
   "FeaturePageSelfHosting.title": "在自己的服务器上部署记账应用",
   "FeaturePageSelfHosting.description":
@@ -476,6 +508,98 @@ export default {
   "FeaturePageSelfHosting.installerQuestion": "有一键安装程序吗？",
   "FeaturePageSelfHosting.installerAnswer":
     "还没有。你需要在自己的电脑上用 Deno、rsync 和 git 设置 Financy，然后用一条命令完成部署。自托管指南会带你走完每一步。",
+  "FeaturePageSelfHosting.alt":
+    "Financy 管理后台的系统页面，显示一切运行正常，数据库和缓存都标记为 OK。",
+  "FeaturePageSelfHosting.caption": "示例服务器。管理后台会显示你所运行服务器的健康状况。",
+  "FeaturePageTransfers.name": "转账",
+  "FeaturePageTransfers.title": "跨币种转账记账：转出和到账金额都保留",
+  "FeaturePageTransfers.description":
+    "记录在你自己的账户之间跨币种转移的资金。Financy 会同时保存转出金额和到账金额。",
+  "FeaturePageTransfers.h1": "不同币种的账户之间转账，能记录吗？",
+  "FeaturePageTransfers.answer":
+    "可以。添加一笔转账，选择两个账户，填写转出金额。到账金额可以自己填，也可以留空，由 Financy 按转账当天的汇率换算。两个金额都会保存，并各自使用所在账户的币种。",
+  "FeaturePageTransfers.summary": "记录账户之间的资金转移，两边的金额都保留。",
+  "FeaturePageTransfers.how1":
+    "选择转出账户和转入账户，然后填写转出金额。两个账户币种不同时，还会多出一栏到账金额。填写它就能保留银行实际使用的汇率，留空则按转账当天的汇率换算。如果 Financy 没有当天的汇率，会请你自己填写金额。",
+  "FeaturePageTransfers.how2":
+    "每个账户的余额按各自的金额变动。转账没有分类，所以你的收入、支出和预算都不受影响。",
+  "FeaturePageTransfers.spendingQuestion": "转账会算作支出或收入吗？",
+  "FeaturePageTransfers.spendingAnswer":
+    "不会。转账没有分类，不计入任何收入或支出数字，预算也一样。变动的只有两个账户的余额。",
+  "FeaturePageTransfers.ownAmountQuestion": "能填写实际到账的金额吗？",
+  "FeaturePageTransfers.ownAmountAnswer":
+    "可以。填写转入账户实际收到的金额，Financy 会原样保存，不再换算。银行实际使用的汇率也就留下了记录。",
+  "FeaturePageTransfers.feeQuestion": "转账时能记录银行手续费吗？",
+  "FeaturePageTransfers.feeAnswer":
+    "不能。转账只有转出金额和到账金额，没有手续费这一栏。银行收取的手续费，请另记一笔支出。",
+  "FeaturePageTransfers.repeatQuestion": "转账能每月自动重复吗？",
+  "FeaturePageTransfers.repeatAnswer":
+    "还不能。定期规则只能生成支出或收入，所以目前每笔转账都需要你自己添加。",
+  "FeaturePageTransfers.statementQuestion": "Financy 能从银行对账单里找出转账吗？",
+  "FeaturePageTransfers.statementAnswer":
+    "还不能。应用还没有导入银行对账单的页面，所以无法根据对账单建议转账。",
+  "FeaturePageTransfers.alt":
+    "Financy 的转账页面：从 Salary account 转出 500.00 EUR，Bangkok account 收到 18250.00 THB，使用你自己的汇率 1 EUR = 36.5 THB。",
+  "FeaturePageTransfers.caption": "示例数据。转账会保留两笔金额，各用对应账户的币种。",
+  "FeaturePageBudgets.name": "预算",
+  "FeaturePageBudgets.title": "为每个分类设置每月预算限额",
+  "FeaturePageBudgets.description":
+    "为每个支出分类设置每月限额，和家人一起实时查看花了多少。限额会一直延续，直到你修改它。",
+  "FeaturePageBudgets.h1": "能为每个分类设置每月限额吗？",
+  "FeaturePageBudgets.answer":
+    "可以。为任意支出分类设置每月限额，Financy 会显示已经花了多少，家里每个人都能实时看到。限额会延续到之后的月份，直到你修改它。",
+  "FeaturePageBudgets.summary": "每个分类一个每月限额，全家实时可见。",
+  "FeaturePageBudgets.how1":
+    "打开“预算”，选择一个支出分类并填写限额。限额从当月起生效，之前的月份保留当时的限额。支出是当月的花费减去退款。",
+  "FeaturePageBudgets.how2":
+    "花费达到限额的 80% 时，进度条就会提醒你，超支后还会显示超出多少。子分类的限额不能超过父分类限额中尚未分配的部分。",
+  "FeaturePageBudgets.rollOverQuestion": "没花完的预算会结转到下个月吗？",
+  "FeaturePageBudgets.rollOverAnswer": "不会。每个月都按当月的限额计算，没花完的钱不会加到下个月。",
+  "FeaturePageBudgets.currenciesQuestion": "用其他货币付的支出也计入限额吗？",
+  "FeaturePageBudgets.currenciesAnswer":
+    "是的。Financy 会把它们换算成限额的币种。还没有汇率的币种会在页面上列出，而不是悄悄丢掉。",
+  "FeaturePageBudgets.warningQuestion": "超出限额时，Financy 会发消息提醒我吗？",
+  "FeaturePageBudgets.warningAnswer":
+    "不会。Financy 不会发送任何有关预算的消息。你可以在“预算”页面看到某个分类超出限额多少。",
+  "FeaturePageBudgets.envelopesQuestion": "能用信封预算法吗？",
+  "FeaturePageBudgets.envelopesAnswer":
+    "还不能。目前每个分类有一个每月限额，把钱放进信封、在信封之间调配的页面还没有做好。",
+  "FeaturePageBudgets.planQuestion": "预算功能需要付费套餐吗？",
+  "FeaturePageBudgets.planAnswer":
+    "需要。在 Financy 云端，设置限额需要 Household 套餐，查看预算和移除限额则从不需要。在你自己的服务器上，不开启计费时，每个家庭都能设置限额。",
+  "FeaturePageBudgets.alt":
+    "Financy 本月的预算页面：Groceries 已用 €286.40，限额 €250.00，超出 €36.40；Rent 已用 €1,100.00，限额 €1,200.00，接近限额，还剩 €100.00；Travel 未超过 €400.00 的限额。",
+  "FeaturePageBudgets.caption": "示例数据。用到限额的 80% 时，进度条就会提醒你。",
+  "FeaturePageTelegramBot.name": "Telegram 机器人",
+  "FeaturePageTelegramBot.title": "在 Telegram 里记账、查余额",
+  "FeaturePageTelegramBot.description":
+    "在 Telegram 私聊中添加支出或收入，查询余额和本月收支。每一笔都会直接记入你的家庭账本。",
+  "FeaturePageTelegramBot.h1": "能在 Telegram 里记一笔支出吗？",
+  "FeaturePageTelegramBot.answer":
+    "可以。在 Financy 的个人资料中关联 Telegram 账号，然后在私聊中发送 /expense。机器人会询问金额，并显示账户和分类，你点击“保存”后这笔交易就记好了。",
+  "FeaturePageTelegramBot.summary": "在私聊中记账、查看余额。",
+  "FeaturePageTelegramBot.how1":
+    "在 Financy 的个人资料中点击“关联 Telegram”，然后打开聊天。关联码 10 分钟内有效，只能使用一次；在你点击“关联”之前，机器人会告诉你这个关联码属于哪个账号。",
+  "FeaturePageTelegramBot.how2":
+    "发送 /expense 或 /income，机器人会询问金额。用按钮可以更换账户或分类，点击“保存”就记好了。/balance 和 /month 只读取你的数字，不会改动任何内容。",
+  "FeaturePageTelegramBot.selfHostQuestion": "在自己托管的服务器上也能用机器人吗？",
+  "FeaturePageTelegramBot.selfHostAnswer":
+    "可以。用 Telegram 的 BotFather 创建一个机器人，把它的令牌、用户名和 Webhook 密钥填入服务器的设置。设置令牌之前，机器人保持关闭，Financy 的其他功能照常可用。",
+  "FeaturePageTelegramBot.groupQuestion": "能在群聊里使用机器人吗？",
+  "FeaturePageTelegramBot.groupAnswer":
+    "不能。/expense、 /income、 /balance 和 /month 只能在私聊中使用，因为在群聊里回复会让所有群成员看到你家庭的财务数字。",
+  "FeaturePageTelegramBot.transferQuestion": "能通过机器人记录转账吗？",
+  "FeaturePageTelegramBot.transferAnswer":
+    "还不能。机器人可以添加支出和收入。账户之间的转账请在 Financy 应用中记录。",
+  "FeaturePageTelegramBot.voiceQuestion": "能发语音消息或小票照片吗？",
+  "FeaturePageTelegramBot.voiceAnswer":
+    "还不能。机器人只读取输入的金额和按钮操作，发送语音消息或照片不会添加任何内容。",
+  "FeaturePageTelegramBot.costQuestion": "机器人要额外收费吗？",
+  "FeaturePageTelegramBot.costAnswer":
+    "不用。机器人不是付费附加功能。在聊天中添加的交易和在应用中添加的计数方式相同，所以家庭的套餐没有空间添加更多交易时，两边都无法再添加。",
+  "FeaturePageTelegramBot.alt":
+    "Financy 的“关联 Telegram”对话框，包含“打开 Telegram”按钮、一条可复制的一次性关联消息，以及验证码只能使用一次、10 分钟内有效的提示。",
+  "FeaturePageTelegramBot.caption": "示例页面。在这里关联一次，之后就能在 Telegram 聊天中记账。",
   "FeaturePageMissing.title": "这个功能页面不存在",
   "FeaturePageMissing.description": "这个页面可能已经搬家了。所有功能都在功能页上。",
   "FeaturePageMissing.action": "查看所有功能",
@@ -487,7 +611,7 @@ export default {
     "Financy 与其他记账应用的逐项对比。每篇都先说明什么情况下另一款工具更合适，所有事实都注明出处和日期。",
   "Alternatives.h1": "Financy 与你熟悉的工具对比",
   "Alternatives.lead":
-    "每一页都先说明另一款工具在什么情况下更适合你，并把关于它的每条事实链接到它自己的文档。",
+    "每一页都先说明另一款工具在什么情况下更适合你，并把关于它的每条事实链接到它自己的页面。",
   "Alternative.checked": "核实于 <time>{date}</time>",
   "Alternative.glance": "一览",
   "Alternative.caption": "Financy 与 {name} 对比",
@@ -497,6 +621,92 @@ export default {
   "Alternative.demo": "试用演示版",
   "Alternative.selfHost": "阅读自托管指南",
   "Alternative.all": "所有对比",
+  "AlternativeYnab.title": "YNAB 多币种替代方案",
+  "AlternativeYnab.description":
+    "YNAB 每个预算计划只能用一种货币。Financy 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
+  "AlternativeYnab.h1": "支持多币种的 YNAB 替代方案",
+  "AlternativeYnab.answer":
+    "如果你只用一种货币做预算，你的银行也支持 YNAB 的直接导入，就继续用 YNAB。如果你家的钱分布在多种货币里，又想看到一个总额，就选 Financy。",
+  "AlternativeYnab.rowCurrencies": "同一个预算里使用多种货币",
+  "AlternativeYnab.rowCurrenciesNote": "YNAB：每个预算计划只能用一种货币。",
+  "AlternativeYnab.rowTotal": "换算成一种主货币的总额",
+  "AlternativeYnab.rowTotalNote": "YNAB 建议每种货币单独建一个预算。",
+  "AlternativeYnab.rowSharing": "和家人共享资金，无需共用密码",
+  "AlternativeYnab.rowBankImport": "直接从银行导入交易",
+  "AlternativeYnab.rowBankImportNote": "YNAB：支持部分美国、加拿大、英国和欧盟的银行。",
+  "AlternativeYnab.rowPrice": "每年费用低于 $50",
+  "AlternativeYnab.rowPriceNote":
+    "Financy：可免费自托管；云服务将为每年 $40，目前尚未开放。YNAB：每年 $109，适用税费另计。",
+  "AlternativeYnab.sourceFaq": "YNAB 价格常见问题",
+  "AlternativeYnab.sourceCurrencies": "YNAB 帮助：多币种",
+  "AlternativeYnab.sourceTogether": "YNAB Together",
+  "AlternativeYnab.sourcePricing": "YNAB 价格",
+  "AlternativeYnab.method":
+    "关于 YNAB 的每条事实都来自 YNAB 自己的网站，并在所在行附上链接。Financy 的各行只列出应用里今天已经可用的功能。我们每三个月重新核实每一行，只在那时更新日期。发现过时的内容？请写信到 <mail>{email}</mail>。",
+  "AlternativeYnab.fit": "Financy 没有自动银行同步，没有信封预算，也还没有导入银行对账单的界面。",
+  "AlternativeYnab.better":
+    "如果你只用一种货币做预算，就继续用 <ynab>YNAB</ynab>。如果想要可以自己托管的免费信封预算，可以看看 <actual>Actual Budget</actual>。如果你想要一款形态和 Financy 相近的开源记账应用，最接近的是 <sure>Sure</sure>：同样是 AGPL-3.0，用 Docker 自托管。",
+  "AlternativeYnab.moving":
+    "Financy 应用里还没有导入 YNAB 导出文件的界面，所以现在无法通过应用把你的历史记录迁移过来。如果你很看重历史记录，就先继续用 YNAB 吧。",
+  "AlternativeYnab.currenciesQuestion": "YNAB 支持多币种吗？",
+  "AlternativeYnab.currenciesAnswer":
+    "同一个预算计划里不支持。YNAB 的价格页面说明，不能在单个支出计划中同时使用多种货币，它的帮助文档也建议每种货币单独建一个预算。Financy 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
+  "AlternativeYnab.householdQuestion": "我的家人能像 YNAB Together 那样共享 Financy 吗？",
+  "AlternativeYnab.householdAnswer":
+    "可以。Financy 家庭里的每个人都用自己的账号和角色登录，看到同样的账户。YNAB Together 同样不需要共用密码。",
+  "AlternativeYnab.dataQuestion": "能把 YNAB 的数据搬到 Financy 吗？",
+  "AlternativeYnab.dataAnswer":
+    "暂时无法通过应用迁移。Financy 应用目前还没有导入 YNAB 导出文件的界面。",
+  "AlternativeYnab.costQuestion": "两者各要多少钱？",
+  "AlternativeYnab.costAnswer":
+    "YNAB 每年 $109，适用税费另计。Financy 基于 AGPL-3.0，可免费自托管。它的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
+  "AlternativeActual.title": "Actual Budget 多币种替代方案",
+  "AlternativeActual.description":
+    "Actual Budget 暂不支持多币种。Financy 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
+  "AlternativeActual.h1": "支持多币种的 Actual Budget 替代方案",
+  "AlternativeActual.answer":
+    "如果你想要信封预算、银行同步，或者一款不需要服务器就能运行的应用，就继续用 Actual Budget。如果你家的钱分布在多种货币里，又想看到一个总额，就选 Financy。",
+  "AlternativeActual.rowCurrencies": "多种货币的账户",
+  "AlternativeActual.rowCurrenciesNote": "Actual Budget：它的文档说，有人正在开发多币种支持。",
+  "AlternativeActual.rowTotal": "换算成一种主货币的总额",
+  "AlternativeActual.rowTotalNote": "Actual Budget：借助规则模板的实验性变通方案。",
+  "AlternativeActual.rowLogins": "每个人用自己的账号登录",
+  "AlternativeActual.rowLoginsNote": "Actual Budget：需要 OpenID 提供商。",
+  "AlternativeActual.rowEnvelopes": "信封预算",
+  "AlternativeActual.rowBankSync": "自动银行同步",
+  "AlternativeActual.rowBankSyncNote": "Actual Budget：通过服务商实现，不同地区的服务商各不相同。",
+  "AlternativeActual.rowImport": "导入银行对账单文件",
+  "AlternativeActual.rowImportNote": "Financy：应用中暂不支持。",
+  "AlternativeActual.rowNoServer": "无需服务器即可使用",
+  "AlternativeActual.rowOpenSource": "免费开源",
+  "AlternativeActual.rowOpenSourceNote": "Financy：AGPL-3.0。Actual Budget：MIT。",
+  "AlternativeActual.sourceCurrencies": "Actual 文档：多币种",
+  "AlternativeActual.sourceMultiUser": "Actual 文档：多用户",
+  "AlternativeActual.sourceSite": "Actual Budget 官网",
+  "AlternativeActual.sourceBankSync": "Actual 文档：银行同步",
+  "AlternativeActual.sourceImporting": "Actual 文档：导入",
+  "AlternativeActual.sourceInstall": "Actual 文档：安装",
+  "AlternativeActual.sourceReadme": "Actual Budget README",
+  "AlternativeActual.method":
+    "关于 Actual Budget 的每条事实都来自 Actual Budget 自己的网站、文档或代码仓库，并在所在行附上链接。Financy 的各行只列出应用里今天已经可用的功能。我们每三个月重新核实每一行，只在那时更新日期。发现过时的内容？请写信到 <mail>{email}</mail>。",
+  "AlternativeActual.fit":
+    "Financy 没有信封预算，也没有自动银行同步，还没有导入银行对账单的界面，而且需要服务器才能运行。",
+  "AlternativeActual.better":
+    "如果你想用一种货币做信封预算，就继续用 <actual>Actual Budget</actual>。如果你想要一款形态和 Financy 相近的开源记账应用，最接近的是 <sure>Sure</sure>：同样是 AGPL-3.0，用 Docker 自托管。",
+  "AlternativeActual.moving":
+    "Financy 应用里还没有导入 Actual Budget 导出文件的界面，所以现在无法通过应用把你的历史记录迁移过来。如果你很看重历史记录，就先继续用 Actual Budget 吧。",
+  "AlternativeActual.currenciesQuestion": "Actual Budget 支持多币种吗？",
+  "AlternativeActual.currenciesAnswer":
+    "暂时不支持。它的文档说明目前不支持多币种，有人正在开发这项功能，并介绍了一种借助规则模板的实验性变通方案。Financy 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
+  "AlternativeActual.envelopesQuestion": "Financy 和 Actual Budget 一样是信封预算吗？",
+  "AlternativeActual.envelopesAnswer":
+    "不是。Financy 应用目前没有信封预算。如果需要信封预算，就继续用 Actual Budget。",
+  "AlternativeActual.dataQuestion": "能把 Actual Budget 的数据搬到 Financy 吗？",
+  "AlternativeActual.dataAnswer":
+    "暂时无法通过应用迁移。Financy 应用目前还没有导入 Actual Budget 导出文件的界面。",
+  "AlternativeActual.costQuestion": "两者各要多少钱？",
+  "AlternativeActual.costAnswer":
+    "两者都可免费自托管。Actual Budget 采用 MIT 许可证，Financy 采用 AGPL-3.0。Financy 的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
   "AlternativeFirefly.title": "适合伴侣共同记账的 Firefly III 替代",
   "AlternativeFirefly.description":
     "Firefly III 每个账本只对应一个账号。Financy 让伴侣共享家庭记账，每人用自己的账号登录，支持任意多种货币。",
@@ -626,6 +836,7 @@ export default {
   "FeatureBudgets.fact1": "没有自己限额的父分类显示其子分类限额之和",
   "FeatureBudgets.fact2": "支出是花费减去退款；还没有汇率的币种会被列出，而不是悄悄丢掉",
   "FeatureBudgets.fact3": "设置限额需要 Household 套餐；查看预算和移除限额从不需要，由服务器检查",
+  "FeatureBudgets.notYetEnvelopes": "用信封做预算的页面",
   "FeatureBudgets.code": "阅读预算代码",
   "HomeStatus.recurring": "房租、工资和订阅的定期交易",
   "FeatureRecurring.nav": "定期交易",
@@ -655,4 +866,160 @@ export default {
   "FeatureTransactions.fact3": "支出分类中的收入就是退款",
   "FeatureTransactions.fact4": "删除的交易可在 30 天内恢复",
   "FeatureTransactions.code": "阅读交易代码",
+  "FeatureTransfers.nav": "转账",
+  "FeatureTransfers.title": "在你自己的账户之间转移资金",
+  "FeatureTransfers.lead":
+    "记录资金从一个账户转到另一个账户，可以是同一币种，也可以跨两种币种。每个账户保留自己的金额，银行实际使用的汇率也就留下了记录。",
+  "FeatureTransfers.fact1": "跨币种转账时，到账金额留空会按转账当天的汇率换算",
+  "FeatureTransfers.fact2": "转账没有分类，不计入任何收入或支出数字",
+  "FeatureTransfers.fact3": "离线添加的转账会先保存在设备上，恢复联网后再发送",
+  "FeatureTransfers.fact4": "删除的转账可在 30 天内恢复",
+  "FeatureTransfers.notYetStatement": "根据导入的银行对账单建议转账",
+  "FeatureTransfers.notYetRepeating": "按计划自动重复的转账",
+  "FeatureTransfers.code": "阅读转账代码",
+  "AudiencePage.demo": "试用演示版",
+  "AudiencePage.demoNote": "使用示例数据，无需账号。",
+  "AudiencePage.limits": "Financy 不能做什么",
+  "AudiencePage.also": "也适合",
+  "AudiencePage.listTitle": "看看 Financy 怎样适合你的情况",
+  "AudienceExpats.name": "海外人士",
+  "AudienceExpats.title": "海外生活记账：收入和支出不同币种",
+  "AudienceExpats.description":
+    "收入是一种货币，支出是另一种？Financy 让每个账户保留自己的币种，并按你的主货币显示一个总额。",
+  "AudienceExpats.h1": "海外生活记账：收入和支出不同币种，总额一眼看清",
+  "AudienceExpats.answer":
+    "你用一种货币赚钱，用另一种货币花钱，所以单看哪个余额都不知道自己的财务状况。Financy 让每个账户保留自己的币种，并按家庭的主货币加总。",
+  "AudienceExpats.how1":
+    "钱放在哪里，就为哪里添加一个账户，比如一个欧元工资账户和一个泰铢本地账户。每个账户保留自己的币种，合计按家庭的主货币显示。",
+  "AudienceExpats.how2":
+    "用其他货币付款时，这笔交易会保留两个金额。两个金额都由你自己填写，Financy 就会保留银行实际使用的汇率。之后的汇率绝不会改写它，跨币种转账也会记录转出和转入两边。",
+  "AudienceExpats.how3":
+    "换算后的合计使用公开发布的每日汇率，所以可能与银行实际收取的金额略有出入。",
+  "AudienceExpats.blockTitle": "哪些货币可以自动换算",
+  "AudienceExpats.blockBody": "欧洲央行的每日汇率覆盖这些货币：{codes}。",
+  "AudienceExpats.limit1": "连接你的银行：交易需要你自己添加。",
+  "AudienceExpats.limit2": "导入银行对账单（目前还不支持）。",
+  "AudienceExpats.limit3": "提供财务或税务建议。",
+  "AudienceExpats.q1": "可以记录银行实际使用的汇率吗？",
+  "AudienceExpats.a1": "可以。在其他货币的交易上填写两个金额，Financy 就会保留银行实际使用的汇率。",
+  "AudienceExpats.q2": "新汇率会改变我以前的交易吗？",
+  "AudienceExpats.a2": "不会。其他货币的交易会保留两个金额，之后的汇率绝不会改写它。",
+  "AudienceExpats.q3": "Financy 能换算所有货币吗？",
+  "AudienceExpats.a3": "不能。欧洲央行的每日汇率覆盖约 30 种货币。",
+  "AudienceExpats.q4": "可以把银行对账单导入 Financy 吗？",
+  "AudienceExpats.a4": "还不能。目前交易需要你自己添加，固定的收支可以用定期交易来记录。",
+  "AudienceExpats.alt": "Financy 的账户页面：示例账户各用自己的币种，上方显示一个总额。",
+  "AudienceExpats.caption": "示例数据。每个账户保留自己的币种。",
+  "AudienceCouples.name": "情侣和夫妻",
+  "AudienceCouples.title": "情侣记账：共同和各自的钱分开管",
+  "AudienceCouples.description":
+    "有些钱一起花，有些钱分开管？两人共用一个 Financy 群组，再为自己的钱单独建一个群组，一个账号就能切换。",
+  "AudienceCouples.h1": "情侣记账：共同的钱和各自的钱，在一个应用里分开管",
+  "AudienceCouples.answer":
+    "你和伴侣有些钱共用，有些钱分开。在 Financy 里，这就是两个群组：群组里的每个人都能看到它的所有账户和交易，所以分开的钱要放进第二个群组，你的伴侣不是这个群组的成员。用一个账号就能在两个群组之间切换。",
+  "AudienceCouples.how1":
+    "为共用的钱创建一个家庭，通过链接邀请伴侣并设为管理员，这样你们都能管理它。你们看到的是相同的账户和预算，任何改动都会实时显示在每台打开的设备上。",
+  "AudienceCouples.how2":
+    "为每个共用的分类设定每月限额，并为固定开销添加定期交易。应用里把家庭称作“群组”。",
+  "AudienceCouples.blockTitle": "我们的、我的和你的",
+  "AudienceCouples.oursTerm": "我们的",
+  "AudienceCouples.oursDetail": "你们两人都加入的群组。",
+  "AudienceCouples.mineTerm": "我的",
+  "AudienceCouples.mineDetail": "只属于你自己的群组。",
+  "AudienceCouples.yoursTerm": "你的",
+  "AudienceCouples.yoursDetail": "只属于伴侣自己的群组。",
+  "AudienceCouples.blockNote":
+    "在 Financy 云端，每个家庭都有自己的套餐，每月 {monthly} 或每年 {yearly}。云端注册尚未开放。自托管免费。",
+  "AudienceCouples.limit1": "在共用的家庭里隐藏某个账户。",
+  "AudienceCouples.limit2": "分摊账单或计算谁欠谁。",
+  "AudienceCouples.limit3": "连接你的银行：交易需要你自己添加。",
+  "AudienceCouples.q1": "在共用的家庭里，可以对伴侣隐藏某个账户吗？",
+  "AudienceCouples.a1":
+    "不可以。群组里的每个人都能看到它的所有账户和交易。分开的钱请放在第二个群组里，用同一个账号切换过去。",
+  "AudienceCouples.q2": "第二个群组能让这笔钱对伴侣保密吗？",
+  "AudienceCouples.a2":
+    "不能。它只是把这笔钱和共用的家庭分开，但任何不能让伴侣发现的内容，放在这里都不安全。只要能打开你已登录的设备，任何人都可以切换过去。",
+  "AudienceCouples.q3": "在 Financy 云端，第二个群组要额外付费吗？",
+  "AudienceCouples.a3":
+    "要。每个群组都有自己的套餐，每月 {monthly} 或每年 {yearly}。邀请伴侣加入群组不额外收费。",
+  "AudienceCouples.q4": "Financy 能帮我们分摊账单吗？",
+  "AudienceCouples.a4":
+    "不能。Financy 没有分摊账单的功能。它只是让家庭里的每个人看到相同的账户和交易。",
+  "AudienceCouples.alt": "Financy 的概览页面：一个共用家庭当月的收入、支出和结余。",
+  "AudienceCouples.caption": "示例数据。你们两人看到的是同一个月。",
+  "AudienceFamilies.name": "家庭",
+  "AudienceFamilies.title": "家庭多币种记账软件，可自托管",
+  "AudienceFamilies.description":
+    "想把家庭账本放在自己掌控的服务器上？Financy 通过 Docker Compose 运行，采用 AGPL‑3.0 许可，功能齐全，成员人数不限。",
+  "AudienceFamilies.h1": "全家共用的多币种记账软件，可自托管在你自己的服务器上",
+  "AudienceFamilies.answer":
+    "你的家人想共用一本账，并放在你们自己掌控的服务器上。Financy 通过 Docker Compose 运行，功能齐全，成员人数不限，每个人都用自己的账号和角色登录。",
+  "AudienceFamilies.how1":
+    "由一个人用 Docker Compose 在你们自己的服务器上运行 Financy，并负责备份。其他人只需登录。",
+  "AudienceFamilies.how2":
+    "按分类设定每月限额，把分类归到上级分类下，并为固定账单添加定期交易。Financy 可以从浏览器安装，离线也能打开，离线时添加的交易会在恢复联网后发送。应用里把家庭称作“群组”。",
+  "AudienceFamilies.blockTitle": "谁能做什么",
+  "AudienceFamilies.editorTerm": "编辑者",
+  "AudienceFamilies.editorDetail": "添加和修改账户、交易和预算。",
+  "AudienceFamilies.adminTerm": "管理员",
+  "AudienceFamilies.adminDetail": "还能管理成员。",
+  "AudienceFamilies.ownerTerm": "所有者",
+  "AudienceFamilies.ownerDetail": "还能转让家庭。",
+  "AudienceFamilies.limit1": "提供儿童账号或零花钱功能。",
+  "AudienceFamilies.limit2": "对其他成员隐藏账户。",
+  "AudienceFamilies.limit3": "连接你的银行：交易需要你自己添加。",
+  "AudienceFamilies.q1": "自托管的 Financy 少了什么功能吗？",
+  "AudienceFamilies.a1": "没有。代码完全相同，功能齐全，成员人数不限。",
+  "AudienceFamilies.q2": "孩子可以有自己的账号或零花钱吗？",
+  "AudienceFamilies.a2":
+    "不可以。Financy 没有儿童账号或零花钱功能。加入的人都是普通成员，即使是查看者角色，也能看到家庭里的每个账户和每笔交易，请想清楚再决定。",
+  "AudienceFamilies.q3": "一个家庭可以超过六个人吗？",
+  "AudienceFamilies.a3":
+    "可以，但要在你自己的服务器上，那里的 Financy 没有成员人数限制。Financy 云端每个家庭最多 6 名成员。",
+  "AudienceFamilies.q4": "可以把家庭从 Financy 云端迁移到自己的服务器吗？",
+  "AudienceFamilies.a4":
+    "可以。家庭的所有者把它导出为文件，你再在自己的服务器上把这个文件导入为一个新家庭。",
+  "AudienceFamilies.alt": "Financy 的成员页面：示例中的成年人各有自己的角色。",
+  "AudienceFamilies.caption": "示例数据。每个人都有自己的账号和角色。",
+  "AudienceSmallBusiness.name": "小微企业",
+  "AudienceSmallBusiness.title": "自由职业者和小微企业的多币种支出记录",
+  "AudienceSmallBusiness.description":
+    "记录多种货币的共同支出。Financy 不是会计软件：没有复式账簿、发票或税务报表。",
+  "AudienceSmallBusiness.h1": "自由职业者和小微企业的多币种支出记录",
+  "AudienceSmallBusiness.answer":
+    "你是自由职业者或经营小微企业，支出涉及多种货币。Financy 把这些支出集中在一处，并给出一个总额。",
+  "AudienceSmallBusiness.notAccounting":
+    "Financy 不是会计软件：没有复式账簿、发票或税务报表。这些工作请继续使用你的会计所用的工具。",
+  "AudienceSmallBusiness.how1":
+    "和你一起工作的人共用一个群组。通过链接邀请他们，并为每人分配角色。",
+  "AudienceSmallBusiness.how2":
+    "每个账户保留自己的币种，合计按群组的主货币显示。用其他货币付款时会保留两个金额；两个金额都填写，就能保留银行实际使用的汇率。",
+  "AudienceSmallBusiness.how3":
+    "为每个支出分类设定每月限额，并为固定开销添加定期交易。群组的所有者随时可以把它导出为文件。",
+  "AudienceSmallBusiness.blockTitle": "Financy 适合做什么",
+  "AudienceSmallBusiness.useTitle": "用 Financy 管理",
+  "AudienceSmallBusiness.use1": "跨币种的共同支出",
+  "AudienceSmallBusiness.use2": "按分类设定的每月限额",
+  "AudienceSmallBusiness.keepTitle": "继续用会计的工具处理",
+  "AudienceSmallBusiness.keep1": "账簿",
+  "AudienceSmallBusiness.keep2": "发票",
+  "AudienceSmallBusiness.keep3": "税务报表",
+  "AudienceSmallBusiness.limit1": "建立复式账簿。",
+  "AudienceSmallBusiness.limit2": "发送发票。",
+  "AudienceSmallBusiness.limit3": "编制税务报表。",
+  "AudienceSmallBusiness.limit4": "连接你的银行：交易需要你自己添加。",
+  "AudienceSmallBusiness.q1": "Financy 能取代我的会计软件吗？",
+  "AudienceSmallBusiness.a1":
+    "不能。Financy 不是会计软件：没有复式账簿、发票或税务报表。这些工作请继续使用你的会计所用的工具。",
+  "AudienceSmallBusiness.q2": "同事可以只查看我们的支出而不能修改吗？",
+  "AudienceSmallBusiness.a2": "可以。给他们分配查看者角色，这个角色只能查看。",
+  "AudienceSmallBusiness.q3": "可以把公司的钱和个人的钱分开吗？",
+  "AudienceSmallBusiness.a3":
+    "可以。把它们分别放在各自的群组里，用一个账号就能切换。群组里的每个人都能看到它的所有账户和交易。",
+  "AudienceSmallBusiness.q4": "Financy 能连接我们的银行吗？",
+  "AudienceSmallBusiness.a4":
+    "不能。Financy 没有银行同步功能，所以交易需要你自己添加。固定的收支可以用定期交易来记录。",
+  "AudienceSmallBusiness.alt":
+    "Financy 的交易页面：示例支出中有一笔用其他货币支付，同时显示两个金额。",
+  "AudienceSmallBusiness.caption": "示例数据。用其他货币支付的交易会保留两个金额。",
 } satisfies Catalog

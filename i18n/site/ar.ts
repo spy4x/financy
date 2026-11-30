@@ -28,6 +28,7 @@ export default {
   "NewsletterForm.email": "البريد الإلكتروني",
   "NewsletterForm.placeholder": "you@example.com",
   "NewsletterForm.submit": "اشترك",
+  "NewsletterForm.honeypot": "اترك هذا الحقل فارغًا",
   "LegalPage.englishOnly": "هذه الصفحة متاحة بالإنجليزية فقط.",
   "LegalPage.updated": "آخر تحديث: {date}",
   "LegalPage.noticeTitle": "نقطة انطلاق، لا استشارة قانونية",
@@ -242,9 +243,18 @@ export default {
   "FeatureExport.nav": "التصدير",
   "FeatureExport.title": "بياناتك ترحل معك",
   "FeatureExport.lead":
-    "يستطيع المالك تصدير الأسرة إلى ملف JSON مفتوح في أي وقت، واستيراده لاحقًا كأسرة جديدة. لا يكتب الاستيراد فوق الأصل أبدًا.",
+    "يستطيع المالك تصدير الأسرة إلى ملف JSON مفتوح في أي وقت، واستيراده لاحقًا كأسرة جديدة. لا يكتب الاستيراد فوق الأصل أبدًا. ويمكنه أيضًا تنزيلها كجداول بيانات: ملف ZIP يضم ملفات CSV لتطبيق جداول بيانات أو لمحاسب، بعناوين أعمدة بلغته.",
   "FeatureExport.fact1": "يُفحص الملف كله قبل كتابة أي شيء، ثم يُستورد في خطوة واحدة",
   "FeatureExport.fact2": "يحصل كل سجل على معرّف جديد، فلا يتعارض الاستيراد أبدًا مع ما هو موجود",
+  "FeatureExport.fileAccounts":
+    "accounts.csv: الاسم، النوع، العملة، الرصيد الافتتاحي، رصيد اليوم، مؤرشف",
+  "FeatureExport.fileCategories": "categories.csv: الاسم، النوع، الفئة الأم، مؤرشفة",
+  "FeatureExport.fileBudgets":
+    "budgets.csv: الشهر، الفئة، الحد، عملة الحد، المُنفَق، العملات غير المشمولة (لا يوجد سعر صرف)",
+  "FeatureExport.fileTransactions":
+    "transactions.csv: التاريخ، النوع، الحساب، الفئة، الفئة الأم، البيان، المبلغ، العملة، المبلغ بالعملة الرئيسية، العملة الرئيسية، سعر الصرف (قيمة وحدة واحدة من عملة الحساب بالعملة الرئيسية)، تاريخ سعر الصرف، مصدر سعر الصرف، المبلغ في الحساب، عملة الحساب، مُدخِل المعاملة",
+  "FeatureExport.fileTransfers":
+    "transfers.csv: التاريخ، من حساب، المبلغ المرسل، العملة المرسلة، إلى حساب، المبلغ المستلم، العملة المستلمة، سعر الصرف الضمني (المبلغ المستلم مقابل وحدة واحدة من العملة المرسلة)، البيان",
   "FeatureExport.code": "اقرأ شيفرة التصدير",
   "FeatureLanguages.nav": "اللغات",
   "FeatureLanguages.title": "بتسع لغات",
@@ -266,6 +276,20 @@ export default {
   "FeatureLiveSync.notYetRates": "أسعار صرف يمكنك قراءتها دون اتصال",
   "FeatureLiveSync.notYetStores": "تطبيقات في Google Play وApp Store",
   "FeatureLiveSync.code": "اقرأ تصميم المزامنة الفورية",
+  "FeatureTelegramBot.nav": "بوت Telegram",
+  "FeatureTelegramBot.title": "أضف مصروفًا من محادثة على Telegram",
+  "FeatureTelegramBot.lead":
+    "اربط حساب Telegram الخاص بك مرة واحدة، ثم أرسل ‎/expense أو ‎/income لإضافة معاملة، أو ‎/balance أو ‎/month للاطلاع على أرقامك. يتصرّف البوت باسمك، وبدورك نفسه في الأسرة.",
+  "FeatureTelegramBot.fact1":
+    "يحفظ الأمر ‎/expense 12.50 المصروف فورًا إن كان آخر مصروف لك يحدّد الفئة",
+  "FeatureTelegramBot.fact2": "لا يغيّر الأمران ‎/balance و‎/month شيئًا، ويستطيع القارئ استخدامهما أيضًا",
+  "FeatureTelegramBot.fact3":
+    "تعمل الأوامر ‎/expense و‎/income و‎/balance و‎/month في المحادثة الخاصة فقط، وفي المجموعات يطلب منك البوت مراسلته في محادثة خاصة",
+  "FeatureTelegramBot.fact4": "يتطلب الربط رمزًا لمرة واحدة صالحًا لمدة 10 دقائق",
+  "FeatureTelegramBot.notYetTransfer": "تسجيل تحويل من البوت",
+  "FeatureTelegramBot.notYetVoice": "رسائل صوتية وصور إيصالات تتحوّل إلى معاملات",
+  "FeatureTelegramBot.notYetSentences": "كتابة جملة كاملة بدلًا من أمر",
+  "FeatureTelegramBot.code": "اقرأ شيفرة البوت",
   "FeatureDeploy.nav": "الاستضافة الذاتية",
   "FeatureDeploy.title": "يعمل على خادمك الخاص",
   "FeatureDeploy.lead":
@@ -295,19 +319,18 @@ export default {
   "FeatureVisuals.services": "الخدمات على الخادم",
   "Loops.realtimeName": "المزامنة الفورية",
   "Loops.realtimeTitle":
-    "ملاحظة محفوظة في النافذة اليسرى تظهر في النافذة اليمنى خلال ثانية، دون إعادة تحميل.",
+    "مصروف بمبلغ €64.50 يُضاف في النافذة اليسرى فيرفع ميزانية Travel في النافذة اليمنى من €171.80 إلى €236.30، دون إعادة تحميل.",
   "Loops.realtimeCaption":
-    "نافذتان وحساب مستخدم واحد. احفظ في إحداهما فتتحدّث الأخرى من تلقاء نفسها.",
-  "Loops.offlineName": "التعديل دون اتصال",
+    "شخصان وأسرة واحدة. المصروف الذي يُضاف على شاشة يحدّث الميزانية على الأخرى.",
+  "Loops.offlineName": "الإدخال دون اتصال",
   "Loops.offlineTitle":
-    "ينقطع اتصال التطبيق، وتُعدَّل ملاحظة، وعند عودة الاتصال يسأل مُختار التعارض أي نسخة تبقى.",
-  "Loops.offlineCaption":
-    "تنتظر التعديلات دون اتصال في صندوق الصادر. وإن غيّر أحدٌ الملاحظة نفسها، تختار أنت النسخة التي تبقى.",
+    "دون اتصال، يُضاف مصروف بقيمة 240 باتًا وينتظر في القائمة. وعند عودة الاتصال يُرسَل ويُحوَّل إلى اليورو.",
+  "Loops.offlineCaption": "أضف المعاملات دون اتصال. تنتظر على هذا الجهاز وتُرسَل عند عودة الاتصال.",
   "Loops.shortcutsName": "اختصارات لوحة المفاتيح",
   "Loops.shortcutsTitle":
-    "يفتح Ctrl+K لوحة الأوامر. بحث فيه خطأ إملائي، وبحث بالسيريلية، وبحث بتخطيط لوحة مفاتيح خاطئ، كلها تجد الإجراء نفسه الذي يُنفَّذ بعدها.",
+    "يضيف T ثم Enter معاملة. ثم يجد Ctrl+K دفعة لفندق من كلمة بها خطأ إملائي، وكلمة بالسيريلية، وكلمة كُتبت بتخطيط لوحة مفاتيح خاطئ، ويفتحها Enter.",
   "Loops.shortcutsCaption":
-    "اضغط Ctrl+K (‏⌘K على Mac). يتسامح البحث مع الأخطاء الإملائية والسيريلية وتخطيط لوحة المفاتيح الخاطئ.",
+    "اضغط T لإضافة معاملة وCtrl+K (‏⌘K على Mac) للعثور على واحدة. يتسامح البحث مع الأخطاء الإملائية والسيريلية وتخطيط لوحة المفاتيح الخاطئ.",
   "Outbox.change": "التغيير",
   "Outbox.changeNote": "ملاحظة، عضو",
   "Outbox.event": "حدثه",
@@ -437,6 +460,10 @@ export default {
   "FeaturePageMultiCurrency.everyCurrencyQuestion": "هل لدى Financy سعر صرف يومي لكل عملة؟",
   "FeaturePageMultiCurrency.everyCurrencyAnswer":
     "لا. تغطي الأسعار اليومية المجانية من البنك المركزي الأوروبي نحو 30 عملة. أما غيرها، مثل الدونغ الفيتنامي، فتحتاج إلى مصدر أسعار مدفوع يفعّله مالك الخادم؛ ومن دونه تستبعد المجاميع تلك المبالغ وتذكر ذلك.",
+  "FeaturePageMultiCurrency.alt":
+    "شاشة الحسابات في Financy تعرض إجماليًا واحدًا باليورو فوق أربعة حسابات تجريبية: Bangkok account بمبلغ THB 104,750.00، وLondon account بمبلغ £1,840.00، وSalary account بمبلغ €5,965.80، وDollar savings بمبلغ US$12,500.00.",
+  "FeaturePageMultiCurrency.caption":
+    "بيانات تجريبية. يحتفظ كل حساب بعملته، ويظهر الإجمالي باليورو.",
   "FeaturePageHouseholds.name": "الأُسر",
   "FeaturePageHouseholds.title": "ميزانية مشتركة للزوجين، ولكلٍّ حساب مستخدم خاص",
   "FeaturePageHouseholds.description":
@@ -461,6 +488,9 @@ export default {
   "FeaturePageHouseholds.restoreQuestion": "هل يمكننا استعادة أسرة محذوفة؟",
   "FeaturePageHouseholds.restoreAnswer":
     "نعم. لا يحذف الأسرة إلا مالكها، ويستطيع المالك استعادتها خلال 30 يومًا.",
+  "FeaturePageHouseholds.alt":
+    "شاشة الأعضاء في Financy تعرض أربعة بالغين تجريبيين: Ada Lovelace المالكة، وGrace Hopper مسؤولة، وMargaret Hamilton محررة، وLinus Torvalds قارئ.",
+  "FeaturePageHouseholds.caption": "بيانات تجريبية. لكل شخص حساب مستخدم ودور خاصّان به.",
   "FeaturePageLiveSync.name": "المزامنة الفورية",
   "FeaturePageLiveSync.title": "مزامنة فورية لميزانيتك على كل أجهزتك",
   "FeaturePageLiveSync.description":
@@ -485,6 +515,10 @@ export default {
   "FeaturePageLiveSync.storesQuestion": "هل Financy متوفر في App Store أو Google Play؟",
   "FeaturePageLiveSync.storesAnswer":
     "ليس بعد. اليوم تثبّت Financy من متصفحك على هاتف أو حاسوب، ويفتح دون اتصال.",
+  "FeaturePageLiveSync.alt":
+    "شاشة المعاملات في Financy وفي أعلى القائمة معاملة Farmers market بمبلغ €18.40 التي أضافتها Grace Hopper.",
+  "FeaturePageLiveSync.caption":
+    "بيانات تجريبية. وصلت معاملة Grace إلى هذه الشاشة المفتوحة دون إعادة تحميل.",
   "FeaturePageSelfHosting.name": "الاستضافة الذاتية",
   "FeaturePageSelfHosting.title": "شغّل تطبيق ميزانية على خادمك الخاص",
   "FeaturePageSelfHosting.description":
@@ -512,6 +546,101 @@ export default {
   "FeaturePageSelfHosting.installerQuestion": "هل يوجد مثبّت بنقرة واحدة؟",
   "FeaturePageSelfHosting.installerAnswer":
     "ليس بعد. تُعِدّ Financy من حاسوبك باستخدام Deno وrsync وgit، وأمر واحد ينشره. ويرشدك دليل الاستضافة الذاتية خطوة بخطوة.",
+  "FeaturePageSelfHosting.alt":
+    "صفحة النظام في لوحة الإدارة في Financy تُظهر أن كل شيء يعمل، وقد ظهرت علامة OK لكل من قاعدة البيانات وذاكرة التخزين المؤقت.",
+  "FeaturePageSelfHosting.caption": "خادم تجريبي. تعرض لوحة الإدارة حالة الخادم الذي تديره.",
+  "FeaturePageTransfers.name": "التحويلات",
+  "FeaturePageTransfers.title": "سجّل التحويلات بين حساباتك بعملتين مختلفتين",
+  "FeaturePageTransfers.description":
+    "سجّل المال الذي تنقله بين حساباتك بعملتين مختلفتين. يحتفظ Financy بالمبلغ المرسل والمبلغ المستلم معًا.",
+  "FeaturePageTransfers.h1": "هل يمكنني تسجيل تحويل بين حسابين بعملتين مختلفتين؟",
+  "FeaturePageTransfers.answer":
+    "نعم. أضف تحويلًا، واختر الحسابين، واكتب المبلغ المرسل. اكتب أيضًا ما وصل فعلًا، أو اترك الحقل فارغًا ليحسبه Financy بسعر صرف تاريخ التحويل. ويُحفظ المبلغان معًا، كلٌّ بعملة حسابه.",
+  "FeaturePageTransfers.summary": "سجّل المال المنقول بين حساباتك، مع حفظ المبلغين معًا.",
+  "FeaturePageTransfers.how1":
+    "اختر الحساب الذي خرج منه المال والحساب الذي وصل إليه، ثم اكتب المبلغ المرسل. وبين عملتين، يظهر حقل ثانٍ يسألك عمّا وصل. اكتبه لتحتفظ بالسعر الذي احتسبه مصرفك، أو اتركه فارغًا ليُحسب بسعر صرف تاريخ التحويل. وإن لم يتوفر لدى Financy سعر لذلك التاريخ، يطلب منك كتابة المبلغ.",
+  "FeaturePageTransfers.how2":
+    "يتغيّر رصيد كل حساب بالمبلغ الخاص به. وليس للتحويل فئة، فيبقى دخلك وإنفاقك وميزانياتك كما هي.",
+  "FeaturePageTransfers.spendingQuestion": "هل يُحتسب التحويل إنفاقًا أو دخلًا؟",
+  "FeaturePageTransfers.spendingAnswer":
+    "لا. ليس للتحويل فئة، ولا يدخل في أي رقم للدخل أو الإنفاق، بما في ذلك الميزانيات. ولا يتغيّر سوى رصيدي الحسابين.",
+  "FeaturePageTransfers.ownAmountQuestion": "هل يمكنني إدخال المبلغ الذي وصل فعلًا؟",
+  "FeaturePageTransfers.ownAmountAnswer":
+    "نعم. اكتب ما استلمه الحساب المستقبِل، فيحفظ Financy المبلغ كما كتبته بدلًا من حسابه بسعر الصرف. ويبقى السعر الذي احتسبه مصرفك محفوظًا في سجلاتك.",
+  "FeaturePageTransfers.feeQuestion": "هل يمكنني تسجيل رسوم مصرفية على التحويل؟",
+  "FeaturePageTransfers.feeAnswer":
+    "لا. ليس في التحويل حقل للرسوم، بل المبلغ المرسل والمبلغ المستلم فقط. أضف الرسوم التي احتسبها مصرفك كمصروف مستقل.",
+  "FeaturePageTransfers.repeatQuestion": "هل يمكن أن يتكرر التحويل كل شهر؟",
+  "FeaturePageTransfers.repeatAnswer":
+    "ليس بعد. القاعدة المتكررة تُنشئ مصروفًا أو دخلًا فقط، لذا تضيف كل تحويل بنفسك حاليًا.",
+  "FeaturePageTransfers.statementQuestion":
+    "هل يستطيع Financy العثور على التحويلات في كشف حسابي البنكي؟",
+  "FeaturePageTransfers.statementAnswer":
+    "ليس بعد. لا توجد في التطبيق شاشة لاستيراد كشف الحساب البنكي، لذا لا يستطيع Financy اقتراح تحويلات منه.",
+  "FeaturePageTransfers.alt":
+    "شاشة التحويل في Financy: إرسال 500.00 EUR من Salary account واستلام 18250.00 THB في Bangkok account، بسعرك الخاص 1 EUR = 36.5 THB.",
+  "FeaturePageTransfers.caption": "بيانات تجريبية. يحتفظ التحويل بالمبلغين، كلٌّ بعملة حسابه.",
+  "FeaturePageBudgets.name": "الميزانيات",
+  "FeaturePageBudgets.title": "حدّد ميزانية شهرية لكل فئة",
+  "FeaturePageBudgets.description":
+    "ضع حدًا شهريًا للإنفاق على كل فئة مصروفات وتابعه مباشرةً مع أسرتك. ويستمر الحد حتى تغيّره.",
+  "FeaturePageBudgets.h1": "هل يمكنني تحديد حد شهري لكل فئة؟",
+  "FeaturePageBudgets.answer":
+    "نعم. ضع حدًا شهريًا لأي فئة مصروفات، فيعرض Financy ما أُنفق منه، مباشرةً لكل من في الأسرة. ويستمر الحد في الأشهر التالية حتى تغيّره.",
+  "FeaturePageBudgets.summary": "حد شهري لكل فئة، مباشرةً لكل أفراد الأسرة.",
+  "FeaturePageBudgets.how1":
+    "افتح «الميزانيات»، واختر فئة مصروفات، واكتب حدّها. يسري الحد من ذلك الشهر فصاعدًا، وتحتفظ الأشهر السابقة بحدودها. والإنفاق هو مصروفات الشهر ناقص المبالغ المستردة.",
+  "FeaturePageBudgets.how2":
+    "ينبّهك الشريط بدءًا من 80% من الحد، ويعرض مقدار تجاوزك له. ولا يمكن أن يتجاوز حد الفئة الفرعية ما يتبقّى من حد فئتها الرئيسية.",
+  "FeaturePageBudgets.rollOverQuestion": "هل ينتقل المال غير المنفق إلى الشهر التالي؟",
+  "FeaturePageBudgets.rollOverAnswer":
+    "لا. يُقاس كل شهر بحده الخاص، فالمال الذي لم تنفقه لا يُضاف إلى الشهر التالي.",
+  "FeaturePageBudgets.currenciesQuestion": "هل تُحتسب المصروفات بعملة أخرى ضمن الحد؟",
+  "FeaturePageBudgets.currenciesAnswer":
+    "نعم. يحوّلها Financy إلى عملة الحد. والعملة التي لا سعر صرف لها بعد تظهر باسمها على الشاشة ولا تُسقط بصمت.",
+  "FeaturePageBudgets.warningQuestion": "هل يرسل لي Financy رسالة حين أتجاوز الحد؟",
+  "FeaturePageBudgets.warningAnswer":
+    "لا. لا يرسل Financy أي رسالة عن الميزانية. وتعرض شاشة «الميزانيات» مقدار تجاوز كل فئة لحدها.",
+  "FeaturePageBudgets.envelopesQuestion": "هل يمكنني إدارة ميزانيتي بنظام المظاريف؟",
+  "FeaturePageBudgets.envelopesAnswer":
+    "ليس بعد. لكل فئة اليوم حد شهري. أما شاشات وضع المال في المظاريف ونقله بينها فلم تُبنَ بعد.",
+  "FeaturePageBudgets.planQuestion": "هل تحتاج الميزانيات إلى خطة مدفوعة؟",
+  "FeaturePageBudgets.planAnswer":
+    "نعم. على سحابة Financy، يتطلب تعيين حد خطة Household، أما قراءة الميزانيات وإزالة حد فلا تتطلبانها أبدًا. وعلى خادمك الخاص مع ترك الفوترة معطّلة، تستطيع كل أسرة تعيين الحدود.",
+  "FeaturePageBudgets.alt":
+    "شاشة الميزانيات في Financy لهذا الشهر: Groceries بمبلغ €286.40 من €250.00، متجاوزًا الحد بمقدار €36.40؛ وRent بمبلغ €1,100.00 من €1,200.00، قريبًا من الحد ويتبقى €100.00؛ وTravel ضمن حده البالغ €400.00.",
+  "FeaturePageBudgets.caption": "بيانات تجريبية. ينبّهك الشريط بدءًا من 80% من الحد.",
+  "FeaturePageTelegramBot.name": "بوت Telegram",
+  "FeaturePageTelegramBot.title": "أضف مصروفاتك وتابع أرصدتك من Telegram",
+  "FeaturePageTelegramBot.description":
+    "أضف مصروفًا أو دخلًا من محادثة خاصة على Telegram، واطلب أرصدتك وأرقام هذا الشهر. وتُسجَّل المعاملات في بيانات أسرتك مباشرةً.",
+  "FeaturePageTelegramBot.h1": "هل يمكنني إضافة مصروف من Telegram؟",
+  "FeaturePageTelegramBot.answer":
+    "نعم. اربط حساب Telegram من ملفك الشخصي في Financy، ثم أرسل ‎/expense في محادثة خاصة. يسألك البوت عن المبلغ، ويعرض الحساب والفئة، ويحفظ المعاملة حين تضغط «حفظ».",
+  "FeaturePageTelegramBot.summary": "أضف معاملاتك واطّلع على أرصدتك من محادثة خاصة.",
+  "FeaturePageTelegramBot.how1":
+    "في ملفك الشخصي في Financy، اضغط «ربط Telegram» وافتح المحادثة. يعمل الرمز مرة واحدة لمدة 10 دقائق، ويذكر البوت حساب المستخدم الذي يخصّه الرمز قبل أن تضغط «ربط».",
+  "FeaturePageTelegramBot.how2":
+    "أرسل ‎/expense أو ‎/income فيسألك البوت عن المبلغ. تغيّر الأزرار الحساب أو الفئة، ويسجّل زر «حفظ» المعاملة. أما ‎/balance و‎/month فيعرضان أرقامك دون تغيير أي شيء.",
+  "FeaturePageTelegramBot.selfHostQuestion": "هل يعمل البوت على خادم أستضيفه بنفسي؟",
+  "FeaturePageTelegramBot.selfHostAnswer":
+    "نعم. أنشئ بوتًا عبر BotFather في Telegram، وضع رمزه المميز واسم المستخدم الخاص به وسرّ webhook في إعدادات خادمك. وإلى أن تضيف الرمز المميز يبقى البوت معطّلًا، ويعمل باقي Financy دونه.",
+  "FeaturePageTelegramBot.groupQuestion": "هل يمكنني استخدام البوت في محادثة جماعية؟",
+  "FeaturePageTelegramBot.groupAnswer":
+    "لا. لا تعمل الأوامر ‎/expense و‎/income و‎/balance و‎/month إلا في محادثة خاصة، لأن الرد في مجموعة سيكشف أرقام أسرتك لكل من فيها.",
+  "FeaturePageTelegramBot.transferQuestion": "هل يمكنني تسجيل تحويل من البوت؟",
+  "FeaturePageTelegramBot.transferAnswer":
+    "ليس بعد. يضيف البوت المصروفات والدخل فقط. سجّل التحويل بين الحسابات في تطبيق Financy.",
+  "FeaturePageTelegramBot.voiceQuestion": "هل يمكنني إرسال رسالة صوتية أو صورة إيصال؟",
+  "FeaturePageTelegramBot.voiceAnswer":
+    "ليس بعد. يقرأ البوت المبالغ المكتوبة وضغطات الأزرار، فلا تضيف الرسالة الصوتية أو الصورة شيئًا.",
+  "FeaturePageTelegramBot.costQuestion": "هل يكلّف البوت مالًا إضافيًا؟",
+  "FeaturePageTelegramBot.costAnswer":
+    "لا. البوت ليس إضافة مدفوعة. والمعاملة من المحادثة تُحتسب كأنها من التطبيق، فالأسرة التي لم تعد خطتها تتسع لمزيد من المعاملات لا تستطيع الإضافة من أيٍّ منهما.",
+  "FeaturePageTelegramBot.alt":
+    "نافذة ربط Telegram في Financy، وفيها زر فتح Telegram، ورسالة ربط لمرة واحدة يمكنك نسخها، وتنبيه بأن الرمز يعمل مرة واحدة خلال 10 دقائق.",
+  "FeaturePageTelegramBot.caption":
+    "شاشة تجريبية. اربط حسابك هنا مرة واحدة، ثم أضف معاملاتك من محادثة Telegram.",
   "FeaturePageMissing.title": "صفحة هذه الميزة غير موجودة",
   "FeaturePageMissing.description": "ربما انتقلت. كل الميزات موجودة في صفحة الميزات.",
   "FeaturePageMissing.action": "عرض كل الميزات",
@@ -523,7 +652,7 @@ export default {
     "مقارنات بين Financy وتطبيقات أخرى لإدارة المال. تذكر كل مقارنة أولًا متى تكون الأداة الأخرى الخيار الأفضل، بحقائق موثّقة ومؤرّخة.",
   "Alternatives.h1": "مقارنة Financy بالأدوات التي تعرفها",
   "Alternatives.lead":
-    "تذكر كل صفحة أولًا متى تناسبك الأداة الأخرى أكثر، وتربط كل معلومة عنها بوثائقها الرسمية.",
+    "تذكر كل صفحة أولًا متى تناسبك الأداة الأخرى أكثر، وتربط كل معلومة عنها بصفحات تلك الأداة نفسها.",
   "Alternative.checked": "تم التحقق في <time>{date}</time>",
   "Alternative.glance": "نظرة سريعة",
   "Alternative.caption": "Financy مقابل {name}",
@@ -533,6 +662,95 @@ export default {
   "Alternative.demo": "جرّب النسخة التجريبية",
   "Alternative.selfHost": "اقرأ دليل الاستضافة الذاتية",
   "Alternative.all": "كل المقارنات",
+  "AlternativeYnab.title": "بديل YNAB يدعم عدة عملات",
+  "AlternativeYnab.description":
+    "يعتمد YNAB عملة واحدة لكل خطة ميزانية. أما Financy فيحتفظ بحساباتك بأي عملة، ويحسب مجموع العملات التي يتوفر لها سعر صرف.",
+  "AlternativeYnab.h1": "بديل YNAB يدعم عدة عملات",
+  "AlternativeYnab.answer":
+    "ابقَ على YNAB إن كنت تضع ميزانيتك بعملة واحدة وكان بنكك مدعومًا في ميزة الاستيراد المباشر. واختر Financy إن كانت أموال أسرتك موزعة على عدة عملات وأردت مجموعًا واحدًا.",
+  "AlternativeYnab.rowCurrencies": "عدة عملات في ميزانية واحدة",
+  "AlternativeYnab.rowCurrenciesNote": "YNAB: عملة واحدة لكل خطة ميزانية.",
+  "AlternativeYnab.rowTotal": "مجموع محوَّل إلى عملة رئيسية واحدة",
+  "AlternativeYnab.rowTotalNote": "يوصي YNAB بميزانية منفصلة لكل عملة.",
+  "AlternativeYnab.rowSharing": "مشاركة أموالك مع أسرتك دون مشاركة كلمة المرور",
+  "AlternativeYnab.rowBankImport": "استيراد المعاملات مباشرة من بنكك",
+  "AlternativeYnab.rowBankImportNote":
+    "YNAB: بنوك مختارة في الولايات المتحدة وكندا والمملكة المتحدة والاتحاد الأوروبي.",
+  "AlternativeYnab.rowPrice": "التكلفة أقل من ⁦$50⁩ سنويًا",
+  "AlternativeYnab.rowPriceNote":
+    "Financy: مجاني للاستضافة الذاتية، وستكلّف السحابة ⁦$40⁩ سنويًا ولم تُفتح بعد. YNAB: ⁦$109⁩ سنويًا، إضافةً إلى الضريبة حيثما انطبقت.",
+  "AlternativeYnab.sourceFaq": "الأسئلة الشائعة عن أسعار YNAB",
+  "AlternativeYnab.sourceCurrencies": "مساعدة YNAB: العملات المتعددة",
+  "AlternativeYnab.sourceTogether": "YNAB Together",
+  "AlternativeYnab.sourcePricing": "أسعار YNAB",
+  "AlternativeYnab.method":
+    "كل معلومة عن YNAB مأخوذة من موقعه الرسمي، ومربوطة في صفها. ولا تذكر صفوف Financy إلا ما يعمل في التطبيق اليوم. نعيد التحقق من كل صف كل ثلاثة أشهر، ولا نغيّر التاريخ إلا حينها. هل لاحظت معلومة قديمة؟ راسلنا على <mail>{email}</mail>.",
+  "AlternativeYnab.fit":
+    "لا يوفّر Financy مزامنة تلقائية مع البنك ولا ميزانية بالمظاريف، ولا يضم بعد شاشة لاستيراد كشوف الحساب البنكية.",
+  "AlternativeYnab.better":
+    "إن كنت تضع ميزانيتك بعملة واحدة، فابقَ على <ynab>YNAB</ynab>. وإن أردت ميزانية مظاريف مجانية تستضيفها بنفسك، فاطّلع على <actual>Actual Budget</actual>. وإن أردت تطبيقًا مفتوح المصدر يشبه Financy في شكله، فأقرب خيار هو <sure>Sure</sure>: بترخيص AGPL-3.0 أيضًا، ويُستضاف ذاتيًا عبر Docker.",
+  "AlternativeYnab.moving":
+    "لا يضم تطبيق Financy بعد شاشة لاستيراد ملف مُصدَّر من YNAB، لذا لا يمكنك اليوم نقل سجلك المالي عبر التطبيق. إذا كان هذا السجل مهمًا لك، فابقَ على YNAB في الوقت الحالي.",
+  "AlternativeYnab.currenciesQuestion": "هل يدعم YNAB عدة عملات؟",
+  "AlternativeYnab.currenciesAnswer":
+    "ليس في خطة ميزانية واحدة. تقول صفحة أسعار YNAB إنه لا يمكنك استخدام عدة عملات معًا في خطة إنفاق واحدة، ويوصي مركز مساعدته بميزانية منفصلة لكل عملة. أما Financy فيحتفظ بكل حساب بعملته ويعرض مجموعًا واحدًا، مع ذكر اسم أي عملة لا يتوفر لها سعر صرف.",
+  "AlternativeYnab.householdQuestion": "هل يمكن لأسرتي مشاركة Financy كما في YNAB Together؟",
+  "AlternativeYnab.householdAnswer":
+    "نعم. يسجّل كل فرد في أسرة Financy الدخول بحساب المستخدم الخاص به ودوره، ويرى الجميع الحسابات نفسها. كذلك لا يتطلب YNAB Together مشاركة كلمة مرور.",
+  "AlternativeYnab.dataQuestion": "هل يمكنني نقل بياناتي من YNAB إلى Financy؟",
+  "AlternativeYnab.dataAnswer":
+    "ليس عبر التطبيق بعد. لا يضم تطبيق Financy اليوم شاشة لاستيراد ملف مُصدَّر من YNAB.",
+  "AlternativeYnab.costQuestion": "كم تكلفة كلٍّ منهما؟",
+  "AlternativeYnab.costAnswer":
+    "تبلغ تكلفة YNAB ⁦$109⁩ سنويًا، إضافةً إلى الضريبة حيثما انطبقت. أما Financy فمجاني للاستضافة الذاتية بترخيص AGPL-3.0. وستبلغ تكلفة سحابته ⁦$40⁩ سنويًا لكل أسرة، ولم تُفتح بعد.",
+  "AlternativeActual.title": "بديل Actual Budget يدعم عدة عملات",
+  "AlternativeActual.description":
+    "لا يدعم Actual Budget العملات المتعددة بعد. أما Financy فيحتفظ بحساباتك بأي عملة، ويحسب مجموع العملات التي يتوفر لها سعر صرف.",
+  "AlternativeActual.h1": "بديل Actual Budget يدعم عدة عملات",
+  "AlternativeActual.answer":
+    "ابقَ على Actual Budget إن أردت الميزانية بالمظاريف أو المزامنة مع البنك أو تطبيقًا يعمل بلا خادم. واختر Financy إن كانت أموال أسرتك موزعة على عدة عملات وأردت مجموعًا واحدًا.",
+  "AlternativeActual.rowCurrencies": "حسابات بعدة عملات",
+  "AlternativeActual.rowCurrenciesNote":
+    "Actual Budget: تذكر وثائقه أن هناك من يعمل على دعم العملات المتعددة.",
+  "AlternativeActual.rowTotal": "مجموع محوَّل إلى عملة رئيسية واحدة",
+  "AlternativeActual.rowTotalNote": "Actual Budget: حل بديل تجريبي باستخدام قوالب القواعد.",
+  "AlternativeActual.rowLogins": "يسجّل كل شخص الدخول بحساب المستخدم الخاص به",
+  "AlternativeActual.rowLoginsNote": "Actual Budget: يتطلب مزوّد OpenID.",
+  "AlternativeActual.rowEnvelopes": "الميزانية بالمظاريف",
+  "AlternativeActual.rowBankSync": "مزامنة تلقائية مع البنك",
+  "AlternativeActual.rowBankSyncNote": "Actual Budget: عبر مزوّدين يختلفون حسب المنطقة.",
+  "AlternativeActual.rowImport": "استيراد ملفات كشوف الحساب البنكية",
+  "AlternativeActual.rowImportNote": "Financy: غير متاح في التطبيق بعد.",
+  "AlternativeActual.rowNoServer": "يعمل بلا خادم",
+  "AlternativeActual.rowOpenSource": "مجاني ومفتوح المصدر",
+  "AlternativeActual.rowOpenSourceNote": "Financy بترخيص AGPL-3.0، وActual Budget بترخيص MIT.",
+  "AlternativeActual.sourceCurrencies": "وثائق Actual Budget: العملات المتعددة",
+  "AlternativeActual.sourceMultiUser": "وثائق Actual Budget: تعدد المستخدمين",
+  "AlternativeActual.sourceSite": "موقع Actual Budget",
+  "AlternativeActual.sourceBankSync": "وثائق Actual Budget: المزامنة مع البنك",
+  "AlternativeActual.sourceImporting": "وثائق Actual Budget: الاستيراد",
+  "AlternativeActual.sourceInstall": "وثائق Actual Budget: التثبيت",
+  "AlternativeActual.sourceReadme": "ملف README لـ Actual Budget",
+  "AlternativeActual.method":
+    "كل معلومة عن Actual Budget مأخوذة من موقعه الرسمي أو وثائقه أو مستودعه، ومربوطة في صفها. ولا تذكر صفوف Financy إلا ما يعمل في التطبيق اليوم. نعيد التحقق من كل صف كل ثلاثة أشهر، ولا نغيّر التاريخ إلا حينها. هل لاحظت معلومة قديمة؟ راسلنا على <mail>{email}</mail>.",
+  "AlternativeActual.fit":
+    "لا يوفّر Financy ميزانية بالمظاريف ولا مزامنة تلقائية مع البنك، ولا يضم بعد شاشة لاستيراد كشوف الحساب البنكية، ويحتاج إلى خادم.",
+  "AlternativeActual.better":
+    "إن أردت ميزانية بالمظاريف بعملة واحدة، فابقَ على <actual>Actual Budget</actual>. وإن أردت تطبيقًا مفتوح المصدر يشبه Financy في شكله، فأقرب خيار هو <sure>Sure</sure>: بترخيص AGPL-3.0 أيضًا، ويُستضاف ذاتيًا عبر Docker.",
+  "AlternativeActual.moving":
+    "لا يضم تطبيق Financy بعد شاشة لاستيراد ملف مُصدَّر من Actual Budget، لذا لا يمكنك اليوم نقل سجلك المالي عبر التطبيق. إذا كان هذا السجل مهمًا لك، فابقَ على Actual Budget في الوقت الحالي.",
+  "AlternativeActual.currenciesQuestion": "هل يدعم Actual Budget عدة عملات؟",
+  "AlternativeActual.currenciesAnswer":
+    "ليس بعد. تذكر وثائق Actual Budget أنه لا يدعم العملات المتعددة وأن هناك من يعمل على ذلك، وتصف حلًا بديلًا تجريبيًا باستخدام قوالب القواعد. أما Financy فيحتفظ بكل حساب بعملته ويعرض مجموعًا واحدًا، مع ذكر اسم أي عملة لا يتوفر لها سعر صرف.",
+  "AlternativeActual.envelopesQuestion": "هل يعتمد Financy الميزانية بالمظاريف مثل Actual Budget؟",
+  "AlternativeActual.envelopesAnswer":
+    "لا. لا يوفّر تطبيق Financy الميزانية بالمظاريف اليوم. إن كنت تريد المظاريف، فابقَ على Actual Budget.",
+  "AlternativeActual.dataQuestion": "هل يمكنني نقل بياناتي من Actual Budget إلى Financy؟",
+  "AlternativeActual.dataAnswer":
+    "ليس عبر التطبيق بعد. لا يضم تطبيق Financy اليوم شاشة لاستيراد ملف مُصدَّر من Actual Budget.",
+  "AlternativeActual.costQuestion": "كم تكلفة كلٍّ منهما؟",
+  "AlternativeActual.costAnswer":
+    "كلاهما مجاني للاستضافة الذاتية. يصدر Actual Budget بترخيص MIT، وFinancy بترخيص AGPL-3.0. وستبلغ تكلفة سحابة Financy ⁦$40⁩ سنويًا لكل أسرة، ولم تُفتح بعد.",
   "AlternativeFirefly.title": "بديل Firefly III للأزواج",
   "AlternativeFirefly.description":
     "يمنح Firefly III كل إدارة مالية تسجيل دخول واحدًا. أما Financy فيتيح للشريكين ميزانية مشتركة، لكلٍّ منهما تسجيل دخوله، وبأي مزيج من العملات.",
@@ -673,6 +891,7 @@ export default {
     "الإنفاق هو المصروفات ناقص المبالغ المستردة؛ والعملة التي لا سعر صرف لها بعد تُذكر باسمها ولا تُسقط بصمت",
   "FeatureBudgets.fact3":
     "تعيين حد يتطلب خطة Household؛ أما قراءة الميزانيات وإزالة حد فلا تتطلبانها أبدًا، ويتحقق الخادم من ذلك",
+  "FeatureBudgets.notYetEnvelopes": "شاشات لإدارة الميزانية بنظام المظاريف",
   "FeatureBudgets.code": "اقرأ شيفرة الميزانيات",
   "HomeStatus.recurring": "معاملات متكررة للإيجار والراتب والاشتراكات",
   "FeatureRecurring.nav": "المعاملات المتكررة",
@@ -709,4 +928,162 @@ export default {
   "FeatureTransactions.fact3": "الدخل في فئة مصروفات هو استرداد",
   "FeatureTransactions.fact4": "يمكن استعادة المعاملة المحذوفة خلال 30 يومًا",
   "FeatureTransactions.code": "اقرأ شيفرة المعاملات",
+  "FeatureTransfers.nav": "التحويلات",
+  "FeatureTransfers.title": "أموال تنتقل بين حساباتك أنت",
+  "FeatureTransfers.lead":
+    "سجّل المال المنتقل من حساب إلى آخر، بعملة واحدة أو بين عملتين. يحتفظ كل حساب بمبلغه الخاص، فيبقى السعر الذي احتسبه مصرفك فعلًا محفوظًا في سجلاتك.",
+  "FeatureTransfers.fact1": "بين عملتين، يُحسب المبلغ المستلم المتروك فارغًا بسعر صرف تاريخ التحويل",
+  "FeatureTransfers.fact2": "ليس للتحويل فئة، ولا يدخل في أي رقم للدخل أو الإنفاق",
+  "FeatureTransfers.fact3": "التحويل المضاف دون اتصال ينتظر على جهازك ويُرسل حين يعود الاتصال",
+  "FeatureTransfers.fact4": "يمكن استعادة التحويل المحذوف خلال 30 يومًا",
+  "FeatureTransfers.notYetStatement": "اقتراح التحويلات من كشف حساب بنكي مستورد",
+  "FeatureTransfers.notYetRepeating": "تحويلات تتكرر وفق جدول زمني",
+  "FeatureTransfers.code": "اقرأ شيفرة التحويلات",
+  "AudiencePage.demo": "جرّب العرض التجريبي",
+  "AudiencePage.demoNote": "بيانات تجريبية، ولا حاجة إلى حساب مستخدم.",
+  "AudiencePage.limits": "ما لا يفعله Financy",
+  "AudiencePage.also": "لفئات أخرى أيضًا",
+  "AudiencePage.listTitle": "Financy بما يناسب وضعك",
+  "AudienceExpats.name": "المغتربون",
+  "AudienceExpats.title": "ميزانية المغتربين: الدخل بعملة والإنفاق بأخرى",
+  "AudienceExpats.description":
+    "تكسب بعملة وتنفق بأخرى؟ يحتفظ Financy بكل حساب بعملته، ويعرض لك مجموعًا واحدًا بعملتك الرئيسية.",
+  "AudienceExpats.h1": "اكسب بعملة، وأنفق بأخرى، وشاهد مجموعًا واحدًا",
+  "AudienceExpats.answer":
+    "تكسب بعملة وتنفق بأخرى، فلا يوجد رصيد واحد يبيّن لك وضعك المالي. يحتفظ Financy بكل حساب بعملته، ويجمعها كلها بالعملة الرئيسية لأسرتك.",
+  "AudienceExpats.how1":
+    "أضف حسابًا لكل مكان يوجد فيه مالك، مثل حساب راتب باليورو وحساب محلي بالبات التايلاندي. يحتفظ كل حساب بعملته، وتظهر المجاميع بالعملة الرئيسية لأسرتك.",
+  "AudienceExpats.how2":
+    "عندما تدفع بعملة أخرى، تحتفظ المعاملة بالمبلغين معًا. اكتب المبلغين بنفسك، فيحتفظ Financy بالسعر الذي طبّقه مصرفك فعلًا. ولا يغيّر أي سعر لاحق ما سُجّل أبدًا، والتحويل بين عملتين يسجّل طرفيه كليهما.",
+  "AudienceExpats.how3":
+    "تعتمد المجاميع المحوَّلة على سعر يومي منشور، لذا قد تختلف قليلًا عمّا طبّقه مصرفك.",
+  "AudienceExpats.blockTitle": "العملات التي تُحوَّل تلقائيًا",
+  "AudienceExpats.blockBody": "تغطي الأسعار اليومية للبنك المركزي الأوروبي هذه العملات: {codes}.",
+  "AudienceExpats.limit1": "الاتصال بمصرفك، فأنت تضيف المعاملات بنفسك.",
+  "AudienceExpats.limit2": "استيراد كشوف الحساب المصرفية، حتى الآن.",
+  "AudienceExpats.limit3": "تقديم مشورة مالية أو ضريبية.",
+  "AudienceExpats.q1": "هل يمكنني تسجيل السعر الذي طبّقه مصرفي فعلًا؟",
+  "AudienceExpats.a1":
+    "نعم. اكتب المبلغين في المعاملة بعملة أخرى، فيحتفظ Financy بالسعر الذي طبّقه مصرفك فعلًا.",
+  "AudienceExpats.q2": "هل يغيّر سعر الصرف الجديد معاملاتي السابقة؟",
+  "AudienceExpats.a2": "لا. تحتفظ المعاملة بعملة أخرى بالمبلغين معًا، ولا يغيّرها أي سعر لاحق أبدًا.",
+  "AudienceExpats.q3": "هل يحوّل Financy كل العملات؟",
+  "AudienceExpats.a3": "لا. تغطي الأسعار اليومية للبنك المركزي الأوروبي نحو 30 عملة.",
+  "AudienceExpats.q4": "هل يمكنني استيراد كشوف حسابي المصرفية إلى Financy؟",
+  "AudienceExpats.a4":
+    "ليس بعد. تضيف المعاملات اليوم بنفسك، وتتكفّل المعاملات المتكررة بالمنتظم منها.",
+  "AudienceExpats.alt": "شاشة الحسابات في Financy بحسابات تجريبية، لكل منها عملته، تحت مجموع واحد.",
+  "AudienceExpats.caption": "بيانات تجريبية. يحتفظ كل حساب بعملته.",
+  "AudienceCouples.name": "الأزواج",
+  "AudienceCouples.title": "ميزانية الزوجين: المال المشترك والمنفصل",
+  "AudienceCouples.description":
+    "تتشارك بعض المال مع شريكك وتُبقي بعضه منفصلًا؟ استخدم في Financy مجموعة مشتركة بينكما ومجموعة ثانية لأموالك أنت، بحساب مستخدم واحد.",
+  "AudienceCouples.h1": "تابعا مالكما المشترك والمنفصل في تطبيق واحد",
+  "AudienceCouples.answer":
+    "تتشارك بعض المال مع شريك حياتك وتُبقي بعضه منفصلًا. في Financy يعني ذلك مجموعتين: كل من في المجموعة يرى جميع حساباتها ومعاملاتها، لذا يوضع المال المنفصل في مجموعة ثانية ليس شريكك عضوًا فيها. وبحساب مستخدم واحد تنتقل بينهما.",
+  "AudienceCouples.how1":
+    "أنشئ أسرة للمال الذي تتشاركانه، وادعُ شريكك برابط بدور مسؤول لتتمكنا معًا من إدارتها. تريان الحسابات والميزانيات نفسها، وتظهر التغييرات مباشرةً على كل جهاز مفتوح.",
+  "AudienceCouples.how2":
+    "حدّد حدًّا شهريًا لكل فئة تتشاركانها، وأضف معاملات متكررة للتكاليف المنتظمة. يسمّي التطبيق الأسرة «مجموعة».",
+  "AudienceCouples.blockTitle": "مالنا، ومالي، ومال شريكك",
+  "AudienceCouples.oursTerm": "مالنا",
+  "AudienceCouples.oursDetail": "مجموعة تنتميان إليها معًا.",
+  "AudienceCouples.mineTerm": "مالي",
+  "AudienceCouples.mineDetail": "مجموعة لك وحدك.",
+  "AudienceCouples.yoursTerm": "مال شريكك",
+  "AudienceCouples.yoursDetail": "مجموعة لشريكك وحده.",
+  "AudienceCouples.blockNote":
+    "على سحابة Financy، لكل أسرة خطتها بسعر {monthly} شهريًا أو {yearly} سنويًا. إنشاء حساب على السحابة غير متاح بعد. والاستضافة الذاتية مجانية.",
+  "AudienceCouples.limit1": "إخفاء حساب داخل أسرة مشتركة.",
+  "AudienceCouples.limit2": "تقسيم الفواتير أو حساب من يدين لمن.",
+  "AudienceCouples.limit3": "الاتصال بمصرفك، فأنت تضيف المعاملات بنفسك.",
+  "AudienceCouples.q1": "هل يمكنني إخفاء حساب عن شريكي في أسرة مشتركة؟",
+  "AudienceCouples.a1":
+    "لا. كل من في المجموعة يرى جميع حساباتها ومعاملاتها. ضع المال المنفصل في مجموعة ثانية، وانتقل إليها بحساب المستخدم نفسه.",
+  "AudienceCouples.q2": "هل تُبقي المجموعة الثانية المال سرًّا عن شريكي؟",
+  "AudienceCouples.a2":
+    "لا. فهي تُبقي ذلك المال خارج أسرتكما المشتركة، لكنها ليست مكانًا آمنًا لأي شيء يجب ألا يجده شريكك. فكل من يستطيع فتح جهازك الذي سجّلت الدخول فيه يمكنه الانتقال إليها.",
+  "AudienceCouples.q3": "هل تكلّف المجموعة الثانية مبلغًا إضافيًا على سحابة Financy؟",
+  "AudienceCouples.a3":
+    "نعم. لكل مجموعة خطتها بسعر {monthly} شهريًا أو {yearly} سنويًا. ودعوة شريك حياتك إلى مجموعة لا تكلّف شيئًا إضافيًا.",
+  "AudienceCouples.q4": "هل يقسّم Financy الفواتير بيننا؟",
+  "AudienceCouples.a4":
+    "لا. لا يوفّر Financy تقسيم الفواتير. فهو يعرض لكل من في الأسرة الحسابات والمعاملات نفسها.",
+  "AudienceCouples.alt": "نظرة عامة في Financy على شهر أسرة مشتركة، تعرض الدخل والإنفاق والمتبقي.",
+  "AudienceCouples.caption": "بيانات تجريبية. تريان معًا الشهر نفسه.",
+  "AudienceFamilies.name": "العائلات",
+  "AudienceFamilies.title": "ميزانية الأسرة بعملات متعددة على خادمك الخاص",
+  "AudienceFamilies.description":
+    "تريد ميزانية عائلتك على خادم تتحكم فيه؟ يعمل Financy عبر Docker Compose بموجب AGPL‑3.0، بكل الميزات ودون حد لعدد الأعضاء.",
+  "AudienceFamilies.h1": "تطبيق ميزانية تتشاركه عائلتك كلها على خادمك الخاص",
+  "AudienceFamilies.answer":
+    "تريد عائلتك ميزانية واحدة على خادم تتحكم فيه. يعمل Financy عبر Docker Compose بكل الميزات ودون حد لعدد الأعضاء، ويسجّل كل شخص الدخول بحساب المستخدم الخاص به وبدوره.",
+  "AudienceFamilies.how1":
+    "يشغّل شخص واحد Financy على خادمكم الخاص عبر Docker Compose ويتولّى نسخه الاحتياطية. أما الباقون فيكفيهم تسجيل الدخول.",
+  "AudienceFamilies.how2":
+    "حدّد حدودًا شهرية لكل فئة، واجمع الفئات تحت فئة أم، وأضف معاملات متكررة للفواتير المنتظمة. يُثبَّت Financy من المتصفح ويفتح دون اتصال، وتُرسَل المعاملات المضافة دون اتصال عند عودة الاتصال. يسمّي التطبيق الأسرة «مجموعة».",
+  "AudienceFamilies.blockTitle": "من يمكنه فعل ماذا",
+  "AudienceFamilies.editorTerm": "المحرر",
+  "AudienceFamilies.editorDetail": "يضيف الحسابات والمعاملات والميزانيات ويغيّرها.",
+  "AudienceFamilies.adminTerm": "المسؤول",
+  "AudienceFamilies.adminDetail": "يدير الأعضاء أيضًا.",
+  "AudienceFamilies.ownerTerm": "المالك",
+  "AudienceFamilies.ownerDetail": "ينقل ملكية الأسرة أيضًا.",
+  "AudienceFamilies.limit1": "توفير حسابات للأطفال أو مصروف جيب.",
+  "AudienceFamilies.limit2": "إخفاء الحسابات عن الأعضاء الآخرين.",
+  "AudienceFamilies.limit3": "الاتصال بمصرفك، فأنت تضيف المعاملات بنفسك.",
+  "AudienceFamilies.q1": "هل تنقص نسخة Financy المستضافة ذاتيًا أي ميزات؟",
+  "AudienceFamilies.a1": "لا. إنها الشيفرة نفسها، بكل الميزات ودون حد لعدد الأعضاء.",
+  "AudienceFamilies.q2": "هل يمكن أن يكون لطفلي حساب خاص به أو مصروف جيب؟",
+  "AudienceFamilies.a2":
+    "لا. لا يوفّر Financy حسابات للأطفال ولا مصروف جيب. كل من ينضم عضو عادي، وحتى دور القارئ يعرض كل حساب ومعاملة في الأسرة، فاتخذ قرارك وأنت تضع ذلك في الحسبان.",
+  "AudienceFamilies.q3": "هل يمكن لأكثر من ستة أشخاص الانضمام إلى أسرة واحدة؟",
+  "AudienceFamilies.a3":
+    "نعم، على خادمك الخاص، حيث لا يضع Financy حدًّا لعدد الأعضاء. أما سحابة Financy فتسمح بما يصل إلى 6 أعضاء لكل أسرة.",
+  "AudienceFamilies.q4": "هل يمكنني نقل أسرتنا من سحابة Financy إلى خادمي الخاص؟",
+  "AudienceFamilies.a4":
+    "نعم. يصدّر مالك الأسرة بياناتها إلى ملف، ثم تستورد ذلك الملف على خادمك كأسرة جديدة.",
+  "AudienceFamilies.alt": "شاشة الأعضاء في Financy تعرض بالغين تجريبيين، لكل منهم دور.",
+  "AudienceFamilies.caption": "بيانات تجريبية. لكل شخص حساب مستخدم ودور خاصّان به.",
+  "AudienceSmallBusiness.name": "الأعمال الصغيرة",
+  "AudienceSmallBusiness.title": "مصاريف العمل الحر والشركات الصغيرة بعدة عملات",
+  "AudienceSmallBusiness.description":
+    "تابع الإنفاق المشترك بعدة عملات. Financy ليس برنامج محاسبة: لا دفتر أستاذ بالقيد المزدوج ولا فواتير ولا تقارير ضريبية.",
+  "AudienceSmallBusiness.h1": "تابع مصاريف عملك الحر أو شركتك الصغيرة بعدة عملات",
+  "AudienceSmallBusiness.answer":
+    "تعمل لحسابك الخاص أو تدير شركة صغيرة، وتتوزع مصاريفك على عدة عملات. يجمع Financy هذه المصاريف في مكان واحد، بمجموع واحد.",
+  "AudienceSmallBusiness.notAccounting":
+    "Financy ليس برنامج محاسبة: فليس فيه دفتر أستاذ بالقيد المزدوج ولا فواتير ولا تقارير ضريبية. استمر في استخدام أداة محاسبك لهذه الأمور.",
+  "AudienceSmallBusiness.how1":
+    "يتشارك كل من تعمل معهم مجموعة واحدة. ادعُ الأشخاص برابط وامنح كلًّا منهم دورًا.",
+  "AudienceSmallBusiness.how2":
+    "يحتفظ كل حساب بعملته، وتظهر المجاميع بالعملة الرئيسية للمجموعة. وتحتفظ الدفعة بعملة أخرى بالمبلغين معًا، وبكتابة المبلغين يبقى السعر الذي طبّقه المصرف فعلًا.",
+  "AudienceSmallBusiness.how3":
+    "حدّد حدًّا شهريًا لكل فئة مصروفات، وأضف معاملات متكررة للتكاليف المنتظمة. ويمكن لمالك المجموعة تصديرها إلى ملف في أي وقت.",
+  "AudienceSmallBusiness.blockTitle": "موقع Financy في عملك",
+  "AudienceSmallBusiness.useTitle": "استخدم Financy من أجل",
+  "AudienceSmallBusiness.use1": "الإنفاق المشترك بعدة عملات",
+  "AudienceSmallBusiness.use2": "الحدود الشهرية لكل فئة",
+  "AudienceSmallBusiness.keepTitle": "أبقِ أداة محاسبك من أجل",
+  "AudienceSmallBusiness.keep1": "دفتر الأستاذ",
+  "AudienceSmallBusiness.keep2": "الفواتير",
+  "AudienceSmallBusiness.keep3": "التقارير الضريبية",
+  "AudienceSmallBusiness.limit1": "مسك دفتر أستاذ بالقيد المزدوج.",
+  "AudienceSmallBusiness.limit2": "إرسال الفواتير.",
+  "AudienceSmallBusiness.limit3": "إعداد التقارير الضريبية.",
+  "AudienceSmallBusiness.limit4": "الاتصال بمصرفك، فأنت تضيف المعاملات بنفسك.",
+  "AudienceSmallBusiness.q1": "هل يمكن أن يحل Financy محل برنامج المحاسبة لدي؟",
+  "AudienceSmallBusiness.a1":
+    "لا. Financy ليس برنامج محاسبة: فليس فيه دفتر أستاذ بالقيد المزدوج ولا فواتير ولا تقارير ضريبية. استمر في استخدام أداة محاسبك لهذه الأمور.",
+  "AudienceSmallBusiness.q2": "هل يمكن لزميل الاطلاع على إنفاقنا دون تغييره؟",
+  "AudienceSmallBusiness.a2": "نعم. امنحه دور القارئ، فهو للقراءة فقط.",
+  "AudienceSmallBusiness.q3": "هل يمكنني فصل أموال العمل عن أموالي الشخصية؟",
+  "AudienceSmallBusiness.a3":
+    "نعم. ضع كلًّا منهما في مجموعة مستقلة، وبحساب مستخدم واحد تنتقل بينهما. كل من في المجموعة يرى جميع حساباتها ومعاملاتها.",
+  "AudienceSmallBusiness.q4": "هل يتصل Financy بمصرفنا؟",
+  "AudienceSmallBusiness.a4":
+    "لا. لا يوفّر Financy مزامنة مع المصرف، لذا تضيف المعاملات بنفسك. وتتكفّل المعاملات المتكررة بالمنتظم منها.",
+  "AudienceSmallBusiness.alt":
+    "شاشة المعاملات في Financy بإنفاق تجريبي، منها دفعة بعملة أخرى تظهر بمبلغيها.",
+  "AudienceSmallBusiness.caption": "بيانات تجريبية. تحتفظ الدفعة بعملة أخرى بالمبلغين معًا.",
 } satisfies Catalog

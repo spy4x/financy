@@ -29,6 +29,7 @@ export default {
   "NewsletterForm.email": "E-mail",
   "NewsletterForm.placeholder": "voce@exemplo.com",
   "NewsletterForm.submit": "Inscrever-se",
+  "NewsletterForm.honeypot": "Deixe este campo em branco",
   "LegalPage.englishOnly": "Esta página só está disponível em inglês.",
   "LegalPage.updated": "Atualizada em {date}",
   "LegalPage.noticeTitle": "Um ponto de partida, não uma orientação jurídica",
@@ -252,11 +253,20 @@ export default {
   "FeatureExport.nav": "Exportação",
   "FeatureExport.title": "Seus dados vão com você",
   "FeatureExport.lead":
-    "O dono pode exportar uma família para um arquivo JSON aberto a qualquer hora, e importá-lo depois como uma nova família. A importação nunca sobrescreve o original.",
+    "O dono pode exportar uma família para um arquivo JSON aberto a qualquer hora, e importá-lo depois como uma nova família. A importação nunca sobrescreve o original. Também pode baixá-la como planilhas: um ZIP de arquivos CSV para um app de planilhas ou para o contador, com os cabeçalhos no seu idioma.",
   "FeatureExport.fact1":
     "O arquivo inteiro é verificado antes de qualquer gravação, e depois importado num único passo",
   "FeatureExport.fact2":
     "Cada registro recebe um id novo, então uma importação nunca colide com o que já existe",
+  "FeatureExport.fileAccounts":
+    "accounts.csv: Nome, Tipo, Moeda, Saldo inicial, Saldo de hoje, Arquivada",
+  "FeatureExport.fileCategories": "categories.csv: Nome, Tipo, Categoria principal, Arquivada",
+  "FeatureExport.fileBudgets":
+    "budgets.csv: Mês, Categoria, Limite, Moeda do limite, Gasto, Moedas deixadas de fora (sem cotação)",
+  "FeatureExport.fileTransactions":
+    "transactions.csv: Data, Tipo, Conta, Categoria, Categoria principal, Descrição, Valor, Moeda, Valor na moeda principal, Moeda principal, Cotação (1 unidade da moeda da conta na moeda principal), Data da cotação, Fonte da cotação, Valor na moeda da conta, Moeda da conta, Adicionado por",
+  "FeatureExport.fileTransfers":
+    "transfers.csv: Data, Conta de origem, Valor enviado, Moeda enviada, Conta de destino, Valor recebido, Moeda recebida, Cotação implícita (valor recebido por 1 unidade enviada), Descrição",
   "FeatureExport.code": "Ler o código de exportação",
   "FeatureLanguages.nav": "Idiomas",
   "FeatureLanguages.title": "Em nove idiomas",
@@ -279,6 +289,20 @@ export default {
   "FeatureLiveSync.notYetRates": "Ver as cotações sem internet",
   "FeatureLiveSync.notYetStores": "Apps no Google Play e na App Store",
   "FeatureLiveSync.code": "Ler o projeto da sincronização em tempo real",
+  "FeatureTelegramBot.nav": "Bot do Telegram",
+  "FeatureTelegramBot.title": "Adicione uma despesa direto do Telegram",
+  "FeatureTelegramBot.lead":
+    "Vincule sua conta do Telegram uma única vez. Depois, envie /expense ou /income para adicionar um lançamento, ou /balance e /month para consultar seus números. O bot age em seu nome, com a sua função na família.",
+  "FeatureTelegramBot.fact1":
+    "/expense 12,50 salva na hora quando sua última despesa já indica a categoria",
+  "FeatureTelegramBot.fact2": "/balance e /month não mudam nada, e até um leitor pode usá-los",
+  "FeatureTelegramBot.fact3":
+    "/expense, /income, /balance e /month só funcionam em chat privado; em grupo, o bot pede que você escreva para ele no privado",
+  "FeatureTelegramBot.fact4": "A vinculação usa um código de uso único, válido por 10 minutos",
+  "FeatureTelegramBot.notYetTransfer": "Registrar uma transferência pelo bot",
+  "FeatureTelegramBot.notYetVoice": "Mensagens de voz e fotos de recibos que viram lançamentos",
+  "FeatureTelegramBot.notYetSentences": "Digitar uma frase inteira em vez de um comando",
+  "FeatureTelegramBot.code": "Ler o código do bot",
   "FeatureDeploy.nav": "Hospedagem própria",
   "FeatureDeploy.title": "Roda no seu próprio servidor",
   "FeatureDeploy.lead":
@@ -307,21 +331,21 @@ export default {
   "FeatureVisuals.deployCaption":
     "Resumido: a saída do rsync e do Compose entre os passos foi omitida.",
   "FeatureVisuals.services": "Serviços no servidor",
-  "Loops.realtimeName": "Sincronização em tempo real",
+  "Loops.realtimeName": "Sincronização ao vivo",
   "Loops.realtimeTitle":
-    "Uma nota salva na janela da esquerda aparece na da direita em menos de um segundo, sem recarregar.",
+    "Uma despesa de €64.50 adicionada na janela da esquerda faz o orçamento de Travel na janela da direita passar de €171.80 para €236.30, sem recarregar.",
   "Loops.realtimeCaption":
-    "Duas janelas, a mesma conta de usuário. Salve em uma, e a outra se atualiza sozinha.",
-  "Loops.offlineName": "Edição offline",
+    "Duas pessoas, uma casa. Uma despesa adicionada em uma tela atualiza o orçamento na outra.",
+  "Loops.offlineName": "Lançamentos offline",
   "Loops.offlineTitle":
-    "O app fica offline, uma nota é editada e, ao reconectar, o seletor de conflitos pergunta qual versão manter.",
+    "Sem conexão, uma despesa de 240 baht é adicionada e fica aguardando na lista. De volta online, ela é enviada e convertida para euros.",
   "Loops.offlineCaption":
-    "As edições offline esperam numa caixa de saída. Se alguém mudou a mesma nota, você escolhe qual versão manter.",
+    "Adicione lançamentos sem conexão. Eles aguardam neste dispositivo e são enviados quando você se reconecta.",
   "Loops.shortcutsName": "Atalhos de teclado",
   "Loops.shortcutsTitle":
-    "Ctrl+K abre a paleta de comandos. Uma busca com erro de digitação, uma em cirílico e uma no layout de teclado errado encontram a mesma ação, que então é executada.",
+    "T e Enter adicionam um lançamento. Depois, Ctrl+K encontra um pagamento de hotel a partir de uma palavra com erro de digitação, outra em cirílico e outra digitada no layout de teclado errado, e Enter o abre.",
   "Loops.shortcutsCaption":
-    "Pressione Ctrl+K (⌘K no Mac). A busca perdoa erros de digitação, cirílico e o layout de teclado errado.",
+    "Pressione T para adicionar um lançamento e Ctrl+K (⌘K no Mac) para encontrar um. A busca perdoa erros de digitação, cirílico e o layout de teclado errado.",
   "Outbox.change": "A alteração",
   "Outbox.changeNote": "uma nota, um membro",
   "Outbox.event": "Seu evento",
@@ -452,6 +476,10 @@ export default {
     "O Financy tem cotação diária para todas as moedas?",
   "FeaturePageMultiCurrency.everyCurrencyAnswer":
     "Não. As cotações diárias gratuitas do Banco Central Europeu cobrem cerca de 30 moedas. Outras, como o dong vietnamita, precisam de uma fonte de cotações paga que o dono do servidor ativa; sem ela, os totais deixam esses valores de fora e avisam.",
+  "FeaturePageMultiCurrency.alt":
+    "Tela de contas do Financy com um total em euros acima de quatro contas de exemplo: Bangkok account THB 104,750.00, London account £1,840.00, Salary account €5,965.80 e Dollar savings US$12,500.00.",
+  "FeaturePageMultiCurrency.caption":
+    "Dados de exemplo. Cada conta mantém a própria moeda, e o total aparece em euros.",
   "FeaturePageHouseholds.name": "Famílias",
   "FeaturePageHouseholds.title": "Orçamento para casais, cada um com seu login",
   "FeaturePageHouseholds.description":
@@ -476,6 +504,10 @@ export default {
   "FeaturePageHouseholds.restoreQuestion": "Dá para recuperar uma família excluída?",
   "FeaturePageHouseholds.restoreAnswer":
     "Sim. Só o dono pode excluir uma família, e ele pode restaurá-la em até 30 dias.",
+  "FeaturePageHouseholds.alt":
+    "Tela de membros do Financy com quatro adultos de exemplo: Ada Lovelace é a dona, Grace Hopper é administradora, Margaret Hamilton é editora e Linus Torvalds é leitor.",
+  "FeaturePageHouseholds.caption":
+    "Dados de exemplo. Cada pessoa tem o próprio login e a própria função.",
   "FeaturePageLiveSync.name": "Sincronização ao vivo",
   "FeaturePageLiveSync.title": "Orçamento sincronizado ao vivo nos dispositivos",
   "FeaturePageLiveSync.description":
@@ -502,6 +534,10 @@ export default {
   "FeaturePageLiveSync.storesQuestion": "O Financy está na App Store ou no Google Play?",
   "FeaturePageLiveSync.storesAnswer":
     "Ainda não. Hoje você instala o Financy pelo navegador no celular ou no computador, e ele abre sem internet.",
+  "FeaturePageLiveSync.alt":
+    "Tela de lançamentos do Financy com o lançamento Farmers market de €18.40, de Grace Hopper, no topo da lista.",
+  "FeaturePageLiveSync.caption":
+    "Dados de exemplo. O lançamento de Grace chegou a esta tela aberta sem recarregar.",
   "FeaturePageSelfHosting.name": "Hospedagem própria",
   "FeaturePageSelfHosting.title": "App de orçamento no seu próprio servidor",
   "FeaturePageSelfHosting.description":
@@ -532,6 +568,105 @@ export default {
   "FeaturePageSelfHosting.installerQuestion": "Tem instalador de um clique?",
   "FeaturePageSelfHosting.installerAnswer":
     "Ainda não. Você configura o Financy a partir do seu computador com Deno, rsync e git, e um único comando faz o deploy. O guia de hospedagem própria mostra cada passo.",
+  "FeaturePageSelfHosting.alt":
+    "Página Sistema no painel de administração do Financy, mostrando que tudo está funcionando, com o banco de dados e o cache marcados como OK.",
+  "FeaturePageSelfHosting.caption":
+    "Servidor de exemplo. O painel de administração mostra a saúde do servidor que você mantém.",
+  "FeaturePageTransfers.name": "Transferências",
+  "FeaturePageTransfers.title": "Transferências entre contas em moedas diferentes",
+  "FeaturePageTransfers.description":
+    "Registre o dinheiro movido entre suas contas em duas moedas. O Financy guarda o valor enviado e o valor recebido.",
+  "FeaturePageTransfers.h1": "Posso registrar uma transferência entre contas em moedas diferentes?",
+  "FeaturePageTransfers.answer":
+    "Sim. Adicione uma transferência, escolha as duas contas e digite o valor enviado. Digite também o valor que chegou, ou deixe vazio e o Financy converte pela cotação da data da transferência. Os dois valores ficam guardados, cada um na moeda da sua conta.",
+  "FeaturePageTransfers.summary":
+    "Registre o dinheiro movido entre suas contas e guarde os dois valores.",
+  "FeaturePageTransfers.how1":
+    "Escolha a conta de onde o dinheiro saiu e a conta em que ele chegou, e digite o valor enviado. Entre duas moedas, um segundo campo pergunta quanto chegou. Digite esse valor para manter a cotação que seu banco cobrou, ou deixe vazio para converter pela cotação da data da transferência. Quando o Financy não tem cotação para essa data, ele pede que você digite o valor.",
+  "FeaturePageTransfers.how2":
+    "O saldo de cada conta muda de acordo com o valor dela. Uma transferência não tem categoria, então suas receitas, seus gastos e seus orçamentos continuam como estavam.",
+  "FeaturePageTransfers.spendingQuestion": "Uma transferência conta como gasto ou receita?",
+  "FeaturePageTransfers.spendingAnswer":
+    "Não. Uma transferência não tem categoria e não entra em nenhum número de receitas ou gastos, nem nos orçamentos. Só mudam os saldos das duas contas.",
+  "FeaturePageTransfers.ownAmountQuestion": "Posso informar o valor que realmente chegou?",
+  "FeaturePageTransfers.ownAmountAnswer":
+    "Sim. Digite quanto a conta de destino recebeu, e o Financy guarda esse valor exatamente como você digitou, sem converter. A cotação que seu banco cobrou fica registrada.",
+  "FeaturePageTransfers.feeQuestion": "Posso registrar a tarifa do banco numa transferência?",
+  "FeaturePageTransfers.feeAnswer":
+    "Não. Uma transferência não tem campo para tarifa, só o valor enviado e o valor recebido. Adicione a tarifa que seu banco cobrou como uma despesa separada.",
+  "FeaturePageTransfers.repeatQuestion": "Uma transferência pode se repetir todo mês?",
+  "FeaturePageTransfers.repeatAnswer":
+    "Ainda não. Uma regra de recorrência cria uma despesa ou uma receita, então por enquanto você adiciona cada transferência manualmente.",
+  "FeaturePageTransfers.statementQuestion":
+    "O Financy encontra transferências no meu extrato bancário?",
+  "FeaturePageTransfers.statementAnswer":
+    "Ainda não. O app não tem uma tela para importar extratos bancários, então não consegue sugerir transferências a partir deles.",
+  "FeaturePageTransfers.alt":
+    "Tela de transferência do Financy: 500.00 EUR enviados de Salary account e 18250.00 THB recebidos em Bangkok account, na sua própria cotação de 1 EUR = 36.5 THB.",
+  "FeaturePageTransfers.caption":
+    "Dados de exemplo. A transferência guarda os dois valores, cada um na moeda da sua conta.",
+  "FeaturePageBudgets.name": "Orçamentos",
+  "FeaturePageBudgets.title": "Limite de orçamento mensal para cada categoria",
+  "FeaturePageBudgets.description":
+    "Defina um limite mensal de gastos para cada categoria de despesa e acompanhe ao vivo com sua família. O limite continua valendo até você mudá-lo.",
+  "FeaturePageBudgets.h1": "Posso definir um limite mensal por categoria?",
+  "FeaturePageBudgets.answer":
+    "Sim. Defina um limite mensal para qualquer categoria de despesa, e o Financy mostra quanto já foi gasto em relação a ele, ao vivo para todos da família. O limite continua valendo nos meses seguintes até você mudá-lo.",
+  "FeaturePageBudgets.summary": "Um limite mensal por categoria, ao vivo para toda a família.",
+  "FeaturePageBudgets.how1":
+    "Abra Orçamentos, escolha uma categoria de despesa e digite o limite. Ele vale a partir daquele mês, e os meses anteriores mantêm os limites que tinham. Os gastos são as despesas do mês menos os reembolsos.",
+  "FeaturePageBudgets.how2":
+    "A barra avisa a partir de 80% do limite e mostra quanto você passou dele. O limite de uma subcategoria não pode ultrapassar o que resta do limite da categoria principal.",
+  "FeaturePageBudgets.rollOverQuestion": "O dinheiro que sobra passa para o mês seguinte?",
+  "FeaturePageBudgets.rollOverAnswer":
+    "Não. Cada mês é medido pelo próprio limite, então o que você não gastou não se soma ao mês seguinte.",
+  "FeaturePageBudgets.currenciesQuestion": "Despesas em outra moeda contam no limite?",
+  "FeaturePageBudgets.currenciesAnswer":
+    "Sim. O Financy as converte para a moeda do limite. Se uma moeda ainda não tem cotação, a tela mostra qual é, em vez de deixá-la de fora sem avisar.",
+  "FeaturePageBudgets.warningQuestion": "O Financy me avisa por mensagem quando passo do limite?",
+  "FeaturePageBudgets.warningAnswer":
+    "Não. O Financy não envia nenhuma mensagem sobre orçamentos. A tela Orçamentos mostra quanto uma categoria passou do limite.",
+  "FeaturePageBudgets.envelopesQuestion": "Posso fazer orçamento por envelopes?",
+  "FeaturePageBudgets.envelopesAnswer":
+    "Ainda não. Hoje cada categoria tem um limite mensal. As telas para colocar dinheiro em envelopes e movê-lo entre eles ainda não existem.",
+  "FeaturePageBudgets.planQuestion": "Os orçamentos exigem um plano pago?",
+  "FeaturePageBudgets.planAnswer":
+    "Sim. Na nuvem do Financy, definir um limite exige o plano Household, mas ver os orçamentos e remover um limite nunca exigem. No seu próprio servidor, com a cobrança desligada, todas as famílias podem definir limites.",
+  "FeaturePageBudgets.alt":
+    "Tela de orçamentos do Financy neste mês: Groceries €286.40 de €250.00, €36.40 acima do limite; Rent €1,100.00 de €1,200.00, perto do limite com €100.00 restantes; Travel abaixo do limite de €400.00.",
+  "FeaturePageBudgets.caption": "Dados de exemplo. A barra avisa você a partir de 80% do limite.",
+  "FeaturePageTelegramBot.name": "Bot do Telegram",
+  "FeaturePageTelegramBot.title": "Registre despesas e veja saldos pelo Telegram",
+  "FeaturePageTelegramBot.description":
+    "Adicione despesas e receitas num chat privado do Telegram e consulte seus saldos e o mês atual. Tudo entra direto nas contas da sua família.",
+  "FeaturePageTelegramBot.h1": "Posso adicionar uma despesa pelo Telegram?",
+  "FeaturePageTelegramBot.answer":
+    "Sim. Vincule sua conta do Telegram no seu perfil do Financy e envie /expense num chat privado. O bot pede o valor, mostra a conta e a categoria e salva o lançamento quando você toca em Salvar.",
+  "FeaturePageTelegramBot.summary": "Adicione lançamentos e veja seus saldos num chat privado.",
+  "FeaturePageTelegramBot.how1":
+    "No seu perfil do Financy, toque em Vincular Telegram e abra o chat. O código vale por 10 minutos e funciona uma única vez, e o bot mostra a qual conta de usuário o código pertence antes de você tocar em Vincular.",
+  "FeaturePageTelegramBot.how2":
+    "Envie /expense ou /income, e o bot pede o valor. Os botões mudam a conta ou a categoria, e Salvar grava o lançamento. /balance e /month mostram seus números e não mudam nada.",
+  "FeaturePageTelegramBot.selfHostQuestion": "O bot funciona num servidor que eu mesmo hospedo?",
+  "FeaturePageTelegramBot.selfHostAnswer":
+    "Sim. Crie um bot com o BotFather do Telegram e coloque o token, o nome de usuário dele e um segredo de webhook nas configurações do seu servidor. Enquanto não houver token, o bot fica desligado e o resto do Financy funciona normalmente.",
+  "FeaturePageTelegramBot.groupQuestion": "Posso usar o bot num grupo?",
+  "FeaturePageTelegramBot.groupAnswer":
+    "Não. /expense, /income, /balance e /month só funcionam em chat privado, porque uma resposta mostraria os números da sua família para todo mundo no grupo.",
+  "FeaturePageTelegramBot.transferQuestion": "Posso registrar uma transferência pelo bot?",
+  "FeaturePageTelegramBot.transferAnswer":
+    "Ainda não. O bot adiciona despesas e receitas. Registre transferências entre contas no app do Financy.",
+  "FeaturePageTelegramBot.voiceQuestion":
+    "Posso enviar uma mensagem de voz ou a foto de um recibo?",
+  "FeaturePageTelegramBot.voiceAnswer":
+    "Ainda não. O bot entende valores digitados e toques nos botões, então uma mensagem de voz ou uma foto não adiciona nada.",
+  "FeaturePageTelegramBot.costQuestion": "O bot tem custo extra?",
+  "FeaturePageTelegramBot.costAnswer":
+    "Não. O bot não é um complemento pago. Um lançamento feito pelo chat conta como um feito no app, então uma família cujo plano não tem espaço para mais lançamentos não consegue adicionar em nenhum dos dois.",
+  "FeaturePageTelegramBot.alt":
+    "Janela Vincular Telegram do Financy, com o botão Abrir o Telegram, uma mensagem de vinculação de uso único para copiar e um aviso de que o código funciona uma vez, por 10 minutos.",
+  "FeaturePageTelegramBot.caption":
+    "Tela de exemplo. Vincule uma vez aqui e depois adicione lançamentos no chat do Telegram.",
   "FeaturePageMissing.title": "Esta página de recurso não está aqui",
   "FeaturePageMissing.description":
     "Talvez tenha mudado de lugar. Todos os recursos estão na página de recursos.",
@@ -544,7 +679,7 @@ export default {
     "Comparações do Financy com outros apps de controle financeiro. Cada uma diz quando a outra ferramenta é a melhor escolha, com fatos datados e fonte.",
   "Alternatives.h1": "Financy comparado às ferramentas que você conhece",
   "Alternatives.lead":
-    "Cada página diz primeiro quando a outra ferramenta combina mais com você, e cada fato sobre ela tem link para a documentação da própria ferramenta.",
+    "Cada página diz primeiro quando a outra ferramenta combina mais com você, e cada fato sobre ela tem link para as páginas da própria ferramenta.",
   "Alternative.checked": "Verificado em <time>{date}</time>",
   "Alternative.glance": "Visão rápida",
   "Alternative.caption": "Financy e {name}, lado a lado",
@@ -554,6 +689,99 @@ export default {
   "Alternative.demo": "Testar a demo",
   "Alternative.selfHost": "Ler o guia de hospedagem própria",
   "Alternative.all": "Todas as comparações",
+  "AlternativeYnab.title": "Alternativa ao YNAB com várias moedas",
+  "AlternativeYnab.description":
+    "O YNAB aceita uma só moeda por plano de gastos. O Financy mantém contas em qualquer moeda e soma as que têm cotação.",
+  "AlternativeYnab.h1": "Uma alternativa ao YNAB para quem usa várias moedas",
+  "AlternativeYnab.answer":
+    "Fique no YNAB se você faz seu orçamento em uma só moeda e a importação direta funciona com o seu banco. Escolha o Financy se o dinheiro da sua família está em várias moedas e você quer ver um total único.",
+  "AlternativeYnab.rowCurrencies": "Várias moedas em um só orçamento",
+  "AlternativeYnab.rowCurrenciesNote": "YNAB: uma moeda por plano de gastos.",
+  "AlternativeYnab.rowTotal": "Um total convertido para uma moeda principal",
+  "AlternativeYnab.rowTotalNote": "O YNAB recomenda um orçamento separado para cada moeda.",
+  "AlternativeYnab.rowSharing": "Compartilhar as finanças com a família sem dividir uma senha",
+  "AlternativeYnab.rowBankImport": "Importar transações direto do banco",
+  "AlternativeYnab.rowBankImportNote":
+    "YNAB: bancos selecionados dos EUA, do Canadá, do Reino Unido e da União Europeia.",
+  "AlternativeYnab.rowPrice": "Custa menos de $50 por ano",
+  "AlternativeYnab.rowPriceNote":
+    "Financy: grátis para hospedar você mesmo; a nuvem vai custar $40 por ano e ainda não está aberta. YNAB: $109 por ano, mais impostos, quando aplicável.",
+  "AlternativeYnab.sourceFaq": "FAQ de preços do YNAB",
+  "AlternativeYnab.sourceCurrencies": "Ajuda do YNAB: várias moedas",
+  "AlternativeYnab.sourceTogether": "YNAB Together",
+  "AlternativeYnab.sourcePricing": "Preços do YNAB",
+  "AlternativeYnab.method":
+    "Cada fato sobre o YNAB vem do site do próprio YNAB, com link na sua linha. As linhas do Financy listam só o que já funciona no app hoje. Revisamos cada linha a cada três meses e só então mudamos a data. Viu algo desatualizado? Escreva para <mail>{email}</mail>.",
+  "AlternativeYnab.fit":
+    "O Financy não tem sincronização automática com o banco nem orçamento por envelopes, e ainda não tem uma tela para importar extratos bancários.",
+  "AlternativeYnab.better":
+    "Se você faz seu orçamento em uma só moeda, fique no <ynab>YNAB</ynab>. Para um orçamento por envelopes grátis e hospedado por você, veja o <actual>Actual Budget</actual>. Se você quer um app de código aberto no formato do Financy, o mais próximo é o <sure>Sure</sure>: também AGPL-3.0 e hospedado por você com Docker.",
+  "AlternativeYnab.moving":
+    "O app do Financy ainda não tem uma tela para importar uma exportação do YNAB, então hoje você não consegue trazer seu histórico pelo app. Se o seu histórico é importante para você, fique no YNAB por enquanto.",
+  "AlternativeYnab.currenciesQuestion": "O YNAB funciona com várias moedas?",
+  "AlternativeYnab.currenciesAnswer":
+    "Não em um mesmo plano. A página de preços do YNAB diz que não dá para usar várias moedas juntas em um único plano de gastos, e a ajuda dele recomenda um orçamento separado para cada moeda. O Financy mantém cada conta na própria moeda e mostra um total único, informando o nome de qualquer moeda sem cotação.",
+  "AlternativeYnab.householdQuestion":
+    "Dá para compartilhar o Financy com a família, como no YNAB Together?",
+  "AlternativeYnab.householdAnswer":
+    "Sim. No Financy, cada pessoa da família entra com o próprio login e a própria função, e todos veem as mesmas contas. O YNAB Together também dispensa compartilhar senha.",
+  "AlternativeYnab.dataQuestion": "Posso trazer meus dados do YNAB para o Financy?",
+  "AlternativeYnab.dataAnswer":
+    "Pelo app, ainda não. Hoje o app do Financy não tem uma tela para importar uma exportação do YNAB.",
+  "AlternativeYnab.costQuestion": "Quanto custa cada um?",
+  "AlternativeYnab.costAnswer":
+    "O YNAB custa $109 por ano, mais impostos, quando aplicável. O Financy é grátis para hospedar você mesmo, sob AGPL-3.0. A nuvem do Financy vai custar $40 por ano por família e ainda não está aberta.",
+  "AlternativeActual.title": "Alternativa ao Actual Budget com várias moedas",
+  "AlternativeActual.description":
+    "O Actual Budget ainda não tem suporte a várias moedas. O Financy mantém contas em qualquer moeda e soma as que têm cotação.",
+  "AlternativeActual.h1": "Uma alternativa ao Actual Budget para quem usa várias moedas",
+  "AlternativeActual.answer":
+    "Fique no Actual Budget se você quer orçamento por envelopes, sincronização com o banco ou um app que funciona sem servidor. Escolha o Financy se o dinheiro da sua família está em várias moedas e você quer ver um total único.",
+  "AlternativeActual.rowCurrencies": "Contas em várias moedas",
+  "AlternativeActual.rowCurrenciesNote":
+    "Actual Budget: a documentação diz que há pessoas trabalhando no suporte a moedas.",
+  "AlternativeActual.rowTotal": "Um total convertido para uma moeda principal",
+  "AlternativeActual.rowTotalNote":
+    "Actual Budget: uma solução alternativa experimental com modelos de regras.",
+  "AlternativeActual.rowLogins": "Cada pessoa entra com o próprio login",
+  "AlternativeActual.rowLoginsNote": "Actual Budget: exige um provedor OpenID.",
+  "AlternativeActual.rowEnvelopes": "Orçamento por envelopes",
+  "AlternativeActual.rowBankSync": "Sincronização automática com o banco",
+  "AlternativeActual.rowBankSyncNote":
+    "Actual Budget: por meio de provedores que variam conforme a região.",
+  "AlternativeActual.rowImport": "Importar arquivos de extrato bancário",
+  "AlternativeActual.rowImportNote": "Financy: ainda não está no app.",
+  "AlternativeActual.rowNoServer": "Funciona sem servidor",
+  "AlternativeActual.rowOpenSource": "Grátis e de código aberto",
+  "AlternativeActual.rowOpenSourceNote": "Financy: AGPL-3.0. Actual Budget: MIT.",
+  "AlternativeActual.sourceCurrencies": "Docs do Actual: várias moedas",
+  "AlternativeActual.sourceMultiUser": "Docs do Actual: vários usuários",
+  "AlternativeActual.sourceSite": "Site do Actual Budget",
+  "AlternativeActual.sourceBankSync": "Docs do Actual: sincronização com o banco",
+  "AlternativeActual.sourceImporting": "Docs do Actual: importação",
+  "AlternativeActual.sourceInstall": "Docs do Actual: instalação",
+  "AlternativeActual.sourceReadme": "README do Actual Budget",
+  "AlternativeActual.method":
+    "Cada fato sobre o Actual Budget vem do site, da documentação ou do repositório do próprio Actual Budget, com link na sua linha. As linhas do Financy listam só o que já funciona no app hoje. Revisamos cada linha a cada três meses e só então mudamos a data. Viu algo desatualizado? Escreva para <mail>{email}</mail>.",
+  "AlternativeActual.fit":
+    "O Financy não tem orçamento por envelopes nem sincronização automática com o banco, ainda não tem uma tela para importar extratos bancários e precisa de um servidor.",
+  "AlternativeActual.better":
+    "Para um orçamento por envelopes em uma só moeda, fique no <actual>Actual Budget</actual>. Se você quer um app de código aberto no formato do Financy, o mais próximo é o <sure>Sure</sure>: também AGPL-3.0 e hospedado por você com Docker.",
+  "AlternativeActual.moving":
+    "O app do Financy ainda não tem uma tela para importar uma exportação do Actual Budget, então hoje você não consegue trazer seu histórico pelo app. Se o seu histórico é importante para você, fique no Actual Budget por enquanto.",
+  "AlternativeActual.currenciesQuestion": "O Actual Budget funciona com várias moedas?",
+  "AlternativeActual.currenciesAnswer":
+    "Ainda não. A documentação dele diz que não há suporte a várias moedas, que há pessoas trabalhando nisso, e descreve uma solução alternativa experimental com modelos de regras. O Financy mantém cada conta na própria moeda e mostra um total único, informando o nome de qualquer moeda sem cotação.",
+  "AlternativeActual.envelopesQuestion":
+    "O Financy é um orçamento por envelopes como o Actual Budget?",
+  "AlternativeActual.envelopesAnswer":
+    "Não. Hoje o app do Financy não tem orçamento por envelopes. Para usar envelopes, fique no Actual Budget.",
+  "AlternativeActual.dataQuestion": "Posso trazer meus dados do Actual Budget para o Financy?",
+  "AlternativeActual.dataAnswer":
+    "Pelo app, ainda não. Hoje o app do Financy não tem uma tela para importar uma exportação do Actual Budget.",
+  "AlternativeActual.costQuestion": "Quanto custa cada um?",
+  "AlternativeActual.costAnswer":
+    "Os dois são grátis para hospedar você mesmo. O Actual Budget tem licença MIT e o Financy é AGPL-3.0. A nuvem do Financy vai custar $40 por ano por família e ainda não está aberta.",
   "AlternativeFirefly.title": "Alternativa ao Firefly III para casais",
   "AlternativeFirefly.description":
     "O Firefly III dá um só login por administração. No Financy, o casal controla as finanças juntos, cada um com o próprio login, em várias moedas.",
@@ -704,6 +932,7 @@ export default {
     "Gasto é despesa menos reembolsos; uma moeda ainda sem cotação é nomeada, não descartada em silêncio",
   "FeatureBudgets.fact3":
     "Definir um limite exige o plano Household; ver os orçamentos e remover um limite, nunca; o servidor confere",
+  "FeatureBudgets.notYetEnvelopes": "Telas para fazer orçamento por envelopes",
   "FeatureBudgets.code": "Ler o código dos orçamentos",
   "HomeStatus.recurring": "Lançamentos recorrentes para aluguel, salário e assinaturas",
   "FeatureRecurring.nav": "Lançamentos recorrentes",
@@ -741,4 +970,183 @@ export default {
   "FeatureTransactions.fact3": "Uma receita numa categoria de despesa é um reembolso",
   "FeatureTransactions.fact4": "Um lançamento excluído pode ser restaurado por 30 dias",
   "FeatureTransactions.code": "Ler o código dos lançamentos",
+  "FeatureTransfers.nav": "Transferências",
+  "FeatureTransfers.title": "O dinheiro que passa de uma conta sua para outra",
+  "FeatureTransfers.lead":
+    "Registre o dinheiro que sai de uma conta e entra em outra, na mesma moeda ou entre duas moedas. Cada conta guarda o próprio valor, então a cotação que seu banco realmente cobrou fica registrada.",
+  "FeatureTransfers.fact1":
+    "Entre duas moedas, deixe o valor recebido vazio para converter pela cotação da data da transferência",
+  "FeatureTransfers.fact2":
+    "Uma transferência não tem categoria e não entra em nenhum número de receitas ou gastos",
+  "FeatureTransfers.fact3":
+    "Uma transferência adicionada offline espera no seu dispositivo e é enviada quando você se reconecta",
+  "FeatureTransfers.fact4": "Uma transferência excluída pode ser restaurada por 30 dias",
+  "FeatureTransfers.notYetStatement":
+    "Transferências sugeridas a partir de um extrato bancário importado",
+  "FeatureTransfers.notYetRepeating": "Transferências recorrentes",
+  "FeatureTransfers.code": "Ler o código das transferências",
+  "AudiencePage.demo": "Experimente a demo",
+  "AudiencePage.demoNote": "Dados de exemplo, sem precisar criar conta.",
+  "AudiencePage.limits": "O que o Financy não faz",
+  "AudiencePage.also": "Também para",
+  "AudiencePage.listTitle": "O Financy para a sua situação",
+  "AudienceExpats.name": "Quem mora fora",
+  "AudienceExpats.title": "Controle financeiro em várias moedas morando fora",
+  "AudienceExpats.description":
+    "Ganha em uma moeda e gasta em outra? O Financy mantém cada conta na própria moeda e mostra um total só na sua moeda principal.",
+  "AudienceExpats.h1":
+    "Controle financeiro morando fora: ganhe em uma moeda, gaste em outra, veja um só total",
+  "AudienceExpats.answer":
+    "Você ganha em uma moeda e gasta em outra, então nenhum saldo sozinho mostra como você está. O Financy mantém cada conta na própria moeda e soma tudo na moeda principal da sua família.",
+  "AudienceExpats.how1":
+    "Adicione uma conta para cada lugar onde seu dinheiro está, como uma conta-salário em euros e uma conta local em baht tailandês. Cada uma mantém a própria moeda, e os totais aparecem na moeda principal da sua família.",
+  "AudienceExpats.how2":
+    "Quando você paga em outra moeda, o lançamento guarda os dois valores. Digite os dois, e o Financy guarda a cotação que o banco realmente cobrou. Uma cotação posterior nunca reescreve esse lançamento, e uma transferência entre moedas registra os dois lados.",
+  "AudienceExpats.how3":
+    "Os totais convertidos usam uma cotação diária publicada, então podem ficar um pouco diferentes do que o banco cobrou.",
+  "AudienceExpats.blockTitle": "Quais moedas são convertidas automaticamente",
+  "AudienceExpats.blockBody":
+    "As cotações diárias do Banco Central Europeu cobrem estas moedas: {codes}.",
+  "AudienceExpats.limit1": "Conectar ao seu banco: você adiciona os lançamentos por conta própria.",
+  "AudienceExpats.limit2": "Importar extratos bancários, por enquanto.",
+  "AudienceExpats.limit3": "Dar conselhos financeiros ou fiscais.",
+  "AudienceExpats.q1": "Posso registrar a cotação que meu banco realmente cobrou?",
+  "AudienceExpats.a1":
+    "Sim. Digite os dois valores em um lançamento em outra moeda, e o Financy guarda a cotação que o banco realmente cobrou.",
+  "AudienceExpats.q2": "Uma nova cotação muda meus lançamentos antigos?",
+  "AudienceExpats.a2":
+    "Não. Um lançamento em outra moeda guarda os dois valores, e uma cotação posterior nunca o reescreve.",
+  "AudienceExpats.q3": "O Financy converte todas as moedas?",
+  "AudienceExpats.a3":
+    "Não. As cotações diárias do Banco Central Europeu cobrem cerca de 30 moedas.",
+  "AudienceExpats.q4": "Posso importar meus extratos bancários para o Financy?",
+  "AudienceExpats.a4":
+    "Ainda não. Hoje você adiciona os lançamentos por conta própria, e os lançamentos recorrentes cobrem os que se repetem.",
+  "AudienceExpats.alt":
+    "Tela de contas do Financy com contas de exemplo, cada uma na própria moeda, sob um único total.",
+  "AudienceExpats.caption": "Dados de exemplo. Cada conta mantém a própria moeda.",
+  "AudienceCouples.name": "Casais",
+  "AudienceCouples.title": "Finanças do casal: dinheiro junto e separado",
+  "AudienceCouples.description":
+    "Dividem parte do dinheiro e mantêm parte separada? Usem um grupo juntos no Financy e outro para o seu dinheiro, com um só login.",
+  "AudienceCouples.h1": "Finanças do casal: dinheiro junto e separado em um só app",
+  "AudienceCouples.answer":
+    "Você divide parte do dinheiro com seu parceiro ou parceira e mantém outra parte separada. No Financy, isso significa dois grupos: todos em um grupo veem todas as contas e todos os lançamentos dele, então o dinheiro separado fica em um segundo grupo do qual seu parceiro ou parceira não é membro. Com um só login, você alterna entre os dois.",
+  "AudienceCouples.how1":
+    "Crie um grupo para o dinheiro que vocês dividem e convide seu parceiro ou parceira por link, como administrador, para que os dois possam gerenciá-lo. Vocês veem as mesmas contas e os mesmos orçamentos, e as alterações aparecem ao vivo em todos os dispositivos abertos.",
+  "AudienceCouples.how2":
+    "Defina um limite mensal para cada categoria que vocês dividem e adicione lançamentos recorrentes para os custos regulares. O que o resto do site chama de família, o app chama de grupo.",
+  "AudienceCouples.blockTitle": "Nosso, meu e seu",
+  "AudienceCouples.oursTerm": "Nosso",
+  "AudienceCouples.oursDetail": "Um grupo de que vocês dois fazem parte.",
+  "AudienceCouples.mineTerm": "Meu",
+  "AudienceCouples.mineDetail": "Um grupo só seu.",
+  "AudienceCouples.yoursTerm": "Seu",
+  "AudienceCouples.yoursDetail": "Um grupo só do seu parceiro ou parceira.",
+  "AudienceCouples.blockNote":
+    "Na nuvem do Financy, cada grupo tem o próprio plano, por {monthly} ao mês ou {yearly} ao ano. Ainda não dá para criar conta na nuvem. Hospedar você mesmo é grátis.",
+  "AudienceCouples.limit1": "Esconder uma conta dentro de um grupo compartilhado.",
+  "AudienceCouples.limit2": "Dividir despesas ou calcular quem deve a quem.",
+  "AudienceCouples.limit3":
+    "Conectar ao seu banco: você adiciona os lançamentos por conta própria.",
+  "AudienceCouples.q1":
+    "Posso esconder uma conta do meu parceiro ou parceira em um grupo compartilhado?",
+  "AudienceCouples.a1":
+    "Não. Todos em um grupo veem todas as contas e todos os lançamentos dele. Deixe o dinheiro separado em um segundo grupo e alterne para ele com o mesmo login.",
+  "AudienceCouples.q2": "Um segundo grupo esconde o dinheiro do meu parceiro ou parceira?",
+  "AudienceCouples.a2":
+    "Não. Ele mantém esse dinheiro fora do grupo compartilhado, mas não é um lugar seguro para nada que seu parceiro ou parceira não possa descobrir. Quem conseguir abrir seu dispositivo com o login ativo pode alternar para ele.",
+  "AudienceCouples.q3": "Um segundo grupo custa mais na nuvem do Financy?",
+  "AudienceCouples.a3":
+    "Sim. Cada grupo tem o próprio plano, por {monthly} ao mês ou {yearly} ao ano. Convidar seu parceiro ou parceira para um grupo não custa nada a mais.",
+  "AudienceCouples.q4": "O Financy divide as despesas entre nós?",
+  "AudienceCouples.a4":
+    "Não. O Financy não divide despesas. Ele mostra as mesmas contas e os mesmos lançamentos a todos em um grupo.",
+  "AudienceCouples.alt":
+    "Visão geral do Financy com o mês de um grupo compartilhado: receitas, gastos e o que sobrou.",
+  "AudienceCouples.caption": "Dados de exemplo. Os dois veem o mesmo mês.",
+  "AudienceFamilies.name": "Famílias",
+  "AudienceFamilies.title": "Orçamento familiar em app auto-hospedado",
+  "AudienceFamilies.description":
+    "Quer o orçamento da família num servidor que você controla? O Financy roda com Docker Compose sob AGPL-3.0, com todos os recursos e sem limite de membros.",
+  "AudienceFamilies.h1":
+    "Orçamento familiar para a casa toda, em um app auto-hospedado no seu servidor",
+  "AudienceFamilies.answer":
+    "Sua família quer um único orçamento, em um servidor que você controla. O Financy roda com Docker Compose, com todos os recursos e sem limite de membros, e cada pessoa entra com o próprio login e a própria função.",
+  "AudienceFamilies.how1":
+    "Uma pessoa instala o Financy no servidor de vocês com Docker Compose e cuida dos backups. Todos os outros só precisam entrar.",
+  "AudienceFamilies.how2":
+    "Defina limites mensais por categoria, agrupe categorias sob uma categoria principal e adicione lançamentos recorrentes para as despesas fixas. O Financy é instalado pelo navegador e abre offline, e os lançamentos adicionados offline são enviados quando a conexão volta. O app chama a família de grupo.",
+  "AudienceFamilies.blockTitle": "Quem pode fazer o quê",
+  "AudienceFamilies.editorTerm": "Editor",
+  "AudienceFamilies.editorDetail": "Adiciona e altera contas, lançamentos e orçamentos.",
+  "AudienceFamilies.adminTerm": "Administrador",
+  "AudienceFamilies.adminDetail": "Também gerencia os membros.",
+  "AudienceFamilies.ownerTerm": "Dono",
+  "AudienceFamilies.ownerDetail": "Também transfere a função de dono para outra pessoa.",
+  "AudienceFamilies.limit1": "Oferecer contas de usuário para crianças ou mesadas.",
+  "AudienceFamilies.limit2": "Esconder contas de outros membros.",
+  "AudienceFamilies.limit3":
+    "Conectar ao seu banco: você adiciona os lançamentos por conta própria.",
+  "AudienceFamilies.q1": "Falta algum recurso no Financy auto-hospedado?",
+  "AudienceFamilies.a1": "Não. É o mesmo código, com todos os recursos e sem limite de membros.",
+  "AudienceFamilies.q2": "Meu filho ou minha filha pode ter conta de usuário própria ou mesada?",
+  "AudienceFamilies.a2":
+    "Não. O Financy não tem contas de usuário para crianças nem mesadas. Quem entra é um membro comum, e até a função de leitor mostra todas as contas e todos os lançamentos da família, então decida levando isso em conta.",
+  "AudienceFamilies.q3": "Mais de seis pessoas podem entrar na mesma família?",
+  "AudienceFamilies.a3":
+    "Sim, no seu próprio servidor, onde o Financy não tem limite de membros. A nuvem do Financy permite até 6 membros por família.",
+  "AudienceFamilies.q4":
+    "Posso levar nossa família da nuvem do Financy para o meu próprio servidor?",
+  "AudienceFamilies.a4":
+    "Sim. O dono da família exporta tudo para um arquivo, e você importa esse arquivo no seu servidor como uma família nova.",
+  "AudienceFamilies.alt":
+    "Tela de membros do Financy com adultos de exemplo, cada um com uma função.",
+  "AudienceFamilies.caption":
+    "Dados de exemplo. Cada pessoa tem o próprio login e a própria função.",
+  "AudienceSmallBusiness.name": "Pequenas empresas",
+  "AudienceSmallBusiness.title": "Gastos de pequenas empresas em várias moedas",
+  "AudienceSmallBusiness.description":
+    "Gastos compartilhados em várias moedas. O Financy não é software de contabilidade: sem livro-razão de partidas dobradas, notas ou relatórios fiscais.",
+  "AudienceSmallBusiness.h1":
+    "Controle os gastos de freelancers e pequenas empresas em várias moedas",
+  "AudienceSmallBusiness.answer":
+    "Você é freelancer ou tem uma pequena empresa, e seus gastos passam por várias moedas. O Financy reúne esses gastos em um só lugar, com um único total.",
+  "AudienceSmallBusiness.notAccounting":
+    "O Financy não é um software de contabilidade: não tem livro-razão de partidas dobradas, notas fiscais nem relatórios fiscais. Para isso, continue usando a ferramenta do seu contador.",
+  "AudienceSmallBusiness.how1":
+    "Todas as pessoas com quem você trabalha ficam em um único grupo. Convide cada uma por link e dê a ela uma função.",
+  "AudienceSmallBusiness.how2":
+    "Cada conta mantém a própria moeda, e os totais aparecem na moeda principal do grupo. Um pagamento em outra moeda guarda os dois valores, e digitar os dois mantém a cotação que o banco realmente cobrou.",
+  "AudienceSmallBusiness.how3":
+    "Defina um limite mensal para cada categoria de gasto e adicione lançamentos recorrentes para os custos regulares. O dono do grupo pode exportá-lo para um arquivo a qualquer momento.",
+  "AudienceSmallBusiness.blockTitle": "Onde o Financy se encaixa",
+  "AudienceSmallBusiness.useTitle": "Use o Financy para",
+  "AudienceSmallBusiness.use1": "Gastos compartilhados em várias moedas",
+  "AudienceSmallBusiness.use2": "Limites mensais por categoria",
+  "AudienceSmallBusiness.keepTitle": "Continue com a ferramenta do seu contador para",
+  "AudienceSmallBusiness.keep1": "Seu livro-razão",
+  "AudienceSmallBusiness.keep2": "Notas fiscais",
+  "AudienceSmallBusiness.keep3": "Relatórios fiscais",
+  "AudienceSmallBusiness.limit1": "Manter um livro-razão de partidas dobradas.",
+  "AudienceSmallBusiness.limit2": "Emitir notas fiscais.",
+  "AudienceSmallBusiness.limit3": "Preparar relatórios fiscais.",
+  "AudienceSmallBusiness.limit4":
+    "Conectar ao seu banco: você adiciona os lançamentos por conta própria.",
+  "AudienceSmallBusiness.q1": "O Financy pode substituir meu software de contabilidade?",
+  "AudienceSmallBusiness.a1":
+    "Não. O Financy não é um software de contabilidade: não tem livro-razão de partidas dobradas, notas fiscais nem relatórios fiscais. Para isso, continue usando a ferramenta do seu contador.",
+  "AudienceSmallBusiness.q2": "Um colega pode ver nossos gastos sem alterá-los?",
+  "AudienceSmallBusiness.a2":
+    "Sim. Dê a essa pessoa a função de leitor, que só permite visualizar.",
+  "AudienceSmallBusiness.q3": "Posso separar o dinheiro da empresa do dinheiro pessoal?",
+  "AudienceSmallBusiness.a3":
+    "Sim. Coloque cada um no próprio grupo e alterne entre eles com um só login. Todos em um grupo veem todas as contas e todos os lançamentos dele.",
+  "AudienceSmallBusiness.q4": "O Financy se conecta ao nosso banco?",
+  "AudienceSmallBusiness.a4":
+    "Não. O Financy não sincroniza com bancos, então você adiciona os lançamentos por conta própria. Os lançamentos recorrentes cobrem os que se repetem.",
+  "AudienceSmallBusiness.alt":
+    "Tela de lançamentos do Financy com gastos de exemplo, incluindo um pagamento em outra moeda com os dois valores.",
+  "AudienceSmallBusiness.caption":
+    "Dados de exemplo. Um pagamento em outra moeda guarda os dois valores.",
 } satisfies Catalog

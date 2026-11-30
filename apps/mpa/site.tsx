@@ -10,6 +10,8 @@ import { Button } from "@spy4x/preact-ui/button"
 import { FormatContext } from "@spy4x/preact-ui/format"
 import { Rich } from "@spy4x/preact-ui/i18n"
 import { LanguagePicker } from "@spy4x/preact-ui/language-picker"
+import { honeypotField } from "@spy4x/preact-ui/honeypot"
+import { HONEYPOT_FIELD_NAME } from "@spy4x/platform/universal/honeypot"
 import { Input } from "@spy4x/preact-ui/input"
 import { Notice } from "@spy4x/preact-ui/notice"
 import { SEOHead } from "@spy4x/preact-system/seo-head"
@@ -66,7 +68,7 @@ export const OG_IMAGES: Record<OgImageKey, { headline: string; line: string }> =
   },
   subscribe: {
     headline: `What shipped in Financy, briefly.`,
-    line: `A short email when it changes`,
+    line: `A short email when Financy has news`,
   },
 }
 
@@ -615,6 +617,11 @@ function footerGroups(
       links: [
         { label: t.t(`SiteNav.features`), href: href(`/features`) },
         { label: t.t(`SiteFooter.alternatives`), href: href(`/alternatives`) },
+        // Written out: `audience-data.ts` reads the prices from a page that imports this file.
+        { label: t.t(`AudienceExpats.name`), href: href(`/for/expats`) },
+        { label: t.t(`AudienceCouples.name`), href: href(`/for/couples`) },
+        { label: t.t(`AudienceFamilies.name`), href: href(`/for/families`) },
+        { label: t.t(`AudienceSmallBusiness.name`), href: href(`/for/small-business`) },
         ...(blog ? [{ label: t.t(`SiteNav.blog`), href: href(BLOG_PATH) }] : []),
       ],
     },
@@ -674,6 +681,7 @@ export function NewsletterForm({ id }: { id: string }): JSX.Element {
       class="flex gap-2"
       data-analytics-submit="newsletter-subscribe"
     >
+      {honeypotField(HONEYPOT_FIELD_NAME, t.t(`NewsletterForm.honeypot`))}
       <input type="hidden" name="list" value={DEFAULT_SUBSCRIBER_LIST} />
       <input type="hidden" name="language" value={language} />
       <label for={`${id}-email`} class="sr-only">{t.t(`NewsletterForm.email`)}</label>

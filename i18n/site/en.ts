@@ -28,6 +28,7 @@ export default {
   "NewsletterForm.email": "Email",
   "NewsletterForm.placeholder": "you@example.com",
   "NewsletterForm.submit": "Subscribe",
+  "NewsletterForm.honeypot": "Leave this field blank",
   "LegalPage.englishOnly": "This page is available in English only.",
   "LegalPage.updated": "Last updated {date}",
   "LegalPage.noticeTitle": "A starting point, not legal advice",
@@ -251,11 +252,20 @@ export default {
   "FeatureExport.nav": "Export",
   "FeatureExport.title": "Your data leaves with you",
   "FeatureExport.lead":
-    "The owner can export a household to an open JSON file at any time, and import it later as a new household. Importing never overwrites the original.",
+    "The owner can export a household to an open JSON file at any time, and import it later as a new household. Importing never overwrites the original. They can also download it as spreadsheets: a ZIP of CSV files for a spreadsheet app or an accountant, with the headings in their language.",
   "FeatureExport.fact1":
     "The whole file is checked before anything is written, then imported in one step",
   "FeatureExport.fact2":
     "Every record gets a new id, so an import never collides with what is there",
+  "FeatureExport.fileAccounts":
+    "accounts.csv: Name, Type, Currency, Starting balance, Balance today, Archived",
+  "FeatureExport.fileCategories": "categories.csv: Name, Kind, Parent category, Archived",
+  "FeatureExport.fileBudgets":
+    "budgets.csv: Month, Category, Limit, Limit currency, Spent, Currencies left out (no exchange rate)",
+  "FeatureExport.fileTransactions":
+    "transactions.csv: Date, Type, Account, Category, Parent category, Memo, Amount, Currency, Amount in main currency, Main currency, Exchange rate (1 unit of account currency in main currency), Rate date, Rate source, Amount in account, Account currency, Added by",
+  "FeatureExport.fileTransfers":
+    "transfers.csv: Date, From account, Amount sent, Currency sent, To account, Amount received, Currency received, Implied rate (received for 1 unit sent), Memo",
   "FeatureExport.code": "Read the export code",
   "FeatureLanguages.nav": "Languages",
   "FeatureLanguages.title": "In nine languages",
@@ -278,6 +288,20 @@ export default {
   "FeatureLiveSync.notYetRates": "Exchange rates you can read with no network",
   "FeatureLiveSync.notYetStores": "Apps in Google Play and the App Store",
   "FeatureLiveSync.code": "Read the realtime design",
+  "FeatureTelegramBot.nav": "Telegram bot",
+  "FeatureTelegramBot.title": "Add an expense from a Telegram chat",
+  "FeatureTelegramBot.lead":
+    "Link your Telegram account once, then send /expense or /income to add an entry, or /balance and /month to read your figures. The bot acts as you, with your role in the household.",
+  "FeatureTelegramBot.fact1":
+    "/expense 12.50 saves at once when your last expense gives the category",
+  "FeatureTelegramBot.fact2": "/balance and /month change nothing, and a viewer can use them too",
+  "FeatureTelegramBot.fact3":
+    "/expense, /income, /balance and /month work only in a private chat; in a group the bot asks you to message it privately",
+  "FeatureTelegramBot.fact4": "Linking takes a one-time code that lasts 10 minutes",
+  "FeatureTelegramBot.notYetTransfer": "Recording a transfer from the bot",
+  "FeatureTelegramBot.notYetVoice": "Voice notes and receipt photos that become entries",
+  "FeatureTelegramBot.notYetSentences": "Typing a whole sentence instead of a command",
+  "FeatureTelegramBot.code": "Read the bot's code",
   "FeatureDeploy.nav": "Self-hosting",
   "FeatureDeploy.title": "Runs on your own server",
   "FeatureDeploy.lead":
@@ -312,21 +336,21 @@ export default {
   "FeatureVisuals.deployCaption":
     "Shortened: the rsync and Compose output between the steps is left out.",
   "FeatureVisuals.services": "Services on the server",
-  "Loops.realtimeName": "Realtime sync",
+  "Loops.realtimeName": "Live sync",
   "Loops.realtimeTitle":
-    "A note saved in the left window appears in the right window within a second, with no reload.",
+    "An expense of €64.50 added in the left window moves the Travel budget in the right window from €171.80 to €236.30, with no reload.",
   "Loops.realtimeCaption":
-    "Two windows, one account. Save in one, and the other updates by itself.",
-  "Loops.offlineName": "Offline editing",
+    "Two people, one household. An expense added on one screen updates the budget on the other.",
+  "Loops.offlineName": "Offline entries",
   "Loops.offlineTitle":
-    "The app goes offline, a note is edited, and on reconnect the conflict chooser asks which version to keep.",
+    "With no connection, a 240 baht expense is added and waits on the list. Back online, it is sent and converted to euros.",
   "Loops.offlineCaption":
-    "Offline edits wait in an outbox. If someone changed the same note, you choose which version to keep.",
+    "Add transactions with no connection. They wait on this device and are sent when you reconnect.",
   "Loops.shortcutsName": "Keyboard shortcuts",
   "Loops.shortcutsTitle":
-    "Ctrl+K opens the command palette. A misspelled, a Cyrillic and a wrong-layout search each find the same action, which then runs.",
+    "T and Enter add a transaction. Ctrl+K then finds a hotel payment from a misspelled word, a Cyrillic word and a wrong-layout word, and Enter opens it.",
   "Loops.shortcutsCaption":
-    "Press Ctrl+K (⌘K on a Mac). Search forgives typos, Cyrillic and the wrong keyboard layout.",
+    "Press T to add a transaction and Ctrl+K (⌘K on a Mac) to find one. Search forgives typos, Cyrillic and the wrong keyboard layout.",
   "Outbox.change": "The change",
   "Outbox.changeNote": "a note, a member",
   "Outbox.event": "Its event",
@@ -453,6 +477,10 @@ export default {
     "Does Financy have a daily rate for every currency?",
   "FeaturePageMultiCurrency.everyCurrencyAnswer":
     "No. The European Central Bank's free daily rates cover about 30 currencies. Others, such as the Vietnamese dong, need a paid rate source that the server's owner turns on; without one, totals leave those amounts out and say so.",
+  "FeaturePageMultiCurrency.alt":
+    "Financy's accounts screen with one total in euros above four sample accounts: Bangkok account THB 104,750.00, London account £1,840.00, Salary account €5,965.80 and Dollar savings US$12,500.00.",
+  "FeaturePageMultiCurrency.caption":
+    "Sample data. Each account keeps its own currency, and the total is in euros.",
   "FeaturePageHouseholds.name": "Households",
   "FeaturePageHouseholds.title": "A shared budget for couples, each with a login",
   "FeaturePageHouseholds.description":
@@ -477,6 +505,9 @@ export default {
   "FeaturePageHouseholds.restoreQuestion": "Can we get a deleted household back?",
   "FeaturePageHouseholds.restoreAnswer":
     "Yes. Only the owner can delete a household, and the owner can restore it within 30 days.",
+  "FeaturePageHouseholds.alt":
+    "Financy's members screen with four sample adults: Ada Lovelace is the owner, Grace Hopper an admin, Margaret Hamilton an editor and Linus Torvalds a viewer.",
+  "FeaturePageHouseholds.caption": "Sample data. Each person has their own login and role.",
   "FeaturePageLiveSync.name": "Live sync",
   "FeaturePageLiveSync.title": "Live sync of your budget on every device",
   "FeaturePageLiveSync.description":
@@ -501,6 +532,10 @@ export default {
   "FeaturePageLiveSync.storesQuestion": "Is Financy in the App Store or Google Play?",
   "FeaturePageLiveSync.storesAnswer":
     "Not yet. Today you install Financy from your browser on a phone or computer, and it opens with no network.",
+  "FeaturePageLiveSync.alt":
+    "Financy's transactions screen with Grace Hopper's €18.40 Farmers market entry at the top of the list.",
+  "FeaturePageLiveSync.caption":
+    "Sample data. Grace's entry reached this open screen without a reload.",
   "FeaturePageSelfHosting.name": "Self-hosting",
   "FeaturePageSelfHosting.title": "Run a budget app on your own server",
   "FeaturePageSelfHosting.description":
@@ -529,6 +564,103 @@ export default {
   "FeaturePageSelfHosting.installerQuestion": "Is there a one-click installer?",
   "FeaturePageSelfHosting.installerAnswer":
     "Not yet. You set Financy up from your own computer with Deno, rsync and git, and one command deploys it. The self-hosting guide walks through every step.",
+  "FeaturePageSelfHosting.alt":
+    "Financy's System page in the admin panel, saying everything is working, with the database and the cache each marked OK.",
+  "FeaturePageSelfHosting.caption":
+    "Sample server. The admin panel shows the health of the server you run.",
+  "FeaturePageTransfers.name": "Transfers",
+  "FeaturePageTransfers.title": "Record transfers between currencies",
+  "FeaturePageTransfers.description":
+    "Record money moved between your own accounts in two currencies. Financy keeps the amount sent and the amount received.",
+  "FeaturePageTransfers.h1": "Can I record a transfer between accounts in different currencies?",
+  "FeaturePageTransfers.answer":
+    "Yes. Add a transfer, choose the two accounts and type the amount sent. Type what arrived too, or leave it empty and Financy converts at the rate of the transfer's date. Both amounts are kept, each in its account's currency.",
+  "FeaturePageTransfers.summary":
+    "Record money moved between your accounts, with both amounts kept.",
+  "FeaturePageTransfers.how1":
+    "Choose the account the money left and the account it reached, then type the amount sent. Between two currencies, a second field asks what arrived. Type it to keep the rate your bank charged, or leave it empty to convert at the rate of the transfer's date. When Financy has no rate for that date, it asks you to type the amount.",
+  "FeaturePageTransfers.how2":
+    "Each account's balance moves by its own amount. A transfer has no category, so your income, spending and budgets stay as they were.",
+  "FeaturePageTransfers.spendingQuestion": "Does a transfer count as spending or income?",
+  "FeaturePageTransfers.spendingAnswer":
+    "No. A transfer has no category and counts in no income or spending figure, budgets included. Only the balances of the two accounts change.",
+  "FeaturePageTransfers.ownAmountQuestion": "Can I enter the amount that actually arrived?",
+  "FeaturePageTransfers.ownAmountAnswer":
+    "Yes. Type what the receiving account got, and Financy stores that amount as you typed it instead of converting. The rate your bank charged stays on record.",
+  "FeaturePageTransfers.feeQuestion": "Can I record a bank fee on a transfer?",
+  "FeaturePageTransfers.feeAnswer":
+    "No. A transfer has no field for a fee, only the amount sent and the amount received. Add a fee your bank charged separately as an expense of its own.",
+  "FeaturePageTransfers.repeatQuestion": "Can a transfer repeat every month?",
+  "FeaturePageTransfers.repeatAnswer":
+    "Not yet. A repeating rule makes an expense or an income, so for now you add each transfer yourself.",
+  "FeaturePageTransfers.statementQuestion": "Can Financy find transfers in my bank statement?",
+  "FeaturePageTransfers.statementAnswer":
+    "Not yet. The app has no screen for importing a bank statement, so it cannot propose transfers from one.",
+  "FeaturePageTransfers.alt":
+    "Financy's transfer screen: 500.00 EUR sent from Salary account and 18250.00 THB received in Bangkok account, at your own rate of 1 EUR = 36.5 THB.",
+  "FeaturePageTransfers.caption":
+    "Sample data. A transfer keeps both amounts, each in its account's currency.",
+  "FeaturePageBudgets.name": "Budgets",
+  "FeaturePageBudgets.title": "Set a monthly budget limit for each category",
+  "FeaturePageBudgets.description":
+    "Set a monthly spending limit on each expense category and follow it live with your household. A limit carries on until you change it.",
+  "FeaturePageBudgets.h1": "Can I set a monthly limit per category?",
+  "FeaturePageBudgets.answer":
+    "Yes. Set a monthly limit on any expense category and Financy shows what was spent against it, live for everyone in the household. The limit carries on into later months until you change it.",
+  "FeaturePageBudgets.summary": "A monthly limit per category, live for the whole household.",
+  "FeaturePageBudgets.how1":
+    "Open Budgets, choose an expense category and type its limit. The limit applies from that month on, and earlier months keep the limits they had. Spending is the month's expenses less refunds.",
+  "FeaturePageBudgets.how2":
+    "The bar warns you from 80% of the limit and shows how far over you went. A subcategory's limit cannot be more than what is left of its parent's limit.",
+  "FeaturePageBudgets.rollOverQuestion": "Does unspent money roll over to the next month?",
+  "FeaturePageBudgets.rollOverAnswer":
+    "No. Each month is measured against its own limit, so money you did not spend is not added to the next month.",
+  "FeaturePageBudgets.currenciesQuestion": "Do expenses in another currency count against a limit?",
+  "FeaturePageBudgets.currenciesAnswer":
+    "Yes. Financy converts them into the limit's currency. A currency with no exchange rate yet is named on the screen instead of being quietly dropped.",
+  "FeaturePageBudgets.warningQuestion": "Will Financy message me when I go over a limit?",
+  "FeaturePageBudgets.warningAnswer":
+    "No. Financy sends no message about a budget. The Budgets screen shows how far over the limit a category went.",
+  "FeaturePageBudgets.envelopesQuestion": "Can I budget with envelopes?",
+  "FeaturePageBudgets.envelopesAnswer":
+    "Not yet. Today each category has a monthly limit. The screens for putting money into envelopes and moving it between them are not built.",
+  "FeaturePageBudgets.planQuestion": "Do budgets need a paid plan?",
+  "FeaturePageBudgets.planAnswer":
+    "Yes. On Financy's cloud, setting a limit needs the Household plan, while reading budgets and removing a limit never do. On your own server with billing left off, every household can set limits.",
+  "FeaturePageBudgets.alt":
+    "Financy's budgets screen for this month: Groceries €286.40 of €250.00, €36.40 over the limit; Rent €1,100.00 of €1,200.00, close to the limit with €100.00 left; Travel under its €400.00 limit.",
+  "FeaturePageBudgets.caption": "Sample data. The bar warns you from 80% of the limit.",
+  "FeaturePageTelegramBot.name": "Telegram bot",
+  "FeaturePageTelegramBot.title": "Add expenses and check balances from Telegram",
+  "FeaturePageTelegramBot.description":
+    "Add an expense or income from a private Telegram chat, and ask for your balances and this month's money. Entries go straight into your household.",
+  "FeaturePageTelegramBot.h1": "Can I add an expense from Telegram?",
+  "FeaturePageTelegramBot.answer":
+    "Yes. Link your Telegram account from your Financy profile, then send /expense in a private chat. The bot asks for the amount, shows the account and category, and saves the entry when you press Save.",
+  "FeaturePageTelegramBot.summary": "Add entries and read your balances from a private chat.",
+  "FeaturePageTelegramBot.how1":
+    "On your Financy profile, press Link Telegram and open the chat. The code lasts 10 minutes and works once, and the bot names the account it belongs to before you press Link.",
+  "FeaturePageTelegramBot.how2":
+    "Send /expense or /income and the bot asks for the amount. Buttons change the account or the category, and Save writes the entry. /balance and /month read your figures and change nothing.",
+  "FeaturePageTelegramBot.selfHostQuestion": "Does the bot work on a server I host myself?",
+  "FeaturePageTelegramBot.selfHostAnswer":
+    "Yes. Create a bot with Telegram's BotFather, then put its token, its username and a webhook secret in your server's settings. Until a token is set, the bot stays off and the rest of Financy works without it.",
+  "FeaturePageTelegramBot.groupQuestion": "Can I use the bot in a group chat?",
+  "FeaturePageTelegramBot.groupAnswer":
+    "No. /expense, /income, /balance and /month work only in a private chat, because a reply would show your household's figures to everyone in the group.",
+  "FeaturePageTelegramBot.transferQuestion": "Can I record a transfer from the bot?",
+  "FeaturePageTelegramBot.transferAnswer":
+    "Not yet. The bot adds expenses and income. Record a transfer between accounts in the Financy app.",
+  "FeaturePageTelegramBot.voiceQuestion": "Can I send a voice note or a receipt photo?",
+  "FeaturePageTelegramBot.voiceAnswer":
+    "Not yet. The bot reads typed amounts and button presses, so a voice note or a photo adds nothing.",
+  "FeaturePageTelegramBot.costQuestion": "Does the bot cost extra?",
+  "FeaturePageTelegramBot.costAnswer":
+    "No. The bot is not a paid add-on. An entry from the chat counts like one from the app, so a household whose plan has no room for more transactions cannot add one in either place.",
+  "FeaturePageTelegramBot.alt":
+    "Financy's Link Telegram dialog, with an Open Telegram button, a one-time link message to copy and a note that the code works once, for 10 minutes.",
+  "FeaturePageTelegramBot.caption":
+    "Sample screen. Link once here, then add entries in the Telegram chat.",
   "FeaturePageMissing.title": "This feature page isn't here",
   "FeaturePageMissing.description": "It may have moved. Every feature is on the features page.",
   "FeaturePageMissing.action": "See all features",
@@ -540,7 +672,7 @@ export default {
     "Side-by-side comparisons of Financy with other money trackers. Each names when the other tool is the better pick, with sourced, dated facts.",
   "Alternatives.h1": "Financy compared with the tools you know",
   "Alternatives.lead":
-    "Each page says first when the other tool suits you better, and links every fact about it to that tool's own documentation.",
+    "Each page says first when the other tool suits you better, and links every fact about it to that tool's own pages.",
   "Alternative.checked": "Checked on <time>{date}</time>",
   "Alternative.glance": "At a glance",
   "Alternative.caption": "Financy and {name}, side by side",
@@ -550,6 +682,95 @@ export default {
   "Alternative.demo": "Try the demo",
   "Alternative.selfHost": "Read the self-hosting guide",
   "Alternative.all": "All comparisons",
+  "AlternativeYnab.title": "YNAB alternative for multiple currencies",
+  "AlternativeYnab.description":
+    "YNAB keeps one currency per plan. Financy keeps accounts in any currency and totals those with an exchange rate.",
+  "AlternativeYnab.h1": "A YNAB alternative for multiple currencies",
+  "AlternativeYnab.answer":
+    "Stay on YNAB if you budget in one currency and your bank works with its direct import. Choose Financy if your household's money sits in several currencies and you want one total.",
+  "AlternativeYnab.rowCurrencies": "Several currencies in one budget",
+  "AlternativeYnab.rowCurrenciesNote": "YNAB: one currency per plan.",
+  "AlternativeYnab.rowTotal": "A total converted to one main currency",
+  "AlternativeYnab.rowTotalNote": "YNAB recommends a separate budget for each currency.",
+  "AlternativeYnab.rowSharing": "Share your money with your household without sharing a password",
+  "AlternativeYnab.rowBankImport": "Import transactions directly from your bank",
+  "AlternativeYnab.rowBankImportNote": "YNAB: select US, Canadian, UK and EU banks.",
+  "AlternativeYnab.rowPrice": "Costs under $50 a year",
+  "AlternativeYnab.rowPriceNote":
+    "Financy: free to self-host; the cloud will be $40 a year and is not open yet. YNAB: $109 a year, plus tax where applicable.",
+  "AlternativeYnab.sourceFaq": "YNAB pricing FAQ",
+  "AlternativeYnab.sourceCurrencies": "YNAB help: multiple currencies",
+  "AlternativeYnab.sourceTogether": "YNAB Together",
+  "AlternativeYnab.sourcePricing": "YNAB pricing",
+  "AlternativeYnab.method":
+    "Every YNAB fact comes from YNAB's own website, linked in its row. Financy's rows list only what works in the app today. We re-check every row every three months and change the date only then. Spotted something out of date? Write to <mail>{email}</mail>.",
+  "AlternativeYnab.fit":
+    "Financy has no automatic bank sync, no envelope budgeting and no screen for importing bank statements yet.",
+  "AlternativeYnab.better":
+    "If you budget in one currency, stay on <ynab>YNAB</ynab>. For a free envelope budget you can host yourself, look at <actual>Actual Budget</actual>. If you want an open-source tracker shaped like Financy, <sure>Sure</sure> is the closest: also AGPL-3.0, and self-hosted with Docker.",
+  "AlternativeYnab.moving":
+    "Financy's app has no screen for importing a YNAB export yet, so you cannot bring your history over from the app today. If your history matters to you, stay on YNAB for now.",
+  "AlternativeYnab.currenciesQuestion": "Does YNAB support multiple currencies?",
+  "AlternativeYnab.currenciesAnswer":
+    "Not in one plan. YNAB's pricing page says you can't use multiple currencies together in a single spending plan, and its help recommends a separate budget for each currency. Financy keeps every account in its own currency and shows one total, naming any currency it has no exchange rate for.",
+  "AlternativeYnab.householdQuestion": "Can my household share Financy like YNAB Together?",
+  "AlternativeYnab.householdAnswer":
+    "Yes. Everyone in a Financy household signs in with their own login and role, and sees the same accounts. YNAB Together also needs no shared password.",
+  "AlternativeYnab.dataQuestion": "Can I bring my YNAB data to Financy?",
+  "AlternativeYnab.dataAnswer":
+    "Not from the app yet. Financy's app has no screen for importing a YNAB export today.",
+  "AlternativeYnab.costQuestion": "What does each cost?",
+  "AlternativeYnab.costAnswer":
+    "YNAB costs $109 a year, plus tax where applicable. Financy is free to self-host under AGPL-3.0. Its cloud will cost $40 a year per household and is not open yet.",
+  "AlternativeActual.title": "Actual Budget alternative for multiple currencies",
+  "AlternativeActual.description":
+    "Actual Budget does not support multiple currencies yet. Financy keeps accounts in any currency and totals those with an exchange rate.",
+  "AlternativeActual.h1": "An Actual Budget alternative for multiple currencies",
+  "AlternativeActual.answer":
+    "Stay on Actual Budget if you want envelope budgeting, bank sync or an app that runs without a server. Choose Financy if your household's money sits in several currencies and you want one total.",
+  "AlternativeActual.rowCurrencies": "Accounts in several currencies",
+  "AlternativeActual.rowCurrenciesNote":
+    "Actual Budget: its documentation says people are working on currency support.",
+  "AlternativeActual.rowTotal": "A total converted to one main currency",
+  "AlternativeActual.rowTotalNote":
+    "Actual Budget: an experimental workaround with rule templates.",
+  "AlternativeActual.rowLogins": "Each person signs in with their own login",
+  "AlternativeActual.rowLoginsNote": "Actual Budget: needs an OpenID provider.",
+  "AlternativeActual.rowEnvelopes": "Envelope budgeting",
+  "AlternativeActual.rowBankSync": "Automatic bank sync",
+  "AlternativeActual.rowBankSyncNote": "Actual Budget: through providers that differ by region.",
+  "AlternativeActual.rowImport": "Import bank statement files",
+  "AlternativeActual.rowImportNote": "Financy: not in the app yet.",
+  "AlternativeActual.rowNoServer": "Works without a server",
+  "AlternativeActual.rowOpenSource": "Free and open source",
+  "AlternativeActual.rowOpenSourceNote": "Financy: AGPL-3.0. Actual Budget: MIT.",
+  "AlternativeActual.sourceCurrencies": "Actual docs: multiple currencies",
+  "AlternativeActual.sourceMultiUser": "Actual docs: multi-user",
+  "AlternativeActual.sourceSite": "Actual Budget website",
+  "AlternativeActual.sourceBankSync": "Actual docs: bank sync",
+  "AlternativeActual.sourceImporting": "Actual docs: importing",
+  "AlternativeActual.sourceInstall": "Actual docs: installing",
+  "AlternativeActual.sourceReadme": "Actual Budget README",
+  "AlternativeActual.method":
+    "Every Actual Budget fact comes from Actual Budget's own website, documentation or repository, linked in its row. Financy's rows list only what works in the app today. We re-check every row every three months and change the date only then. Spotted something out of date? Write to <mail>{email}</mail>.",
+  "AlternativeActual.fit":
+    "Financy has no envelope budgeting, no automatic bank sync and no screen for importing bank statements yet, and it needs a server.",
+  "AlternativeActual.better":
+    "For an envelope budget in one currency, stay on <actual>Actual Budget</actual>. If you want an open-source tracker shaped like Financy, <sure>Sure</sure> is the closest: also AGPL-3.0, and self-hosted with Docker.",
+  "AlternativeActual.moving":
+    "Financy's app has no screen for importing an Actual Budget export yet, so you cannot bring your history over from the app today. If your history matters to you, stay on Actual Budget for now.",
+  "AlternativeActual.currenciesQuestion": "Does Actual Budget support multiple currencies?",
+  "AlternativeActual.currenciesAnswer":
+    "Not yet. Its documentation says it does not support multi-currency, that people are working on it, and describes an experimental workaround with rule templates. Financy keeps every account in its own currency and shows one total, naming any currency it has no exchange rate for.",
+  "AlternativeActual.envelopesQuestion": "Is Financy an envelope budget like Actual Budget?",
+  "AlternativeActual.envelopesAnswer":
+    "No. Financy's app has no envelope budgeting today. For envelopes, stay on Actual Budget.",
+  "AlternativeActual.dataQuestion": "Can I bring my Actual Budget data to Financy?",
+  "AlternativeActual.dataAnswer":
+    "Not from the app yet. Financy's app has no screen for importing an Actual Budget export today.",
+  "AlternativeActual.costQuestion": "What does each cost?",
+  "AlternativeActual.costAnswer":
+    "Both are free to self-host. Actual Budget is MIT-licensed and Financy is AGPL-3.0. Financy's cloud will cost $40 a year per household and is not open yet.",
   "AlternativeFirefly.title": "Firefly III alternative for couples",
   "AlternativeFirefly.description":
     "Firefly III gives each administration one login. Financy lets partners share one household, each with a login, in any mix of currencies.",
@@ -681,6 +902,7 @@ export default {
     "Spending is expenses less refunds; a currency with no exchange rate yet is named, not quietly dropped",
   "FeatureBudgets.fact3":
     "Setting a limit needs the Household plan; reading budgets and removing a limit never do, checked on the server",
+  "FeatureBudgets.notYetEnvelopes": "Screens for budgeting with envelopes",
   "FeatureBudgets.code": "Read the budgets domain",
   "HomeStatus.recurring": "Repeating entries for rent, salary and subscriptions",
   "FeatureRecurring.nav": "Repeating entries",
@@ -718,4 +940,168 @@ export default {
   "FeatureTransactions.fact3": "Income in an expense category is a refund",
   "FeatureTransactions.fact4": "A deleted transaction can be restored for 30 days",
   "FeatureTransactions.code": "Read the transactions domain",
+  "FeatureTransfers.nav": "Transfers",
+  "FeatureTransfers.title": "Money moved between your own accounts",
+  "FeatureTransfers.lead":
+    "Record money going from one account to another, in one currency or across two. Each account keeps its own amount, so the rate your bank really charged stays on record.",
+  "FeatureTransfers.fact1":
+    "Across two currencies, an empty received amount converts at the rate of the transfer's date",
+  "FeatureTransfers.fact2": "A transfer has no category and counts in no income or spending figure",
+  "FeatureTransfers.fact3":
+    "A transfer added offline waits on your device and is sent when you are back online",
+  "FeatureTransfers.fact4": "A deleted transfer can be restored for 30 days",
+  "FeatureTransfers.notYetStatement": "Transfers proposed from an imported bank statement",
+  "FeatureTransfers.notYetRepeating": "Transfers that repeat on a schedule",
+  "FeatureTransfers.code": "Read the transfers domain",
+  "AudiencePage.demo": "Try the demo",
+  "AudiencePage.demoNote": "Sample data, no account needed.",
+  "AudiencePage.limits": "What Financy does not do",
+  "AudiencePage.also": "Also for",
+  "AudiencePage.listTitle": "Financy for your situation",
+  "AudienceExpats.name": "Expats",
+  "AudienceExpats.title": "Budget in two currencies when you live abroad",
+  "AudienceExpats.description":
+    "Earn in one currency and spend in another? Financy keeps each account in its own currency and shows one total in your main currency.",
+  "AudienceExpats.h1": "Earn in one currency, spend in another, and see one total",
+  "AudienceExpats.answer":
+    "You earn in one currency and spend in another, so no single balance shows where you stand. Financy keeps each account in its own currency and adds them up in your household's main currency.",
+  "AudienceExpats.how1":
+    "Add an account for each place your money sits, such as a salary account in euros and a local account in Thai baht. Each keeps its own currency, and totals show in your household's main currency.",
+  "AudienceExpats.how2":
+    "When you pay in another currency, the transaction keeps both amounts. Type both yourself, and Financy keeps the rate your bank really charged. A later rate never rewrites it, and a transfer across currencies records both sides.",
+  "AudienceExpats.how3":
+    "Converted totals use a published daily rate, so they can differ a little from what your bank charged.",
+  "AudienceExpats.blockTitle": "Which currencies convert on their own",
+  "AudienceExpats.blockBody":
+    "The European Central Bank's daily rates cover these currencies: {codes}.",
+  "AudienceExpats.limit1": "Connect to your bank: you add transactions yourself.",
+  "AudienceExpats.limit2": "Import bank statements yet.",
+  "AudienceExpats.limit3": "Give financial or tax advice.",
+  "AudienceExpats.q1": "Can I record the rate my bank really charged?",
+  "AudienceExpats.a1":
+    "Yes. Type both amounts on a transaction in another currency, and Financy keeps the rate your bank really charged.",
+  "AudienceExpats.q2": "Will a new exchange rate change my past transactions?",
+  "AudienceExpats.a2":
+    "No. A transaction in another currency keeps both amounts, and a later rate never rewrites it.",
+  "AudienceExpats.q3": "Does Financy convert every currency?",
+  "AudienceExpats.a3": "No. The European Central Bank's daily rates cover about 30 currencies.",
+  "AudienceExpats.q4": "Can I import my bank statements into Financy?",
+  "AudienceExpats.a4":
+    "Not yet. Today you add transactions yourself, and repeating entries cover the regular ones.",
+  "AudienceExpats.alt":
+    "Financy's accounts screen with sample accounts, each in its own currency, under one total.",
+  "AudienceExpats.caption": "Sample data. Each account keeps its own currency.",
+  "AudienceCouples.name": "Couples",
+  "AudienceCouples.title": "Budget app for couples: shared and separate money",
+  "AudienceCouples.description":
+    "Share some money and keep some separate? Use one Financy household together and a second for your own money, on one login.",
+  "AudienceCouples.h1": "Track shared and separate money as a couple in one app",
+  "AudienceCouples.answer":
+    "You share some money with your partner and keep some separate. In Financy, that means two households: everyone in a household sees all of its accounts and transactions, so separate money goes in a second household your partner is not a member of. One login switches between them.",
+  "AudienceCouples.how1":
+    "Create a household for the money you share and invite your partner with a link, as an admin, so you can both manage it. You see the same accounts and budgets, and changes show live on every open device.",
+  "AudienceCouples.how2":
+    "Set a monthly limit for each category you share, and add repeating entries for regular costs. The app calls a household a group.",
+  "AudienceCouples.blockTitle": "Ours, mine and yours",
+  "AudienceCouples.oursTerm": "Ours",
+  "AudienceCouples.oursDetail": "A household you both belong to.",
+  "AudienceCouples.mineTerm": "Mine",
+  "AudienceCouples.mineDetail": "A household of your own.",
+  "AudienceCouples.yoursTerm": "Yours",
+  "AudienceCouples.yoursDetail": "A household of your partner's own.",
+  "AudienceCouples.blockNote":
+    "On the Financy cloud, each household has its own plan at {monthly} a month or {yearly} a year. Cloud sign-up is not open yet. Self-hosting is free.",
+  "AudienceCouples.limit1": "Hide an account inside a shared household.",
+  "AudienceCouples.limit2": "Split bills or work out who owes whom.",
+  "AudienceCouples.limit3": "Connect to your bank: you add transactions yourself.",
+  "AudienceCouples.q1": "Can I hide an account from my partner in a shared household?",
+  "AudienceCouples.a1":
+    "No. Everyone in a household sees all its accounts and transactions. Keep separate money in a second household, and switch to it with the same login.",
+  "AudienceCouples.q2": "Does a second household keep money private from my partner?",
+  "AudienceCouples.a2":
+    "No. It keeps that money out of your shared household, but it is not a safe place for anything your partner must not find. Anyone who can open your signed-in device can switch to it.",
+  "AudienceCouples.q3": "Does a second household cost extra on the Financy cloud?",
+  "AudienceCouples.a3":
+    "Yes. Each household has its own plan, at {monthly} a month or {yearly} a year. Inviting your partner to a household costs nothing more.",
+  "AudienceCouples.q4": "Does Financy split bills between us?",
+  "AudienceCouples.a4":
+    "No. Financy has no bill splitting. It shows everyone in a household the same accounts and transactions.",
+  "AudienceCouples.alt":
+    "Financy's overview of a shared household's month, with income, spending and what is left.",
+  "AudienceCouples.caption": "Sample data. You both see the same month.",
+  "AudienceFamilies.name": "Families",
+  "AudienceFamilies.title": "Self-hosted budget app for the whole family",
+  "AudienceFamilies.description":
+    "Want your family's budget on a server you control? Financy runs with Docker Compose under AGPL-3.0, with every feature and no member limit.",
+  "AudienceFamilies.h1": "A budget app your whole family shares, on your own server",
+  "AudienceFamilies.answer":
+    "Your family wants one budget, on a server you control. Financy runs with Docker Compose, with every feature and no member limit, and each person signs in with their own login and role.",
+  "AudienceFamilies.how1":
+    "One person runs Financy on your own server with Docker Compose and looks after its backups. Everyone else just signs in.",
+  "AudienceFamilies.how2":
+    "Set monthly limits per category, group categories under a parent, and add repeating entries for regular bills. Financy installs from the browser and opens offline, and transactions added offline are sent on reconnect. The app calls a household a group.",
+  "AudienceFamilies.blockTitle": "Who can do what",
+  "AudienceFamilies.editorTerm": "Editor",
+  "AudienceFamilies.editorDetail": "Adds and changes accounts, transactions and budgets.",
+  "AudienceFamilies.adminTerm": "Admin",
+  "AudienceFamilies.adminDetail": "Also manages members.",
+  "AudienceFamilies.ownerTerm": "Owner",
+  "AudienceFamilies.ownerDetail": "Also hands the household over.",
+  "AudienceFamilies.limit1": "Offer child accounts or allowances.",
+  "AudienceFamilies.limit2": "Hide accounts from other members.",
+  "AudienceFamilies.limit3": "Connect to your bank: you add transactions yourself.",
+  "AudienceFamilies.q1": "Is self-hosted Financy missing any features?",
+  "AudienceFamilies.a1": "No. It is the same code, with every feature and no member limit.",
+  "AudienceFamilies.q2": "Can my child have their own account or an allowance?",
+  "AudienceFamilies.a2":
+    "No. Financy has no child accounts or allowances. Anyone who joins is an ordinary member, and even the viewer role shows every account and transaction in the household, so decide with that in mind.",
+  "AudienceFamilies.q3": "Can more than six people join one household?",
+  "AudienceFamilies.a3":
+    "Yes, on your own server, where Financy has no member limit. The Financy cloud allows up to 6 members per household.",
+  "AudienceFamilies.q4": "Can I move our household from the Financy cloud to my own server?",
+  "AudienceFamilies.a4":
+    "Yes. The household's owner exports it to a file, and you import that file on your server as a new household.",
+  "AudienceFamilies.alt": "Financy's members screen with sample adults, each with a role.",
+  "AudienceFamilies.caption": "Sample data. Each person has their own login and role.",
+  "AudienceSmallBusiness.name": "Small business",
+  "AudienceSmallBusiness.title": "Small-business spending in several currencies",
+  "AudienceSmallBusiness.description":
+    "Track shared spending in several currencies. Financy is not accounting software: no double-entry ledger, invoices or tax reports.",
+  "AudienceSmallBusiness.h1": "Track freelance or small-business spending in several currencies",
+  "AudienceSmallBusiness.answer":
+    "You freelance or run a small business, and your spending crosses currencies. Financy keeps that spending in one place, with one total.",
+  "AudienceSmallBusiness.notAccounting":
+    "Financy is not accounting software: it has no double-entry ledger, invoices or tax reports. Keep your accountant's tool for that.",
+  "AudienceSmallBusiness.how1":
+    "Everyone you work with shares one group. Invite people with a link and give each a role.",
+  "AudienceSmallBusiness.how2":
+    "Each account keeps its own currency, and totals show in the group's main currency. A payment in another currency keeps both amounts, and typing both keeps the rate the bank really charged.",
+  "AudienceSmallBusiness.how3":
+    "Set a monthly limit for each spending category and add repeating entries for regular costs. The group's owner can export it to a file at any time.",
+  "AudienceSmallBusiness.blockTitle": "Where Financy fits",
+  "AudienceSmallBusiness.useTitle": "Use Financy for",
+  "AudienceSmallBusiness.use1": "Shared spending across currencies",
+  "AudienceSmallBusiness.use2": "Monthly limits per category",
+  "AudienceSmallBusiness.keepTitle": "Keep your accountant's tool for",
+  "AudienceSmallBusiness.keep1": "Your ledger",
+  "AudienceSmallBusiness.keep2": "Invoices",
+  "AudienceSmallBusiness.keep3": "Tax reports",
+  "AudienceSmallBusiness.limit1": "Keep a double-entry ledger.",
+  "AudienceSmallBusiness.limit2": "Send invoices.",
+  "AudienceSmallBusiness.limit3": "Prepare tax reports.",
+  "AudienceSmallBusiness.limit4": "Connect to your bank: you add transactions yourself.",
+  "AudienceSmallBusiness.q1": "Can Financy replace my accounting software?",
+  "AudienceSmallBusiness.a1":
+    "No. Financy is not accounting software: it has no double-entry ledger, invoices or tax reports. Keep your accountant's tool for that.",
+  "AudienceSmallBusiness.q2": "Can a colleague see our spending without changing it?",
+  "AudienceSmallBusiness.a2": "Yes. Give them the viewer role, which reads only.",
+  "AudienceSmallBusiness.q3": "Can I keep business money apart from personal money?",
+  "AudienceSmallBusiness.a3":
+    "Yes. Put each in its own group, and one login switches between them. Everyone in a group sees all its accounts and transactions.",
+  "AudienceSmallBusiness.q4": "Does Financy connect to our bank?",
+  "AudienceSmallBusiness.a4":
+    "No. Financy has no bank sync, so you add transactions yourself. Repeating entries cover the regular ones.",
+  "AudienceSmallBusiness.alt":
+    "Financy's transactions screen with sample spending, including a payment in another currency with both amounts.",
+  "AudienceSmallBusiness.caption": "Sample data. A payment in another currency keeps both amounts.",
 } satisfies Catalog
