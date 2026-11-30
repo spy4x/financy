@@ -39,6 +39,20 @@ const COMPARISONS = [
       `https://github.com/firefly-iii/firefly-iii`,
     ],
   },
+  {
+    slug: `monarch-money-europe`,
+    name: `Monarch Money`,
+    checked: `2026-11-29`,
+    sources: [
+      `https://help.monarch.com/hc/en-us/articles/360048393552-International-Accounts-and-Currency`,
+      `https://help.monarch.com/hc/en-us/articles/19985735202068-Monarch-FAQs`,
+      `https://help.monarch.com/hc/en-us/articles/20926382202004-Monarch-for-Couples-and-Households`,
+      `https://help.monarch.com/hc/en-us/articles/33707613533972-Understanding-Data-Providers-and-Connections`,
+      `https://help.monarch.com/hc/en-us/articles/41855507661076-Investments-in-Monarch`,
+      `https://www.monarch.com/terms`,
+      `https://www.monarch.com/pricing`,
+    ],
+  },
 ]
 /** English and the one right-to-left language: each prefix the pages are checked under. */
 const LANGUAGES = [{ prefix: ``, dir: `ltr` }, { prefix: `/ar`, dir: `rtl` }] as const
