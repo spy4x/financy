@@ -166,18 +166,20 @@ nightly run is the sign that a merge broke something pull requests do not test. 
 Woodpecker keeps crons on the server, not in the workflow files, so create it once per repository:
 
 - In the web interface: the repository's settings, **Crons**, name `nightly`, branch `main`,
-  schedule `0 2 * * *` (02:00 UTC every day).
+  schedule `0 3 * * *` (03:00 UTC every day).
 - Or with the API and a personal access token:
 
   ```sh
   curl -fsS -X POST -H "Authorization: Bearer $WOODPECKER_TOKEN" -H 'Content-Type: application/json' \
-    -d '{"name":"nightly","branch":"main","schedule":"0 2 * * *"}' \
+    -d '{"name":"nightly","branch":"main","schedule":"0 3 * * *"}' \
     "$WOODPECKER_SERVER/api/repos/<repo id>/cron"
   ```
 
 The schedule takes five fields (minute, hour, day of month, month, day of week) or a descriptor such
 as `@daily`, with no seconds field, in the cron's time zone, UTC unless set. A product that copies
-`ci.yml` and `ci-browser.yml` creates its own cron the same way.
+`ci.yml` and `ci-browser.yml` creates its own cron the same way. Each repository on the shared CI
+agent takes its own hour, so the nightly suites, about 55 minutes each, never run at once and time
+out.
 
 ## Deploy on every push to main
 
