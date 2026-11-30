@@ -36,6 +36,7 @@ COPY libs/domain/categories/deno.json ./libs/domain/categories/deno.json
 COPY libs/domain/transactions/deno.json ./libs/domain/transactions/deno.json
 COPY libs/domain/transfers/deno.json ./libs/domain/transfers/deno.json
 COPY libs/domain/budgets/deno.json ./libs/domain/budgets/deno.json
+COPY libs/domain/goals/deno.json ./libs/domain/goals/deno.json
 COPY libs/domain/recurring/deno.json ./libs/domain/recurring/deno.json
 COPY libs/domain/money/deno.json ./libs/domain/money/deno.json
 COPY libs/domain/notifications/deno.json ./libs/domain/notifications/deno.json
@@ -60,6 +61,7 @@ COPY libs/server/categories/deno.json ./libs/server/categories/deno.json
 COPY libs/server/transactions/deno.json ./libs/server/transactions/deno.json
 COPY libs/server/transfers/deno.json ./libs/server/transfers/deno.json
 COPY libs/server/budgets/deno.json ./libs/server/budgets/deno.json
+COPY libs/server/goals/deno.json ./libs/server/goals/deno.json
 COPY libs/server/recurring/deno.json ./libs/server/recurring/deno.json
 COPY libs/server/money/deno.json ./libs/server/money/deno.json
 COPY libs/server/notifications/deno.json ./libs/server/notifications/deno.json

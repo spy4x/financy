@@ -1075,6 +1075,7 @@ describe("the public website", () => {
         `A deleted transaction is kept for 30 days so it can be restored, then removed for good`,
         `Every transfer between your accounts: the two accounts, the amount sent and the amount`,
         `Categories, monthly budgets and recurring transactions`,
+        `Savings goals: the name, the target, the amount saved so far, the currency, the target`,
         `A bank statement you upload, until its import is saved or abandoned`,
         `your Telegram account&#39;s id`,
         `Stripe&#39;s customer and subscription numbers`,

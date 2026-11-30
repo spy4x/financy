@@ -301,6 +301,9 @@ export default {
   "Reason.BUDGET_INCOME_CATEGORY": "Seule une catégorie de dépenses peut avoir un budget.",
   "Reason.BUDGET_OVER_PARENT":
     "Ce plafond dépasse ce que laisse le plafond de sa catégorie parente.",
+  "Reason.GOAL_LIMIT_REACHED":
+    "Ce foyer ne peut pas avoir plus d’objectifs. Supprimez-en un d’abord.",
+  "Reason.GOAL_NOT_FOUND": "Cet objectif n’existe plus.",
   "Reason.BUDGET_UNDER_CHILDREN":
     "Ce plafond est inférieur à la somme des plafonds de ses sous-catégories.",
   "Reason.CATEGORY_ARCHIVED": "Cette catégorie est archivée. Désarchivez-la pour fixer un budget.",
