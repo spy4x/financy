@@ -40,7 +40,7 @@ const ADMIN = 2
 const EDITOR = 3
 const VIEWER = 4
 const STRANGER = 9
-const SECRET = "sk-test-0123456789"
+const SECRET = "test-test-test"
 
 /** Ten repeating expenses, so the review has ten facts, f1 (the dearest) to f10. */
 const RULES: InsightRecurringRule[] = Array.from({ length: 10 }, (_, index) => ({

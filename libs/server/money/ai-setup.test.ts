@@ -2,7 +2,7 @@ import { expect } from "@std/expect"
 import { describe, it } from "@std/testing/bdd"
 import { AI_REVIEW_DEFAULT_CAPS, readAiSetup } from "./ai-setup.ts"
 
-const SECRET = "sk-test-0123456789"
+const SECRET = "test-test-test"
 
 function env(values: Record<string, string>) {
   return { get: (name: string) => values[name] }
