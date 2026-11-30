@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer"
-import { type APIRequestContext, type BrowserContext } from "@playwright/test"
+import { type APIRequestContext, type BrowserContext, type Page } from "@playwright/test"
 import { expect, test } from "./fixtures/stack.ts"
-import { signIn } from "./fixtures/app.ts"
+import { gotoApp, signIn } from "./fixtures/app.ts"
 import { uuidV7 } from "@jsr/spy4x__platform/universal/uuid"
 import { openNotes } from "./fixtures/groups.ts"
 import { payForGroup, signUpWithCode } from "./fixtures/sign-up.ts"
@@ -10,6 +10,8 @@ import { payForGroup, signUpWithCode } from "./fixtures/sign-up.ts"
  * Importing notes from a CSV: an editor uploads a file with one bad row, matches a column, sees the
  * problem by its spreadsheet line, imports the rest as one batch and undoes it. An operator then
  * finds the import in the admin app by its status and counts, without the file's content.
+ * Importing a bank statement: an owner opens it from the account's menu, imports and undoes it,
+ * and a viewer of the same household gets no upload and no Undo.
  */
 
 const apiBase = "http://app.localhost"
@@ -141,6 +143,155 @@ test.describe("importing notes from a file", () => {
     } finally {
       await admin?.close()
       await cleanup(request, email)
+    }
+  })
+})
+
+/** Runs one operation as the page's signed-in person, the way the app's HTTP transport does. */
+async function call(page: Page, name: string, data: unknown): Promise<void> {
+  const me = await page.request.get(`${apiBase}/api/auth/me`)
+  expect(me.ok(), await me.text()).toBe(true)
+  const response = await page.request.post(`${apiBase}/api/call/${name}`, {
+    headers: {
+      ...headers,
+      "x-realtime-user": String((await me.json()).id),
+      "idempotency-key": uuidV7(),
+    },
+    data,
+  })
+  expect(response.ok(), `${name}: ${await response.text()}`).toBe(true)
+}
+
+/** Selects the household and opens `url` in the app, with the socket online. */
+async function openApp(page: Page, groupId: string, url: string): Promise<void> {
+  const selected = await page.request.put(`${apiBase}/api/groups/selected`, {
+    headers,
+    data: { groupId },
+  })
+  expect(selected.ok(), await selected.text()).toBe(true)
+  const status = page.locator("[data-e2e=shell-ws-status]")
+  await gotoApp(page, url, status)
+  await expect(status).toHaveText("Online")
+}
+
+const VIEWER = 1
+const BANK = 2
+const EXPENSE = 1
+const INCOME = 2
+
+/** A built-in CSV layout, with balances that add up: one salary in, one grocery bill out. */
+const STATEMENT = `Date,Description,Amount,Currency,Balance\n` +
+  `2026-01-02,Salary,2500.00,EUR,3500.00\n` +
+  `2026-01-03,Grocer,-84.37,EUR,3415.63\n`
+
+test.describe("importing a bank statement", () => {
+  test("an owner imports a statement from the account's menu and undoes it, and a viewer gets neither the upload nor the Undo", async ({ browser, page, request }) => {
+    const email = `e2e-statement-${uuidV7().slice(-8)}@example.com`
+    const viewer = `e2e-statement-viewer-${uuidV7().slice(-8)}@example.com`
+    let viewerContext: BrowserContext | null = null
+    try {
+      for (const login of [email, viewer]) {
+        const signedUp = await signUpWithCode(request, `${apiBase}/api/auth/password/sign-up`, {
+          headers,
+          data: { email: login, password },
+        })
+        expect(signedUp.ok(), await signedUp.text()).toBe(true)
+      }
+      await signIn(page, email, password)
+      const groupId = uuidV7()
+      const created = await page.request.post(`${apiBase}/api/groups`, {
+        headers,
+        data: { id: groupId, name: `Statement ${uuidV7().slice(-6)}` },
+      })
+      expect(created.status(), await created.text()).toBe(201)
+      await payForGroup(page.request, apiBase, groupId)
+      const added = await request.post(`${apiBase}/api/test/add-member`, {
+        data: { login: viewer, groupId, role: VIEWER },
+      })
+      expect(added.status(), await added.text()).toBe(200)
+      const accountId = uuidV7()
+      await call(page, `account.create`, {
+        groupId,
+        id: accountId,
+        name: "Checking",
+        kind: BANK,
+        currency: "EUR",
+        startingBalance: 100_000,
+      })
+      for (const [name, kind] of [["Food", EXPENSE], ["Pay", INCOME]] as const) {
+        await call(page, `category.create`, {
+          groupId,
+          id: uuidV7(),
+          name,
+          kind,
+          icon: "tag",
+          color: "#3b82f6",
+          parentId: null,
+        })
+      }
+
+      // The account's menu leads to the statement picker with this account chosen.
+      await openApp(page, groupId, `/accounts/${accountId}`)
+      await page.locator("[data-e2e=account-editor-menu]").click()
+      await page.locator("[data-e2e=account-editor-import]").click()
+      await expect(page).toHaveURL(`/imports/new?kind=bank-statement&account=${accountId}`)
+      await expect(page.getByRole("heading", { level: 1, name: "Import a bank statement" }))
+        .toBeVisible()
+      await expect(page.locator("[data-e2e=statement-account]")).toHaveValue(accountId)
+      await page.locator("[data-e2e=statement-expense-category]").selectOption({ label: "Food" })
+      await page.locator("[data-e2e=statement-income-category]").selectOption({ label: "Pay" })
+
+      await page.locator("input[type=file]").setInputFiles({
+        name: "january.csv",
+        mimeType: "text/csv",
+        buffer: Buffer.from(STATEMENT),
+      })
+      await expect(page).toHaveURL(/\/imports\/[0-9a-f-]{36}$/)
+      const importUrl = new URL(page.url()).pathname
+      await expect(page.locator("[data-e2e=import-step]")).toHaveAttribute("data-status", "ready")
+
+      // Each row takes its sign's category from the upload unless the person picks another.
+      const categories = page.locator("[data-e2e=statement-row-category]")
+      await expect(categories).toHaveCount(2)
+      await expect(categories.nth(0)).toHaveValue("")
+      await expect(categories.nth(0).locator("option").first()).toHaveText("Pay (default)")
+      await expect(categories.nth(1).locator("option").first()).toHaveText("Food (default)")
+
+      const submit = page.locator("[data-e2e=import-submit]")
+      await expect(submit).toHaveText("Import 2 transactions")
+      await submit.click()
+      await expect(page.locator("[data-e2e=import-step]")).toHaveAttribute(
+        "data-status",
+        "committed",
+      )
+      await expect(page.locator("[data-e2e=import-heading]")).toHaveText("2 transactions imported")
+
+      // A viewer finds no import in the account's menu, no upload, and no Undo on the import.
+      viewerContext = await browser.newContext({ baseURL: test.info().project.use.baseURL })
+      const peek = await viewerContext.newPage()
+      await signIn(peek, viewer, password)
+      await openApp(peek, groupId, `/accounts/${accountId}`)
+      await expect(peek.locator("[data-e2e=account-name-input]")).toBeDisabled()
+      await expect(peek.locator("[data-e2e=account-editor-menu]")).toHaveCount(0)
+      await peek.goto(`/imports/new?kind=bank-statement&account=${accountId}`)
+      await expect(peek.locator("[data-e2e=import-viewer]")).toBeVisible()
+      await expect(peek.locator("input[type=file]")).toHaveCount(0)
+      await expect(peek.locator("[data-e2e=statement-account]")).toHaveCount(0)
+      await peek.goto(importUrl)
+      await expect(peek.locator("main")).toBeVisible()
+      await expect(peek.locator("[data-e2e=import-undo]")).toHaveCount(0)
+      await expect(peek.locator("[data-e2e=import-submit]")).toHaveCount(0)
+
+      // Undo, behind a confirmation, moves the batch to the deleted transactions.
+      await page.locator("[data-e2e=import-undo]").click()
+      const dialog = page.locator("[data-e2e=import-undo-dialog]")
+      await dialog.getByRole("button", { name: "Delete 2 transactions", exact: true }).click()
+      await expect(page.locator("[data-e2e=import-heading]")).toHaveText("Import undone")
+      await page.locator("[data-e2e=import-show-removed]").click()
+      await expect(page).toHaveURL("/transactions?deleted=1")
+    } finally {
+      await viewerContext?.close()
+      for (const login of [email, viewer]) await cleanup(request, login)
     }
   })
 })
