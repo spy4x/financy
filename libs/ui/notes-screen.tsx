@@ -144,6 +144,11 @@ export interface NotesScreenProps {
   /** The error of the list itself, such as a failed read. */
   listError: Message | null
   /**
+   * Whether the app's single keys work, `n` among them: only then does New note show and announce
+   * `n`. Left out, no key is shown.
+   */
+  singleKeys?: boolean
+  /**
    * The other groups the person may move notes to. Empty (or left out) hides every move, so a
    * person with nowhere to move to sees a plain list.
    */
@@ -446,6 +451,7 @@ export function NotesScreen(props: NotesScreenProps): JSX.Element {
             Icon={IconPlus}
             href={NOTE_PATHS.new}
             navigate={navigate}
+            keyshortcuts={props.singleKeys ? [`n`] : undefined}
             dataE2E="note-new"
           />
         )}

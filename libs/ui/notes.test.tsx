@@ -409,6 +409,25 @@ describe("NotesScreen", () => {
 
 describe("NotesScreen in the browser", () => {
   const row = (note: { id: string }) => `[data-e2e=note-${note.id}]`
+  const keyOf = (button: Element) => [
+    button.getAttribute("aria-keyshortcuts"),
+    button.querySelector("[data-hotkey-hint]")?.textContent ?? null,
+  ]
+
+  it("shows and announces N on New note while the single keys are on", async () => {
+    await mount(<NotesScreen {...listDefaults} singleKeys />)
+    expect(keyOf(find("[data-e2e=note-new]"))).toEqual(["N", "N"])
+  })
+
+  it("shows and announces no key on New note while the single keys are off", async () => {
+    await mount(<NotesScreen {...listDefaults} singleKeys={false} />)
+    expect(keyOf(find("[data-e2e=note-new]"))).toEqual([null, null])
+  })
+
+  it("offers a viewer no New note, so no key either, with the single keys on", async () => {
+    await mount(<NotesScreen {...listDefaults} group={viewerOfTeam} singleKeys />)
+    expect(count("[data-e2e=note-new]")).toBe(0)
+  })
 
   it("rings the whole summary when the title link takes focus, with no browser outline", async () => {
     await mount(<NotesScreen {...listDefaults} />)
