@@ -4,7 +4,7 @@ android {
     namespace = "com.seedsaas.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.seedsaas.app"
+        applicationId "com.pursekin.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

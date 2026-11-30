@@ -1,9 +1,9 @@
 {
-  "appId": "com.seedsaas.app",
-  "appName": "Seed",
+  "appId": "com.pursekin.app",
+  "appName": "Financy",
   "webDir": "www",
   "server": {
-    "url": "https://app.seedsaas.com",
+    "url": "https://app.financy.dev",
     "errorPath": "index.html"
   }
 }
