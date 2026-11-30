@@ -46,7 +46,7 @@ const ECB_USD = {
 
 const BTC_PRICE = { coin: "BTC", price: "69608.44966893936", date: "2026-10-30" }
 
-function stack() {
+function stack(ai: { provider: string } | null = { provider: "deepseek" }) {
   const members = new Map<string, GroupRole>([
     [`${groupId}:${OWNER}`, GroupRole.OWNER],
     [`${groupId}:${ADMIN}`, GroupRole.ADMIN],
@@ -68,7 +68,7 @@ function stack() {
   const settings = new MemoryHouseholdSettings(groups)
   // VND is rated by the fallback only: its code is listed, its rate never sent.
   const rates = memoryRates([ECB_USD], ["EUR", "USD", "VND"], [BTC_PRICE])
-  const dependencies = { settings, rates, groups: handlerGroups }
+  const dependencies = { settings, rates, groups: handlerGroups, ai }
   const commands = new CommandBus()
   commands.use(createSessionGate([]))
   commands.register(
@@ -250,12 +250,63 @@ for (const [via, open] of TRANSPORTS) {
       expect(await as.query("household.settings", { groupId })).toEqual({
         kind: "server.result",
         payload: {
-          settings: { groupId, baseCurrency: "EUR", version: 0, chosen: false, updatedAt: null },
+          settings: {
+            groupId,
+            baseCurrency: "EUR",
+            version: 0,
+            chosen: false,
+            aiReview: false,
+            updatedAt: null,
+          },
           rates: [ECB_USD],
           ratedCurrencies: ["EUR", "USD", "VND"],
           coinPrices: [BTC_PRICE],
+          aiAvailable: true,
+          aiProvider: "deepseek",
         },
       })
+      as.shutdown()
+    })
+
+    it("says the AI review is unavailable while the server has no provider", async () => {
+      const s = stack(null)
+      const as = open(s, VIEWER)
+      expect(await as.query("household.settings", { groupId })).toMatchObject({
+        kind: "server.result",
+        payload: { aiAvailable: false, aiProvider: null },
+      })
+      as.shutdown()
+    })
+
+    it("lets an admin turn the AI review on, and keeps it on when a later save leaves it out", async () => {
+      const s = stack()
+      const as = open(s, ADMIN)
+      expect(await as.command("household.updateSettings", { ...save, aiReview: true }))
+        .toMatchObject({
+          kind: "server.result",
+          payload: { settings: { baseCurrency: "JPY", aiReview: true, version: 1 } },
+        })
+      expect(await as.command("household.updateSettings", { ...save, version: 1 }))
+        .toMatchObject({ kind: "server.result", payload: { settings: { aiReview: true } } })
+      expect(await as.command("household.updateSettings", { ...save, version: 2, aiReview: false }))
+        .toMatchObject({ kind: "server.result", payload: { settings: { aiReview: false } } })
+      as.shutdown()
+    })
+
+    it("refuses an editor's attempt to turn the AI review on", async () => {
+      const s = stack()
+      const as = open(s, EDITOR)
+      expect(await as.command("household.updateSettings", { ...save, aiReview: true }))
+        .toMatchObject({ kind: "server.error", code: "forbidden" })
+      expect(s.settings.writes).toBe(0)
+      as.shutdown()
+    })
+
+    it("refuses an AI review switch that is not a boolean", async () => {
+      const s = stack()
+      const as = open(s, OWNER)
+      expect(await as.command("household.updateSettings", { ...save, aiReview: "yes" }))
+        .toMatchObject({ kind: "server.error", code: "bad_request" })
       as.shutdown()
     })
   })

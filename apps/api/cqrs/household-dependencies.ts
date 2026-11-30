@@ -1,4 +1,5 @@
 import type { HouseholdHandlerDependencies } from "../features/household/handlers.ts"
+import { config } from "../services/config.ts"
 import { db } from "../services/db.ts"
 
 /**
@@ -11,4 +12,5 @@ export const householdDependencies: HouseholdHandlerDependencies = {
   groups: {
     roleOf: async (groupId, userId) => (await db.group.getForMember(groupId, userId))?.role ?? null,
   },
+  ai: config.ai,
 }

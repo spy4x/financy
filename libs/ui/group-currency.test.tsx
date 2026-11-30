@@ -63,11 +63,14 @@ const VIEW: HouseholdSettingsView = {
     baseCurrency: "EUR",
     version: 2,
     chosen: true,
+    aiReview: false,
     updatedAt: new Date("2026-11-06T16:02:00.000Z"),
   },
   rates: [],
   ratedCurrencies: ["EUR", "USD"],
   coinPrices: [],
+  aiAvailable: false,
+  aiProvider: null,
 }
 
 /** The app's English, with the components' words, as the SPA builds it. */

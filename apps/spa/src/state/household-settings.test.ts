@@ -15,6 +15,7 @@ const settingsOf = (groupId: string, baseCurrency: string, version: number) => (
   baseCurrency,
   version,
   chosen: version > 0,
+  aiReview: false,
   updatedAt: version > 0 ? "2026-11-06T16:02:00.000Z" : null,
 })
 
@@ -23,6 +24,8 @@ const viewOf = (groupId: string, baseCurrency = "EUR", version = 0) => ({
   rates: [],
   ratedCurrencies: ["EUR", "USD"],
   coinPrices: [],
+  aiAvailable: false,
+  aiProvider: null,
 })
 
 /** A server holding one group's settings, which counts the saves it was sent. */

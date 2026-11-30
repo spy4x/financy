@@ -22,6 +22,7 @@ import { BudgetBoundError, BudgetError, BudgetVersionConflictError } from "@doma
 import { GoalError, GoalVersionConflictError } from "@domain/goals"
 import { RecurringRuleError, RecurringRuleVersionConflictError } from "@domain/recurring"
 import { HouseholdError, HouseholdVersionConflictError } from "@domain/money"
+import { InsightError } from "@domain/insights"
 import { PlanError, toPlanRefusal } from "@domain/billing"
 import { IdempotencyError } from "@spy4x/server/idempotency"
 import { FilesOffError } from "@server/files/files.ts"
@@ -179,6 +180,11 @@ export function toRequestError(error: unknown): RealtimeRequestError | null {
       fields: error.fields,
     })
   }
+  if (error instanceof InsightError) {
+    return new RealtimeRequestError(INSIGHT_ERROR_CODES[error.code], error.message, {
+      code: error.code,
+    }, { reason: error.code, fields: error.fields })
+  }
   if (error instanceof AttachmentError) {
     return new RealtimeRequestError(ATTACHMENT_ERROR_CODES[error.code], error.message, {
       code: error.code,
@@ -300,6 +306,24 @@ const HOUSEHOLD_ERROR_CODES: Record<
   INVALID_REQUEST: "bad_request",
   ROLE_INSUFFICIENT: "forbidden",
   VERSION_CONFLICT: "conflict",
+}
+
+/**
+ * The review's refusals are `forbidden`, never `rate_limited`, and a failed provider call is
+ * `conflict`, never `internal`: a client retries those two, a retry would spend another review,
+ * and `internal` drops the reason the screen words its message with.
+ */
+const INSIGHT_ERROR_CODES: Record<
+  InsightError["code"],
+  "bad_request" | "forbidden" | "not_found" | "conflict"
+> = {
+  GROUP_NOT_FOUND: "not_found",
+  INVALID_REQUEST: "bad_request",
+  AI_OFF: "forbidden",
+  AI_UNAVAILABLE: "forbidden",
+  HOUSEHOLD_LIMIT: "forbidden",
+  SERVER_LIMIT: "forbidden",
+  PROVIDER_FAILED: "conflict",
 }
 
 const TAG_ERROR_CODES: Record<
