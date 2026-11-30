@@ -658,9 +658,18 @@ Deno.test("the demo seed fills the database with the fake data", async () => {
 
 Deno.test("the demo household's spreadsheets hold its accounts, categories, budgets, entries and transfers", async () => {
   await withSnapshot("seeded", async (sql) => {
-    const [{ groupId, userId }] = await sql<{ groupId: string; userId: number }[]>`
-      SELECT b.group_id, MIN(m.user_id) AS user_id FROM budgets b
+    // A household younger than its first transfer, about two weeks, has none, and which ones are
+    // that young changes with the date: the seed counts every age back from `NOW`. So the test
+    // takes the first household that has transfers, and at least 16 of them do on any date.
+    const [{ groupId, userId, transferCount }] = await sql<
+      { groupId: string; userId: number; transferCount: number }[]
+    >`
+      SELECT b.group_id, MIN(m.user_id) AS user_id,
+        (SELECT COUNT(*)::int FROM transfers t
+          WHERE t.group_id = b.group_id AND t.deleted_at IS NULL) AS transfer_count
+      FROM budgets b
       JOIN group_members m ON m.group_id = b.group_id
+      WHERE EXISTS (SELECT 1 FROM transfers t WHERE t.group_id = b.group_id AND t.deleted_at IS NULL)
       GROUP BY b.group_id ORDER BY b.group_id LIMIT 1
     `
     const porter = new PostgresGroupPorter(sql, PORTABLE_AGGREGATES)
@@ -694,7 +703,8 @@ Deno.test("the demo household's spreadsheets hold its accounts, categories, budg
     expect(entries.length).toBeGreaterThan(0)
     const [transferHeadings, ...transfers] = rowsOf("transfers.csv")
     expect(transferHeadings[2]).toBe("Gesendeter Betrag")
-    expect(transfers.length).toBeGreaterThan(0)
+    expect(transfers.length).toBe(transferCount)
+    expect(transferCount).toBeGreaterThan(0)
   })
 })
 
