@@ -10,6 +10,8 @@ import { render, type VNode } from "preact"
 import { useState } from "preact/hooks"
 import { act } from "preact/test-utils"
 import { AccountKind } from "@domain/accounts"
+import { FormatContext } from "@spy4x/preact-ui/format"
+import { createFormatters } from "@spy4x/time/format"
 import {
   AccountEditorScreen,
   type AccountEditorScreenProps,
@@ -641,12 +643,17 @@ describe("AccountsScreen", () => {
       valueSetOn: "2026-11-20",
     })
     const opened: string[] = []
+    // The date line is written in the region format: a fixed one, whatever the machine's locale.
     await mount(
-      <AccountsScreen
-        {...listDefaults}
-        accounts={[car, loan, checking]}
-        actions={{ ...actions, onUpdateValue: (id) => void opened.push(id) }}
-      />,
+      <FormatContext.Provider
+        value={createFormatters({ locale: "en-GB", timeZone: "UTC", hourCycle: null })}
+      >
+        <AccountsScreen
+          {...listDefaults}
+          accounts={[car, loan, checking]}
+          actions={{ ...actions, onUpdateValue: (id) => void opened.push(id) }}
+        />
+      </FormatContext.Provider>,
     )
 
     const item = (id: string) =>
