@@ -2947,7 +2947,7 @@ export default {
   "Recurring.loading": "定期取引を読み込んでいます…",
   "Recurring.empty": "定期取引はまだありません",
   "Recurring.emptyHint":
-    "家賃、給料、サブスク：一度登録すれば、Financyが毎回の日付に取引を追加します。",
+    "家賃、給料、サブスク：一度登録すれば、Pursekinが毎回の日付に取引を追加します。",
   "Recurring.readOnly": "定期取引は見られますが、変更できるのは編集者だけです。",
   "Recurring.upcoming": "今後30日間",
   "Recurring.upcomingEmpty": "今後30日間の予定はありません。",

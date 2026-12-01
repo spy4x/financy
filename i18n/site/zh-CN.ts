@@ -115,7 +115,7 @@ export default {
   "Architecture.captionBottom": "搭配 Valkey 和 Grafana",
   "Architecture.label":
     "Seed 的整体结构：Web 应用和网站调用 API，API 把每一次更改及其事件写入 Postgres，Worker 根据这些事件发送邮件和推送。所有服务都运行在一台服务器上。",
-  "Home.title": "Financy：支持多币种的家庭记账软件，可自托管",
+  "Home.title": "Pursekin：支持多币种的家庭记账软件，可自托管",
   "Home.description":
     "免费开源（AGPL‑3.0）的记账软件，适合个人或家庭，支持任意多种货币。可部署在自己的服务器上；付费云服务稍后推出。目前正在重写。",
   "HomeProof.tests": "测试文件，覆盖各个应用和库，全部在 CI 中运行",
@@ -125,10 +125,10 @@ export default {
   "HomeStatus.export": "把家庭数据导出为文件，并可重新导入",
   "HomeStatus.realtime": "所有设备实时更新，应用离线也能打开",
   "HomeStatus.languages": "应用和本网站支持九种语言",
-  "HomeFaq.freeQuestion": "Financy 免费吗？",
+  "HomeFaq.freeQuestion": "Pursekin 免费吗？",
   "HomeFaq.freeAnswer": "自托管依据 AGPL‑3.0 免费，你只需支付服务器费用。云服务将是付费方案。",
   "HomeHero.title":
-    "Financy 是一款免费开源（AGPL‑3.0）的记账软件，适合个人或家庭，支持任意多种货币：可以自托管，也可以等待付费云服务上线。",
+    "Pursekin 是一款免费开源（AGPL‑3.0）的记账软件，适合个人或家庭，支持任意多种货币：可以自托管，也可以等待付费云服务上线。",
   "HomeHero.github": "在 GitHub 上关注开发进展",
   "HomeHero.status": "正在公开重写，暂时还不能用。更新于 {date}。<status>看看进展</status>",
   "HomeQuickStart.terminal": "终端",
@@ -146,9 +146,9 @@ export default {
   "Pricing.crumb": "价格",
   "PricingHero.eyebrow": "价格",
   "PricingFaq.title": "关于价格",
-  "Pricing.title": "Financy 价格：云端每月 {monthly}，自托管免费",
+  "Pricing.title": "Pursekin 价格：云端每月 {monthly}，自托管免费",
   "Pricing.description":
-    "Financy 云端每个家庭每月 {monthly} 或每年 {yearly}，最多 {members} 人使用，{days} 天内不满意可全额退款。自托管免费，采用 AGPL‑3.0 许可。",
+    "Pursekin 云端每个家庭每月 {monthly} 或每年 {yearly}，最多 {members} 人使用，{days} 天内不满意可全额退款。自托管免费，采用 AGPL‑3.0 许可。",
   "PricingHero.title": "每月 {monthly}，全家一起用",
   "PricingHero.lead":
     "或每年 {yearly}，最多 {members} 人，邀请另一半也不多花一分钱。自托管免费，采用 AGPL‑3.0 许可。",
@@ -182,7 +182,7 @@ export default {
   "PricingPromise.moveText": "导出家庭数据，再导入到你自己的服务器上。",
   "PricingFaq.trialQuestion": "有免费试用期吗？",
   "PricingFaq.trialAnswer":
-    "没有。注册账号时就需要付款。如果觉得 Financy 不适合你，在首次付款后 {days} 天内发邮件到 {email}，即可全额退款。如果完全不想付费，可以免费自托管。",
+    "没有。注册账号时就需要付款。如果觉得 Pursekin 不适合你，在首次付款后 {days} 天内发邮件到 {email}，即可全额退款。如果完全不想付费，可以免费自托管。",
   "PricingFaq.partnerQuestion": "邀请另一半要多付钱吗？",
   "PricingFaq.partnerAnswer":
     "不用。价格按家庭计算，不按人头。最多 {members} 人共用一个套餐，每人都有自己的账号。",
@@ -247,7 +247,7 @@ export default {
   "FeatureLiveSync.nav": "实时同步",
   "FeatureLiveSync.title": "每台设备实时同步，离线也能用",
   "FeatureLiveSync.lead":
-    "家庭中有人改了内容，其他人会立刻看到，无需刷新。把 Financy 安装到手机或电脑上，没有网络也能打开，恢复联网后会发送你离线时添加的交易。",
+    "家庭中有人改了内容，其他人会立刻看到，无需刷新。把 Pursekin 安装到手机或电脑上，没有网络也能打开，恢复联网后会发送你离线时添加的交易。",
   "FeatureLiveSync.fact1": "标准 WebSocket，每次变更都带序号",
   "FeatureLiveSync.fact2": "设备重新连接后会拉取错过的变更",
   "FeatureLiveSync.fact3": "IndexedDB 中的本地副本，以及带幂等键的离线变更队列",
@@ -271,23 +271,23 @@ export default {
   "FeatureDeploy.nav": "自托管",
   "FeatureDeploy.title": "运行在你自己的服务器上",
   "FeatureDeploy.lead":
-    "Financy 可以通过 Docker Compose 运行在你租用或自有的任何 Linux 服务器上。自托管依据 AGPL‑3.0 许可证免费，家庭数据留在你的服务器上。",
+    "Pursekin 可以通过 Docker Compose 运行在你租用或自有的任何 Linux 服务器上。自托管依据 AGPL‑3.0 许可证免费，家庭数据留在你的服务器上。",
   "FeatureDeploy.fact1": "Traefik 作为入口，自动签发证书",
   "FeatureDeploy.fact2": "Postgres 和 Valkey 与应用一起运行",
   "FeatureDeploy.fact3": "用 VictoriaMetrics、VictoriaLogs 和 Grafana 提供指标、日志和告警",
   "FeatureDeploy.fact4": "可选的每日加密数据库备份，附有书面恢复步骤",
   "FeatureDeploy.notYetRehearsed": "在全新服务器上实测的安装耗时",
   "FeatureDeploy.code": "阅读 Compose 文件",
-  "FeaturesFaq.serverlessQuestion": "能在虚拟主机或无服务器平台上运行 Financy 吗？",
+  "FeaturesFaq.serverlessQuestion": "能在虚拟主机或无服务器平台上运行 Pursekin 吗？",
   "FeaturesFaq.serverlessAnswer":
-    "不能。Financy 以常驻容器的形式通过 Docker Compose 运行在一台 Linux 服务器上，因为 API 要保持 WebSocket 连接，后台进程还要处理队列。",
-  "FeaturesFaq.databaseQuestion": "Financy 使用什么数据库？",
+    "不能。Pursekin 以常驻容器的形式通过 Docker Compose 运行在一台 Linux 服务器上，因为 API 要保持 WebSocket 连接，后台进程还要处理队列。",
+  "FeaturesFaq.databaseQuestion": "Pursekin 使用什么数据库？",
   "FeaturesFaq.databaseAnswer": "Postgres。迁移、查询和集成测试都依赖它。",
   "FeaturesFaq.nativeQuestion": "有手机应用吗？",
   "FeaturesFaq.nativeAnswer":
     "应用商店里还没有。目前网页应用可以从浏览器安装到手机和电脑上，并能离线打开。",
-  "FeaturesHero.title": "Financy 现在能做什么，接下来做什么",
-  "FeaturesFaq.title": "Financy 能做到吗？",
+  "FeaturesHero.title": "Pursekin 现在能做什么，接下来做什么",
+  "FeaturesFaq.title": "Pursekin 能做到吗？",
   "FeatureSection.issue": "议题 #{number}",
   "FeatureSection.forDevelopers": "面向开发者",
   "FeatureVisuals.deployCaption": "已精简：省略了各步骤之间 rsync 和 Compose 的输出。",
@@ -409,10 +409,10 @@ export default {
     "每个账户使用自己的币种，所有合计都按资金变动当天的汇率换算成家庭的主货币。",
   "FeaturePageMultiCurrency.h1": "多种货币的余额，合成一个总额查看",
   "FeaturePageMultiCurrency.answer":
-    "是的。每个账户保留自己的币种，Financy 按每天的汇率把它们换算成家庭的主货币再相加。用其他货币支付的交易，会在换算金额旁保留原始金额。",
+    "是的。每个账户保留自己的币种，Pursekin 按每天的汇率把它们换算成家庭的主货币再相加。用其他货币支付的交易，会在换算金额旁保留原始金额。",
   "FeaturePageMultiCurrency.summary": "每个账户用自己的币种，所有合计用你的主货币。",
   "FeaturePageMultiCurrency.how1":
-    "你的家庭选定一种主货币。Financy 每天获取欧洲央行的汇率。当你添加一笔与账户币种不同的交易时，Financy 按这笔交易当天的汇率换算，并保存两个金额。如果你自己填写两个金额，则保留你自己的汇率。",
+    "你的家庭选定一种主货币。Pursekin 每天获取欧洲央行的汇率。当你添加一笔与账户币种不同的交易时，Pursekin 按这笔交易当天的汇率换算，并保存两个金额。如果你自己填写两个金额，则保留你自己的汇率。",
   "FeaturePageMultiCurrency.how2":
     "概览页以主货币显示你的收入、支出和家庭总额。某种货币没有汇率时，合计会把它排除在外并加以说明，而不是按 0 计算。",
   "FeaturePageMultiCurrency.historyQuestion": "汇率更新后，以前的交易会跟着变吗？",
@@ -423,12 +423,12 @@ export default {
     "可以。家庭的管理员或所有者随时都能更改。任何金额都不会变：每笔金额仍保留自己的币种，只有合计会重新换算。",
   "FeaturePageMultiCurrency.ownRateQuestion": "能按银行实际收取的汇率记账吗？",
   "FeaturePageMultiCurrency.ownRateAnswer":
-    "可以。填写两个金额，即你支付的金额和从账户扣除的金额，Financy 就会保留你自己的汇率，而不用当天的汇率。",
-  "FeaturePageMultiCurrency.everyCurrencyQuestion": "Financy 每种货币都有每日汇率吗？",
+    "可以。填写两个金额，即你支付的金额和从账户扣除的金额，Pursekin 就会保留你自己的汇率，而不用当天的汇率。",
+  "FeaturePageMultiCurrency.everyCurrencyQuestion": "Pursekin 每种货币都有每日汇率吗？",
   "FeaturePageMultiCurrency.everyCurrencyAnswer":
     "不是。欧洲央行免费提供的每日汇率覆盖约 30 种货币。其他货币，比如越南盾，需要服务器所有者开启付费汇率源；没有的话，合计会排除这些金额并加以说明。",
   "FeaturePageMultiCurrency.alt":
-    "Financy 的账户页面，以欧元显示的总额下方是四个示例账户：Bangkok account THB 104,750.00、London account £1,840.00、Salary account €5,965.80 和 Dollar savings US$12,500.00。",
+    "Pursekin 的账户页面，以欧元显示的总额下方是四个示例账户：Bangkok account THB 104,750.00、London account £1,840.00、Salary account €5,965.80 和 Dollar savings US$12,500.00。",
   "FeaturePageMultiCurrency.caption": "示例数据。每个账户保留自己的币种，总额以欧元显示。",
   "FeaturePageHouseholds.name": "家庭",
   "FeaturePageHouseholds.title": "情侣共享预算：一起记账，每人独立账号",
@@ -454,20 +454,20 @@ export default {
   "FeaturePageHouseholds.restoreQuestion": "删除的家庭还能恢复吗？",
   "FeaturePageHouseholds.restoreAnswer": "可以。只有所有者能删除家庭，并且可以在 30 天内恢复。",
   "FeaturePageHouseholds.alt":
-    "Financy 的成员页面，有四位示例成年人：Ada Lovelace 是所有者，Grace Hopper 是管理员，Margaret Hamilton 是编辑者，Linus Torvalds 是查看者。",
+    "Pursekin 的成员页面，有四位示例成年人：Ada Lovelace 是所有者，Grace Hopper 是管理员，Margaret Hamilton 是编辑者，Linus Torvalds 是查看者。",
   "FeaturePageHouseholds.caption": "示例数据。每个人都有自己的账号和角色。",
   "FeaturePageLiveSync.name": "实时同步",
   "FeaturePageLiveSync.title": "预算在每台设备上实时同步",
   "FeaturePageLiveSync.description":
-    "伴侣添加一笔交易，你的手机上立刻就能看到。Financy 没有网络也能打开，恢复联网后会发送你的修改。",
+    "伴侣添加一笔交易，你的手机上立刻就能看到。Pursekin 没有网络也能打开，恢复联网后会发送你的修改。",
   "FeaturePageLiveSync.h1": "修改实时出现在伴侣的手机上，无需刷新",
   "FeaturePageLiveSync.answer":
     "是的。家庭中有人添加或修改内容时，其他人在每台打开的设备上都会立刻看到。离线或休眠的手机一重新联网，就会同步到最新。",
   "FeaturePageLiveSync.summary": "修改立刻出现在每台设备上，离线一段时间后也一样。",
   "FeaturePageLiveSync.how1":
-    "每个打开的 Financy 都与服务器保持连接。有人保存修改时，服务器会立即发送给家庭中的每个人。离开期间错过修改的设备，回来后会主动请求这些修改。",
+    "每个打开的 Pursekin 都与服务器保持连接。有人保存修改时，服务器会立即发送给家庭中的每个人。离开期间错过修改的设备，回来后会主动请求这些修改。",
   "FeaturePageLiveSync.how2":
-    "在手机或电脑上通过浏览器安装 Financy，没有网络也能打开，显示上次看到的内容。离线时添加、修改或删除的交易和转账会先留在设备上，重新联网后再发送。",
+    "在手机或电脑上通过浏览器安装 Pursekin，没有网络也能打开，显示上次看到的内容。离线时添加、修改或删除的交易和转账会先留在设备上，重新联网后再发送。",
   "FeaturePageLiveSync.offlineEntriesQuestion": "没有网络也能记账吗？",
   "FeaturePageLiveSync.offlineEntriesAnswer":
     "可以。离线时添加、修改或删除的交易和转账会保存在你的设备上，连接恢复后发送到服务器。",
@@ -477,52 +477,52 @@ export default {
   "FeaturePageLiveSync.overwriteQuestion": "离线时的修改会覆盖伴侣的修改吗？",
   "FeaturePageLiveSync.overwriteAnswer":
     "不会。如果同一笔交易在此期间已在服务器上被修改，服务器会拒绝你的修改，你的设备会保留它，等你来处理。任何内容都不会被自动覆盖。",
-  "FeaturePageLiveSync.storesQuestion": "App Store 或 Google Play 上有 Financy 吗？",
+  "FeaturePageLiveSync.storesQuestion": "App Store 或 Google Play 上有 Pursekin 吗？",
   "FeaturePageLiveSync.storesAnswer":
-    "还没有。目前你可以在手机或电脑上通过浏览器安装 Financy，没有网络也能打开。",
+    "还没有。目前你可以在手机或电脑上通过浏览器安装 Pursekin，没有网络也能打开。",
   "FeaturePageLiveSync.alt":
-    "Financy 的交易页面，列表最上方是 Grace Hopper 的一笔 €18.40 交易，备注为 Farmers market。",
+    "Pursekin 的交易页面，列表最上方是 Grace Hopper 的一笔 €18.40 交易，备注为 Farmers market。",
   "FeaturePageLiveSync.caption": "示例数据。Grace 添加的交易无需刷新就出现在这个打开的页面上。",
   "FeaturePageSelfHosting.name": "自托管",
   "FeaturePageSelfHosting.title": "在自己的服务器上部署记账应用",
   "FeaturePageSelfHosting.description":
-    "用 Docker Compose 在你租用或自有的服务器上为家庭运行 Financy。记录留在你的服务器上，你只需为服务器付费。",
+    "用 Docker Compose 在你租用或自有的服务器上为家庭运行 Pursekin。记录留在你的服务器上，你只需为服务器付费。",
   "FeaturePageSelfHosting.h1": "在自己的服务器上运行记账应用",
   "FeaturePageSelfHosting.answer":
-    "是的。Financy 通过 Docker Compose 运行在你租用或自有的 Ubuntu 服务器上。依据 AGPL‑3.0 许可证，你只需为服务器付费，家庭的记录都保存在上面。",
+    "是的。Pursekin 通过 Docker Compose 运行在你租用或自有的 Ubuntu 服务器上。依据 AGPL‑3.0 许可证，你只需为服务器付费，家庭的记录都保存在上面。",
   "FeaturePageSelfHosting.summary": "家庭的记录，保存在你自己的服务器上。",
   "FeaturePageSelfHosting.how1":
-    "你需要一台服务器、一个域名，以及一个用于发送注册验证码的邮箱账号。在你自己的电脑上，一条命令就能把 Financy 复制到服务器、在那里构建并启动。HTTPS 证书会自动签发和续期。",
+    "你需要一台服务器、一个域名，以及一个用于发送注册验证码的邮箱账号。在你自己的电脑上，一条命令就能把 Pursekin 复制到服务器、在那里构建并启动。HTTPS 证书会自动签发和续期。",
   "FeaturePageSelfHosting.how2":
     "不开启计费，服务器上的每个家庭都能无限制地使用全部功能。你可以开启每日加密备份，升级指南会带你升级到每个新版本。",
-  "FeaturePageSelfHosting.sameFeaturesQuestion": "自托管版 Financy 会少功能吗？",
+  "FeaturePageSelfHosting.sameFeaturesQuestion": "自托管版 Pursekin 会少功能吗？",
   "FeaturePageSelfHosting.sameFeaturesAnswer":
     "不会。代码完全相同。不开启计费时，服务器上的每个家庭都能使用全部功能，成员数量也没有限制。",
-  "FeaturePageSelfHosting.mailQuestion": "自托管 Financy 需要邮箱账号吗？",
+  "FeaturePageSelfHosting.mailQuestion": "自托管 Pursekin 需要邮箱账号吗？",
   "FeaturePageSelfHosting.mailAnswer":
-    "需要。Financy 会给每个注册的人发送验证码邮件，所以服务器需要一个邮件服务商的 SMTP 账号。没有的话，谁都无法注册。",
-  "FeaturePageSelfHosting.moveQuestion": "能把家庭从 financy.dev 迁移到自己的服务器吗？",
+    "需要。Pursekin 会给每个注册的人发送验证码邮件，所以服务器需要一个邮件服务商的 SMTP 账号。没有的话，谁都无法注册。",
+  "FeaturePageSelfHosting.moveQuestion": "能把家庭从 pursekin.com 迁移到自己的服务器吗？",
   "FeaturePageSelfHosting.moveAnswer":
     "可以。家庭的所有者把它导出为文件，你再在自己的服务器上把这个文件作为新家庭导入。",
-  "FeaturePageSelfHosting.backupQuestion": "Financy 能备份我的服务器吗？",
+  "FeaturePageSelfHosting.backupQuestion": "Pursekin 能备份我的服务器吗？",
   "FeaturePageSelfHosting.backupAnswer":
     "可以。开启每日备份后，它每 24 小时把家庭的记录和文件加密保存到服务器之外的存储中。备份指南还会带你完成一次恢复演练。",
   "FeaturePageSelfHosting.installerQuestion": "有一键安装程序吗？",
   "FeaturePageSelfHosting.installerAnswer":
-    "还没有。你需要在自己的电脑上用 Deno、rsync 和 git 设置 Financy，然后用一条命令完成部署。自托管指南会带你走完每一步。",
+    "还没有。你需要在自己的电脑上用 Deno、rsync 和 git 设置 Pursekin，然后用一条命令完成部署。自托管指南会带你走完每一步。",
   "FeaturePageSelfHosting.alt":
-    "Financy 管理后台的系统页面，显示一切运行正常，数据库和缓存都标记为 OK。",
+    "Pursekin 管理后台的系统页面，显示一切运行正常，数据库和缓存都标记为 OK。",
   "FeaturePageSelfHosting.caption": "示例服务器。管理后台会显示你所运行服务器的健康状况。",
   "FeaturePageTransfers.name": "转账",
   "FeaturePageTransfers.title": "跨币种转账记账：转出和到账金额都保留",
   "FeaturePageTransfers.description":
-    "记录在你自己的账户之间跨币种转移的资金。Financy 会同时保存转出金额和到账金额。",
+    "记录在你自己的账户之间跨币种转移的资金。Pursekin 会同时保存转出金额和到账金额。",
   "FeaturePageTransfers.h1": "不同币种的账户之间转账，能记录吗？",
   "FeaturePageTransfers.answer":
-    "可以。添加一笔转账，选择两个账户，填写转出金额。到账金额可以自己填，也可以留空，由 Financy 按转账当天的汇率换算。两个金额都会保存，并各自使用所在账户的币种。",
+    "可以。添加一笔转账，选择两个账户，填写转出金额。到账金额可以自己填，也可以留空，由 Pursekin 按转账当天的汇率换算。两个金额都会保存，并各自使用所在账户的币种。",
   "FeaturePageTransfers.summary": "记录账户之间的资金转移，两边的金额都保留。",
   "FeaturePageTransfers.how1":
-    "选择转出账户和转入账户，然后填写转出金额。两个账户币种不同时，还会多出一栏到账金额。填写它就能保留银行实际使用的汇率，留空则按转账当天的汇率换算。如果 Financy 没有当天的汇率，会请你自己填写金额。",
+    "选择转出账户和转入账户，然后填写转出金额。两个账户币种不同时，还会多出一栏到账金额。填写它就能保留银行实际使用的汇率，留空则按转账当天的汇率换算。如果 Pursekin 没有当天的汇率，会请你自己填写金额。",
   "FeaturePageTransfers.how2":
     "每个账户的余额按各自的金额变动。转账没有分类，所以你的收入、支出和预算都不受影响。",
   "FeaturePageTransfers.spendingQuestion": "转账会算作支出或收入吗？",
@@ -530,18 +530,18 @@ export default {
     "不会。转账没有分类，不计入任何收入或支出数字，预算也一样。变动的只有两个账户的余额。",
   "FeaturePageTransfers.ownAmountQuestion": "能填写实际到账的金额吗？",
   "FeaturePageTransfers.ownAmountAnswer":
-    "可以。填写转入账户实际收到的金额，Financy 会原样保存，不再换算。银行实际使用的汇率也就留下了记录。",
+    "可以。填写转入账户实际收到的金额，Pursekin 会原样保存，不再换算。银行实际使用的汇率也就留下了记录。",
   "FeaturePageTransfers.feeQuestion": "转账时能记录银行手续费吗？",
   "FeaturePageTransfers.feeAnswer":
     "不能。转账只有转出金额和到账金额，没有手续费这一栏。银行收取的手续费，请另记一笔支出。",
   "FeaturePageTransfers.repeatQuestion": "转账能每月自动重复吗？",
   "FeaturePageTransfers.repeatAnswer":
     "还不能。定期规则只能生成支出或收入，所以目前每笔转账都需要你自己添加。",
-  "FeaturePageTransfers.statementQuestion": "Financy 能从银行对账单里找出转账吗？",
+  "FeaturePageTransfers.statementQuestion": "Pursekin 能从银行对账单里找出转账吗？",
   "FeaturePageTransfers.statementAnswer":
     "还不能。应用还没有导入银行对账单的页面，所以无法根据对账单建议转账。",
   "FeaturePageTransfers.alt":
-    "Financy 的转账页面：从 Salary account 转出 500.00 EUR，Bangkok account 收到 18250.00 THB，使用你自己的汇率 1 EUR = 36.5 THB。",
+    "Pursekin 的转账页面：从 Salary account 转出 500.00 EUR，Bangkok account 收到 18250.00 THB，使用你自己的汇率 1 EUR = 36.5 THB。",
   "FeaturePageTransfers.caption": "示例数据。转账会保留两笔金额，各用对应账户的币种。",
   "FeaturePageBudgets.name": "预算",
   "FeaturePageBudgets.title": "为每个分类设置每月预算限额",
@@ -549,7 +549,7 @@ export default {
     "为每个支出分类设置每月限额，和家人一起实时查看花了多少。限额会一直延续，直到你修改它。",
   "FeaturePageBudgets.h1": "能为每个分类设置每月限额吗？",
   "FeaturePageBudgets.answer":
-    "可以。为任意支出分类设置每月限额，Financy 会显示已经花了多少，家里每个人都能实时看到。限额会延续到之后的月份，直到你修改它。",
+    "可以。为任意支出分类设置每月限额，Pursekin 会显示已经花了多少，家里每个人都能实时看到。限额会延续到之后的月份，直到你修改它。",
   "FeaturePageBudgets.summary": "每个分类一个每月限额，全家实时可见。",
   "FeaturePageBudgets.how1":
     "打开“预算”，选择一个支出分类并填写限额。限额从当月起生效，之前的月份保留当时的限额。支出是当月的花费减去退款。",
@@ -559,18 +559,18 @@ export default {
   "FeaturePageBudgets.rollOverAnswer": "不会。每个月都按当月的限额计算，没花完的钱不会加到下个月。",
   "FeaturePageBudgets.currenciesQuestion": "用其他货币付的支出也计入限额吗？",
   "FeaturePageBudgets.currenciesAnswer":
-    "是的。Financy 会把它们换算成限额的币种。还没有汇率的币种会在页面上列出，而不是悄悄丢掉。",
-  "FeaturePageBudgets.warningQuestion": "超出限额时，Financy 会发消息提醒我吗？",
+    "是的。Pursekin 会把它们换算成限额的币种。还没有汇率的币种会在页面上列出，而不是悄悄丢掉。",
+  "FeaturePageBudgets.warningQuestion": "超出限额时，Pursekin 会发消息提醒我吗？",
   "FeaturePageBudgets.warningAnswer":
-    "不会。Financy 不会发送任何有关预算的消息。你可以在“预算”页面看到某个分类超出限额多少。",
+    "不会。Pursekin 不会发送任何有关预算的消息。你可以在“预算”页面看到某个分类超出限额多少。",
   "FeaturePageBudgets.envelopesQuestion": "能用信封预算法吗？",
   "FeaturePageBudgets.envelopesAnswer":
     "还不能。目前每个分类有一个每月限额，把钱放进信封、在信封之间调配的页面还没有做好。",
   "FeaturePageBudgets.planQuestion": "预算功能需要付费套餐吗？",
   "FeaturePageBudgets.planAnswer":
-    "需要。在 Financy 云端，设置限额需要 Household 套餐，查看预算和移除限额则从不需要。在你自己的服务器上，不开启计费时，每个家庭都能设置限额。",
+    "需要。在 Pursekin 云端，设置限额需要 Household 套餐，查看预算和移除限额则从不需要。在你自己的服务器上，不开启计费时，每个家庭都能设置限额。",
   "FeaturePageBudgets.alt":
-    "Financy 本月的预算页面：Groceries 已用 €286.40，限额 €250.00，超出 €36.40；Rent 已用 €1,100.00，限额 €1,200.00，接近限额，还剩 €100.00；Travel 未超过 €400.00 的限额。",
+    "Pursekin 本月的预算页面：Groceries 已用 €286.40，限额 €250.00，超出 €36.40；Rent 已用 €1,100.00，限额 €1,200.00，接近限额，还剩 €100.00；Travel 未超过 €400.00 的限额。",
   "FeaturePageBudgets.caption": "示例数据。用到限额的 80% 时，进度条就会提醒你。",
   "FeaturePageTelegramBot.name": "Telegram 机器人",
   "FeaturePageTelegramBot.title": "在 Telegram 里记账、查余额",
@@ -578,21 +578,21 @@ export default {
     "在 Telegram 私聊中添加支出或收入，查询余额和本月收支。每一笔都会直接记入你的家庭账本。",
   "FeaturePageTelegramBot.h1": "能在 Telegram 里记一笔支出吗？",
   "FeaturePageTelegramBot.answer":
-    "可以。在 Financy 的个人资料中关联 Telegram 账号，然后在私聊中发送 /expense。机器人会询问金额，并显示账户和分类，你点击“保存”后这笔交易就记好了。",
+    "可以。在 Pursekin 的个人资料中关联 Telegram 账号，然后在私聊中发送 /expense。机器人会询问金额，并显示账户和分类，你点击“保存”后这笔交易就记好了。",
   "FeaturePageTelegramBot.summary": "在私聊中记账、查看余额。",
   "FeaturePageTelegramBot.how1":
-    "在 Financy 的个人资料中点击“关联 Telegram”，然后打开聊天。关联码 10 分钟内有效，只能使用一次；在你点击“关联”之前，机器人会告诉你这个关联码属于哪个账号。",
+    "在 Pursekin 的个人资料中点击“关联 Telegram”，然后打开聊天。关联码 10 分钟内有效，只能使用一次；在你点击“关联”之前，机器人会告诉你这个关联码属于哪个账号。",
   "FeaturePageTelegramBot.how2":
     "发送 /expense 或 /income，机器人会询问金额。用按钮可以更换账户或分类，点击“保存”就记好了。/balance 和 /month 只读取你的数字，不会改动任何内容。",
   "FeaturePageTelegramBot.selfHostQuestion": "在自己托管的服务器上也能用机器人吗？",
   "FeaturePageTelegramBot.selfHostAnswer":
-    "可以。用 Telegram 的 BotFather 创建一个机器人，把它的令牌、用户名和 Webhook 密钥填入服务器的设置。设置令牌之前，机器人保持关闭，Financy 的其他功能照常可用。",
+    "可以。用 Telegram 的 BotFather 创建一个机器人，把它的令牌、用户名和 Webhook 密钥填入服务器的设置。设置令牌之前，机器人保持关闭，Pursekin 的其他功能照常可用。",
   "FeaturePageTelegramBot.groupQuestion": "能在群聊里使用机器人吗？",
   "FeaturePageTelegramBot.groupAnswer":
     "不能。/expense、 /income、 /balance 和 /month 只能在私聊中使用，因为在群聊里回复会让所有群成员看到你家庭的财务数字。",
   "FeaturePageTelegramBot.transferQuestion": "能通过机器人记录转账吗？",
   "FeaturePageTelegramBot.transferAnswer":
-    "还不能。机器人可以添加支出和收入。账户之间的转账请在 Financy 应用中记录。",
+    "还不能。机器人可以添加支出和收入。账户之间的转账请在 Pursekin 应用中记录。",
   "FeaturePageTelegramBot.voiceQuestion": "能发语音消息或小票照片吗？",
   "FeaturePageTelegramBot.voiceAnswer":
     "还不能。机器人只读取输入的金额和按钮操作，发送语音消息或照片不会添加任何内容。",
@@ -600,7 +600,7 @@ export default {
   "FeaturePageTelegramBot.costAnswer":
     "不用。机器人不是付费附加功能。在聊天中添加的交易和在应用中添加的计数方式相同，所以家庭的套餐没有空间添加更多交易时，两边都无法再添加。",
   "FeaturePageTelegramBot.alt":
-    "Financy 的“关联 Telegram”对话框，包含“打开 Telegram”按钮、一条可复制的一次性关联消息，以及验证码只能使用一次、10 分钟内有效的提示。",
+    "Pursekin 的“关联 Telegram”对话框，包含“打开 Telegram”按钮、一条可复制的一次性关联消息，以及验证码只能使用一次、10 分钟内有效的提示。",
   "FeaturePageTelegramBot.caption": "示例页面。在这里关联一次，之后就能在 Telegram 聊天中记账。",
   "FeaturePageMissing.title": "这个功能页面不存在",
   "FeaturePageMissing.description": "这个页面可能已经搬家了。所有功能都在功能页上。",
@@ -608,27 +608,27 @@ export default {
   "FeaturePage.comingFrom": "从 {name} 迁移过来？<compare>阅读对比</compare>。",
   "SiteFooter.alternatives": "替代方案对比",
   "Alternatives.crumb": "替代方案对比",
-  "Alternatives.title": "Financy 与其他记账应用对比",
+  "Alternatives.title": "Pursekin 与其他记账应用对比",
   "Alternatives.description":
-    "Financy 与其他记账应用的逐项对比。每篇都先说明什么情况下另一款工具更合适，所有事实都注明出处和日期。",
-  "Alternatives.h1": "Financy 与你熟悉的工具对比",
+    "Pursekin 与其他记账应用的逐项对比。每篇都先说明什么情况下另一款工具更合适，所有事实都注明出处和日期。",
+  "Alternatives.h1": "Pursekin 与你熟悉的工具对比",
   "Alternatives.lead":
     "每一页都先说明另一款工具在什么情况下更适合你，并把关于它的每条事实链接到它自己的页面。",
   "Alternative.checked": "核实于 <time>{date}</time>",
   "Alternative.glance": "一览",
-  "Alternative.caption": "Financy 与 {name} 对比",
+  "Alternative.caption": "Pursekin 与 {name} 对比",
   "Alternative.better": "什么时候另一款工具更合适",
   "Alternative.moving": "从 {name} 迁移",
-  "Alternative.next": "试试 Financy",
+  "Alternative.next": "试试 Pursekin",
   "Alternative.demo": "试用演示版",
   "Alternative.selfHost": "阅读自托管指南",
   "Alternative.all": "所有对比",
   "AlternativeYnab.title": "YNAB 多币种替代方案",
   "AlternativeYnab.description":
-    "YNAB 每个预算计划只能用一种货币。Financy 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
+    "YNAB 每个预算计划只能用一种货币。Pursekin 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
   "AlternativeYnab.h1": "支持多币种的 YNAB 替代方案",
   "AlternativeYnab.answer":
-    "如果你只用一种货币做预算，你的银行也支持 YNAB 的直接导入，就继续用 YNAB。如果你家的钱分布在多种货币里，又想看到一个总额，就选 Financy。",
+    "如果你只用一种货币做预算，你的银行也支持 YNAB 的直接导入，就继续用 YNAB。如果你家的钱分布在多种货币里，又想看到一个总额，就选 Pursekin。",
   "AlternativeYnab.rowCurrencies": "同一个预算里使用多种货币",
   "AlternativeYnab.rowCurrenciesNote": "YNAB：每个预算计划只能用一种货币。",
   "AlternativeYnab.rowTotal": "换算成一种主货币的总额",
@@ -638,36 +638,36 @@ export default {
   "AlternativeYnab.rowBankImportNote": "YNAB：支持部分美国、加拿大、英国和欧盟的银行。",
   "AlternativeYnab.rowPrice": "每年费用低于 $50",
   "AlternativeYnab.rowPriceNote":
-    "Financy：可免费自托管；云服务将为每年 $40，目前尚未开放。YNAB：每年 $109，适用税费另计。",
+    "Pursekin：可免费自托管；云服务将为每年 $40，目前尚未开放。YNAB：每年 $109，适用税费另计。",
   "AlternativeYnab.sourceFaq": "YNAB 价格常见问题",
   "AlternativeYnab.sourceCurrencies": "YNAB 帮助：多币种",
   "AlternativeYnab.sourceTogether": "YNAB Together",
   "AlternativeYnab.sourcePricing": "YNAB 价格",
   "AlternativeYnab.method":
-    "关于 YNAB 的每条事实都来自 YNAB 自己的网站，并在所在行附上链接。Financy 的各行只列出应用里今天已经可用的功能。我们每三个月重新核实每一行，只在那时更新日期。发现过时的内容？请写信到 <mail>{email}</mail>。",
-  "AlternativeYnab.fit": "Financy 没有自动银行同步，没有信封预算，也还没有导入银行对账单的界面。",
+    "关于 YNAB 的每条事实都来自 YNAB 自己的网站，并在所在行附上链接。Pursekin 的各行只列出应用里今天已经可用的功能。我们每三个月重新核实每一行，只在那时更新日期。发现过时的内容？请写信到 <mail>{email}</mail>。",
+  "AlternativeYnab.fit": "Pursekin 没有自动银行同步，没有信封预算，也还没有导入银行对账单的界面。",
   "AlternativeYnab.better":
-    "如果你只用一种货币做预算，就继续用 <ynab>YNAB</ynab>。如果想要可以自己托管的免费信封预算，可以看看 <actual>Actual Budget</actual>。如果你想要一款形态和 Financy 相近的开源记账应用，最接近的是 <sure>Sure</sure>：同样是 AGPL-3.0，用 Docker 自托管。",
+    "如果你只用一种货币做预算，就继续用 <ynab>YNAB</ynab>。如果想要可以自己托管的免费信封预算，可以看看 <actual>Actual Budget</actual>。如果你想要一款形态和 Pursekin 相近的开源记账应用，最接近的是 <sure>Sure</sure>：同样是 AGPL-3.0，用 Docker 自托管。",
   "AlternativeYnab.moving":
-    "Financy 应用里还没有导入 YNAB 导出文件的界面，所以现在无法通过应用把你的历史记录迁移过来。如果你很看重历史记录，就先继续用 YNAB 吧。",
+    "Pursekin 应用里还没有导入 YNAB 导出文件的界面，所以现在无法通过应用把你的历史记录迁移过来。如果你很看重历史记录，就先继续用 YNAB 吧。",
   "AlternativeYnab.currenciesQuestion": "YNAB 支持多币种吗？",
   "AlternativeYnab.currenciesAnswer":
-    "同一个预算计划里不支持。YNAB 的价格页面说明，不能在单个支出计划中同时使用多种货币，它的帮助文档也建议每种货币单独建一个预算。Financy 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
-  "AlternativeYnab.householdQuestion": "我的家人能像 YNAB Together 那样共享 Financy 吗？",
+    "同一个预算计划里不支持。YNAB 的价格页面说明，不能在单个支出计划中同时使用多种货币，它的帮助文档也建议每种货币单独建一个预算。Pursekin 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
+  "AlternativeYnab.householdQuestion": "我的家人能像 YNAB Together 那样共享 Pursekin 吗？",
   "AlternativeYnab.householdAnswer":
-    "可以。Financy 家庭里的每个人都用自己的账号和角色登录，看到同样的账户。YNAB Together 同样不需要共用密码。",
-  "AlternativeYnab.dataQuestion": "能把 YNAB 的数据搬到 Financy 吗？",
+    "可以。Pursekin 家庭里的每个人都用自己的账号和角色登录，看到同样的账户。YNAB Together 同样不需要共用密码。",
+  "AlternativeYnab.dataQuestion": "能把 YNAB 的数据搬到 Pursekin 吗？",
   "AlternativeYnab.dataAnswer":
-    "暂时无法通过应用迁移。Financy 应用目前还没有导入 YNAB 导出文件的界面。",
+    "暂时无法通过应用迁移。Pursekin 应用目前还没有导入 YNAB 导出文件的界面。",
   "AlternativeYnab.costQuestion": "两者各要多少钱？",
   "AlternativeYnab.costAnswer":
-    "YNAB 每年 $109，适用税费另计。Financy 基于 AGPL-3.0，可免费自托管。它的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
+    "YNAB 每年 $109，适用税费另计。Pursekin 基于 AGPL-3.0，可免费自托管。它的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
   "AlternativeActual.title": "Actual Budget 多币种替代方案",
   "AlternativeActual.description":
-    "Actual Budget 暂不支持多币种。Financy 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
+    "Actual Budget 暂不支持多币种。Pursekin 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
   "AlternativeActual.h1": "支持多币种的 Actual Budget 替代方案",
   "AlternativeActual.answer":
-    "如果你想要信封预算、银行同步，或者一款不需要服务器就能运行的应用，就继续用 Actual Budget。如果你家的钱分布在多种货币里，又想看到一个总额，就选 Financy。",
+    "如果你想要信封预算、银行同步，或者一款不需要服务器就能运行的应用，就继续用 Actual Budget。如果你家的钱分布在多种货币里，又想看到一个总额，就选 Pursekin。",
   "AlternativeActual.rowCurrencies": "多种货币的账户",
   "AlternativeActual.rowCurrenciesNote": "Actual Budget：它的文档说，有人正在开发多币种支持。",
   "AlternativeActual.rowTotal": "换算成一种主货币的总额",
@@ -678,10 +678,10 @@ export default {
   "AlternativeActual.rowBankSync": "自动银行同步",
   "AlternativeActual.rowBankSyncNote": "Actual Budget：通过服务商实现，不同地区的服务商各不相同。",
   "AlternativeActual.rowImport": "导入银行对账单文件",
-  "AlternativeActual.rowImportNote": "Financy：支持 CSV、OFX、QIF、CAMT.053 和 MT940。",
+  "AlternativeActual.rowImportNote": "Pursekin：支持 CSV、OFX、QIF、CAMT.053 和 MT940。",
   "AlternativeActual.rowNoServer": "无需服务器即可使用",
   "AlternativeActual.rowOpenSource": "免费开源",
-  "AlternativeActual.rowOpenSourceNote": "Financy：AGPL-3.0。Actual Budget：MIT。",
+  "AlternativeActual.rowOpenSourceNote": "Pursekin：AGPL-3.0。Actual Budget：MIT。",
   "AlternativeActual.sourceCurrencies": "Actual 文档：多币种",
   "AlternativeActual.sourceMultiUser": "Actual 文档：多用户",
   "AlternativeActual.sourceSite": "Actual Budget 官网",
@@ -690,31 +690,31 @@ export default {
   "AlternativeActual.sourceInstall": "Actual 文档：安装",
   "AlternativeActual.sourceReadme": "Actual Budget README",
   "AlternativeActual.method":
-    "关于 Actual Budget 的每条事实都来自 Actual Budget 自己的网站、文档或代码仓库，并在所在行附上链接。Financy 的各行只列出应用里今天已经可用的功能。我们每三个月重新核实每一行，只在那时更新日期。发现过时的内容？请写信到 <mail>{email}</mail>。",
+    "关于 Actual Budget 的每条事实都来自 Actual Budget 自己的网站、文档或代码仓库，并在所在行附上链接。Pursekin 的各行只列出应用里今天已经可用的功能。我们每三个月重新核实每一行，只在那时更新日期。发现过时的内容？请写信到 <mail>{email}</mail>。",
   "AlternativeActual.fit":
-    "Financy 没有信封预算，也没有自动银行同步，还没有导入银行对账单的界面，而且需要服务器才能运行。",
+    "Pursekin 没有信封预算，也没有自动银行同步，还没有导入银行对账单的界面，而且需要服务器才能运行。",
   "AlternativeActual.better":
-    "如果你想用一种货币做信封预算，就继续用 <actual>Actual Budget</actual>。如果你想要一款形态和 Financy 相近的开源记账应用，最接近的是 <sure>Sure</sure>：同样是 AGPL-3.0，用 Docker 自托管。",
+    "如果你想用一种货币做信封预算，就继续用 <actual>Actual Budget</actual>。如果你想要一款形态和 Pursekin 相近的开源记账应用，最接近的是 <sure>Sure</sure>：同样是 AGPL-3.0，用 Docker 自托管。",
   "AlternativeActual.moving":
-    "Financy 应用里还没有导入 Actual Budget 导出文件的界面，所以现在无法通过应用把你的历史记录迁移过来。如果你很看重历史记录，就先继续用 Actual Budget 吧。",
+    "Pursekin 应用里还没有导入 Actual Budget 导出文件的界面，所以现在无法通过应用把你的历史记录迁移过来。如果你很看重历史记录，就先继续用 Actual Budget 吧。",
   "AlternativeActual.currenciesQuestion": "Actual Budget 支持多币种吗？",
   "AlternativeActual.currenciesAnswer":
-    "暂时不支持。它的文档说明目前不支持多币种，有人正在开发这项功能，并介绍了一种借助规则模板的实验性变通方案。Financy 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
-  "AlternativeActual.envelopesQuestion": "Financy 和 Actual Budget 一样是信封预算吗？",
+    "暂时不支持。它的文档说明目前不支持多币种，有人正在开发这项功能，并介绍了一种借助规则模板的实验性变通方案。Pursekin 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
+  "AlternativeActual.envelopesQuestion": "Pursekin 和 Actual Budget 一样是信封预算吗？",
   "AlternativeActual.envelopesAnswer":
-    "不是。Financy 应用目前没有信封预算。如果需要信封预算，就继续用 Actual Budget。",
-  "AlternativeActual.dataQuestion": "能把 Actual Budget 的数据搬到 Financy 吗？",
+    "不是。Pursekin 应用目前没有信封预算。如果需要信封预算，就继续用 Actual Budget。",
+  "AlternativeActual.dataQuestion": "能把 Actual Budget 的数据搬到 Pursekin 吗？",
   "AlternativeActual.dataAnswer":
-    "暂时无法通过应用迁移。Financy 应用目前还没有导入 Actual Budget 导出文件的界面。",
+    "暂时无法通过应用迁移。Pursekin 应用目前还没有导入 Actual Budget 导出文件的界面。",
   "AlternativeActual.costQuestion": "两者各要多少钱？",
   "AlternativeActual.costAnswer":
-    "两者都可免费自托管。Actual Budget 采用 MIT 许可证，Financy 采用 AGPL-3.0。Financy 的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
+    "两者都可免费自托管。Actual Budget 采用 MIT 许可证，Pursekin 采用 AGPL-3.0。Pursekin 的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
   "AlternativeFirefly.title": "适合伴侣共同记账的 Firefly III 替代",
   "AlternativeFirefly.description":
-    "Firefly III 每个账本只对应一个账号。Financy 让伴侣共享家庭记账，每人用自己的账号登录，支持任意多种货币。",
+    "Firefly III 每个账本只对应一个账号。Pursekin 让伴侣共享家庭记账，每人用自己的账号登录，支持任意多种货币。",
   "AlternativeFirefly.h1": "适合两个人共享家庭记账的 Firefly III 替代",
   "AlternativeFirefly.answer":
-    "如果你一个人记账，或者想要复式记账，就继续用 Firefly III。如果你希望伴侣用自己的账号登录，而你们的钱分布在多种货币里，就选 Financy。",
+    "如果你一个人记账，或者想要复式记账，就继续用 Firefly III。如果你希望伴侣用自己的账号登录，而你们的钱分布在多种货币里，就选 Pursekin。",
   "AlternativeFirefly.rowLogins": "伴侣各自用自己的账号登录，看到同样的账户",
   "AlternativeFirefly.rowLoginsNote": "Firefly III：每个账本一个账号；共享功能在计划中。",
   "AlternativeFirefly.rowCurrencies": "多种货币的账户",
@@ -725,7 +725,7 @@ export default {
   "AlternativeFirefly.rowDoubleEntry": "复式记账",
   "AlternativeFirefly.rowImport": "导入银行对账单文件",
   "AlternativeFirefly.rowImportNote":
-    "Financy：应用内支持 CSV、OFX、QIF、CAMT.053 和 MT940。Firefly III：需通过单独的 Data Importer。",
+    "Pursekin：应用内支持 CSV、OFX、QIF、CAMT.053 和 MT940。Firefly III：需通过单独的 Data Importer。",
   "AlternativeFirefly.rowSelfHost": "基于 AGPL-3.0，可免费自托管",
   "AlternativeFirefly.sourceFaq": "Firefly III 常见问题",
   "AlternativeFirefly.sourceCurrencies": "Firefly III 文档：货币",
@@ -733,31 +733,31 @@ export default {
   "AlternativeFirefly.sourceReadme": "Firefly III README",
   "AlternativeFirefly.sourceImporter": "Firefly III 文档：导入数据",
   "AlternativeFirefly.method":
-    "关于 Firefly III 的每条事实都来自 Firefly III 自己的文档或 README，并在所在行附上链接。Financy 的各行只列出应用里今天已经可用的功能。我们每三个月重新核实每一行，只在那时更新日期。发现过时的内容？请写信到 <mail>{email}</mail>。",
+    "关于 Firefly III 的每条事实都来自 Firefly III 自己的文档或 README，并在所在行附上链接。Pursekin 的各行只列出应用里今天已经可用的功能。我们每三个月重新核实每一行，只在那时更新日期。发现过时的内容？请写信到 <mail>{email}</mail>。",
   "AlternativeFirefly.fit":
-    "Financy 不是复式记账软件，没有自动银行同步，目前也还不能导入银行对账单。",
+    "Pursekin 不是复式记账软件，没有自动银行同步，目前也还不能导入银行对账单。",
   "AlternativeFirefly.better":
-    "如果需要复式记账，就继续用 <firefly>Firefly III</firefly>，或者看看 <gnucash>GnuCash</gnucash>、<beancount>Beancount</beancount> 或 <hledger>hledger</hledger>。如果你想要一款形态和 Financy 相近的开源应用，最接近的是 <sure>Sure</sure>：同样是 AGPL-3.0，用 Docker 自托管。",
+    "如果需要复式记账，就继续用 <firefly>Firefly III</firefly>，或者看看 <gnucash>GnuCash</gnucash>、<beancount>Beancount</beancount> 或 <hledger>hledger</hledger>。如果你想要一款形态和 Pursekin 相近的开源应用，最接近的是 <sure>Sure</sure>：同样是 AGPL-3.0，用 Docker 自托管。",
   "AlternativeFirefly.moving":
-    "Financy 目前还不能导入 Firefly III 的导出文件，所以现在无法把你的历史记录迁移到应用中。如果你很看重历史记录，就先继续用 Firefly III 吧。",
+    "Pursekin 目前还不能导入 Firefly III 的导出文件，所以现在无法把你的历史记录迁移到应用中。如果你很看重历史记录，就先继续用 Firefly III 吧。",
   "AlternativeFirefly.loginQuestion": "我和伴侣能各用自己的账号使用 Firefly III 吗？",
   "AlternativeFirefly.loginAnswer":
-    "目前不能。Firefly III 的常见问题里说，每个账本只绑定一个用户，所以两个人只能共用一个用户名和密码；共享模式在计划中。在 Financy 里，你们每人用自己的账号和角色登录，看到同样的账户。",
-  "AlternativeFirefly.doubleEntryQuestion": "Financy 和 Firefly III 一样是复式记账吗？",
+    "目前不能。Firefly III 的常见问题里说，每个账本只绑定一个用户，所以两个人只能共用一个用户名和密码；共享模式在计划中。在 Pursekin 里，你们每人用自己的账号和角色登录，看到同样的账户。",
+  "AlternativeFirefly.doubleEntryQuestion": "Pursekin 和 Firefly III 一样是复式记账吗？",
   "AlternativeFirefly.doubleEntryAnswer":
-    "不是。在 Financy 里，账户存放资金，分类说明钱为什么流动，转账是一条有两端的记录。如果需要复式记账，就继续用 Firefly III，或者试试 GnuCash、Beancount 或 hledger。",
-  "AlternativeFirefly.dataQuestion": "能把 Firefly III 的数据搬到 Financy 吗？",
+    "不是。在 Pursekin 里，账户存放资金，分类说明钱为什么流动，转账是一条有两端的记录。如果需要复式记账，就继续用 Firefly III，或者试试 GnuCash、Beancount 或 hledger。",
+  "AlternativeFirefly.dataQuestion": "能把 Firefly III 的数据搬到 Pursekin 吗？",
   "AlternativeFirefly.dataAnswer":
-    "暂时不行。目前无法在 Financy 应用中导入 Firefly III 的导出文件。",
+    "暂时不行。目前无法在 Pursekin 应用中导入 Firefly III 的导出文件。",
   "AlternativeFirefly.costQuestion": "两者各要多少钱？",
   "AlternativeFirefly.costAnswer":
-    "两者都基于 AGPL-3.0，可免费自托管。根据 Firefly III 的常见问题，它的作者不提供托管版本。Financy 的云服务将是付费套餐。",
+    "两者都基于 AGPL-3.0，可免费自托管。根据 Firefly III 的常见问题，它的作者不提供托管版本。Pursekin 的云服务将是付费套餐。",
   "AlternativeMonarch.title": "适合欧洲用户的 Monarch Money 替代方案",
   "AlternativeMonarch.description":
-    "Monarch Money 只在美国和加拿大可用，只认美元和加元。Financy 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
+    "Monarch Money 只在美国和加拿大可用，只认美元和加元。Pursekin 的账户支持任意币种，有汇率的币种会汇总成一个总额。",
   "AlternativeMonarch.h1": "适合欧洲用户的 Monarch Money 替代方案",
   "AlternativeMonarch.answer":
-    "如果你住在美国或加拿大，钱都是美元或加元，又想要自动银行同步和投资跟踪，就继续用 Monarch Money。如果你住在欧洲或英国，或者你家的钱分布在多种货币里，又想看到一个总额，就选 Financy。",
+    "如果你住在美国或加拿大，钱都是美元或加元，又想要自动银行同步和投资跟踪，就继续用 Monarch Money。如果你住在欧洲或英国，或者你家的钱分布在多种货币里，又想看到一个总额，就选 Pursekin。",
   "AlternativeMonarch.rowCurrencies": "多种货币的账户",
   "AlternativeMonarch.rowCurrenciesNote":
     "Monarch：所有金额都用 $ 显示，只建议连接 USD 或 CAD 账户。",
@@ -765,17 +765,17 @@ export default {
   "AlternativeMonarch.rowTotalNote": "Monarch 不做任何货币换算，账户币种不同时，总额会产生误导。",
   "AlternativeMonarch.rowEurope": "在欧洲和英国可用",
   "AlternativeMonarch.rowEuropeNote":
-    "Monarch：仅限美国和加拿大。Financy：可在任何地方自托管；云服务尚未开放。",
+    "Monarch：仅限美国和加拿大。Pursekin：可在任何地方自托管；云服务尚未开放。",
   "AlternativeMonarch.rowLogins": "家里每个人都用自己的账号登录",
   "AlternativeMonarch.rowBankSync": "自动银行同步",
   "AlternativeMonarch.rowBankSyncNote": "Monarch：通过 Plaid、Mastercard（Finicity）和 MX。",
   "AlternativeMonarch.rowInvestments": "投资持仓及其收益表现",
   "AlternativeMonarch.rowOpenSource": "开源，可免费自托管",
   "AlternativeMonarch.rowOpenSourceNote":
-    "Financy：AGPL-3.0。Monarch 的服务条款禁止试图获取其源代码。",
+    "Pursekin：AGPL-3.0。Monarch 的服务条款禁止试图获取其源代码。",
   "AlternativeMonarch.rowPrice": "每年费用低于 $50",
   "AlternativeMonarch.rowPriceNote":
-    "Financy：可免费自托管；云服务将每年 $40，目前尚未开放。Monarch：每年 $99.99 起。",
+    "Pursekin：可免费自托管；云服务将每年 $40，目前尚未开放。Monarch：每年 $99.99 起。",
   "AlternativeMonarch.sourceCurrencies": "Monarch 帮助：货币",
   "AlternativeMonarch.sourceFaq": "Monarch 常见问题",
   "AlternativeMonarch.sourceHouseholds": "Monarch 帮助：家庭",
@@ -784,27 +784,27 @@ export default {
   "AlternativeMonarch.sourceTerms": "Monarch 服务条款",
   "AlternativeMonarch.sourcePricing": "Monarch 价格",
   "AlternativeMonarch.method":
-    "关于 Monarch Money 的每条信息都来自 Monarch 的帮助中心、价格页面或服务条款，并在对应行中附有链接。Financy 的各行只列出应用里现在就能用的功能。我们每三个月重新核对一次每一行，只有那时才更新日期。发现有过时的信息？请写信到 <mail>{email}</mail>。",
+    "关于 Monarch Money 的每条信息都来自 Monarch 的帮助中心、价格页面或服务条款，并在对应行中附有链接。Pursekin 的各行只列出应用里现在就能用的功能。我们每三个月重新核对一次每一行，只有那时才更新日期。发现有过时的信息？请写信到 <mail>{email}</mail>。",
   "AlternativeMonarch.fit":
-    "Financy 没有自动银行同步，没有投资跟踪，也还没有导入银行对账单的界面。",
+    "Pursekin 没有自动银行同步，没有投资跟踪，也还没有导入银行对账单的界面。",
   "AlternativeMonarch.better":
-    "如果你住在美国或加拿大，想在一个应用里管理银行同步和投资，就继续用 <monarch>Monarch Money</monarch>。如果你想找一款和 Financy 类似的开源记账应用，<sure>Sure</sure> 最接近：同样采用 AGPL-3.0，也可以用 Docker 自托管。",
+    "如果你住在美国或加拿大，想在一个应用里管理银行同步和投资，就继续用 <monarch>Monarch Money</monarch>。如果你想找一款和 Pursekin 类似的开源记账应用，<sure>Sure</sure> 最接近：同样采用 AGPL-3.0，也可以用 Docker 自托管。",
   "AlternativeMonarch.moving":
-    "Financy 目前还不能导入 Monarch 的导出文件，所以现在无法把你的历史记录迁移到应用中。如果你很看重历史记录，就先继续用 Monarch 吧。",
+    "Pursekin 目前还不能导入 Monarch 的导出文件，所以现在无法把你的历史记录迁移到应用中。如果你很看重历史记录，就先继续用 Monarch 吧。",
   "AlternativeMonarch.currenciesQuestion": "Monarch Money 支持多种货币吗？",
   "AlternativeMonarch.currenciesAnswer":
-    "不支持。Monarch 的帮助中心说，它所有金额都用 $ 符号显示，不区分也不换算货币，建议只连接 USD 或 CAD 账户，目前也没有支持其他货币的计划。Financy 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
+    "不支持。Monarch 的帮助中心说，它所有金额都用 $ 符号显示，不区分也不换算货币，建议只连接 USD 或 CAD 账户，目前也没有支持其他货币的计划。Pursekin 让每个账户保留自己的币种，并显示一个总额，同时注明哪些币种因暂无汇率而未计入。",
   "AlternativeMonarch.europeQuestion": "Monarch Money 在欧洲或英国能用吗？",
   "AlternativeMonarch.europeAnswer":
-    "不能。Monarch 的常见问题说，它目前只在美国和加拿大可用。Financy 部署在哪里都能运行；它的云服务尚未开放。",
-  "AlternativeMonarch.dataQuestion": "我能把 Monarch 的数据迁移到 Financy 吗？",
-  "AlternativeMonarch.dataAnswer": "暂时不行。目前 Financy 还不能导入 Monarch 的导出文件。",
+    "不能。Monarch 的常见问题说，它目前只在美国和加拿大可用。Pursekin 部署在哪里都能运行；它的云服务尚未开放。",
+  "AlternativeMonarch.dataQuestion": "我能把 Monarch 的数据迁移到 Pursekin 吗？",
+  "AlternativeMonarch.dataAnswer": "暂时不行。目前 Pursekin 还不能导入 Monarch 的导出文件。",
   "AlternativeMonarch.costQuestion": "两者各要多少钱？",
   "AlternativeMonarch.costAnswer":
-    "Monarch 的 Core 套餐每年 $99.99 或每月 $14.99，Plus 套餐每年 $199.99。Financy 基于 AGPL-3.0，可免费自托管。它的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
+    "Monarch 的 Core 套餐每年 $99.99 或每月 $14.99，Plus 套餐每年 $199.99。Pursekin 基于 AGPL-3.0，可免费自托管。它的云服务将按每个家庭每年 $40 收费，目前尚未开放。",
   "ErrorPage.status": "看看现在有哪些功能可用",
   "HomeHero.notify": "上线时通知我",
-  "HomeHero.selfHost": "自托管 Financy",
+  "HomeHero.selfHost": "自托管 Pursekin",
   "HomeProof.languages": "种语言，覆盖应用和本网站",
   "HomeStatus.selfHost": "用 Docker Compose 在自己的服务器上运行",
   "HomeStatus.building": "正在开发",
@@ -819,7 +819,7 @@ export default {
   "HomeWho.partnerTitle": "伴侣",
   "HomeWho.partnerText": "用自己的账号共享家庭资金，几秒钟就能记下一笔开销。",
   "HomeWho.selfHostTitle": "自托管玩家",
-  "HomeWho.selfHostText": "在自己的服务器上运行 Financy，读得到代码，数据留在家里。",
+  "HomeWho.selfHostText": "在自己的服务器上运行 Pursekin，读得到代码，数据留在家里。",
   "HomeWays.title": "自己托管，或等待云服务",
   "HomeWays.selfHostTitle": "自托管",
   "HomeWays.selfHostText":
@@ -827,16 +827,16 @@ export default {
   "HomeWays.selfHostLink": "阅读自托管指南",
   "HomeWays.cloudTitle": "云服务",
   "HomeWays.cloudText": "尚未开放。同样的代码，免去自己维护服务器，按付费方案使用。",
-  "HomeFaq.useQuestion": "现在能用 Financy 吗？",
-  "HomeFaq.currencyQuestion": "Financy 支持哪些货币？",
+  "HomeFaq.useQuestion": "现在能用 Pursekin 吗？",
+  "HomeFaq.currencyQuestion": "Pursekin 支持哪些货币？",
   "HomeFaq.currencyAnswer":
     "任意货币组合，另外还支持放在加密货币账户里的比特币和以太坊。每笔交易都会在换算金额旁保留原始金额，合计以家庭的主货币显示。加密货币通过从另一个账户转账转入，两边金额都会保留：付了多少、到账多少。合计按 CoinGecko 当天的价格计算，并注明日期。",
   "HomeFaq.ratesQuestion": "汇率从哪里来？",
   "HomeFaq.ratesAnswer":
     "来自欧洲央行，每个工作日通过免费公共服务 Frankfurter 获取。每个换算后的总额都会标明所用汇率的日期。没有汇率的货币会被列出并排除在总额之外，绝不会按 1 计算。正在开发中。",
-  "HomeFaq.bankQuestion": "Financy 会连接我的银行吗？",
+  "HomeFaq.bankQuestion": "Pursekin 会连接我的银行吗？",
   "HomeFaq.bankAnswer": "不会。银行流水导入计划在第一个版本中提供。",
-  "HomeFaq.stopsQuestion": "如果 Financy 停止开发怎么办？",
+  "HomeFaq.stopsQuestion": "如果 Pursekin 停止开发怎么办？",
   "HomeFaq.stopsAnswer":
     "代码以 AGPL‑3.0 开源在 GitHub 上，任何人都能继续运行它，你也可以随时导出数据。",
   "SiteFooter.aboutHint": "（打开 antonshubin.com）",
@@ -849,10 +849,10 @@ export default {
   "FeatureAccounts.nav": "账户",
   "FeatureAccounts.title": "每个账户都有自己的币种",
   "Features.description":
-    "Financy 现状：任意币种的账户和交易、每月预算、带角色的家庭、实时同步、离线应用、导出、九种语言和自托管。",
-  "Features.title": "Financy 功能：账户、家庭、同步、离线",
+    "Pursekin 现状：任意币种的账户和交易、每月预算、带角色的家庭、实时同步、离线应用、导出、九种语言和自托管。",
+  "Features.title": "Pursekin 功能：账户、家庭、同步、离线",
   "FeaturesHero.lead":
-    "Financy 正在重建。今天已经可用的：任意币种的账户、它们的分类、交易、账户间转账和每月预算，以及下面的基础：登录、按角色共享访问、实时更新、离线应用、导出、九种语言和你自己的服务器。每一节都链接到它的代码。",
+    "Pursekin 正在重建。今天已经可用的：任意币种的账户、它们的分类、交易、账户间转账和每月预算，以及下面的基础：登录、按角色共享访问、实时更新、离线应用、导出、九种语言和你自己的服务器。每一节都链接到它的代码。",
   "FeaturesHero.note": "月度概览还没有做好。<status>看看重建进行到哪一步了</status>。",
   "HomeFaq.useAnswer": "还不行。登录、家庭、同步和任意币种的账户已经可用；交易正在开发中。",
   "Catalog.title": "商品目录",
@@ -894,7 +894,7 @@ export default {
   "FeatureRecurring.nav": "定期交易",
   "FeatureRecurring.title": "房租、工资和订阅，自动记账",
   "FeatureRecurring.lead":
-    "定期交易只需添加一次：每天、每周的指定几天、每月或每年，可设结束日期或次数。Financy 会在每个日期按当天汇率换算并记一笔，还会列出未来 30 天，方便你跳过某一次。",
+    "定期交易只需添加一次：每天、每周的指定几天、每月或每年，可设结束日期或次数。Pursekin 会在每个日期按当天汇率换算并记一笔，还会列出未来 30 天，方便你跳过某一次。",
   "FeatureRecurring.fact1": "每月的交易可设在 1 日到 28 日或每月最后一天，不会漏掉任何一个月",
   "FeatureRecurring.fact2": "账户或分类归档后，规则会暂停并说明原因；问题解决后会补记错过的日期",
   "FeatureRecurring.fact3": "添加定期交易需要 Household 套餐；查看从不需要，由服务器检查",
@@ -912,7 +912,7 @@ export default {
   "FeatureTransactions.nav": "交易",
   "FeatureTransactions.title": "每一笔支出和收入，都按你付款的币种记录",
   "FeatureTransactions.lead":
-    "输入金额，按 Enter。账户、分类和日期取自你的上一笔交易。用另一种币种付款时，Financy 按当天汇率换算，你也可以填入银行实际扣的金额。",
+    "输入金额，按 Enter。账户、分类和日期取自你的上一笔交易。用另一种币种付款时，Pursekin 按当天汇率换算，你也可以填入银行实际扣的金额。",
   "FeatureTransactions.fact1": "两个金额都会保留，换算过的会有标记",
   "FeatureTransactions.fact2": "搜索和筛选在设备上的副本中进行，所以列表离线也能用",
   "FeatureTransactions.fact3": "支出分类中的收入就是退款",
@@ -931,20 +931,20 @@ export default {
   "FeatureTransfers.code": "阅读转账代码",
   "AudiencePage.demo": "试用演示版",
   "AudiencePage.demoNote": "使用示例数据，无需账号。",
-  "AudiencePage.limits": "Financy 不能做什么",
+  "AudiencePage.limits": "Pursekin 不能做什么",
   "AudiencePage.also": "也适合",
-  "AudiencePage.listTitle": "看看 Financy 怎样适合你的情况",
+  "AudiencePage.listTitle": "看看 Pursekin 怎样适合你的情况",
   "AudienceExpats.name": "海外人士",
   "AudienceExpats.title": "海外生活记账：收入和支出不同币种",
   "AudienceExpats.description":
-    "收入是一种货币，支出是另一种？Financy 让每个账户保留自己的币种，并按你的主货币显示一个总额。",
+    "收入是一种货币，支出是另一种？Pursekin 让每个账户保留自己的币种，并按你的主货币显示一个总额。",
   "AudienceExpats.h1": "海外生活记账：收入和支出不同币种，总额一眼看清",
   "AudienceExpats.answer":
-    "你用一种货币赚钱，用另一种货币花钱，所以单看哪个余额都不知道自己的财务状况。Financy 让每个账户保留自己的币种，并按家庭的主货币加总。",
+    "你用一种货币赚钱，用另一种货币花钱，所以单看哪个余额都不知道自己的财务状况。Pursekin 让每个账户保留自己的币种，并按家庭的主货币加总。",
   "AudienceExpats.how1":
     "钱放在哪里，就为哪里添加一个账户，比如一个欧元工资账户和一个泰铢本地账户。每个账户保留自己的币种，合计按家庭的主货币显示。",
   "AudienceExpats.how2":
-    "用其他货币付款时，这笔交易会保留两个金额。两个金额都由你自己填写，Financy 就会保留银行实际使用的汇率。之后的汇率绝不会改写它，跨币种转账也会记录转出和转入两边。",
+    "用其他货币付款时，这笔交易会保留两个金额。两个金额都由你自己填写，Pursekin 就会保留银行实际使用的汇率。之后的汇率绝不会改写它，跨币种转账也会记录转出和转入两边。",
   "AudienceExpats.how3":
     "换算后的合计使用公开发布的每日汇率，所以可能与银行实际收取的金额略有出入。",
   "AudienceExpats.blockTitle": "哪些货币可以自动换算",
@@ -953,22 +953,23 @@ export default {
   "AudienceExpats.limit2": "导入银行对账单（目前还不支持）。",
   "AudienceExpats.limit3": "提供财务或税务建议。",
   "AudienceExpats.q1": "可以记录银行实际使用的汇率吗？",
-  "AudienceExpats.a1": "可以。在其他货币的交易上填写两个金额，Financy 就会保留银行实际使用的汇率。",
+  "AudienceExpats.a1":
+    "可以。在其他货币的交易上填写两个金额，Pursekin 就会保留银行实际使用的汇率。",
   "AudienceExpats.q2": "新汇率会改变我以前的交易吗？",
   "AudienceExpats.a2": "不会。其他货币的交易会保留两个金额，之后的汇率绝不会改写它。",
-  "AudienceExpats.q3": "Financy 能换算所有货币吗？",
+  "AudienceExpats.q3": "Pursekin 能换算所有货币吗？",
   "AudienceExpats.a3": "不能。欧洲央行的每日汇率覆盖约 30 种货币。",
-  "AudienceExpats.q4": "可以把银行对账单导入 Financy 吗？",
+  "AudienceExpats.q4": "可以把银行对账单导入 Pursekin 吗？",
   "AudienceExpats.a4": "还不能。目前交易需要你自己添加，固定的收支可以用定期交易来记录。",
-  "AudienceExpats.alt": "Financy 的账户页面：示例账户各用自己的币种，上方显示一个总额。",
+  "AudienceExpats.alt": "Pursekin 的账户页面：示例账户各用自己的币种，上方显示一个总额。",
   "AudienceExpats.caption": "示例数据。每个账户保留自己的币种。",
   "AudienceCouples.name": "情侣和夫妻",
   "AudienceCouples.title": "情侣记账：共同和各自的钱分开管",
   "AudienceCouples.description":
-    "有些钱一起花，有些钱分开管？两人共用一个 Financy 群组，再为自己的钱单独建一个群组，一个账号就能切换。",
+    "有些钱一起花，有些钱分开管？两人共用一个 Pursekin 群组，再为自己的钱单独建一个群组，一个账号就能切换。",
   "AudienceCouples.h1": "情侣记账：共同的钱和各自的钱，在一个应用里分开管",
   "AudienceCouples.answer":
-    "你和伴侣有些钱共用，有些钱分开。在 Financy 里，这就是两个群组：群组里的每个人都能看到它的所有账户和交易，所以分开的钱要放进第二个群组，你的伴侣不是这个群组的成员。用一个账号就能在两个群组之间切换。",
+    "你和伴侣有些钱共用，有些钱分开。在 Pursekin 里，这就是两个群组：群组里的每个人都能看到它的所有账户和交易，所以分开的钱要放进第二个群组，你的伴侣不是这个群组的成员。用一个账号就能在两个群组之间切换。",
   "AudienceCouples.how1":
     "为共用的钱创建一个家庭，通过链接邀请伴侣并设为管理员，这样你们都能管理它。你们看到的是相同的账户和预算，任何改动都会实时显示在每台打开的设备上。",
   "AudienceCouples.how2":
@@ -981,7 +982,7 @@ export default {
   "AudienceCouples.yoursTerm": "你的",
   "AudienceCouples.yoursDetail": "只属于伴侣自己的群组。",
   "AudienceCouples.blockNote":
-    "在 Financy 云端，每个家庭都有自己的套餐，每月 {monthly} 或每年 {yearly}。云端注册尚未开放。自托管免费。",
+    "在 Pursekin 云端，每个家庭都有自己的套餐，每月 {monthly} 或每年 {yearly}。云端注册尚未开放。自托管免费。",
   "AudienceCouples.limit1": "在共用的家庭里隐藏某个账户。",
   "AudienceCouples.limit2": "分摊账单或计算谁欠谁。",
   "AudienceCouples.limit3": "连接你的银行：交易需要你自己添加。",
@@ -991,25 +992,25 @@ export default {
   "AudienceCouples.q2": "第二个群组能让这笔钱对伴侣保密吗？",
   "AudienceCouples.a2":
     "不能。它只是把这笔钱和共用的家庭分开，但任何不能让伴侣发现的内容，放在这里都不安全。只要能打开你已登录的设备，任何人都可以切换过去。",
-  "AudienceCouples.q3": "在 Financy 云端，第二个群组要额外付费吗？",
+  "AudienceCouples.q3": "在 Pursekin 云端，第二个群组要额外付费吗？",
   "AudienceCouples.a3":
     "要。每个群组都有自己的套餐，每月 {monthly} 或每年 {yearly}。邀请伴侣加入群组不额外收费。",
-  "AudienceCouples.q4": "Financy 能帮我们分摊账单吗？",
+  "AudienceCouples.q4": "Pursekin 能帮我们分摊账单吗？",
   "AudienceCouples.a4":
-    "不能。Financy 没有分摊账单的功能。它只是让家庭里的每个人看到相同的账户和交易。",
-  "AudienceCouples.alt": "Financy 的概览页面：一个共用家庭当月的收入、支出和结余。",
+    "不能。Pursekin 没有分摊账单的功能。它只是让家庭里的每个人看到相同的账户和交易。",
+  "AudienceCouples.alt": "Pursekin 的概览页面：一个共用家庭当月的收入、支出和结余。",
   "AudienceCouples.caption": "示例数据。你们两人看到的是同一个月。",
   "AudienceFamilies.name": "家庭",
   "AudienceFamilies.title": "家庭多币种记账软件，可自托管",
   "AudienceFamilies.description":
-    "想把家庭账本放在自己掌控的服务器上？Financy 通过 Docker Compose 运行，采用 AGPL‑3.0 许可，功能齐全，成员人数不限。",
+    "想把家庭账本放在自己掌控的服务器上？Pursekin 通过 Docker Compose 运行，采用 AGPL‑3.0 许可，功能齐全，成员人数不限。",
   "AudienceFamilies.h1": "全家共用的多币种记账软件，可自托管在你自己的服务器上",
   "AudienceFamilies.answer":
-    "你的家人想共用一本账，并放在你们自己掌控的服务器上。Financy 通过 Docker Compose 运行，功能齐全，成员人数不限，每个人都用自己的账号和角色登录。",
+    "你的家人想共用一本账，并放在你们自己掌控的服务器上。Pursekin 通过 Docker Compose 运行，功能齐全，成员人数不限，每个人都用自己的账号和角色登录。",
   "AudienceFamilies.how1":
-    "由一个人用 Docker Compose 在你们自己的服务器上运行 Financy，并负责备份。其他人只需登录。",
+    "由一个人用 Docker Compose 在你们自己的服务器上运行 Pursekin，并负责备份。其他人只需登录。",
   "AudienceFamilies.how2":
-    "按分类设定每月限额，把分类归到上级分类下，并为固定账单添加定期交易。Financy 可以从浏览器安装，离线也能打开，离线时添加的交易会在恢复联网后发送。应用里把家庭称作“群组”。",
+    "按分类设定每月限额，把分类归到上级分类下，并为固定账单添加定期交易。Pursekin 可以从浏览器安装，离线也能打开，离线时添加的交易会在恢复联网后发送。应用里把家庭称作“群组”。",
   "AudienceFamilies.blockTitle": "谁能做什么",
   "AudienceFamilies.editorTerm": "编辑者",
   "AudienceFamilies.editorDetail": "添加和修改账户、交易和预算。",
@@ -1020,36 +1021,36 @@ export default {
   "AudienceFamilies.limit1": "提供儿童账号或零花钱功能。",
   "AudienceFamilies.limit2": "对其他成员隐藏账户。",
   "AudienceFamilies.limit3": "连接你的银行：交易需要你自己添加。",
-  "AudienceFamilies.q1": "自托管的 Financy 少了什么功能吗？",
+  "AudienceFamilies.q1": "自托管的 Pursekin 少了什么功能吗？",
   "AudienceFamilies.a1": "没有。代码完全相同，功能齐全，成员人数不限。",
   "AudienceFamilies.q2": "孩子可以有自己的账号或零花钱吗？",
   "AudienceFamilies.a2":
-    "不可以。Financy 没有儿童账号或零花钱功能。加入的人都是普通成员，即使是查看者角色，也能看到家庭里的每个账户和每笔交易，请想清楚再决定。",
+    "不可以。Pursekin 没有儿童账号或零花钱功能。加入的人都是普通成员，即使是查看者角色，也能看到家庭里的每个账户和每笔交易，请想清楚再决定。",
   "AudienceFamilies.q3": "一个家庭可以超过六个人吗？",
   "AudienceFamilies.a3":
-    "可以，但要在你自己的服务器上，那里的 Financy 没有成员人数限制。Financy 云端每个家庭最多 6 名成员。",
-  "AudienceFamilies.q4": "可以把家庭从 Financy 云端迁移到自己的服务器吗？",
+    "可以，但要在你自己的服务器上，那里的 Pursekin 没有成员人数限制。Pursekin 云端每个家庭最多 6 名成员。",
+  "AudienceFamilies.q4": "可以把家庭从 Pursekin 云端迁移到自己的服务器吗？",
   "AudienceFamilies.a4":
     "可以。家庭的所有者把它导出为文件，你再在自己的服务器上把这个文件导入为一个新家庭。",
-  "AudienceFamilies.alt": "Financy 的成员页面：示例中的成年人各有自己的角色。",
+  "AudienceFamilies.alt": "Pursekin 的成员页面：示例中的成年人各有自己的角色。",
   "AudienceFamilies.caption": "示例数据。每个人都有自己的账号和角色。",
   "AudienceSmallBusiness.name": "小微企业",
   "AudienceSmallBusiness.title": "自由职业者和小微企业的多币种支出记录",
   "AudienceSmallBusiness.description":
-    "记录多种货币的共同支出。Financy 不是会计软件：没有复式账簿、发票或税务报表。",
+    "记录多种货币的共同支出。Pursekin 不是会计软件：没有复式账簿、发票或税务报表。",
   "AudienceSmallBusiness.h1": "自由职业者和小微企业的多币种支出记录",
   "AudienceSmallBusiness.answer":
-    "你是自由职业者或经营小微企业，支出涉及多种货币。Financy 把这些支出集中在一处，并给出一个总额。",
+    "你是自由职业者或经营小微企业，支出涉及多种货币。Pursekin 把这些支出集中在一处，并给出一个总额。",
   "AudienceSmallBusiness.notAccounting":
-    "Financy 不是会计软件：没有复式账簿、发票或税务报表。这些工作请继续使用你的会计所用的工具。",
+    "Pursekin 不是会计软件：没有复式账簿、发票或税务报表。这些工作请继续使用你的会计所用的工具。",
   "AudienceSmallBusiness.how1":
     "和你一起工作的人共用一个群组。通过链接邀请他们，并为每人分配角色。",
   "AudienceSmallBusiness.how2":
     "每个账户保留自己的币种，合计按群组的主货币显示。用其他货币付款时会保留两个金额；两个金额都填写，就能保留银行实际使用的汇率。",
   "AudienceSmallBusiness.how3":
     "为每个支出分类设定每月限额，并为固定开销添加定期交易。群组的所有者随时可以把它导出为文件。",
-  "AudienceSmallBusiness.blockTitle": "Financy 适合做什么",
-  "AudienceSmallBusiness.useTitle": "用 Financy 管理",
+  "AudienceSmallBusiness.blockTitle": "Pursekin 适合做什么",
+  "AudienceSmallBusiness.useTitle": "用 Pursekin 管理",
   "AudienceSmallBusiness.use1": "跨币种的共同支出",
   "AudienceSmallBusiness.use2": "按分类设定的每月限额",
   "AudienceSmallBusiness.keepTitle": "继续用会计的工具处理",
@@ -1060,18 +1061,18 @@ export default {
   "AudienceSmallBusiness.limit2": "发送发票。",
   "AudienceSmallBusiness.limit3": "编制税务报表。",
   "AudienceSmallBusiness.limit4": "连接你的银行：交易需要你自己添加。",
-  "AudienceSmallBusiness.q1": "Financy 能取代我的会计软件吗？",
+  "AudienceSmallBusiness.q1": "Pursekin 能取代我的会计软件吗？",
   "AudienceSmallBusiness.a1":
-    "不能。Financy 不是会计软件：没有复式账簿、发票或税务报表。这些工作请继续使用你的会计所用的工具。",
+    "不能。Pursekin 不是会计软件：没有复式账簿、发票或税务报表。这些工作请继续使用你的会计所用的工具。",
   "AudienceSmallBusiness.q2": "同事可以只查看我们的支出而不能修改吗？",
   "AudienceSmallBusiness.a2": "可以。给他们分配查看者角色，这个角色只能查看。",
   "AudienceSmallBusiness.q3": "可以把公司的钱和个人的钱分开吗？",
   "AudienceSmallBusiness.a3":
     "可以。把它们分别放在各自的群组里，用一个账号就能切换。群组里的每个人都能看到它的所有账户和交易。",
-  "AudienceSmallBusiness.q4": "Financy 能连接我们的银行吗？",
+  "AudienceSmallBusiness.q4": "Pursekin 能连接我们的银行吗？",
   "AudienceSmallBusiness.a4":
-    "不能。Financy 没有银行同步功能，所以交易需要你自己添加。固定的收支可以用定期交易来记录。",
+    "不能。Pursekin 没有银行同步功能，所以交易需要你自己添加。固定的收支可以用定期交易来记录。",
   "AudienceSmallBusiness.alt":
-    "Financy 的交易页面：示例支出中有一笔用其他货币支付，同时显示两个金额。",
+    "Pursekin 的交易页面：示例支出中有一笔用其他货币支付，同时显示两个金额。",
   "AudienceSmallBusiness.caption": "示例数据。用其他货币支付的交易会保留两个金额。",
 } satisfies Catalog

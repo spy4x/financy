@@ -1,5 +1,5 @@
 /**
- * `/balance` and `/month` in the Telegram chat (spy4x/financy#346): the figures of the person's
+ * `/balance` and `/month` in the Telegram chat (spy4x/pursekin#346): the figures of the person's
  * selected household, from the very reads the overview's cards use, so the chat and the app agree.
  *
  * A read changes nothing: it never picks a household, and it leaves a running `/expense` talk and

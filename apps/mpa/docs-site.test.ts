@@ -122,12 +122,12 @@ describe(`rewriteDocLinks`, () => {
 })
 
 describe(`the published guides`, () => {
-  it(`publishes Financy's own guides and never an internal doc`, () => {
+  it(`publishes Pursekin's own guides and never an internal doc`, () => {
     expect(DOC_SLUGS).toContain(`self-host`)
     for (
       const slug of [
         `handoff`,
-        `financy-extraction-inventory`,
+        `pursekin-extraction-inventory`,
         `postgres-18-upgrade`,
         `woodpecker-ci-setup`,
         `runtime-policy`,

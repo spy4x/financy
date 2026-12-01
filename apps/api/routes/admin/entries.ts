@@ -22,7 +22,7 @@ export function createAdminEntriesRoutes(
     .get(`/entries`, dependencies.limit, async (c) => c.json(await dependencies.read()))
 }
 
-/** The entries module: Financy's entries counted across every household. */
+/** The entries module: Pursekin's entries counted across every household. */
 export const entriesAdminModule: AdminApiModule = {
   id: `entries`,
   routes: ({ sql, limit }) =>

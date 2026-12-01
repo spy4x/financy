@@ -1,4 +1,4 @@
-/** Financy's records in the search palette: what each row says, finds and opens. */
+/** Pursekin's records in the search palette: what each row says, finds and opens. */
 import { expect } from "@std/expect"
 import { describe, it } from "@std/testing/bdd"
 import { signal } from "@preact/signals"

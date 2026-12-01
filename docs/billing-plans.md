@@ -15,7 +15,7 @@ The catalog is `PLANS` in `libs/domain/billing/+lib.ts`:
 | `free`  | Free      | 0                           | none         | none  | none                                          |
 | `pro`   | Household | $4.00 per household a month | $40.00       | none  | `STRIPE_PRICE_PRO`, `STRIPE_PRICE_PRO_YEARLY` |
 
-Financy is paid from sign-up: the free plan allows nothing, so a new owner is sent to checkout, and
+Pursekin is paid from sign-up: the free plan allows nothing, so a new owner is sent to checkout, and
 a household whose subscription ended can read, edit and export what it has but add nothing.
 Household refunds the first payment within 30 days (`refundDays`).
 
@@ -76,7 +76,7 @@ the development provider maps its prices to `pro`. To rename the paid plan, chan
 
 ## Per-member pricing
 
-Financy's Household plan is not billed per member (`perSeat: false`): one price covers up to six
+Pursekin's Household plan is not billed per member (`perSeat: false`): one price covers up to six
 members, so checkout asks for one seat and nothing below runs. The rest of this section is how
 Seed bills a plan that sets `perSeat`.
 

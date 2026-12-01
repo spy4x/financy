@@ -1,5 +1,5 @@
 /**
- * `/transfer` in the Telegram chat (spy4x/financy#347): pick the two accounts, type the amount that
+ * `/transfer` in the Telegram chat (spy4x/pursekin#347): pick the two accounts, type the amount that
  * left and, across currencies, the amount that arrived or the day's rate, then Save.
  *
  * The talk's state is one draft per person in Valkey, under the same key as an entry's, so a person

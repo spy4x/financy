@@ -9,8 +9,8 @@ import { define } from "../../utils.ts"
 // Keep the ids stable, so the app, the checkout and support can link to one section once they
 // do. Reword a label, never rename an id.
 const PRIVACY_SECTIONS = [
-  { label: `Who runs Financy and where`, href: `#who` },
-  { label: `What Financy stores`, href: `#stores` },
+  { label: `Who runs Pursekin and where`, href: `#who` },
+  { label: `What Pursekin stores`, href: `#stores` },
   { label: `Who can see your data`, href: `#who-sees` },
   { label: `Companies that handle it`, href: `#processors` },
   { label: `Reading statements with AI`, href: `#ai` },
@@ -26,7 +26,7 @@ const PRIVACY_SECTIONS = [
 /** The privacy page's title, summary and the date its text last changed. */
 export const PRIVACY_HEAD = {
   title: `Privacy: what is kept about your household`,
-  description: `What Financy's cloud stores about your household's money, who sees it, which ` +
+  description: `What Pursekin's cloud stores about your household's money, who sees it, which ` +
     `companies handle it, how long it stays and how to delete it.`,
   updated: `2026-11-15`,
 } as const
@@ -37,7 +37,7 @@ const GROUP = `mt-2 font-semibold`
 /** The "In short" points, each with the section that proves it. */
 const SUMMARY = [
   [
-    `NeatSoft PTE LTD, my company in Singapore, runs Financy's cloud, and your data is stored in Singapore.`,
+    `NeatSoft PTE LTD, my company in Singapore, runs Pursekin's cloud, and your data is stored in Singapore.`,
     `#who`,
   ],
   [`Only the members of your household see its accounts, transactions and budgets.`, `#who-sees`],
@@ -46,7 +46,7 @@ const SUMMARY = [
     `#processors`,
   ],
   [
-    `Your data is encrypted on its way to Financy and in backups. It is not end-to-end encrypted.`,
+    `Your data is encrypted on its way to Pursekin and in backups. It is not end-to-end encrypted.`,
     `#protection`,
   ],
   [
@@ -58,7 +58,7 @@ const SUMMARY = [
 /** A link in the summary, which sits outside the article that styles links. */
 const LINK = `text-primary underline`
 
-/** What Financy's cloud, its website and its demo keep about a household, and why. */
+/** What Pursekin's cloud, its website and its demo keep about a household, and why. */
 export default define.page(function Privacy({ state }) {
   const app = new URL(state.spaOrigin).host
   return (
@@ -84,9 +84,9 @@ export default define.page(function Privacy({ state }) {
         />
       }
     >
-      <h2 id="who">Who runs Financy and where</h2>
+      <h2 id="who">Who runs Pursekin and where</h2>
       <p>
-        I'm Anton Shubin. My company, NeatSoft PTE LTD in Singapore, runs Financy's cloud at{" "}
+        I'm Anton Shubin. My company, NeatSoft PTE LTD in Singapore, runs Pursekin's cloud at{" "}
         <a href={state.spaOrigin}>{app}</a>{" "}
         and decides what happens to the data in it: in the words of data protection law, it is the
         controller. This page says what the cloud keeps about you and your household, and why.
@@ -94,7 +94,7 @@ export default define.page(function Privacy({ state }) {
       <p>
         Your household's data is stored in Singapore, on a server NeatSoft runs itself, so no
         hosting company holds it. Its encrypted backups are kept on NeatSoft's own machines in
-        Singapore and Vietnam. Once Financy has more paying households, it moves to a dedicated
+        Singapore and Vietnam. Once Pursekin has more paying households, it moves to a dedicated
         server at Hetzner in the European Union, and this page changes before it does.
       </p>
       <p>
@@ -102,17 +102,17 @@ export default define.page(function Privacy({ state }) {
         Singapore's data protection law as equal to its own.
       </p>
       <p>
-        Financy follows the EU's data protection law (GDPR): you can download, correct and delete
+        Pursekin follows the EU's data protection law (GDPR): you can download, correct and delete
         your data at any time, and this page says what is kept, who handles it and for how long. One
         thing is missing: a company outside the EU must name a representative inside it, a contact
-        that EU residents and regulators can write to, and Financy has none yet. It will name one
+        that EU residents and regulators can write to, and Pursekin has none yet. It will name one
         once 10 households in the EU pay for the cloud. If you need this, say so in{" "}
         <a href={`${REPOSITORY_URL}/issues/141`}>the GitHub issue about it</a> or write to{" "}
-        <a href="mailto:privacy@financy.dev">privacy@financy.dev</a>. Until then, you can run
-        Financy on your own server, which shares nothing with NeatSoft.
+        <a href="mailto:privacy@pursekin.com">privacy@pursekin.com</a>. Until then, you can run
+        Pursekin on your own server, which shares nothing with NeatSoft.
       </p>
 
-      <h2 id="stores">What Financy stores</h2>
+      <h2 id="stores">What Pursekin stores</h2>
       <h3 class={GROUP}>Your account</h3>
       <ul>
         <li>
@@ -180,7 +180,7 @@ export default define.page(function Privacy({ state }) {
       <h3 class={GROUP}>Payments</h3>
       <ul>
         <li>
-          Stripe takes the payment. Financy keeps only Stripe's customer and subscription numbers,
+          Stripe takes the payment. Pursekin keeps only Stripe's customer and subscription numbers,
           never your card.
         </li>
       </ul>
@@ -205,7 +205,7 @@ export default define.page(function Privacy({ state }) {
 
       <h2 id="processors">Companies that handle it</h2>
       <p>
-        Financy does not sell your data and shows no ads. Outside Financy, your data goes only to
+        Pursekin does not sell your data and shows no ads. Outside Pursekin, your data goes only to
         these companies, each for one job.
       </p>
       <h3 class={GROUP}>Always</h3>
@@ -236,12 +236,12 @@ export default define.page(function Privacy({ state }) {
         <li>
           <strong>DeepSeek</strong>{" "}
           (China), or the AI provider your household brings its own key for: reads a masked sample
-          of a bank statement Financy does not recognise. See{" "}
+          of a bank statement Pursekin does not recognise. See{" "}
           <a href="#ai">Reading statements with AI</a>.
         </li>
         <li>
           <strong>Google or GitHub</strong>: confirms who you are, if you sign in with them. They
-          learn that you signed in to Financy, never your finances.
+          learn that you signed in to Pursekin, never your finances.
         </li>
         <li>
           <strong>Your browser's push service</strong>{" "}
@@ -249,20 +249,20 @@ export default define.page(function Privacy({ state }) {
           receives your push address and the message, encrypted.
         </li>
         <li>
-          <strong>Telegram</strong>: carries your messages with the Financy bot, if you link it.
+          <strong>Telegram</strong>: carries your messages with the Pursekin bot, if you link it.
         </li>
       </ul>
 
       <h2 id="ai">Reading statements with AI</h2>
       <p>
-        Financy reads most bank statements on its own. For a layout it has not seen, it can ask an
+        Pursekin reads most bank statements on its own. For a layout it has not seen, it can ask an
         AI model which column holds the date, the amount and the description. This is off until your
         household turns it on.
       </p>
       <p>
-        Financy's cloud uses DeepSeek, a company in China. Instead, your household can enter its own
-        API key for another AI provider, with the API address Financy sends requests to; the sample
-        then goes to that provider, under your own agreement with it.
+        Pursekin's cloud uses DeepSeek, a company in China. Instead, your household can enter its
+        own API key for another AI provider, with the API address Pursekin sends requests to; the
+        sample then goes to that provider, under your own agreement with it.
       </p>
       <p>
         The provider receives a masked sample of the statement, never the file. Every letter and
@@ -271,15 +271,15 @@ export default define.page(function Privacy({ state }) {
         setting off stops it at once.
       </p>
       <p>
-        On your own server, you can point Financy at a local model with Ollama instead, so the
+        On your own server, you can point Pursekin at a local model with Ollama instead, so the
         sample never leaves your machine.
       </p>
 
       <h2 id="protection">How it is protected</h2>
       <p>
-        Your data is encrypted on its way between your device and Financy (HTTPS), and in the
+        Your data is encrypted on its way between your device and Pursekin (HTTPS), and in the
         backups. Passwords are kept only as salted hashes. The server's own disk is not encrypted
-        yet; it will be on the dedicated server Financy moves to.
+        yet; it will be on the dedicated server Pursekin moves to.
       </p>
       <p>
         It is not end-to-end encrypted: the server can read your data, because it adds up balances,
@@ -352,12 +352,12 @@ export default define.page(function Privacy({ state }) {
         There are no advertising or tracking cookies. So that the app opens without a network, it
         keeps a copy of your household's data in your browser's own storage, with who is signed in
         and the household you last chose. The app's search looks through that copy on your device:
-        what you type into it is never sent to Financy or anyone else.
+        what you type into it is never sent to Pursekin or anyone else.
       </p>
 
       <h2 id="self-hosted">Self-hosting and the demo</h2>
       <p>
-        If you run Financy on your own server, your data stays there and nothing reaches NeatSoft:
+        If you run Pursekin on your own server, your data stays there and nothing reaches NeatSoft:
         you are its controller, and this page does not apply to it.
       </p>
       <p>
@@ -398,7 +398,7 @@ export default define.page(function Privacy({ state }) {
 
       <h2 id="changes">Changes and questions</h2>
       <ul>
-        <li>6 November 2026: the first version, for Financy's cloud.</li>
+        <li>6 November 2026: the first version, for Pursekin's cloud.</li>
       </ul>
       <p>
         When this page changes, the new text appears here with its date, and the full history is
@@ -406,7 +406,7 @@ export default define.page(function Privacy({ state }) {
         <a href={`${REPOSITORY_URL}/commits/main/apps/mpa/routes/%5B%5Blang%5D%5D/privacy.tsx`}>
           on GitHub
         </a>. Questions, and requests for a copy or deletion, go to me at{" "}
-        <a href="mailto:privacy@financy.dev">privacy@financy.dev</a>.
+        <a href="mailto:privacy@pursekin.com">privacy@pursekin.com</a>.
       </p>
     </LegalPage>
   )

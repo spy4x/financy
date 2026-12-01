@@ -22,7 +22,7 @@ export function createAdminAccountsRoutes(
     .get(`/accounts`, dependencies.limit, async (c) => c.json(await dependencies.read()))
 }
 
-/** The accounts module: Financy's accounts counted across every household. */
+/** The accounts module: Pursekin's accounts counted across every household. */
 export const accountsAdminModule: AdminApiModule = {
   id: `accounts`,
   routes: ({ sql, limit }) =>

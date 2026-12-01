@@ -1,5 +1,5 @@
 /**
- * Records the README's pictures of Financy from the running app, with the website's "Sample
+ * Records the README's pictures of Pursekin from the running app, with the website's "Sample
  * household": four stills in light and dark, the add-a-transaction GIF and the GitHub social
  * preview. Other sites reuse the files, so each still ships unframed: rounded corners on a
  * transparent background, each site adding its own backdrop.
@@ -176,7 +176,7 @@ async function lastFitting(rows: Locator): Promise<number> {
 
 /**
  * Opens a 1280×800 page signed in as Ada in the sample household, with the clock fixed, ready for
- * a picture: Financy's rail without Seed's example screens, and no focus ring on the heading the
+ * a picture: Pursekin's rail without Seed's example screens, and no focus ring on the heading the
  * app focuses after each navigation.
  */
 async function openDesktop(
@@ -193,7 +193,7 @@ async function openDesktop(
     device: { viewport: VIEWPORT, isMobile: false, hasTouch: false, ...device },
   })
   const context = page.context()
-  // Financy runs without the example (`SPA_NOTES=false`), but the development server answers
+  // Pursekin runs without the example (`SPA_NOTES=false`), but the development server answers
   // with the committed `apps/spa/public/config.json`, which keeps it on.
   await context.route(
     `${APP}/config.json*`,

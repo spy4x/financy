@@ -369,7 +369,7 @@ function transferBot(options: Options = {}) {
   const store = memoryStore()
   const bot = createSeedBot({
     client: telegram.client,
-    username: `financy_bot`,
+    username: `pursekin_bot`,
     store,
     webAppUrl: `https://app.example.com`,
     links,
@@ -395,7 +395,7 @@ function transferBot(options: Options = {}) {
     telegram.calls
       .filter((call) => call.method === `sendMessage` || call.method === `editMessageText`)
       .map((call) => call.params.text as string)
-  const draftKey = `financy:telegram:entry:${TELEGRAM_USER_ID}:${OWNER}`
+  const draftKey = `pursekin:telegram:entry:${TELEGRAM_USER_ID}:${OWNER}`
 
   return {
     f,

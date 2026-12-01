@@ -1,4 +1,4 @@
-# Financy rebuild: product brief
+# Pursekin rebuild: product brief
 
 Written 2026-11-03 for the owner, by the product lead. Prices were checked by web search the same
 day; most come from review and comparison sites rather than the vendors' own pages, so confirm
@@ -6,14 +6,14 @@ each one before quoting it in public. Sources are listed at the end.
 
 ## In short
 
-Financy should be the shared money ledger for households whose life runs in more than one
+Pursekin should be the shared money ledger for households whose life runs in more than one
 currency. That niche is real and badly served: Actual Budget's multi-currency is still
 experimental, YNAB and Monarch assume one currency and US banks, Firefly III handles currencies but
 is built for bookkeepers, and Splitwise splits bills but tracks no balances. The first paid version
 needs no bank sync, no investments and no AI. It needs fast entry on a phone, every account in its
 own currency, one honest total, and a partner who sees the same numbers live. Price it per
 household, not per member: Seed's per-member Pro plan charges a family for the very feature
-Financy sells.
+Pursekin sells.
 
 ## 1. Who it is for
 
@@ -38,23 +38,23 @@ two phones, without either of us doing bookkeeping."
 
 **Positioning sentence:**
 
-> Financy is the money tracker for families whose life runs in more than one currency: every
+> Pursekin is the money tracker for families whose life runs in more than one currency: every
 > account keeps its own currency, you see one honest total, and everyone in the household sees the
 > same numbers live, on the cloud or on your own server.
 
-**Where Financy should not compete:**
+**Where Pursekin should not compete:**
 
 - **Automatic US bank sync** (Monarch, Copilot, YNAB). It costs money per account, needs a licence
-  and a support desk, and those three have years of lead. Financy wins on currencies and sharing,
+  and a support desk, and those three have years of lead. Pursekin wins on currencies and sharing,
   not on feeds.
 - **Envelope budgeting purists** (YNAB, Actual). "Give every dollar a job" is a method with a
-  loyal crowd. Financy offers category limits, not a budgeting religion.
+  loyal crowd. Pursekin offers category limits, not a budgeting religion.
 - **Investments and net-worth over time** (Ghostfolio, Monarch Plus). Prices of securities need
   market data licences. Out.
 - **Splitting with friends** (Splitwise). A household shares one pot; it does not settle debts
   between members. A trip with friends is a phase 3 question at the earliest.
 - **Double-entry accounting** (Firefly III, Beancount). Correct, powerful and hostile to the
-  partner. Financy keeps transfers correct internally and never shows debits and credits.
+  partner. Pursekin keeps transfers correct internally and never shows debits and credits.
 
 ## 2. The MVP that can take its first payment
 
@@ -62,7 +62,7 @@ The test for each item: would a paying couple cancel in the first month without 
 
 **Must have:**
 
-1. **Sign-up, sign-in, 2FA, password reset.** From Seed. The old Financy never finished reset and
+1. **Sign-up, sign-in, 2FA, password reset.** From Seed. The old Pursekin never finished reset and
    2FA; Seed already has them.
 2. **A household (Seed group) with roles and invitations.** Owner, editor, viewer. The partner
    joins by link or email. From Seed, renamed in the copy to "household".
@@ -137,7 +137,7 @@ rules engine for imports, opt-in AI categorisation, net worth with manual asset 
 **The hypothesis:**
 
 - **Free:** everything, self-hosted, forever. The AGPL code is the whole product: no feature is held
-  back from self-hosters. This is the trust Financy sells and the channel that finds its buyers.
+  back from self-hosters. This is the trust Pursekin sells and the channel that finds its buyers.
 - **Cloud: one plan, "Household", €4 a month or €40 a year**, up to 6 members, unlimited accounts,
   currencies and history. Priced near Ghostfolio and below Lunch Money because the MVP has no bank
   sync; well below YNAB and Monarch, which include feeds.
@@ -156,7 +156,7 @@ rules engine for imports, opt-in AI categorisation, net worth with manual asset 
 pays €216 a year, twice Monarch's price for a product without bank sync. Worse, it puts a price on
 inviting the partner, the action that predicts retention, and makes the invite form show a charge
 (`SeatPriceConfirm`). Seed's plan catalog already supports `perSeat: false`, so this is a
-configuration of Financy's plan, not a change to Seed. Keep the member cap (6) so a "household"
+configuration of Pursekin's plan, not a change to Seed. Keep the member cap (6) so a "household"
 cannot become a company.
 
 **What it costs to run:** a shared Hetzner VM handles thousands of households; the real costs are
@@ -182,9 +182,9 @@ it should stay that way for a finance app. So:
 
 - **Umami (website only):** the funnel from landing page to `start-trial` click, by language and
   by page, including the alternative and question pages. Events carry no ids or amounts.
-- **The number itself comes from Financy's own database**, shown as a counter in the admin panel:
+- **The number itself comes from Pursekin's own database**, shown as a counter in the admin panel:
   households created per week, and of those, how many had two members with a transaction dated in
-  days 8–14. Counting rows Financy already holds needs no tracker, no consent banner and no new
+  days 8–14. Counting rows Pursekin already holds needs no tracker, no consent banner and no new
   personal data. Self-hosted installs report nothing, and the copy should say so.
 
 ## 5. Business and legal risks
@@ -203,23 +203,23 @@ relationships, so treat it as sensitive even where the law does not label it so.
 - Operator access: the admin panel must not show amounts or descriptions by default, and any access
   to a household's data for support is logged and done only on the user's request.
 - Processors to list: Hetzner, Stripe, the email provider, the backup storage. Sign their DPAs.
-- Rebuild must: a Financy privacy page and terms (Seed has templates), export and deletion working
+- Rebuild must: a Pursekin privacy page and terms (Seed has templates), export and deletion working
   from day one, an incident plan with a 72-hour notice path.
 
-**Never giving financial advice.** Financy shows what happened; it never says what to do with
+**Never giving financial advice.** Pursekin shows what happened; it never says what to do with
 money. No "you should save more", no investment suggestions, no AI tips in the MVP. The terms state
 it is a record-keeping tool, not advice, and that converted totals are estimates at published
 reference rates. Rebuild must: avoid advice wording in copy, and show the rate date next to every
 converted total.
 
 **Bank-sync providers.** In the EU and UK, reading bank accounts is a regulated service (PSD2
-account information). Financy should never hold that licence; it uses a licensed aggregator as an
+account information). Pursekin should never hold that licence; it uses a licensed aggregator as an
 agent.
 
 - GoCardless Bank Account Data (ex-Nordigen) closed new sign-ups in July 2025; Actual and Firefly
   III both say so. Do not plan on it.
 - SimpleFIN Bridge: $15 a year paid by the user directly, mostly US and Canada, no contract for
-  Financy. The cheapest honest first step for self-hosters.
+  Pursekin. The cheapest honest first step for self-hosters.
 - Salt Edge: custom pricing, a limited free tier of 100 live connections; needs a contract and its
   terms on reselling.
 - Enable Banking (EU): volume pricing with a monthly minimum; free for a person's own accounts
@@ -237,17 +237,17 @@ plan for commercial use. Rebuild must: use ECB data through a self-hosted Frankf
 default, add one paid provider for the missing currencies in the cloud only, let the user enter a
 manual rate, attribute the source on screen, and never call a rate "exact".
 
-**AGPL and the cloud.** AGPL lets anyone run a competing Financy cloud, provided they publish their
+**AGPL and the cloud.** AGPL lets anyone run a competing Pursekin cloud, provided they publish their
 changes. That is the deal, and the moat is the owner's operation, trust and speed, not the code.
 Risks to handle:
 
-- Seed is MIT and Financy is AGPL: Financy may include Seed's code; the AGPL then covers the whole
-  of Financy. Fine.
+- Seed is MIT and Pursekin is AGPL: Pursekin may include Seed's code; the AGPL then covers the whole
+  of Pursekin. Fine.
 - The cloud must show a "Source" link to the exact running version (AGPL section 13). Put it in the
   footer and the about screen.
 - Contributions: decide now whether contributors sign a licence grant (a CLA) so the owner can ever
   relicense or sell a commercial licence. Without one, every outside commit is AGPL-only forever.
-- Trademark: register or at least claim "Financy" so a fork cannot sell under the name (Maybe did
+- Trademark: register or at least claim "Pursekin" so a fork cannot sell under the name (Maybe did
   this; its forks had to rename).
 
 **Abuse and failure cost.** A wrong total misleads a family's decision; a sync bug that loses a
@@ -260,7 +260,7 @@ card needs email verification, which Seed has).
 
 **The cautionary tale: Maybe Finance.** An open-source finance app with funding and hype that
 pivoted to B2B in 2025 and archived its repository, leaving self-hosters on community forks.
-Financy's promise must be the opposite and stated plainly: the code stays open, export always
+Pursekin's promise must be the opposite and stated plainly: the code stays open, export always
 works, and a household can move from the cloud to its own server in an evening.
 
 ## 6. Decisions only the owner can make

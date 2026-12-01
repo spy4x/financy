@@ -253,7 +253,7 @@ function refuse(
 }
 
 /**
- * Checks a repeat against the subset Financy makes entries for (the request schemas cap its
+ * Checks a repeat against the subset Pursekin makes entries for (the request schemas cap its
  * length at {@link RECURRING_RRULE_MAX_LENGTH} before it is parsed), and returns it as
  * `formatRrule` writes it, the one text stored for it. The subset never skips a period in silence:
  *
@@ -272,7 +272,7 @@ function refuse(
 export function parseRecurrence(text: string, startDate: string): string {
   const parsed = parseRrule(text)
   if (!parsed.success) {
-    refuse(`rrule`, `invalid`, `The repeat is not one Financy can make`)
+    refuse(`rrule`, `invalid`, `The repeat is not one Pursekin can make`)
   }
   const rule = parsed.output
   if (rule.count !== undefined || rule.until !== undefined) {
@@ -869,7 +869,7 @@ const RECURRING_RULE_EXPORT_LABELS = {
 /**
  * Checks one rule of a file with the rules of a create ({@link parseRecurringRuleRequest}): the
  * memo's, an end date or a count but not both, an end on or after the start, and a repeat
- * Financy makes, stored as `formatRrule` writes it. Its skipped dates come back in order, each
+ * Pursekin makes, stored as `formatRrule` writes it. Its skipped dates come back in order, each
  * once. Throws `RecurringRuleError` or `TransactionError`, both `INVALID_REQUEST`.
  */
 export function parseRecurringRuleExportEntry(entry: unknown): RecurringRuleExportEntry {

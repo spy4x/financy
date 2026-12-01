@@ -8,11 +8,11 @@ infra/***
 # each folder above it is listed too: a guide in docs/<product>/ needs a docs/<product>/ line.
 docs/
 docs/token-api.md
-docs/financy/
-docs/financy/self-host.md
-docs/financy/upgrade.md
-docs/financy/backups.md
-docs/financy/exchange-rates.md
+docs/pursekin/
+docs/pursekin/self-host.md
+docs/pursekin/upgrade.md
+docs/pursekin/backups.md
+docs/pursekin/exchange-rates.md
 # The website counts the browser test suites (apps/mpa/repo-facts.ts).
 e2e/
 e2e/*.e2e.ts
