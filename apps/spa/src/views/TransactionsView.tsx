@@ -21,6 +21,7 @@ import { categoriesStore } from "../state/categories.ts"
 import { groupsStore } from "../state/groups.ts"
 import { membersStore } from "../state/members.ts"
 import { sessionState } from "../state/session.ts"
+import { tagsStore } from "../state/tags.ts"
 import { toasts } from "../state/toasts.ts"
 import { transactionsStore } from "../state/transactions.ts"
 import { byDate, byDeletedAt } from "../state/transaction-order.ts"
@@ -60,7 +61,7 @@ const KINDS: readonly (string | null)[] = [
  * Wires the transactions page to the stores for `/transactions`: the selected household's entries
  * from the device's copy, the accounts and categories that name them, and the members who added
  * them, with the household's transfers among the entries by date. The search and filters live in
- * the address (`?q=`, `?account=`, `?category=`, `?kind=1|2|3`, `?from=` and `?to=`), and
+ * the address (`?q=`, `?account=`, `?category=`, `?kind=1|2|3`, `?tag=`, `?from=` and `?to=`), and
  * `?deleted=1` shows the deleted entries and transfers. `?group=` opens a household other than the
  * selected one (`useLinkedGroup`).
  */
@@ -78,6 +79,7 @@ export function TransactionsView() {
     void transfersStore.open(groupId)
     void accountsStore.open(groupId)
     void categoriesStore.open(groupId)
+    void tagsStore.open(groupId)
     void membersStore.open(groupId)
   }, [groupId])
 
@@ -85,6 +87,7 @@ export function TransactionsView() {
   const account = useSignal<string | number | null>("")
   const category = useSignal<string | number | null>("")
   const kind = useSignal<string | number | null>("")
+  const tag = useSignal<string | number | null>("")
   const from = useSignal<string | number | null>("")
   const to = useSignal<string | number | null>("")
   useUrlFilters({
@@ -97,14 +100,21 @@ export function TransactionsView() {
       initialValue: "",
       parser: (value) => KINDS.includes(value) ? value : "",
     },
+    tag: { signal: tag, urlParam: "tag", initialValue: "" },
     from: { signal: from, urlParam: "from", initialValue: "", parser: isDate },
     to: { signal: to, urlParam: "to", initialValue: "", parser: isDate },
   })
+  const tagsRead = tagsStore.groupId.value === groupId && !tagsStore.loading.value
+  const tags = tagsStore.groupId.value === groupId ? tagsStore.tags.value : []
   const filters: TransactionFilters = {
     q: text(q.value),
     accountId: text(account.value) || null,
     categoryId: text(category.value) || null,
     kind: KINDS.includes(text(kind.value)) ? Number(kind.value) as ListKind : null,
+    // A tag that is gone filters nothing once the household's tags are read.
+    tagId: text(tag.value) && (!tagsRead || tags.some((one) => one.id === text(tag.value)))
+      ? text(tag.value)
+      : null,
     from: text(from.value),
     to: text(to.value),
   }
@@ -165,6 +175,7 @@ export function TransactionsView() {
         : null}
       accounts={accounts}
       categories={categories}
+      tags={tags}
       loading={store.loading.value || groupsStore.loading.value || groupId === null}
       loaded={store.loaded.value}
       offline={!network.online.value}
@@ -176,6 +187,7 @@ export function TransactionsView() {
         if (next.accountId !== undefined) account.value = next.accountId ?? ""
         if (next.categoryId !== undefined) category.value = next.categoryId ?? ""
         if (next.kind !== undefined) kind.value = next.kind === null ? "" : String(next.kind)
+        if (next.tagId !== undefined) tag.value = next.tagId ?? ""
         if (next.from !== undefined) from.value = next.from
         if (next.to !== undefined) to.value = next.to
       }}
@@ -184,6 +196,7 @@ export function TransactionsView() {
         account.value = ""
         category.value = ""
         kind.value = ""
+        tag.value = ""
         from.value = ""
         to.value = ""
       }}

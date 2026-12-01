@@ -71,6 +71,7 @@ export function transactionRow(entry: TransactionItem, context: RowContext): Tra
       ? categoryLabel(category, context.categories)
       : context.t.t(`Transactions.unknown`),
     author: personName(context.t, entry.createdByUserId, context.youId, context.members),
+    tagIds: entry.tagIds,
     queued: entry.version === 0,
     createdAt: entry.createdAt,
     deletedAt: entry.deletedAt ?? null,
