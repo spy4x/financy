@@ -28,8 +28,9 @@ const fields = {
 /**
  * One household's server, as far as the rules go: the live rules with the sequence each was last
  * written at, the deleted ones as tombstones, and the hint every write sends to the open devices.
+ * `group` is the household it serves, `g-1` unless a test asks for a second one.
  */
-function server() {
+function server(group = groupId) {
   let sequence = 0
   let clock = 0
   const live = new Map<string, RecurringRuleItem>()
@@ -37,7 +38,7 @@ function server() {
   const hints: ((gap: { groupId: string }) => Promise<void>)[] = []
   const write = async (rule: RecurringRuleItem) => {
     live.set(rule.id, rule)
-    await Promise.all(hints.map((hint) => hint({ groupId })))
+    await Promise.all(hints.map((hint) => hint({ groupId: group })))
     return { rule }
   }
   const stamp = () => `2026-11-16T09:00:${String(clock++).padStart(2, "0")}.000Z`
@@ -70,7 +71,7 @@ function server() {
       const rule = live.get(input.id)!
       live.delete(input.id)
       gone.push({ id: input.id, sequence: ++sequence })
-      await Promise.all(hints.map((hint) => hint({ groupId })))
+      await Promise.all(hints.map((hint) => hint({ groupId: group })))
       return { rule: { ...rule, version: rule.version + 1, deletedAt: stamp() } }
     },
     restore: () => Promise.reject(new Error("not used")),
@@ -85,7 +86,9 @@ function server() {
     },
     newId: (() => {
       let next = 0
-      return () => `0190a000-0000-7000-8000-00000000000${next++}`
+      // Each household's ids differ, so two servers never hand out the same one.
+      const tag = group === groupId ? `0` : `1`
+      return () => `0190a000-0000-7000-8000-${tag}${String(next++).padStart(11, `0`)}`
     })(),
   }
   /** `group.changes` after `after`, on one page. */
@@ -102,21 +105,25 @@ function server() {
       tombstones: gone.filter((tomb) => tomb.sequence > after)
         .map((tomb) => ({ kind: "recurring_rules", id: tomb.id })),
     })
-  return { online, changes, hints }
+  return { group, online, changes, hints }
 }
 
 /**
  * One open device of user 7: its own IndexedDB copy, the store over it, and the pull its socket's
  * hint runs. `network.up = false` makes every pull fail as an unreachable server does;
- * `network.refused` answers it as the server refusing a person who left the household.
+ * `network.refused` answers it as the server refusing a person who left the household. Writes go
+ * to `shared`; a pull goes to the server of its household, `shared` or one of `others`.
  */
-function device(shared: ReturnType<typeof server>) {
+function device(shared: ReturnType<typeof server>, ...others: ReturnType<typeof server>[]) {
   const network = { up: true, refused: false }
+  const servers = [shared, ...others]
   const copy = deviceCopy({
     copy: openChangesCopy(USER, new IDBFactory() as unknown as globalThis.IDBFactory),
-    fetch(_group, after) {
+    fetch(group, after) {
       if (network.refused) return Promise.reject(new RealtimeRequestError("not_found", "gone"))
-      return network.up ? shared.changes(after) : Promise.reject(new TypeError("Failed to fetch"))
+      const serving = servers.find((one) => one.group === group)
+      if (!serving) throw new Error(`No server for ${group}`)
+      return network.up ? serving.changes(after) : Promise.reject(new TypeError("Failed to fetch"))
     },
   })
   /** A store over the same copy, as the page opens after a reload. */
@@ -212,11 +219,50 @@ describe("the rules store over the device copy", () => {
     await a.store.open(groupId)
     const rule = await a.store.create({ groupId, ...fields })
     shared.online.skip = () => Promise.reject(new RealtimeRequestError("forbidden", "no"))
+    shared.online.delete = () => Promise.reject(new RealtimeRequestError("forbidden", "no"))
 
     await expect(a.store.skip({ groupId, id: rule.id, date: "2027-01-01" })).rejects.toThrow("no")
+    await expect(a.store.delete({ groupId, id: rule.id, version: rule.version }))
+      .rejects.toThrow("no")
 
     expect(a.store.rules.value[0].skippedDates).toEqual([])
     expect((await a.copy.recurringRules.readRules(groupId))[0].skippedDates).toEqual([])
+    expect(ids(a.store.rules.value)).toEqual([rule.id])
+    expect(ids(await a.copy.recurringRules.readRules(groupId))).toEqual([rule.id])
+    expect(a.store.undo.value).toBeNull()
+  })
+
+  it("keeps each household's rules to its own list and copy", async () => {
+    const shared = server()
+    const neighbour = server("g-2")
+    const a = device(shared, neighbour)
+    const ours = await a.store.create({ groupId, ...fields })
+    const theirs = (await neighbour.online.create({
+      groupId: "g-2",
+      id: neighbour.online.newId(),
+      ...fields,
+      memo: "Gym",
+    })).rule
+
+    await a.store.open("g-2")
+    expect(ids(a.store.rules.value)).toEqual([theirs.id])
+    await a.store.open(groupId)
+    expect(ids(a.store.rules.value)).toEqual([ours.id])
+    expect(ids(await a.copy.recurringRules.readRules("g-2"))).toEqual([theirs.id])
+  })
+
+  it("leaves the list on screen alone when a write answers with another household's rule", async () => {
+    const shared = server()
+    const a = device(shared)
+    // No hint reaches this device: only the write's own answer can change its list.
+    shared.hints.length = 0
+    await a.store.open(groupId)
+    const ours = await a.store.create({ groupId, ...fields })
+
+    const theirs = await a.store.create({ groupId: "g-2", ...fields, memo: "Gym" })
+
+    expect(theirs.groupId).toBe("g-2")
+    expect(ids(a.store.rules.value)).toEqual([ours.id])
   })
 
   it("shows a refusal of the read, and drops the group's copy, instead of the saved rules", async () => {

@@ -39,6 +39,7 @@ import { membersStore } from "./state/members.ts"
 import { importsStore } from "./state/imports.ts"
 import { createChangeCheck, createPull } from "./state/pull.ts"
 import { emailStore } from "./state/email.ts"
+import { resetSignedInStores } from "./state/signed-out.ts"
 import {
   connectionDisplay,
   flushOutbox,
@@ -68,11 +69,8 @@ import { HomeView } from "./views/HomeView.tsx"
 import { InstallOffer } from "./views/InstallOffer.tsx"
 import { InvitationView } from "./views/InvitationView.tsx"
 import { notificationsStore } from "./state/notifications.ts"
-import { invitationsStore } from "./state/invitations.ts"
 import { onboardingStore } from "./state/onboarding.ts"
 import { preferencesState } from "./state/preferences.ts"
-import { newNoteStore } from "./state/new-note.ts"
-import { billingStore } from "./state/billing.ts"
 import { NoteEditorView } from "./views/NoteEditorView.tsx"
 import { NotesView } from "./views/NotesView.tsx"
 import { TagsView } from "./views/TagsView.tsx"
@@ -373,29 +371,7 @@ export function App() {
     if (userId === undefined || sessionState.value.isMfaRequired) {
       // Signed out, or the second factor is still owed: drop the socket, the cursors and the data.
       forgetModules()
-      groupsStore.reset()
-      membersStore.reset()
-      notesStore.reset()
-      tagsStore.reset()
-      accountsStore.reset()
-      categoriesStore.reset()
-      transactionsStore.reset()
-      transfersStore.reset()
-      recurringStore.reset()
-      budgetsStore.reset()
-      overviewStore.reset()
-      householdTotalStore.reset()
-      householdSettingsStore.reset()
-      profileStore.reset()
-      selectionStore.reset()
-      emailStore.reset()
-      billingStore.reset()
-      invitationsStore.reset()
-      notificationsStore.reset()
-      onboardingStore.reset()
-      preferencesState.reset()
-      newNoteStore.reset()
-      importsStore.reset()
+      resetSignedInStores()
       return
     }
     // The REST read is the pull: it runs at start-up, after every reconnect and for every push
