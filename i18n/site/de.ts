@@ -332,6 +332,8 @@ export default {
   "FeatureVisuals.deployCaption":
     "Gekürzt: Die Ausgaben von rsync und Compose zwischen den Schritten sind weggelassen.",
   "FeatureVisuals.services": "Dienste auf dem Server",
+  "FeatureVisuals.serviceFiles": "Garage-Dateispeicher",
+  "FeatureVisuals.serviceBackups": "restic-Backups",
   "Loops.realtimeName": "Live-Sync",
   "Loops.realtimeTitle":
     "Im linken Fenster wird eine Ausgabe von €64.50 erfasst, und im rechten Fenster steigt das Travel-Budget ohne Neuladen von €171.80 auf €236.30.",

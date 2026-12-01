@@ -338,6 +338,8 @@ export default {
   "FeatureVisuals.deployCaption":
     "Version abrégée : la sortie de rsync et de Compose entre les étapes est omise.",
   "FeatureVisuals.services": "Services sur le serveur",
+  "FeatureVisuals.serviceFiles": "Stockage de fichiers Garage",
+  "FeatureVisuals.serviceBackups": "Sauvegardes restic",
   "Loops.realtimeName": "Synchronisation en direct",
   "Loops.realtimeTitle":
     "Une dépense de €64.50 ajoutée dans la fenêtre de gauche fait passer le budget Travel, dans la fenêtre de droite, de €171.80 à €236.30, sans rechargement.",

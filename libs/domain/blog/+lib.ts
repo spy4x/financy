@@ -15,6 +15,7 @@ import type { AdminBlogSharingSummary } from "./sharing.ts"
 
 export * from "./figures.ts"
 export * from "./sharing.ts"
+export * from "./videos.ts"
 
 /**
  * The blog: posts an operator writes in the admin app and the public website shows once
@@ -385,7 +386,10 @@ const postFields = {
   "intro?": `string | null`,
   "relatedFeature?": `string | null`,
   bodyMd: `string`,
-  /** One of the languages the apps ship; left out, the product's main language. */
+  /**
+   * One of the languages the apps ship. Left out, a new post gets the product's main language and
+   * an edited post keeps the language it has.
+   */
   "language?": type.enumerated(...LANGUAGES),
   "translationOf?": type(UUID_PATTERN).or(`null`),
 } as const

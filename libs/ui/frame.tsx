@@ -43,8 +43,8 @@ import { useAppText } from "./i18n.ts"
  * Transactions, Accounts and Categories. The phone bar shows the first four and keeps its last slot
  * for Account, so all four fit. The groups list and the selected group's Activity open from the
  * group switcher ({@link GroupPicker}, {@link GroupSheet}); Budgets from the Overview's Budgets card,
- * `g b` and the search. Profile, Repeating entries, Tags and Notes are in the account menu (the last
- * two left out with the notes off); Tags is in Notes' "More actions" too, and Repeating entries in
+ * `g b` and the search. Profile, Repeating entries, Tags and Notes are in the account menu (Notes
+ * left out with the notes off); Tags is in Notes' "More actions" too, and Repeating entries in
  * Transactions'. Labels come from `t`, the app's translator. Each entry names the keys `keys` holds
  * for its address ({@link entryKeys}): its tooltip reads "Transactions (G X)".
  */
@@ -199,8 +199,7 @@ export function shortcutsMenuItems(
  *
  * `shortcuts` draws the "Keyboard shortcuts" dialog; the app binds the keys ({@link ShortcutsList}).
  * A row that opens a page (`href`) names its keys on that page's entry while they work: a rail
- * cell, the bell or an account menu item ({@link entryKeys}). The account header shows none yet:
- * the desktop menu is too narrow for its hint beside the name.
+ * cell, the bell, the account menu's header (the profile) or one of its items ({@link entryKeys}).
  *
  * `search` is drawn once, at the end of the page's column, with no trigger of its own (such as
  * `SearchPalette`, which binds Ctrl K and `/` itself). Both "Search" entries open it by clicking
@@ -249,7 +248,7 @@ export function AppFrame(
     language?: AccountMenuLanguage
     /** Gives the page the wider column (64 rem), for a data table that needs it. */
     wide?: boolean
-    /** Whether the product keeps the notes example; off, no Notes or Tags entry shows. */
+    /** Whether the product keeps the notes example; off, no Notes entry shows. Tags stays. */
     notes?: boolean
     children: ComponentChildren
   },
@@ -291,25 +290,24 @@ export function AppFrame(
       account={{
         user: { name, email, avatarUrl: user.avatarUrl },
         headerHref: SCREEN_PATHS.profile,
+        headerKeyshortcuts: keys.get(SCREEN_PATHS.profile),
         items: [
           {
             label: t.t("Frame.recurring"),
             href: RECURRING_PATHS.list,
             keyshortcuts: keys.get(RECURRING_PATHS.list),
           },
+          {
+            label: t.t("Frame.tags"),
+            href: TAG_PATHS.list,
+            keyshortcuts: keys.get(TAG_PATHS.list),
+          },
           ...(notes
-            ? [
-              {
-                label: t.t("Frame.tags"),
-                href: TAG_PATHS.list,
-                keyshortcuts: keys.get(TAG_PATHS.list),
-              },
-              {
-                label: t.t("Frame.notes"),
-                href: NOTE_PATHS.list,
-                keyshortcuts: keys.get(NOTE_PATHS.list),
-              },
-            ]
+            ? [{
+              label: t.t("Frame.notes"),
+              href: NOTE_PATHS.list,
+              keyshortcuts: keys.get(NOTE_PATHS.list),
+            }]
             : []),
           ...shortcutsMenuItems(shortcuts, t.t("Frame.shortcuts")),
         ],

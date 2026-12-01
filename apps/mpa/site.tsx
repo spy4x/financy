@@ -424,7 +424,7 @@ export function SiteFrame(
             <p class="text-sm text-muted">{t.t(`SiteFooter.pitch`)}</p>
           </div>
         }
-        groups={footerGroups(t, href, blog, state.notes, state.contactLinks ?? [])}
+        groups={footerGroups(t, href, path, blog, state.notes, state.contactLinks ?? [])}
         aside={state.newsletter && footerNewsletter ? <FooterNewsletter /> : undefined}
         bottom={
           <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -604,6 +604,7 @@ export function sectionLinks(
 function footerGroups(
   t: Translator<string>,
   href: (path: string) => string,
+  path: string,
   blog: boolean,
   notes: boolean,
   contactLinks: readonly PublicContactLink[],
@@ -611,6 +612,9 @@ function footerGroups(
   const contact: SiteFooterGroup[] = contactLinks.length > 0
     ? [{ title: t.t(`SiteFooter.contact`), links: contactFooterLinks(contactLinks) }]
     : []
+  // On the home page, its sections are bare fragments: the renderer marks every root-relative link
+  // to the current path as the current page, `#fragment` or not.
+  const homeSection = (id: string) => path === `/` ? `#${id}` : href(`/#${id}`)
   return [
     {
       title: t.t(`SiteFooter.product`),
@@ -633,7 +637,7 @@ function footerGroups(
         { label: t.t(`SiteFooter.docs`), href: href(DOCS_PATH) },
         ...(notes ? [{ label: t.t(`SiteFooter.apiDocs`), href: href(API_DOCS_PATH) }] : []),
         { label: t.t(`SiteFooter.changelog`), href: href(CHANGELOG_PATH) },
-        { label: t.t(`SiteFooter.status`), href: href(`/#status`) },
+        { label: t.t(`SiteFooter.status`), href: homeSection(`status`) },
       ],
     },
     {
@@ -694,7 +698,12 @@ export function NewsletterForm({ id }: { id: string }): JSX.Element {
         required
         data-e2e={`${id}-subscribe-email`}
       />
-      <Button type="submit" variant="secondary" data-e2e={`${id}-subscribe-submit`}>
+      <Button
+        type="submit"
+        variant="secondary"
+        class="shrink-0 whitespace-nowrap"
+        data-e2e={`${id}-subscribe-submit`}
+      >
         {t.t(`NewsletterForm.submit`)}
       </Button>
     </form>

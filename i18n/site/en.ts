@@ -336,6 +336,8 @@ export default {
   "FeatureVisuals.deployCaption":
     "Shortened: the rsync and Compose output between the steps is left out.",
   "FeatureVisuals.services": "Services on the server",
+  "FeatureVisuals.serviceFiles": "Garage file store",
+  "FeatureVisuals.serviceBackups": "restic backups",
   "Loops.realtimeName": "Live sync",
   "Loops.realtimeTitle":
     "An expense of €64.50 added in the left window moves the Travel budget in the right window from €171.80 to €236.30, with no reload.",

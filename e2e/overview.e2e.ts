@@ -1,5 +1,5 @@
 import { expect, test } from "./fixtures/stack.ts"
-import { expectTabStaysIn, signIn } from "./fixtures/app.ts"
+import { expectTabStaysIn, gotoApp, signIn } from "./fixtures/app.ts"
 import { uuidV7 } from "@jsr/spy4x__platform/universal/uuid"
 import { payForGroup, signUpWithCode } from "./fixtures/sign-up.ts"
 import { PRODUCT_NAME } from "../libs/ui/brand.ts"
@@ -18,7 +18,8 @@ const password = "Passw0rd!"
 
 test.describe("group overview", () => {
   test("a widget hidden from its menu stays hidden after a reload, and Reset layout shows it again", async ({ page, request }) => {
-    test.setTimeout(90_000)
+    // Under load, signing in alone can spend 60 s on its own retries of the landing page.
+    test.setTimeout(150_000)
     const email = `e2e-overview-${uuidV7().slice(-8)}@example.com`
     const cleanup = async () => {
       const response = await request.post(`${appBase}/api/test/cleanup-user`, {
@@ -47,18 +48,21 @@ test.describe("group overview", () => {
       await expect(page.getByText("Notes added hidden.")).toBeVisible()
       await expect(added).toHaveCount(0)
 
-      await page.reload()
-      await expect(page.locator(`[data-e2e="overview-widget-notes.total"]`)).toBeVisible()
+      // A bare `page.reload()` leaves a blank page when a container starting on the host breaks
+      // its module requests (`gotoApp` says why), so the reload goes through `gotoApp`, which
+      // makes it again. The total must also finish loading before the hidden card's absence
+      // counts: until then the layout may not be drawn yet.
+      const total = page.locator(`[data-e2e="overview-widget-notes.total"]`)
+      await gotoApp(page, page.url(), total, () => page.reload())
+      await expect(total).not.toHaveAttribute("aria-busy", "true")
       await expect(added).toHaveCount(0)
 
       await page.locator("[data-e2e=overview-menu]").click()
       await page.getByRole("menuitem", { name: "Reset layout" }).click()
       await expect(added).toBeVisible()
-      await page.reload()
-      await expect(added).toBeVisible()
+      await gotoApp(page, page.url(), added, () => page.reload())
 
-      await page.goto(`/overview/${uuidV7()}`)
-      await expect(page.getByText("This group does not exist.")).toBeVisible()
+      await gotoApp(page, `/overview/${uuidV7()}`, page.getByText("This group does not exist."))
     } finally {
       await cleanup()
     }
@@ -138,7 +142,9 @@ test.describe("group overview", () => {
         const groupId = uuidV7()
         const created = await page.request.post(`${appBase}/api/groups`, {
           headers,
-          data: { id: groupId, name },
+          // In UTC, the zone this spec picks its days and months in; left out, the household
+          // takes the browser's zone, whose day and month differ from UTC's near midnight.
+          data: { id: groupId, name, timeZone: `UTC` },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -177,8 +183,8 @@ test.describe("group overview", () => {
       const work = await household("Work")
       await call(`group.select`, { groupId: work })
 
-      await page.goto(`/overview/${home}`)
       const income = page.locator(`[data-e2e="overview-widget-money.income"]`)
+      await gotoApp(page, `/overview/${home}`, income)
       await expect(income).toContainText("€3,000.00")
       await expect(page.locator(`[data-e2e=overview-empty-group]`)).toHaveCount(0)
 
@@ -222,7 +228,9 @@ test.describe("group overview", () => {
         const groupId = uuidV7()
         const created = await page.request.post(`${appBase}/api/groups`, {
           headers,
-          data: { id: groupId, name },
+          // In UTC, the zone this spec picks its days and months in; left out, the household
+          // takes the browser's zone, whose day and month differ from UTC's near midnight.
+          data: { id: groupId, name, timeZone: `UTC` },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -270,8 +278,8 @@ test.describe("group overview", () => {
       const work = await household("Work")
       await call(`group.select`, { groupId: work })
 
-      await page.goto(`/overview/${home}`)
       const card = page.locator(`[data-e2e="overview-widget-budgets.month"]`)
+      await gotoApp(page, `/overview/${home}`, card)
       await expect(card.locator(`[data-e2e=budget-widget-sentence]`)).toHaveText(
         /^0 of 1 budget on track; .Groceries and household supplies for the whole family. is .₫124,000,000. over\.$/,
       )
@@ -327,7 +335,9 @@ test.describe("group overview", () => {
         const groupId = uuidV7()
         const created = await page.request.post(`${appBase}/api/groups`, {
           headers,
-          data: { id: groupId, name },
+          // In UTC, the zone this spec picks its days and months in; left out, the household
+          // takes the browser's zone, whose day and month differ from UTC's near midnight.
+          data: { id: groupId, name, timeZone: `UTC` },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -386,8 +396,8 @@ test.describe("group overview", () => {
       const work = await household("Work")
       await call(`group.select`, { groupId: work })
 
-      await page.goto(`/overview/${home}`)
       const card = page.locator(`[data-e2e="overview-widget-money.categories"]`)
+      await gotoApp(page, `/overview/${home}`, card)
       // 128,000,000 of 168,000,000 is 76%, rounded down; Rice counts under its parent only.
       await expect(card.locator(`[data-e2e=category-widget-sentence]`)).toHaveText(
         `Most went to ⁨${longName}⁩: 76% of the spending in your categories.`,
@@ -440,7 +450,7 @@ test.describe("group overview", () => {
         currency: "GEL",
         memo: "Rent in lari",
       })
-      await page.goto(`/overview/${home}`)
+      await gotoApp(page, `/overview/${home}`, card)
       await expect(card.locator(`[data-e2e=category-widget-left-out]`)).toHaveText(
         "Leaves out spending in ⁨GEL⁩: no exchange rate for it yet.",
       )
@@ -490,7 +500,9 @@ test.describe("group overview", () => {
         const groupId = uuidV7()
         const created = await page.request.post(`${appBase}/api/groups`, {
           headers,
-          data: { id: groupId, name },
+          // In UTC, the zone this spec picks its days and months in; left out, the household
+          // takes the browser's zone, whose day and month differ from UTC's near midnight.
+          data: { id: groupId, name, timeZone: `UTC` },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -523,8 +535,8 @@ test.describe("group overview", () => {
       const work = await household("Work")
       await call(`group.select`, { groupId: work })
 
-      await page.goto(`/overview/${home}`)
       const card = page.locator(`[data-e2e="overview-widget-accounts.balances"]`)
+      await gotoApp(page, `/overview/${home}`, card)
       await expect(card.locator(`[data-e2e=accounts-total-amount]`)).toHaveText(
         /^.?₫9,876,544,210,000.?$/,
       )
@@ -559,7 +571,7 @@ test.describe("group overview", () => {
         date: new Date().toISOString().slice(0, 10),
         memo: "To the pot",
       })
-      await page.goto(`/overview/${home}`)
+      await gotoApp(page, `/overview/${home}`, card)
       await expect(rows.nth(1).locator(`[data-e2e=account-widget-balance]`)).toHaveText(
         /^.?₫1,210,000.?$/,
       )
@@ -642,8 +654,8 @@ test.describe("group overview", () => {
         })
       await entry(300_000)
 
-      await page.goto(`/overview/${home}`)
       const income = page.locator(`[data-e2e="overview-widget-money.income"]`)
+      await gotoApp(page, `/overview/${home}`, income)
       await expect(income).toContainText(`€3,000.00`)
       await entry(100_000)
 

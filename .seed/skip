@@ -56,3 +56,5 @@ docs/screenshots/*.gif
 apps/mpa/screenshots/capture.ts
 apps/mpa/screenshots/README.md
 media/demo/
+libs/server/db/migrations/2026_12_18_0001_post_videos.sql
+libs/server/db/migrations/2026_12_18_0002_blog_reading_minutes_cjk.sql
