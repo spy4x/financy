@@ -329,7 +329,7 @@ function Row(
           /* An asset's or a liability's value date sits under its name, never beside the badges:
             it says how old the balance on the right is. */
         }
-        <div class="flex min-w-0 flex-col gap-0.5">
+        <div class="flex min-w-0 flex-col gap-1">
           {canWrite
             ? (
               <Link

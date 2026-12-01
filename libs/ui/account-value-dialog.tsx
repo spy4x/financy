@@ -1,5 +1,5 @@
 import type { JSX } from "preact"
-import { useEffect, useState } from "preact/hooks"
+import { useEffect, useRef, useState } from "preact/hooks"
 import { Button } from "@spy4x/preact-ui/button"
 import { DialogActions } from "@spy4x/preact-ui/dialog-actions"
 import { ErrorState } from "@spy4x/preact-ui/error-state"
@@ -45,13 +45,14 @@ export function AccountValueDialog(props: AccountValueDialogProps): JSX.Element 
   const t = useAppText()
   const { locale } = useFormat()
   const [value, setValue] = useState<number | null>(account?.balance ?? null)
+  const field = useRef<HTMLDivElement>(null)
   const open = account !== null
   // Each opening starts from the balance as it is now, not from what was typed the last time.
   useEffect(() => {
     if (!account) return
     setValue(account.balance)
     const timer = setTimeout(() => {
-      const input = document.getElementById(ACCOUNT_VALUE_INPUT_ID) as HTMLInputElement | null
+      const input = field.current?.querySelector("input")
       input?.focus()
       input?.select()
     }, 0)
@@ -93,7 +94,7 @@ export function AccountValueDialog(props: AccountValueDialogProps): JSX.Element 
               hint={liability ? t.t(`AccountValue.liabilityHint`) : t.t(`AccountValue.assetHint`)}
             >
               {(wiring) => (
-                <div class="flex flex-col gap-1">
+                <div class="flex flex-col gap-1" ref={field}>
                   <MoneyInput
                     id={wiring.id}
                     aria-describedby={`${wiring["aria-describedby"] ?? ``} account-value-change`

@@ -62,7 +62,7 @@ function Split(
     { label: t.t(`AccountsTotal.debts`), amount: debts, key: `debts` },
   ]
   return (
-    <dl class="my-1 flex flex-wrap gap-x-10 gap-y-2" data-e2e="accounts-total-split">
+    <dl class="my-1 flex flex-wrap gap-x-8 gap-y-2" data-e2e="accounts-total-split">
       {parts.map((part) => (
         <div key={part.key} class="flex flex-col">
           <dt class="text-sm text-muted">{part.label}</dt>
