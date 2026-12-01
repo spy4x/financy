@@ -13,6 +13,12 @@ Deno.test("memoryKey is empty for a payee that is only a number, or none", () =>
   expect(memoryKey(``)).toBe(``)
 })
 
+Deno.test("memoryKey is empty for a payee whose key holds an invisible character past the memo's cut", () => {
+  // Card numbers drop out of the key, so the zero-width space past 500 characters lands in it.
+  expect(memoryKey(`${`1234 `.repeat(110)}shop​name`)).toBe(``)
+  expect(memoryKey(`${`1234 `.repeat(110)}shop name`)).toBe(`shop name`)
+})
+
 Deno.test("memoryKey cuts a long payee to the column's length without splitting a character", () => {
   expect(memoryKey(`a`.repeat(900))).toBe(`a`.repeat(PAYEE_KEY_MAX_LENGTH))
   const key = memoryKey(`a${`😀`.repeat(150)}`)

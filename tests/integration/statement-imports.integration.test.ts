@@ -22,6 +22,7 @@ import { TransactionKind } from "@domain/transactions"
 import { PostgresAccountRepository } from "@server/accounts/postgres-account-repository.ts"
 import { PostgresCategoryRepository } from "@server/categories/postgres-category-repository.ts"
 import { PostgresGroupDataMover } from "@server/groups/postgres-group-data-mover.ts"
+import { PostgresGroupPorter } from "@server/groups/postgres-group-porter.ts"
 import { listAdminImports } from "@server/imports/admin-imports.ts"
 import {
   deleteStaleImports,
@@ -51,7 +52,7 @@ import type { APIContext } from "../../apps/api/_types.ts"
 import { apiError } from "../../apps/api/_testing/api-error.ts"
 import { buildAuthData } from "../../apps/api/_testing/fake-auth.ts"
 import { createImportsRoute } from "../../apps/api/routes/imports.ts"
-import { MOVABLE_AGGREGATES } from "../../apps/api/services/db-base.ts"
+import { MOVABLE_AGGREGATES, PORTABLE_AGGREGATES } from "../../apps/api/services/db-base.ts"
 import { holdMemberChange, stillWaiting, team, withSchema } from "./group-team.ts"
 
 /**
@@ -721,6 +722,43 @@ Deno.test("payee memory: an archived category is not suggested", async () => {
 
     const next = await suggested(sql, h, statement([[`2026-03-01`, `Coffee Bar`, -300]]))
     expect(next.categories).toEqual([null])
+  })
+})
+
+Deno.test("payee memory: a choice of an archived category is saved on the entry and leaves the payee's live choice remembered", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const read = await uploaded(sql, h, statement([[`2026-03-01`, `Coffee Bar`, -300]]))
+    await confirm(sql, h, read.id, { "1": { category: h.groceries } })
+    await sql`UPDATE categories SET archived_at = CURRENT_TIMESTAMP WHERE id = ${h.shopping}`
+
+    const later = await uploaded(sql, h, statement([[`2026-04-01`, `Coffee Bar`, -300]]))
+    await confirm(sql, h, later.id, { "1": { category: h.shopping } })
+    const saved = (await entries(sql, h.groupId)).find((row) => row.date === `2026-04-01`)
+    expect(saved?.categoryId).toBe(h.shopping)
+    expect(await memory(sql, h.groupId)).toEqual([
+      { payeeKey: `coffee bar`, categoryId: h.groceries },
+    ])
+  })
+})
+
+Deno.test("payee memory: a payee with an invisible character past the memo's 500 characters is not remembered, and the household's export still reads", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    // The memo keeps the payee's first 500 characters, all card-like numbers, so the row passes;
+    // the numbers drop out of the payee's key, which would hold the zero-width space.
+    const payee = `${`1234 `.repeat(110)}shop​name`
+    const read = await uploaded(sql, h, statement([[`2026-03-01`, payee, -300]]))
+    const done = await confirm(sql, h, read.id, { "1": { category: h.shopping } })
+    expect(done).toMatchObject({ status: ImportStatus.COMMITTED, savedCount: 1 })
+    expect(await memory(sql, h.groupId)).toEqual([])
+
+    const porter = new PostgresGroupPorter(sql, PORTABLE_AGGREGATES)
+    const exported = await porter.exportGroup(h.groupId, h.owner)
+    let text = ``
+    for await (const piece of exported.chunks) text += piece
+    const parts = porter.check(JSON.parse(text), {}).parts
+    expect(parts.find((part) => part.kind === `transactions`)?.count).toBe(1)
   })
 })
 
