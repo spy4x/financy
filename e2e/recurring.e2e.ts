@@ -68,7 +68,9 @@ async function household(
   const groupId = uuidV7()
   const created = await owner.request.post(`${apiBase}/api/groups`, {
     headers,
-    data: { id: groupId, name },
+    // Pinned to UTC, the zone `today` and `dayOfMonth` count in; left out, it would be the
+    // browser's.
+    data: { id: groupId, name, timeZone: `UTC` },
   })
   expect(created.status(), await created.text()).toBe(201)
   await payForGroup(owner.request, apiBase, groupId)
@@ -113,13 +115,14 @@ const today = () => new Date().toISOString().slice(0, 10)
 /** Signs `email` in to the admin app as an operator, and presses Run now on the repeating entries. */
 async function runRepeatingEntriesNow(admin: BrowserContext, email: string): Promise<void> {
   const ops = await admin.newPage()
-  await ops.goto(`${adminBase}/sign-in`)
+  await gotoApp(ops, `${adminBase}/sign-in`, ops.locator("[data-e2e=auth-form-login]"))
   await ops.locator("[data-e2e=auth-form-login]").fill(email)
   await ops.locator("[data-e2e=auth-form-password]").fill(password)
   await ops.locator("[data-e2e=auth-form-submit]").click()
   await expect(ops.locator("[data-e2e=admin-dashboard-title]")).toBeVisible()
-  await ops.goto(`${adminBase}/jobs?tab=repeating`)
-  await ops.locator("[data-e2e='admin-repeating-run-recurring.make-entries']").click()
+  const runNow = ops.locator("[data-e2e='admin-repeating-run-recurring.make-entries']")
+  await gotoApp(ops, `${adminBase}/jobs?tab=repeating`, runNow)
+  await runNow.click()
   await expect(ops.locator("[data-e2e=admin-job-toast]").first()).toBeVisible()
 }
 
