@@ -2,10 +2,14 @@ import { expect } from "@std/expect"
 import { describe, it } from "@std/testing/bdd"
 import { ConnectionLostError, RealtimeRequestError } from "@spy4x/realtime"
 import type { CallPort } from "@spy4x/realtime/calls"
-import { createCollections } from "@spy4x/realtime/collections"
+import { createCollections, type ReferenceRemoved } from "@spy4x/realtime/collections"
 import { createMemoryOutboxStore } from "@spy4x/realtime/outbox"
 import { TransactionKind } from "@domain/transactions"
 import type { TransactionItem, TransactionsDependencies } from "../state/transactions.ts"
+import type { TagItem } from "../state/tags.ts"
+import { createMemoryTagsCache } from "./memory-tags-cache.ts"
+import type { TagPayload } from "./tags-cache.ts"
+import { tagsCollection } from "./tags-collection.ts"
 import { createMemoryTransactionsCache } from "./memory-transactions-cache.ts"
 import type { TransactionPayload } from "./transactions-cache.ts"
 import {
@@ -30,6 +34,7 @@ function entry(id: string, overrides: Partial<TransactionItem> = {}): Transactio
     converted: true,
     memo: "Coffee",
     date: "2026-11-10",
+    tagIds: [],
     version: 1,
     changeSequence: "1",
     createdByUserId: 1,
@@ -49,9 +54,13 @@ interface Sent {
 /** The entries of user 1 on one memory device, over a server the test plays. */
 function harness() {
   const sent: Sent[] = []
+  const removed: ReferenceRemoved[] = []
   const state = {
     online: true,
-    server: (call: Sent): unknown => ({ transaction: entry(String(call.payload.id)) }),
+    server: (call: Sent): unknown =>
+      call.name.startsWith("tag.")
+        ? { tag: tag(String(call.payload.id)) }
+        : { transaction: entry(String(call.payload.id)) },
   }
   const calls: CallPort = {
     async command(name, payload) {
@@ -68,11 +77,18 @@ function harness() {
     cache,
     store: createMemoryOutboxStore<TransactionPayload, TransactionItem>(),
   })
+  const tags = tagsCollection({
+    userId: 1,
+    cache: createMemoryTagsCache(),
+    store: createMemoryOutboxStore<TagPayload, TagItem>(),
+  })
   const collections = createCollections({
-    collections: [definition],
+    // The tags are the entries' parent, so they are registered first.
+    collections: [tags, definition],
     calls,
     canSend: () => state.online,
     now: () => "2026-11-12T09:00:00.000Z",
+    onReferenceRemoved: (event) => removed.push(event),
   })
   const transactions = collections.get(definition)
   const restored: string[] = []
@@ -94,7 +110,32 @@ function harness() {
     transactions,
   }
   const dependencies = offlineTransactions(online, () => layer)
-  return { sent, state, cache, transactions, dependencies, restored }
+  return {
+    sent,
+    removed,
+    state,
+    cache,
+    collections,
+    tags: collections.get(tags),
+    transactions,
+    dependencies,
+    restored,
+  }
+}
+
+function tag(id: string): TagItem {
+  return {
+    id,
+    groupId,
+    name: id,
+    color: "#4b5563",
+    version: 1,
+    changeSequence: "1",
+    createdByUserId: 1,
+    updatedByUserId: 1,
+    createdAt: "2026-11-10T08:00:00.000Z",
+    updatedAt: "2026-11-10T08:00:00.000Z",
+  }
 }
 
 function refused(code: string) {
@@ -112,6 +153,7 @@ const typed = {
   memo: "Coffee",
   date: "2026-11-12",
   accountCurrency: "USD",
+  tagIds: [] as string[],
 }
 
 describe("the entries queue", () => {
@@ -132,6 +174,7 @@ describe("the entries queue", () => {
         currency: "EUR",
         memo: "Coffee",
         date: "2026-11-12",
+        tagIds: [],
       },
     }])
   })
@@ -291,5 +334,106 @@ describe("the entries queue", () => {
     const [queued] = transactions.outbox.entries()
     expect(queued.conflict?.message).toBe("No rate for that day")
     expect(goneReference(queued)).toBe(null)
+  })
+})
+
+describe("an entry's tags", () => {
+  it("sends the picked tags with a create, and with an edit made offline once back online", async () => {
+    const { dependencies, state, cache, collections, sent } = harness()
+    await dependencies.create({ ...typed, tagIds: ["tag-trip"] })
+    await cache.putTransaction(entry("t-1"))
+    state.online = false
+
+    const { transaction } = await dependencies.update({
+      ...typed,
+      id: "t-1",
+      date: "2026-11-10",
+      tagIds: ["tag-trip", "tag-work"],
+      version: 1,
+    })
+    state.online = true
+    await collections.flush()
+
+    expect(transaction.tagIds).toEqual(["tag-trip", "tag-work"])
+    expect(sent.map((call) => [call.name, call.payload.tagIds])).toEqual([
+      ["transaction.create", ["tag-trip"]],
+      ["transaction.update", ["tag-trip", "tag-work"]],
+    ])
+  })
+
+  it("sends a write queued before entries had tags without tagIds, so the entry keeps its own", async () => {
+    const { transactions, dependencies, cache, state, collections, sent } = harness()
+    await cache.putTransaction(entry("t-1", { tagIds: ["tag-trip"] }))
+    state.online = false
+    const queuedBeforeTags: TransactionPayload = {
+      groupId,
+      accountId: "a-usd",
+      categoryId: "c-food",
+      kind: TransactionKind.EXPENSE,
+      amount: 450,
+      currency: "EUR",
+      accountAmount: null,
+      memo: "Espresso",
+      date: "2026-11-10",
+      accountCurrency: "USD",
+    }
+
+    await transactions.outbox.submit({
+      kind: "update",
+      entityId: "t-1",
+      payload: queuedBeforeTags,
+      version: 1,
+    })
+    const [shown] = await dependencies.fetchList(groupId)
+    state.online = true
+    await collections.flush()
+
+    expect(shown).toMatchObject({ memo: "Espresso", tagIds: ["tag-trip"] })
+    expect(sent).toHaveLength(1)
+    expect("tagIds" in sent[0].payload).toBe(false)
+  })
+
+  it("is sent after a tag created offline, even when the entry was queued first", async () => {
+    const { dependencies, tags, state, collections, sent } = harness()
+    state.online = false
+    await dependencies.create({ ...typed, tagIds: ["tag-new"] })
+    await tags.outbox.submit({
+      kind: "create",
+      entityId: "tag-new",
+      payload: { groupId, name: "Trip", color: "#b91c1c" },
+    })
+    state.online = true
+    sent.length = 0
+
+    await collections.flush()
+
+    expect(sent.map((call) => [call.name, call.payload.id])).toEqual([
+      ["tag.create", "tag-new"],
+      ["transaction.create", "t-new"],
+    ])
+  })
+
+  it("loses a tag that will never exist, says which entries lost it, and sends them without it", async () => {
+    const { dependencies, tags, state, collections, sent, removed } = harness()
+    state.online = false
+    await tags.outbox.submit({
+      kind: "create",
+      entityId: "tag-new",
+      payload: { groupId, name: "Trip", color: "#b91c1c" },
+    })
+    await dependencies.create({ ...typed, tagIds: ["tag-new", "tag-kept"] })
+
+    expect(await tags.outbox.withdraw("tag-new")).toBe(true)
+    state.online = true
+    sent.length = 0
+    await collections.flush()
+
+    expect(removed.map((event) => event.children)).toEqual([[{
+      collection: "transactions",
+      entityId: "t-new",
+    }]])
+    expect(sent.map((call) => [call.name, call.payload.tagIds])).toEqual([
+      ["transaction.create", ["tag-kept"]],
+    ])
   })
 })

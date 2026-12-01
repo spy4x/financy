@@ -89,6 +89,7 @@ function entry(overrides: Partial<TransactionItem> = {}): TransactionItem {
     converted: false,
     memo: `Пятёрочка`,
     date: `2026-11-15`,
+    tagIds: [],
     version: 1,
     changeSequence: `1`,
     createdByUserId: 1,
