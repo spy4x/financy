@@ -262,13 +262,18 @@ from the bytes, never the file name.
 
 Financy's `app-history` kind (`libs/server/transactions/history-import.ts`) brings a household's
 history over from another finance app: Firefly III's transactions CSV, YNAB's register (the CSV, or
-the "Export budget" zip) and Actual Budget's "Export data" zip. `@spy4x/bank-statements` reads the
-file, at most 5 MiB and 20,000 rows. The app comes from the bytes, never the file name. There is no
+the "Export budget" zip), Actual Budget's "Export data" zip, and the CSV exports of the phone apps
+Wallet by BudgetBakers, Toshl, Spendee, Cashew and Zenmoney. `@spy4x/bank-statements` reads the
+file, at most 5 MiB and 20,000 rows. The app comes from the bytes, never the file name: a zip, or
+two header columns only that app's export has together. There is no
 screen for it yet; the API takes it like any kind.
 
 - **Upload options.** `currency`, optional: the currency of a YNAB or Actual export, which name
-  none. Left out, it is the household's base currency. Firefly III names each row's currency, and
-  that wins.
+  none. Left out, it is the household's base currency. Firefly III and the phone apps name each
+  row's currency, and that wins.
+- **Dates.** A phone app's short dates (`03/04/2024`) are read in the order the file's dates
+  tell; a file where no date has a part over 12 is refused, since the kind takes no date order
+  yet.
 - **Refused files.** A file of no app above, an export over the caps (including an Actual database
   that inflates past 32 MiB) and one with no entries are refused in words, quoting nothing from the
   file. A row the reader cannot read becomes a refused row naming its line; the rest stay.

@@ -66,7 +66,8 @@ export const BANK_STATEMENT_IMPORT_KIND: ImportKindLimits = {
 
 /**
  * The app history import kind's limits: Firefly III's transactions CSV, YNAB's export (the zip or
- * its register CSV) and Actual Budget's export zip, at most the generic 5 MiB and 20,000 rows. A
+ * its register CSV), Actual Budget's export zip and the CSV exports of Wallet by BudgetBakers,
+ * Toshl, Spendee, Cashew and Zenmoney, at most the generic 5 MiB and 20,000 rows. A
  * check reviews only the first 5,000 (`IMPORT_REVIEW_ROWS_MAX`); a save reviews every row. The
  * server's kind is `libs/server/transactions/history-import.ts`.
  */

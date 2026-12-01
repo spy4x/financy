@@ -1,7 +1,8 @@
 /**
  * Small synthetic exports of the apps the history import reads, for its unit and integration
- * tests: Firefly III's transactions CSV, YNAB's register as CSV and as a zip, and Actual Budget's
- * export zip with a SQLite database built here. Every name and number is made up.
+ * tests: Firefly III's transactions CSV, YNAB's register as CSV and as a zip, Actual Budget's
+ * export zip with a SQLite database built here, and the CSV exports of five phone apps. Every name
+ * and number is made up.
  *
  * @module
  */
@@ -140,6 +141,339 @@ export function ynabZip(register: Uint8Array = ynabCsv()): Uint8Array {
     "Home as of 2024-03-20 Register.csv": register,
   })
 }
+
+/** A phone app's CSV export, as the history import's tests read it. */
+export interface PhoneAppExport {
+  /** The app's name, as the kind's refusals spell it. */
+  app: string
+  /** What `detectHistoryFormat` answers for it. */
+  format: string
+  /** The export; with `drop`, without that column, a near miss its reader refuses. */
+  csv(drop?: string): Uint8Array
+  /** A column the reader needs that format detection does not look at. */
+  required: string
+}
+
+/** A CSV of `header` and `rows` split by `delimiter`, quoting a cell that needs it. */
+function phoneAppCsv(delimiter: string, header: string[], rows: string[][], drop?: string) {
+  const keep = header.map((name) => name !== drop)
+  const cell = (text: string) =>
+    /["\n]/.test(text) || text.includes(delimiter) ? `"${text.replaceAll(`"`, `""`)}"` : text
+  const line = (cells: string[]) => cells.filter((_, at) => keep[at]).map(cell).join(delimiter)
+  return encode([header, ...rows].map(line).join(`\n`) + `\n`)
+}
+
+/**
+ * The five phone apps' exports of one month in euros, each as its app writes it: lunch at the Cafe
+ * in Food on 15 March, a salary in Salary on the 16th, and 100.00 moved from Checking to Savings on
+ * the 17th, the transfer's two rows as the app writes them.
+ */
+export const PHONE_APP_EXPORTS: readonly PhoneAppExport[] = [
+  {
+    app: `Wallet by BudgetBakers`,
+    format: `budgetbakers-wallet`,
+    required: `currency`,
+    csv: (drop) =>
+      phoneAppCsv(`;`, [
+        `account`,
+        `category`,
+        `currency`,
+        `amount`,
+        `ref_currency_amount`,
+        `type`,
+        `payment_type`,
+        `note`,
+        `date`,
+        `transfer`,
+        `payee`,
+        `labels`,
+      ], [
+        [
+          `Checking`,
+          `Food`,
+          `EUR`,
+          `12.34`,
+          `12.34`,
+          `Expenses`,
+          `CASH`,
+          `Lunch`,
+          `2024-03-15T12:00:00.000Z`,
+          `false`,
+          `Cafe`,
+          `work`,
+        ],
+        [
+          `Checking`,
+          `Salary`,
+          `EUR`,
+          `2500.00`,
+          `2500.00`,
+          `Income`,
+          `TRANSFER`,
+          `March salary`,
+          `2024-03-16T09:00:00.000Z`,
+          `false`,
+          `Employer`,
+          ``,
+        ],
+        [
+          `Checking`,
+          `Transfer, withdraw`,
+          `EUR`,
+          `100.00`,
+          `100.00`,
+          `Expenses`,
+          `TRANSFER`,
+          `Saving`,
+          `2024-03-17T10:00:00.000Z`,
+          `true`,
+          ``,
+          ``,
+        ],
+        [
+          `Savings`,
+          `Transfer, withdraw`,
+          `EUR`,
+          `100.00`,
+          `100.00`,
+          `Income`,
+          `TRANSFER`,
+          `Saving`,
+          `2024-03-17T10:00:00.000Z`,
+          `true`,
+          ``,
+          ``,
+        ],
+      ], drop),
+  },
+  {
+    app: `Toshl`,
+    format: `toshl`,
+    required: `Currency`,
+    csv: (drop) =>
+      phoneAppCsv(`,`, [
+        `Date`,
+        `Account`,
+        `Category`,
+        `Tags`,
+        `Expense amount`,
+        `Income amount`,
+        `Currency`,
+        `In main currency`,
+        `Main currency`,
+        `Description`,
+      ], [
+        [`15/03/2024`, `Checking`, `Food`, `work`, `12.34`, ``, `EUR`, `12.34`, `EUR`, `Lunch`],
+        [
+          `16/03/2024`,
+          `Checking`,
+          `Salary`,
+          ``,
+          ``,
+          `2,500.00`,
+          `EUR`,
+          `2,500.00`,
+          `EUR`,
+          `March salary`,
+        ],
+        [`17/03/2024`, `Checking`, `Transfer`, ``, `100.00`, ``, `EUR`, `100.00`, `EUR`, `Saving`],
+        [`17/03/2024`, `Savings`, `Transfer`, ``, ``, `100.00`, `EUR`, `100.00`, `EUR`, `Saving`],
+      ], drop),
+  },
+  {
+    app: `Spendee`,
+    format: `spendee`,
+    required: `Currency`,
+    csv: (drop) =>
+      phoneAppCsv(`,`, [
+        `Date`,
+        `Wallet`,
+        `Type`,
+        `Category name`,
+        `Amount`,
+        `Currency`,
+        `Note`,
+        `Labels`,
+        `Author`,
+      ], [
+        [
+          `2024-03-15T12:00:00+01:00`,
+          `Checking`,
+          `Expense`,
+          `Food`,
+          `-12.34`,
+          `EUR`,
+          `Lunch`,
+          `#work`,
+          `Sam`,
+        ],
+        [
+          `2024-03-16T09:00:00+01:00`,
+          `Checking`,
+          `Income`,
+          `Salary`,
+          `2500`,
+          `EUR`,
+          `March salary`,
+          ``,
+          `Sam`,
+        ],
+        [
+          `2024-03-17T10:00:00+01:00`,
+          `Checking`,
+          `Outgoing Transfer`,
+          `Transfer`,
+          `-100`,
+          `EUR`,
+          `Saving`,
+          ``,
+          `Sam`,
+        ],
+        [
+          `2024-03-17T10:00:00+01:00`,
+          `Savings`,
+          `Incoming Transfer`,
+          `Transfer`,
+          `100`,
+          `EUR`,
+          `Saving`,
+          ``,
+          `Sam`,
+        ],
+      ], drop),
+  },
+  {
+    app: `Cashew`,
+    format: `cashew`,
+    required: `currency`,
+    csv: (drop) => {
+      const note = `Transferred Balance\nChecking → Savings`
+      return phoneAppCsv(`,`, [
+        `account`,
+        `amount`,
+        `currency`,
+        `title`,
+        `note`,
+        `date`,
+        `income`,
+        `category name`,
+        `subcategory name`,
+      ], [
+        [
+          `Checking`,
+          `-12.34`,
+          `EUR`,
+          `Cafe`,
+          `Lunch`,
+          `2024-03-15 12:00:00.000`,
+          `false`,
+          `Food`,
+          ``,
+        ],
+        [
+          `Checking`,
+          `2500.0`,
+          `EUR`,
+          `Employer`,
+          `March salary`,
+          `2024-03-16 09:00:00.000`,
+          `true`,
+          `Salary`,
+          ``,
+        ],
+        [
+          `Checking`,
+          `-100.0`,
+          `EUR`,
+          `Transferred Balance`,
+          note,
+          `2024-03-17 10:00:00.000`,
+          `false`,
+          `Balance Correction`,
+          ``,
+        ],
+        [
+          `Savings`,
+          `100.0`,
+          `EUR`,
+          `Transferred Balance`,
+          note,
+          `2024-03-17 10:00:01.000`,
+          `true`,
+          `Balance Correction`,
+          ``,
+        ],
+      ], drop)
+    },
+  },
+  {
+    app: `Zenmoney`,
+    format: `zenmoney`,
+    required: `outcomeCurrencyShortTitle`,
+    csv: (drop) =>
+      phoneAppCsv(`;`, [
+        `date`,
+        `categoryName`,
+        `payee`,
+        `comment`,
+        `outcomeAccountName`,
+        `outcome`,
+        `outcomeCurrencyShortTitle`,
+        `incomeAccountName`,
+        `income`,
+        `incomeCurrencyShortTitle`,
+        `createdDate`,
+        `changedDate`,
+        `qrCode`,
+      ], [
+        [
+          `2024-03-15`,
+          `Food`,
+          `Cafe`,
+          `Lunch`,
+          `Checking`,
+          `12.34`,
+          `EUR`,
+          `Checking`,
+          `0`,
+          `EUR`,
+          ``,
+          ``,
+          ``,
+        ],
+        [
+          `2024-03-16`,
+          `Salary`,
+          `Employer`,
+          `March salary`,
+          `Checking`,
+          `0`,
+          `EUR`,
+          `Checking`,
+          `2500`,
+          `EUR`,
+          ``,
+          ``,
+          ``,
+        ],
+        [
+          `2024-03-17`,
+          ``,
+          ``,
+          `Saving`,
+          `Checking`,
+          `100`,
+          `EUR`,
+          `Savings`,
+          `100`,
+          `EUR`,
+          ``,
+          ``,
+          ``,
+        ],
+      ], drop),
+  },
+]
 
 /** Actual Budget's tables, cut to the columns its reader uses. */
 const ACTUAL_SCHEMA = `
