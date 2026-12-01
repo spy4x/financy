@@ -292,6 +292,8 @@ export default {
   "FeatureSection.forDevelopers": "面向开发者",
   "FeatureVisuals.deployCaption": "已精简：省略了各步骤之间 rsync 和 Compose 的输出。",
   "FeatureVisuals.services": "服务器上的服务",
+  "FeatureVisuals.serviceFiles": "Garage 文件存储",
+  "FeatureVisuals.serviceBackups": "restic 备份",
   "Loops.realtimeName": "实时同步",
   "Loops.realtimeTitle":
     "在左侧窗口添加一笔 €64.50 的支出后，右侧窗口的 Travel 预算无需刷新，就从 €171.80 变为 €236.30。",

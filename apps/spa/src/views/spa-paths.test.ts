@@ -243,7 +243,12 @@ describe("spaPageTitle", () => {
     expect(title("/nowhere")).toBe(PRODUCT_NAME)
     expect(title("/notes/abc/extra")).toBe(PRODUCT_NAME)
     expect(title("/notes", false)).toBe(PRODUCT_NAME)
-    expect(title("/tags/abc", false)).toBe(PRODUCT_NAME)
+    expect(title("/tokens/new", false)).toBe(PRODUCT_NAME)
+  })
+
+  it("names the tags pages with the notes off, as they stay", () => {
+    expect(title("/tags", false)).toBe(`Tags · ${PRODUCT_NAME}`)
+    expect(title("/tags/abc", false)).toBe(`Tag · ${PRODUCT_NAME}`)
   })
 
   it("names the page in the translator's language", () => {

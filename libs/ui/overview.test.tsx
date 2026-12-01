@@ -399,7 +399,7 @@ describe("the group overview", () => {
     expect(customise().querySelector("[data-hotkey-hint]")).toBe(null)
   })
 
-  it("shows d on the range picker, announced, only while the single keys are on", async () => {
+  it("shows d on the date range's button, announced, only while the single keys are on", async () => {
     const range = () => find("[data-e2e=overview-range]")
     await mount(READY, { singleKeys: true })
     expect(range().getAttribute("aria-keyshortcuts")).toBe("D")
