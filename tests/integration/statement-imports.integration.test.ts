@@ -21,6 +21,7 @@ import {
 import { TransactionKind } from "@domain/transactions"
 import { PostgresAccountRepository } from "@server/accounts/postgres-account-repository.ts"
 import { PostgresCategoryRepository } from "@server/categories/postgres-category-repository.ts"
+import { PostgresGroupDataMover } from "@server/groups/postgres-group-data-mover.ts"
 import { listAdminImports } from "@server/imports/admin-imports.ts"
 import {
   deleteStaleImports,
@@ -50,6 +51,7 @@ import type { APIContext } from "../../apps/api/_types.ts"
 import { apiError } from "../../apps/api/_testing/api-error.ts"
 import { buildAuthData } from "../../apps/api/_testing/fake-auth.ts"
 import { createImportsRoute } from "../../apps/api/routes/imports.ts"
+import { MOVABLE_AGGREGATES } from "../../apps/api/services/db-base.ts"
 import { holdMemberChange, stillWaiting, team, withSchema } from "./group-team.ts"
 
 /**
@@ -1181,6 +1183,94 @@ Deno.test("statement transfers: Undo does not bring back a replaced entry whose 
     expect(await entryRow(sql, saved)).toMatchObject({ live: false })
     expect(await transfers(sql, h.groupId)).toEqual([])
     expect(await h.balances()).toEqual({ Bank: 0, Savings: 0 })
+  })
+})
+
+/** Undoes the import as the household's editor. */
+async function undone(sql: postgres.Sql, h: Household, importId: string) {
+  await handlers(sql).undo(
+    new ImportUndoCommand({ actor: actor(h.editor), groupId: h.groupId, importId }),
+  )
+}
+
+Deno.test("statement transfers: a deleted entry is never proposed", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const other = await typed(sql, h, h.savings, 25_000, `2026-01-11`)
+    await new PostgresTransactionRepository(sql).delete(
+      { groupId: h.groupId, id: other, expectedVersion: 1 },
+      h.owner,
+    )
+
+    expect((await proposed(sql, h, TO_SAVINGS)).transfers).toEqual([null, null])
+  })
+})
+
+Deno.test("statement transfers: an entry restored by hand and deleted again stays deleted after the import's Undo", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const entriesRepository = new PostgresTransactionRepository(sql)
+    const other = await typed(sql, h, h.savings, 25_000, `2026-01-11`)
+    const read = await proposed(sql, h, TO_SAVINGS)
+    await confirm(sql, h, read.id)
+    expect(await entryRow(sql, other)).toMatchObject({ live: false, replaced: read.id })
+
+    await entriesRepository.restore({ groupId: h.groupId, id: other, allowance: null }, h.owner)
+    expect(await entryRow(sql, other)).toMatchObject({ live: true, replaced: null })
+    // An entry restored by hand before the restore cleared the mark still carries it.
+    await sql`UPDATE transactions SET replaced_by_import_id = ${read.id} WHERE id = ${other}`
+    const { version } = await entryRow(sql, other)
+    await entriesRepository.delete(
+      { groupId: h.groupId, id: other, expectedVersion: version },
+      h.owner,
+    )
+
+    await undone(sql, h, read.id)
+    expect(await entryRow(sql, other)).toMatchObject({ live: false, replaced: null })
+    expect(await transfers(sql, h.groupId)).toEqual([])
+  })
+})
+
+Deno.test("statement transfers: Undo in the old household after a move of all its data leaves the moved entry deleted", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const other = await typed(sql, h, h.savings, 25_000, `2026-01-11`)
+    const read = await proposed(sql, h, TO_SAVINGS)
+    await confirm(sql, h, read.id)
+    // The owner's own first household, where they are the owner too.
+    const [{ home }] = await sql<{ home: string }[]>`
+      SELECT group_id::text AS home FROM group_members
+      WHERE user_id = ${h.owner} AND group_id <> ${h.groupId}
+    `
+    await new PostgresGroupDataMover(sql, MOVABLE_AGGREGATES).moveAll(
+      { fromGroupId: h.groupId, toGroupId: home },
+      h.owner,
+      {},
+    )
+
+    await undone(sql, h, read.id)
+    expect(await entryRow(sql, other)).toMatchObject({ live: false, replaced: read.id })
+  })
+})
+
+Deno.test("statement transfers: Undo deletes only its own import's transfers, even when its records name another's", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    await typed(sql, h, h.savings, 25_000, `2026-01-11`)
+    await typed(sql, h, h.savings, 7_000, `2026-02-11`)
+    const first = await proposed(sql, h, TO_SAVINGS)
+    await confirm(sql, h, first.id)
+    const second = await proposed(sql, h, statement([[`2026-02-10`, `To savings`, -7_000]]))
+    await confirm(sql, h, second.id)
+    const [{ id: secondTransfer }] = await sql<{ id: string }[]>`
+      SELECT id::text FROM transfers WHERE import_batch_id = ${second.id}
+    `
+    await sql`
+      INSERT INTO import_records (import_id, record_id) VALUES (${first.id}, ${secondTransfer})
+    `
+
+    await undone(sql, h, first.id)
+    expect((await transfers(sql, h.groupId)).map((row) => row.sent)).toEqual([7_000])
   })
 })
 // #endregion Transfers between the household's accounts
