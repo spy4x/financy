@@ -2687,6 +2687,7 @@ export default {
   "TransactionSpreadsheet.category": "Kategorie",
   "TransactionSpreadsheet.parentCategory": "Oberkategorie",
   "TransactionSpreadsheet.note": "Vermerk",
+  "TransactionSpreadsheet.tags": "Tags",
   "TransactionSpreadsheet.amount": "Betrag",
   "TransactionSpreadsheet.currency": "Währung",
   "TransactionSpreadsheet.baseAmount": "Betrag in Hauptwährung",

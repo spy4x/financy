@@ -245,6 +245,7 @@ export const DATA_EXPORT_SECTIONS: readonly DataExportSection[] = [
     // waiting in the trash included. Both amounts are in their currency's smallest unit, as
     // decimal text, as every BIGINT crosses: `amount` in `currency`, `accountAmount` in the
     // account's. The account and the category are ids from the lists above or another member's.
+    // `tagIds` names the entry's tags the person created, as `notes` does, space-separated.
     name: `finance_entries`,
     columns: [
       `id`,
@@ -258,6 +259,7 @@ export const DATA_EXPORT_SECTIONS: readonly DataExportSection[] = [
       `converted`,
       `memo`,
       `date`,
+      `tagIds`,
       `createdAt`,
       `updatedAt`,
       `deletedAt`,
@@ -266,7 +268,14 @@ export const DATA_EXPORT_SECTIONS: readonly DataExportSection[] = [
       sql`SELECT id, group_id, account_id, category_id,
         CASE kind WHEN 1 THEN 'expense' ELSE 'income' END AS kind,
         amount::text AS amount, currency, account_amount::text AS account_amount, converted,
-        memo, to_char(date, 'YYYY-MM-DD') AS date, created_at, updated_at, deleted_at
+        memo, to_char(date, 'YYYY-MM-DD') AS date,
+        COALESCE((
+          SELECT string_agg(transaction_tags.tag_id::text, ' ' ORDER BY transaction_tags.tag_id)
+          FROM transaction_tags JOIN tags ON tags.id = transaction_tags.tag_id
+          WHERE transaction_tags.transaction_id = transactions.id
+            AND tags.created_by_user_id = ${userId}
+        ), '') AS tag_ids,
+        created_at, updated_at, deleted_at
       FROM transactions
       WHERE created_by_user_id = ${userId} AND group_id IN (${memberOf(sql, userId)})
       ORDER BY created_at, id`,

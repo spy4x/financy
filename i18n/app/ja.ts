@@ -2453,6 +2453,7 @@ export default {
   "TransactionSpreadsheet.category": "カテゴリ",
   "TransactionSpreadsheet.parentCategory": "親カテゴリ",
   "TransactionSpreadsheet.note": "摘要",
+  "TransactionSpreadsheet.tags": "タグ",
   "TransactionSpreadsheet.amount": "金額",
   "TransactionSpreadsheet.currency": "通貨",
   "TransactionSpreadsheet.baseAmount": "メイン通貨換算額",

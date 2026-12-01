@@ -111,7 +111,14 @@ describe("who may change the main currency", () => {
 
 describe("reading the settings view the API sent", () => {
   const view = {
-    settings: { groupId, baseCurrency: "EUR", version: 0, chosen: false, updatedAt: null },
+    settings: {
+      groupId,
+      baseCurrency: "EUR",
+      version: 0,
+      chosen: false,
+      aiReview: false,
+      updatedAt: null,
+    },
     rates: [{
       base: "EUR",
       quote: "USD",
@@ -121,6 +128,8 @@ describe("reading the settings view the API sent", () => {
     }],
     ratedCurrencies: ["EUR", "USD"],
     coinPrices: [{ coin: "BTC", price: "69608.44966893936", date: "2026-10-30" }],
+    aiAvailable: true,
+    aiProvider: "deepseek",
   }
 
   it("keeps a well-formed view and turns the save time into a date", () => {
@@ -142,5 +151,16 @@ describe("reading the settings view the API sent", () => {
         .toBeNull()
     }
     expect(readHouseholdSettingsView({ ...view, coinPrices: undefined })).toBeNull()
+  })
+
+  it("keeps the AI switch and provider, and refuses a view without them", () => {
+    expect(readHouseholdSettingsView(view)).toMatchObject({
+      settings: { aiReview: false },
+      aiAvailable: true,
+      aiProvider: "deepseek",
+    })
+    expect(readHouseholdSettingsView({ ...view, aiAvailable: undefined })).toBeNull()
+    expect(readHouseholdSettingsView({ ...view, settings: { ...view.settings, aiReview: "on" } }))
+      .toBeNull()
   })
 })

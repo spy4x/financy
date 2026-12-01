@@ -256,7 +256,7 @@ export default {
   "FeatureExport.fileBudgets":
     "budgets.csv：月、カテゴリ、上限、上限の通貨、使った額、含まれていない通貨（為替レートなし）",
   "FeatureExport.fileTransactions":
-    "transactions.csv：日付、種類、口座、カテゴリ、親カテゴリ、摘要、金額、通貨、メイン通貨換算額、メイン通貨、為替レート（口座通貨1単位あたりのメイン通貨額）、レート基準日、レートの出典、口座の入出金額、口座通貨、登録者",
+    "transactions.csv：日付、種類、口座、カテゴリ、親カテゴリ、摘要、金額、通貨、メイン通貨換算額、メイン通貨、為替レート（口座通貨1単位あたりのメイン通貨額）、レート基準日、レートの出典、口座の入出金額、口座通貨、登録者、タグ",
   "FeatureExport.fileTransfers":
     "transfers.csv：日付、振替元の口座、送金額、送金通貨、振替先の口座、受取額、受取通貨、実質レート（送金通貨1単位あたりの受取額）、摘要",
   "FeatureExport.code": "エクスポートのコードを読む",

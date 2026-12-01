@@ -488,8 +488,14 @@ Deno.test("the demo seed fills the database with the fake data", async () => {
     `
     expect(Object.fromEntries(perMonth.map((row) => [`${row.month} ${row.currency}`, row.entries])))
       .toEqual(expected)
-    // The three latest months each hold entries in all three currencies.
-    const months = [...new Set(perMonth.map((row) => row.month))].sort().slice(-3)
+    // The three latest months each hold entries in all three currencies. Around a month's end a
+    // household east of the others is already in the next month, whose first hours may lack a
+    // currency, so the months counted stop at the month every household has reached.
+    const reached = data.groups.map((group) =>
+      isoDateInTz(NOW, group.timeZone).slice(0, 7)
+    ).sort()[0]
+    const months = [...new Set(perMonth.map((row) => row.month))]
+      .filter((month) => month <= reached).sort().slice(-3)
     expect(months).toHaveLength(3)
     for (const month of months) {
       const currencies = perMonth.filter((row) => row.month === month).map((row) => row.currency)

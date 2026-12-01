@@ -295,6 +295,17 @@ Deno.test("data export: lists the finance entries the person created, deleted on
     const mine = await entry(sql, { ...refs, userId: editor }, `Editor's lunch`)
     const binned = await entry(sql, { ...refs, userId: editor }, `Editor's binned`, true)
     await entry(sql, { ...refs, userId: owner }, `Owner's dinner`)
+    // The entry's tags the person made are listed; another member's tag id stays out, as notes do.
+    const [editorsTag, ownersTag] = [uuidV7(), uuidV7()]
+    await sql`
+      INSERT INTO tags (id, group_id, name, change_sequence, created_by_user_id) VALUES
+        (${editorsTag}, ${groupId}, 'Trip', 1, ${editor}),
+        (${ownersTag}, ${groupId}, 'Wedding', 1, ${owner})
+    `
+    await sql`
+      INSERT INTO transaction_tags (transaction_id, tag_id)
+      VALUES (${mine}, ${editorsTag}), (${mine}, ${ownersTag})
+    `
 
     const files = unzip(await buildDataExport(sql, editor, new Date()))
 
@@ -312,16 +323,18 @@ Deno.test("data export: lists the finance entries the person created, deleted on
       converted: true,
       memo: `Editor's lunch`,
       date: `2026-11-02`,
+      tagIds: editorsTag,
       createdAt: expect.stringMatching(/^\d{4}-/),
       updatedAt: expect.stringMatching(/^\d{4}-/),
       deletedAt: null,
     })
     expect(rows.find((row) => row.id === binned)).toMatchObject({
+      tagIds: ``,
       deletedAt: expect.stringMatching(/^\d{4}-/),
     })
     expect(Object.values(files).join(`\n`)).not.toContain(`Owner's dinner`)
     expect(files[`finance_entries.csv`].split(`\r\n`)[0]).toBe(
-      `\uFEFFid,groupId,accountId,categoryId,kind,amount,currency,accountAmount,converted,memo,date,createdAt,updatedAt,deletedAt`,
+      `\uFEFFid,groupId,accountId,categoryId,kind,amount,currency,accountAmount,converted,memo,date,tagIds,createdAt,updatedAt,deletedAt`,
     )
   })
 })

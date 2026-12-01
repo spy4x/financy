@@ -134,8 +134,8 @@ export interface OverviewScreenProps {
   rangeDataE2E?: string
   /**
    * Whether the page's single keys (`d` for the range, `c` for Customise) work: the app passes its
-   * single-keys setting and binds them. Only then does the menu's Customise show `c`. Left out, no
-   * key is shown.
+   * single-keys setting and binds them. Only then do the range picker show `d` and the menu's
+   * Customise show `c`. Left out, no key is shown.
    */
   singleKeys?: boolean
   navigate?: Navigate
@@ -323,6 +323,7 @@ export function OverviewScreen(props: OverviewScreenProps): JSX.Element {
                 now={props.now}
                 onRangeChange={props.onRangeChange}
                 dataE2E={props.rangeDataE2E}
+                keyshortcuts={props.singleKeys ? [`d`] : undefined}
               />
               {props.emptyGroup && (
                 <Card data-e2e="overview-empty-group">
@@ -440,6 +441,8 @@ export interface OverviewRangeRowProps {
   onRangeChange: (choice: DateRangeChoice) => void
   /** `data-e2e` of the picker's button. Defaults to `"overview-range"`. */
   dataE2E?: string
+  /** Keys the page binds to open the picker, shown and announced on its button. */
+  keyshortcuts?: readonly string[]
 }
 
 /**
@@ -474,6 +477,7 @@ export function OverviewRangeRow(props: OverviewRangeRowProps): JSX.Element {
             ? periodRange(periods, format, t.language)
             : t.t(`OverviewScreen.customRange`)}
         dataE2E={props.dataE2E ?? "overview-range"}
+        keyshortcuts={props.keyshortcuts}
       />
       <p class="text-sm text-muted" data-e2e="overview-period">
         {periods ? periodLine(t, periods, format) : t.t(`OverviewScreen.rangeTooLong`)}

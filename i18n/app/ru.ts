@@ -2875,6 +2875,7 @@ export default {
   "TransactionSpreadsheet.category": "Категория",
   "TransactionSpreadsheet.parentCategory": "Родительская категория",
   "TransactionSpreadsheet.note": "Комментарий",
+  "TransactionSpreadsheet.tags": "Метки",
   "TransactionSpreadsheet.amount": "Сумма",
   "TransactionSpreadsheet.currency": "Валюта",
   "TransactionSpreadsheet.baseAmount": "Сумма в основной валюте",

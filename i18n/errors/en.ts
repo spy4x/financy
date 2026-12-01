@@ -67,6 +67,10 @@ export default {
   "Field.slug": "Use lowercase letters, digits and hyphens only.",
   "Field.sourceSlugTaken": "Another source already uses this utm_source. Pick a different one.",
   "Field.timeZone": "We don't know this time zone. Pick another one.",
+  "Field.transactionTags": {
+    "one": "A transaction can have up to {count} tag.",
+    "other": "A transaction can have up to {count} tags.",
+  },
   "Field.unit": "Pick one of the options.",
   "Field.unknownLanguage": "The catalog doesn't support this language: {language}.",
   "Field.unknownSize": "This isn't one of the item's sizes.",

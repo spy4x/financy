@@ -72,6 +72,10 @@ export default {
   "Field.sourceSlugTaken":
     "Diese utm_source nutzt schon eine andere Quelle. Nimm bitte eine andere.",
   "Field.timeZone": "Diese Zeitzone kennen wir nicht. Wähle eine andere.",
+  "Field.transactionTags": {
+    "one": "Eine Buchung kann bis zu {count} Tag haben.",
+    "other": "Eine Buchung kann bis zu {count} Tags haben.",
+  },
   "Field.unit": "Wähle eine der Optionen.",
   "Field.unknownLanguage": "Diese Sprache gibt es im Katalog nicht: {language}.",
   "Field.unknownSize": "Diese Größe gibt es bei diesem Artikel nicht.",

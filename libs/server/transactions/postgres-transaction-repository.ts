@@ -41,6 +41,29 @@ interface TransactionRow extends postgres.Row, Omit<Transaction, "accountAmount"
   amount: string
 }
 
+/**
+ * Sets the tags of an entry to those of `tagIds` that exist in its household, as a note's are set.
+ * An id the household has no tag for (unknown, another household's, already deleted) is ignored,
+ * never an error: a device may have queued an entry naming a tag that is gone. Nothing here
+ * touches the entry's row; the write that calls it raises the version and records the change.
+ */
+async function setTransactionTags(
+  transaction: postgres.TransactionSql,
+  groupId: string,
+  transactionId: string,
+  tagIds: readonly string[],
+): Promise<void> {
+  await transaction`DELETE FROM transaction_tags WHERE transaction_id = ${transactionId}`
+  if (tagIds.length === 0) return
+  await transaction`
+    INSERT INTO transaction_tags (transaction_id, tag_id)
+    SELECT ${transactionId}, id FROM tags WHERE group_id = ${groupId} AND id IN ${
+    transaction(tagIds)
+  }
+    ON CONFLICT DO NOTHING
+  `
+}
+
 /** Reads a rate on a day, as the rate repository does. */
 interface RateReader {
   lookup: PostgresRateRepository["lookup"]
@@ -95,6 +118,10 @@ async function assertWriterNow(
  * group. Every statement names the group, so an id from another household matches no row; the
  * table's foreign keys on `(group_id, account_id)` and `(group_id, category_id)` hold the same if a
  * statement forgot it (R17).
+ *
+ * An entry's tags live in `transaction_tags` ({@link setTransactionTags}); every read returns their
+ * ids in id order. A deleted entry keeps its links, so a restore shows them again, and deleting a
+ * tag drops its links through the foreign key without touching any entry.
  *
  * Entries write no audit event: the group's activity lists changes to its setup (members,
  * accounts, categories), and an entry's author and editor stay on its row.
@@ -244,6 +271,9 @@ export class PostgresTransactionRepository implements TransactionRepository {
       `
     )[0]
     if (!inserted) return null
+    if (input.tagIds?.length) {
+      await setTransactionTags(transaction, input.groupId, input.id, input.tagIds)
+    }
     await this.assertRoom(input.groupId, input.allowance, role)
     return await this.stamp(transaction, input, actorId, TRANSACTION_EVENTS.created)
   }
@@ -281,6 +311,10 @@ export class PostgresTransactionRepository implements TransactionRepository {
             updated_at = CURRENT_TIMESTAMP
         WHERE id = ${input.id} AND group_id = ${input.groupId}
       `
+      // Left out, the tags stay as they are; given, they replace the whole set.
+      if (input.tagIds !== undefined) {
+        await setTransactionTags(transaction, input.groupId, input.id, input.tagIds)
+      }
       return await repository.stamp(transaction, input, actorId, TRANSACTION_EVENTS.updated)
     })
   }
@@ -504,7 +538,14 @@ export class PostgresTransactionRepository implements TransactionRepository {
       transactions.updated_by_user_id,
       transactions.created_at,
       transactions.updated_at,
-      transactions.deleted_at
+      transactions.deleted_at,
+      COALESCE(
+        (
+          SELECT array_agg(tag_id ORDER BY tag_id) FROM transaction_tags
+          WHERE transaction_id = transactions.id
+        ),
+        '{}'
+      ) AS tag_ids
     `
   }
 }
@@ -531,6 +572,7 @@ function toTransaction(row: TransactionRow): Transaction {
     converted: row.converted,
     memo: row.memo,
     date: row.date,
+    tagIds: row.tagIds,
     version: row.version,
     changeSequence: row.changeSequence,
     createdByUserId: row.createdByUserId,

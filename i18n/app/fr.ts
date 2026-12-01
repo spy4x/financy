@@ -2846,6 +2846,7 @@ export default {
   "TransactionSpreadsheet.category": "Catégorie",
   "TransactionSpreadsheet.parentCategory": "Catégorie parente",
   "TransactionSpreadsheet.note": "Libellé",
+  "TransactionSpreadsheet.tags": "Étiquettes",
   "TransactionSpreadsheet.amount": "Montant",
   "TransactionSpreadsheet.currency": "Devise",
   "TransactionSpreadsheet.baseAmount": "Montant en devise principale",

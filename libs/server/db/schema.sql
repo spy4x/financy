@@ -1564,6 +1564,9 @@ CREATE TABLE household_settings (
     updated_at TIMESTAMPTZ(3) DEFAULT CURRENT_TIMESTAMP NOT NULL,
     -- Set the first time a person saved the currency or an import carried a choice; never cleared.
     chosen_at TIMESTAMPTZ(3),
+    -- #111: whether the household lets the server send its review to the AI provider; see the
+    -- migration 2027_01_03_0001_ai_review.sql.
+    ai_review BOOLEAN DEFAULT false NOT NULL,
     CONSTRAINT household_settings_base_currency_check CHECK (base_currency ~ '^[A-Z]{3}$'),
     CONSTRAINT household_settings_version_check CHECK (version >= 1)
 );
@@ -1722,6 +1725,16 @@ CREATE INDEX idx_transactions_updated_by ON transactions (updated_by_user_id);
 -- The repeating job's key: one entry per rule and occurrence, a deleted one included.
 CREATE UNIQUE INDEX idx_transactions_recurring_occurrence
     ON transactions (recurring_rule_id, occurrence_date) WHERE recurring_rule_id IS NOT NULL;
+
+-- #13: an entry's tags (migration 2027_01_02_0001_transaction_tags.sql). Deleting a tag removes its
+-- links and changes no entry; the tag being in the entry's household is kept by the repository.
+CREATE TABLE transaction_tags (
+    transaction_id UUID NOT NULL REFERENCES transactions(id) ON DELETE CASCADE,
+    tag_id UUID NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
+    PRIMARY KEY (transaction_id, tag_id)
+);
+
+CREATE INDEX idx_transaction_tags_tag ON transaction_tags (tag_id);
 
 -- #696: records brought in from a file (docs/imports.md); see the migration for the columns.
 CREATE TABLE imports (
@@ -2064,3 +2077,17 @@ CREATE INDEX idx_goals_group_live ON goals (group_id) WHERE deleted_at IS NULL;
 CREATE INDEX idx_goals_group_change_sequence ON goals (group_id, change_sequence);
 CREATE INDEX idx_goals_created_by ON goals (created_by_user_id);
 CREATE INDEX idx_goals_updated_by ON goals (updated_by_user_id);
+
+-- #111: the AI review's monthly count of each household (2027_01_03_0001_ai_review.sql). A review
+-- is counted before its call and never given back; the server's total for a month sums its rows.
+-- No foreign key on `group_id`: a deleted household's rows stay, so they still count for the server.
+CREATE TABLE ai_review_counts (
+    group_id UUID NOT NULL,
+    month DATE NOT NULL,
+    reviews INT4 DEFAULT 0 NOT NULL,
+    PRIMARY KEY (group_id, month),
+    CONSTRAINT ai_review_counts_month_check CHECK (EXTRACT(DAY FROM month) = 1),
+    CONSTRAINT ai_review_counts_reviews_check CHECK (reviews >= 0)
+);
+
+CREATE INDEX idx_ai_review_counts_month ON ai_review_counts (month);

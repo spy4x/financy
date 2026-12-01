@@ -72,6 +72,11 @@ export default {
   "Field.slug": "Use só letras minúsculas, números e hifens.",
   "Field.sourceSlugTaken": "Outra origem já usa este utm_source. Escolha outro.",
   "Field.timeZone": "Não conhecemos este fuso horário. Escolha outro.",
+  "Field.transactionTags": {
+    "one": "Um lançamento pode ter até {count} etiqueta.",
+    "many": "Um lançamento pode ter até {count} etiquetas.",
+    "other": "Um lançamento pode ter até {count} etiquetas.",
+  },
   "Field.unit": "Escolha uma das opções.",
   "Field.unknownLanguage": "O catálogo não aceita este idioma: {language}.",
   "Field.unknownSize": "Este não é um dos tamanhos do item.",

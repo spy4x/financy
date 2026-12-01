@@ -14,6 +14,8 @@ export interface HouseholdHandlerDependencies {
   settings: HouseholdSettingsRepository
   rates: HouseholdRateReader
   groups: GroupRoleLookup
+  /** The server's AI provider (`AI_PROVIDER`), `null` when none is set. */
+  ai: { provider: string } | null
 }
 
 /**
@@ -32,6 +34,7 @@ export function createHouseholdUpdateSettingsHandler(
           groupId: data.groupId,
           baseCurrency: data.baseCurrency,
           expectedVersion: data.version,
+          aiReview: data.aiReview,
           requestId: data.requestId,
         },
         data.actor.userId,
@@ -47,7 +50,7 @@ export function createHouseholdUpdateSettingsHandler(
  * (`cqrs/token-scope.ts`), so coin prices never leave through the token API either.
  */
 export function createHouseholdSettingsHandler(
-  { settings, rates, groups }: HouseholdHandlerDependencies,
+  { settings, rates, groups, ai }: HouseholdHandlerDependencies,
 ): QueryHandler<HouseholdSettingsQuery> {
   return async ({ data }) => {
     assertCanReadHouseholdSettings(await groups.roleOf(data.groupId, data.actor.userId))
@@ -57,6 +60,8 @@ export function createHouseholdSettingsHandler(
       rates: await rates.latestEcbRates(ratedCurrencies),
       ratedCurrencies,
       coinPrices: await rates.coinPrices(),
+      aiAvailable: ai !== null,
+      aiProvider: ai?.provider ?? null,
     }
   }
 }

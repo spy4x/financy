@@ -31,6 +31,12 @@ import { type FieldErrors, fieldErrors } from "@spy4x/validation"
 /** The longest memo, in characters, after trimming. */
 export const TRANSACTION_MEMO_MAX_LENGTH = 500
 
+/**
+ * The most tags one entry carries, as many as a note's (`NOTE_TAG_MAX`): a request for more is
+ * refused, not cut short.
+ */
+export const TRANSACTION_TAG_MAX = 20
+
 /** How long a deleted entry waits to be restored before the worker removes it for good. */
 export const TRANSACTION_RESTORE_DAYS = 30
 
@@ -147,6 +153,8 @@ export interface Transaction {
   memo: string
   /** The calendar date the money moved, `YYYY-MM-DD`, in the household's time zone (R14). */
   date: string
+  /** The ids of the household's tags the entry carries, in id order. Only tags that exist appear. */
+  tagIds: string[]
   /** Starts at 1 and grows by one with every change; a change or delete must name it. */
   version: number
   /** The group's change sequence this entry was last written at, as a decimal string (BIGINT). */
@@ -175,6 +183,11 @@ const versionField = { version: "number.integer >= 1" } as const
 const groupIdField = { groupId: UUID_PATTERN } as const
 const idField = { id: UUID_PATTERN } as const
 /**
+ * The entry's tags. Left out on an update, the tags stay; given, the set is replaced. Ids the
+ * household has no tag for are ignored, as a note's are (`docs/aggregate-relations.md`).
+ */
+const tagIdsField = { "tagIds?": type(UUID_PATTERN).array() } as const
+/**
  * What a person types into an entry: never its sign, group, author or conversion flag (R18).
  * `accountAmount` is stated only for a manual rate; left out, the server converts. The currency is
  * an ISO 4217 code or a listed coin, as an account's may be. A repeating rule's entry template
@@ -199,6 +212,7 @@ export const transactionCreatePayloadSchema = type({
   ...entryFields,
   "memo?": "string",
   "date?": calendarDate,
+  ...tagIdsField,
   "+": "reject",
 })
 /**
@@ -212,6 +226,7 @@ export const transactionUpdatePayloadSchema = type({
   ...entryFields,
   memo: "string",
   date: calendarDate,
+  ...tagIdsField,
   ...versionField,
   "+": "reject",
 })
@@ -240,7 +255,8 @@ export const transactionLedgerPayloadSchema = type({
  * Validates `value` against `schema`, then trims the memo and checks its length in characters, so
  * an emoji counts as one, and refuses a memo with a control or an invisible character. A ledger
  * period that ends before it starts or is longer than {@link LEDGER_MAX_DAYS} is refused too.
- * Throws `TransactionError("INVALID_REQUEST")`.
+ * Repeated tag ids collapse to one, and more than {@link TRANSACTION_TAG_MAX} distinct ones are
+ * refused, before any write reads them. Throws `TransactionError("INVALID_REQUEST")`.
  */
 export function parseTransactionRequest<S extends Type<object>>(
   schema: S,
@@ -250,7 +266,17 @@ export function parseTransactionRequest<S extends Type<object>>(
   if (result instanceof type.errors) {
     throw new TransactionError("INVALID_REQUEST", result.summary, fieldErrors(result))
   }
-  const parsed = result as S["infer"] & { memo?: string; from?: string; to?: string }
+  const parsed = result as S["infer"] & {
+    memo?: string
+    from?: string
+    to?: string
+    tagIds?: string[]
+  }
+  if (parsed.tagIds !== undefined) {
+    const tagIds = [...new Set(parsed.tagIds)]
+    if (tagIds.length > TRANSACTION_TAG_MAX) throw tooManyTags()
+    parsed.tagIds = tagIds
+  }
   if (parsed.from !== undefined && parsed.to !== undefined) {
     const days = (parseIsoDate(parsed.to) - parseIsoDate(parsed.from)) / 86_400_000 + 1
     if (days < 1 || days > LEDGER_MAX_DAYS) {
@@ -279,6 +305,15 @@ export function parseTransactionRequest<S extends Type<object>>(
     )
   }
   return { ...parsed, memo }
+}
+
+/** The refusal of an entry with more than {@link TRANSACTION_TAG_MAX} distinct tags. */
+function tooManyTags(): TransactionError {
+  return new TransactionError(
+    "INVALID_REQUEST",
+    `An entry can carry at most ${TRANSACTION_TAG_MAX} tags`,
+    { tagIds: { code: "transactionTags", values: { rule: TRANSACTION_TAG_MAX } } },
+  )
 }
 // #endregion Request schemas
 
@@ -315,6 +350,11 @@ export interface TransactionFields {
   accountAmount?: number
   memo: string
   date: string
+  /**
+   * The household's tags the entry carries. Left out, a create carries none and an update keeps
+   * the entry's tags; given, the set is replaced. Ids the household has no tag for are ignored.
+   */
+  tagIds?: string[]
 }
 
 /** What a write reads about the entry's account and category, inside the household. */
@@ -1062,8 +1102,8 @@ const signedAmount =
 
 /**
  * One entry in a household's export file: what the server stored, both amounts and the conversion
- * flag included, so an import keeps them as they were and never converts again (R4). Its account
- * and category are named by their ids in the same file. Never a person, a version or a deleted
+ * flag included, so an import keeps them as they were and never converts again (R4). Its account,
+ * category and tags are named by their ids in the same file. Never a person, a version or a deleted
  * entry.
  */
 export const transactionExportEntrySchema = type({
@@ -1077,6 +1117,8 @@ export const transactionExportEntrySchema = type({
   converted: `boolean`,
   memo: `string`,
   date: calendarDate,
+  // Optional, so a file written before entries had tags still reads.
+  "tagIds?": type(UUID_PATTERN).array(),
   createdAt: `string.date.iso.parse`,
   updatedAt: `string.date.iso.parse`,
   "+": `reject`,
@@ -1095,6 +1137,8 @@ const TRANSACTION_EXPORT_LABELS = {
   converted: `converted flag`,
   memo: `memo`,
   date: `date`,
+  tagIds: `tags`,
+  "tagIds[]": `tag id`,
   createdAt: `creation date`,
   updatedAt: `last change date`,
 }
@@ -1104,6 +1148,9 @@ const TRANSACTION_EXPORT_LABELS = {
  * kind, an expense below zero and an income above (R5). Throws `TransactionError`.
  */
 export function parseTransactionExportEntry(entry: unknown): TransactionExportEntry {
+  // The schema checks every item of a list, so a huge `tagIds` is refused before it runs.
+  const tagIds = (entry as { tagIds?: unknown } | null)?.tagIds
+  if (Array.isArray(tagIds) && tagIds.length > TRANSACTION_TAG_MAX) throw tooManyTags()
   const shape = transactionExportEntrySchema(entry)
   if (shape instanceof type.errors) {
     throw new TransactionError(
