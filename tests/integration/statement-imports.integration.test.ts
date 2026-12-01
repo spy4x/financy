@@ -373,6 +373,67 @@ Deno.test("statement imports: a file with one of two equal rows saved before sav
   })
 })
 
+Deno.test("statement imports: an equal entry in another account of the household is not saved before", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const file = await fixture(`statement.ofx`)
+    const intoSavings = await uploaded(sql, h, file, { ...h.options, accountId: h.savings })
+    await confirm(sql, h, intoSavings.id)
+
+    const read = await uploaded(sql, h, file)
+    expect((await preview(sql, h, read.id)).reviews!.map((review) => review.skip)).toEqual(
+      [null, null],
+    )
+  })
+})
+
+Deno.test("statement imports: an entry found by its reference does not also skip an equal row without one", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    await imported(sql, h, statement([[`2026-03-01`, `Coffee Bar`, -300, `REF-1`]]))
+
+    const read = await uploaded(
+      sql,
+      h,
+      statement([
+        [`2026-03-01`, `Coffee Bar`, -300, `REF-1`],
+        [`2026-03-01`, `Coffee Bar`, -300],
+      ]),
+    )
+    expect((await preview(sql, h, read.id)).reviews!.map((review) => review.skip)).toEqual(
+      [SKIP_SAVED_BEFORE, null],
+    )
+  })
+})
+
+Deno.test("statement imports: of two equal rows near one transfer side, only one is skipped", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    await new PostgresTransferRepository(sql).create(
+      {
+        groupId: h.groupId,
+        id: uuidV7(),
+        fromAccountId: h.savings,
+        toAccountId: h.bank,
+        sentAmount: 25_000,
+        memo: ``,
+        date: `2026-03-02`,
+        allowance: null,
+      } as Parameters<PostgresTransferRepository[`create`]>[0],
+      h.owner,
+    )
+
+    const read = await uploaded(
+      sql,
+      h,
+      statement([[`2026-03-01`, `From savings`, 25_000], [`2026-03-01`, `From savings`, 25_000]]),
+    )
+    expect((await preview(sql, h, read.id)).reviews!.map((review) => review.skip)).toEqual(
+      [SKIP_TRANSFER, null],
+    )
+  })
+})
+
 Deno.test("statement imports: a row matching a side of a transfer within three days is skipped", async () => {
   await withSchema(async (sql) => {
     const h = await household(sql)
@@ -542,13 +603,19 @@ Deno.test("statement imports: the admin list shows the kind and the counts, and 
 // #region Payee memory
 
 /**
- * A QIF statement, one row per `[date, payee, amount in cents]`. QIF names the payee in a field of
+ * A QIF statement, one row per `[date, payee, amount in cents, bank reference?]`, the reference in
+ * QIF's number field. QIF names the payee in a field of
  * its own; the built-in CSV layout of `signed.csv` has only a description, which is the memo.
  */
-function statement(rows: readonly (readonly [string, string, number])[]): Uint8Array<ArrayBuffer> {
-  const entries = rows.map(([date, payee, cents]) => {
+function statement(
+  rows: readonly (readonly [string, string, number, string?])[],
+): Uint8Array<ArrayBuffer> {
+  const entries = rows.map(([date, payee, cents, reference]) => {
     const [year, month, day] = date.split(`-`)
-    return `D${month}/${day}'${year.slice(2)}\nT${(cents / 100).toFixed(2)}\nP${payee}\n^\n`
+    const number = reference === undefined ? `` : `N${reference}\n`
+    return `D${month}/${day}'${year.slice(2)}\nT${
+      (cents / 100).toFixed(2)
+    }\n${number}P${payee}\n^\n`
   })
   return new TextEncoder().encode(`!Type:Bank\n${entries.join(``)}`)
 }
