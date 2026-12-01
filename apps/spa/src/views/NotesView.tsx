@@ -4,6 +4,7 @@ import { useUrlFilters } from "@spy4x/preact-signals/use-url-filters"
 import { copyToClipboard } from "@spy4x/platform/browser/clipboard"
 import { useLocation, useSearch } from "wouter-preact"
 import { canMutateNotes } from "@domain/groups"
+import { singleKeys } from "@platform/shortcuts.ts"
 import { moveTargetsOf, NotesScreen } from "@ui/notes-screen.tsx"
 import { defaultDirection, NOTE_SORTS, type NoteFilters, type NoteSort } from "@ui/notes-filter.ts"
 import { groupsStore } from "../state/groups.ts"
@@ -175,6 +176,7 @@ export function NotesView() {
       youId={youId === null ? null : String(youId)}
       loading={store.loading.value || groupsStore.loading.value || groupId === null}
       listError={store.listError.value}
+      singleKeys={singleKeys.on.value}
       moveTargets={moveTargets}
       onMove={async ({ toGroupId, noteIds }) => {
         if (!await store.move(toGroupId, noteIds)) return

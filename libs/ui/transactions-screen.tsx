@@ -72,7 +72,8 @@ export interface TransactionsScreenProps {
   today: string
   /**
    * The key that opens the new transaction, as the platform writes it ("T"). Left out where it
-   * does nothing: single keys off, or a device with no keyboard.
+   * does nothing: single keys off, or a device with no keyboard. Given, the first-run hint names it
+   * and the header's New transaction shows and announces it.
    */
   newKey?: string
   onShowDeleted?: (show: boolean) => void
@@ -121,6 +122,7 @@ export function TransactionsScreen(props: TransactionsScreenProps): JSX.Element 
             Icon={IconPlus}
             href={TRANSACTION_PATHS.new}
             navigate={navigate}
+            keyshortcuts={props.newKey ? [`t`] : undefined}
             dataE2E="transaction-new"
           />
         )}
