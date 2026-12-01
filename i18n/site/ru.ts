@@ -325,6 +325,8 @@ export default {
   "FeatureSection.forDevelopers": "Для разработчиков",
   "FeatureVisuals.deployCaption": "Сокращено: вывод rsync и Compose между шагами опущен.",
   "FeatureVisuals.services": "Сервисы на сервере",
+  "FeatureVisuals.serviceFiles": "Файловое хранилище Garage",
+  "FeatureVisuals.serviceBackups": "Резервные копии restic",
   "Loops.realtimeName": "Синхронизация в реальном времени",
   "Loops.realtimeTitle":
     "Расход на €64.50, добавленный в левом окне, увеличивает бюджет Travel в правом окне с €171.80 до €236.30 без перезагрузки.",
