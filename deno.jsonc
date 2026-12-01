@@ -510,9 +510,10 @@
     "@spy4x/billing": "jsr:@spy4x/billing@1.130.0",
     "@spy4x/bank-statements": "jsr:@spy4x/bank-statements@1.130.0",
     // preact-components 16.0.0 imports these as caret ranges (^1.126.0), and caldav (via
-    // bank-statements) asks a caret range of time too, so every time range resolves to 1.130.0.
-    // Pinning that version keeps Seed's own imports and theirs on one copy, so the screens'
-    // `Formatters` match theirs. Keep time on the version those ranges resolve to in deno.lock.
+    // bank-statements) and server 1.132.0 ask caret ranges of time and platform too. Those ranges
+    // resolve to 1.134.0 in deno.lock, so until the pins here move to it, the SPA loads two copies
+    // of time and platform. Pinning the resolved version keeps Seed's own imports and theirs on one
+    // copy, so the screens' `Formatters` match theirs.
     "@spy4x/time": "jsr:@spy4x/time@1.130.0",
     "@spy4x/search": "jsr:@spy4x/search@1.130.0",
 
