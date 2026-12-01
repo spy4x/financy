@@ -1,5 +1,5 @@
 import { expect, test } from "./fixtures/stack.ts"
-import { expectTabStaysIn, signIn } from "./fixtures/app.ts"
+import { expectTabStaysIn, gotoApp, signIn } from "./fixtures/app.ts"
 import { uuidV7 } from "@jsr/spy4x__platform/universal/uuid"
 import { payForGroup, signUpWithCode } from "./fixtures/sign-up.ts"
 import { PRODUCT_NAME } from "../libs/ui/brand.ts"
@@ -18,7 +18,8 @@ const password = "Passw0rd!"
 
 test.describe("group overview", () => {
   test("a widget hidden from its menu stays hidden after a reload, and Reset layout shows it again", async ({ page, request }) => {
-    test.setTimeout(90_000)
+    // Under load, signing in alone can spend 60 s on its own retries of the landing page.
+    test.setTimeout(150_000)
     const email = `e2e-overview-${uuidV7().slice(-8)}@example.com`
     const cleanup = async () => {
       const response = await request.post(`${appBase}/api/test/cleanup-user`, {
@@ -47,18 +48,21 @@ test.describe("group overview", () => {
       await expect(page.getByText("Notes added hidden.")).toBeVisible()
       await expect(added).toHaveCount(0)
 
-      await page.reload()
-      await expect(page.locator(`[data-e2e="overview-widget-notes.total"]`)).toBeVisible()
+      // A bare `page.reload()` leaves a blank page when a container starting on the host breaks
+      // its module requests (`gotoApp` says why), so the reload goes through `gotoApp`, which
+      // makes it again. The total must also finish loading before the hidden card's absence
+      // counts: until then the layout may not be drawn yet.
+      const total = page.locator(`[data-e2e="overview-widget-notes.total"]`)
+      await gotoApp(page, page.url(), total, () => page.reload())
+      await expect(total).not.toHaveAttribute("aria-busy", "true")
       await expect(added).toHaveCount(0)
 
       await page.locator("[data-e2e=overview-menu]").click()
       await page.getByRole("menuitem", { name: "Reset layout" }).click()
       await expect(added).toBeVisible()
-      await page.reload()
-      await expect(added).toBeVisible()
+      await gotoApp(page, page.url(), added, () => page.reload())
 
-      await page.goto(`/overview/${uuidV7()}`)
-      await expect(page.getByText("This group does not exist.")).toBeVisible()
+      await gotoApp(page, `/overview/${uuidV7()}`, page.getByText("This group does not exist."))
     } finally {
       await cleanup()
     }
