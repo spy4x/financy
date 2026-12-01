@@ -895,6 +895,38 @@ describe(`/expense and /income in the Telegram bot`, () => {
       expect(bot.shown().at(-1)).toBe(EN.stale)
     })
 
+    it(`answers Save as saved, and stores nothing new, when an earlier Save of the talk stored it the day before`, async () => {
+      const bot = entryBot()
+      await bot.earlier(OWNER, bot.f.cash.id, bot.f.groceries.id)
+      await bot.send(`/expense`)
+      await bot.send(`12.50`)
+      const draft = [...bot.store.values.values()]
+        .map((raw) => JSON.parse(raw) as { id?: string; amount?: number })
+        .find((value) => value.id && value.amount === 1250)!
+      // The first Save stored it before midnight and never got to drop the draft; the server's
+      // today has moved on since, so the same id now names a different entry.
+      await bot.transactions.create({
+        groupId: HOME,
+        id: draft.id!,
+        accountId: bot.f.cash.id,
+        categoryId: bot.f.groceries.id,
+        kind: TransactionKind.EXPENSE,
+        amount: 1250,
+        currency: `USD`,
+        memo: ``,
+        date: `2026-11-01`,
+        allowance: null,
+      }, OWNER)
+
+      await bot.press(bot.data(EN.save))
+
+      expect(bot.shown().at(-1)).toBe(
+        `Expense: $12.50 · ${iso(`Cash`)} · ${iso(`Groceries`)} · today\n${EN.saved}`,
+      )
+      expect(bot.entries()).toHaveLength(2)
+      expect(bot.store.values.size).toBe(0)
+    })
+
     it(`takes the buttons off the summary once saved`, async () => {
       const bot = entryBot()
       await bot.earlier(OWNER, bot.f.cash.id, bot.f.groceries.id)
