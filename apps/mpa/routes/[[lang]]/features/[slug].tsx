@@ -17,6 +17,7 @@ import { Band } from "../../../components/band.tsx"
 import { HEADING, LINK, Section } from "../../../components/page-section.tsx"
 import { FactList, NotYetList } from "../../../components/features-section.tsx"
 import { ShotFigure } from "../../../components/shot.tsx"
+import { shortcutKeys } from "../../../components/shortcut-keys.tsx"
 import {
   type Feature,
   FEATURE_PAGES,
@@ -176,7 +177,7 @@ function FeaturePageBody({ page, demo }: { page: FeaturePage; demo: string }): J
             }, { date: format.date(page.updated) })}
           </p>
           <p class="text-lg text-pretty text-foreground" data-e2e="feature-page-answer">
-            {page.answer}
+            {shortcutKeys(page.answer)}
           </p>
           <p>
             <a href={demo} rel="nofollow" class={LINK} data-e2e="feature-page-demo">
@@ -248,7 +249,7 @@ function FeaturePageBody({ page, demo }: { page: FeaturePage; demo: string }): J
                 items={page.questions.map(({ id, question, answer }) => ({
                   id,
                   question,
-                  answer: <p>{answer}</p>,
+                  answer: <p>{shortcutKeys(answer)}</p>,
                 }))}
               />
             </Section>

@@ -134,9 +134,9 @@ export default define.page(function Privacy({ state }) {
           address with its last part hidden, and when it was last used.
         </li>
         <li>
-          Your preferences: the theme, the region format, the time zone and the clock, and your
-          notifications inside the app. A read notification is deleted 90 days later. The time zone
-          and language of the first device you signed in on are kept too.
+          Your preferences: the theme, the region format, the time zone, the clock and the first day
+          of the week, and your notifications inside the app. A read notification is deleted 90 days
+          later. The time zone and language of the first device you signed in on are kept too.
         </li>
         <li>Your browser's push address, only if you allow notifications.</li>
       </ul>

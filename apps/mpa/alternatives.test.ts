@@ -220,7 +220,7 @@ describe("the comparison pages", () => {
 
   it("claims statement import for Financy only once the app has a screen for it", () => {
     const rows = KEYED.flatMap((page) => page.rows)
-    const screen = importKindView(`bank-statement`, true)
+    const screen = importKindView(`bank-statement`, { notes: true })
     for (const key of [`AlternativeFirefly.rowImport`, `AlternativeActual.rowImport`]) {
       const row = rows.find((row) => row.capability === key)
       expect(row?.values[0], key).toBe(screen === null ? `no` : `yes`)

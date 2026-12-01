@@ -1,0 +1,13 @@
+{
+  "appId": "com.pursekin.app",
+  "appName": "Financy",
+  "webDir": "www",
+  "server": {
+    "url": "https://app.financy.dev",
+    "errorPath": "index.html"
+  },
+  "ios": {
+    "limitsNavigationsToAppBoundDomains": true,
+    "appendUserAgent": "SeedApp-iOS"
+  }
+}

@@ -27,13 +27,7 @@ import type {
   ImportKindWords,
   ImportOptions,
 } from "./import-kinds.ts"
-import {
-  ACCOUNT_PATHS,
-  CATEGORY_PATHS,
-  IMPORT_PATHS,
-  type Navigate,
-  TRANSACTION_PATHS,
-} from "./progressive.tsx"
+import { ACCOUNT_PATHS, CATEGORY_PATHS, type Navigate, TRANSACTION_PATHS } from "./progressive.tsx"
 import { categoryGroups } from "./transaction-editor-screen.tsx"
 import { categoryLabel, type TransactionCategory } from "./transaction-parts.tsx"
 
@@ -51,8 +45,6 @@ export interface StatementAccount {
 export interface StatementImportData {
   accounts: readonly StatementAccount[]
   categories: readonly TransactionCategory[]
-  /** The account the link to the picker named, chosen first when a statement can go there. */
-  accountId?: string | null
   /** The open import's options as the server stored them, for each row's fallback category. */
   saved?: unknown
   /** The name of the account that holds entry `entryId`, when this device has the entry. */
@@ -62,13 +54,6 @@ export interface StatementImportData {
 
 /** No accounts and no categories: what the kind shows before the app has read them. */
 export const NO_STATEMENT_DATA: StatementImportData = { accounts: [], categories: [] }
-
-/** The picker of the statement kind, with `accountId` chosen in the form. */
-export function statementImportHref(accountId: string): string {
-  return `${IMPORT_PATHS.new(BANK_STATEMENT_IMPORT_KIND.id)}&account=${
-    encodeURIComponent(accountId)
-  }`
-}
 
 /** The column the server's kind puts the amount in (`statement-import.ts`, `COLUMNS`). */
 const AMOUNT_COLUMN = 1
@@ -89,11 +74,13 @@ function categoriesOf(
     .sort((a, b) => a.label.localeCompare(b.label))
 }
 
-/** The form's first value: the linked account, else the default one, else the only one. */
+/**
+ * The form's first value: the default account, else the only one. An account the link names
+ * (`IMPORT_PATHS.new(kind, { accountId })`) replaces it through `withLinkedOptions`.
+ */
 function initialOptions(data: StatementImportData): ImportOptions {
   const usable = data.accounts.filter(takesStatements)
-  const account = usable.find((candidate) => candidate.id === data.accountId) ??
-    usable.find((candidate) => candidate.isDefault) ??
+  const account = usable.find((candidate) => candidate.isDefault) ??
     (usable.length === 1 ? usable[0] : undefined)
   return { accountId: account?.id ?? ``, expenseCategoryId: ``, incomeCategoryId: `` }
 }
@@ -335,6 +322,8 @@ export function statementImportView(data: StatementImportData): ImportKindView {
     canCreate: canMutateNotes,
     restoreDays: TRANSACTION_RESTORE_DAYS,
     href: TRANSACTION_PATHS.list,
+    // An undo moves the statement's entries to the deleted transactions, which have their own page.
+    removed: { href: TRANSACTION_PATHS.deleted },
     words: statementWords,
     options: {
       initial: initialOptions(data),

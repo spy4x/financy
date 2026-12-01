@@ -134,8 +134,8 @@ export interface OverviewScreenProps {
   rangeDataE2E?: string
   /**
    * Whether the page's single keys (`d` for the range, `c` for Customise) work: the app passes its
-   * single-keys setting and binds them. Only then do the range picker show `d` and the menu's
-   * Customise show `c`. Left out, no key is shown.
+   * single-keys setting and binds them. Only then does the range's button show `d` and the menu's
+   * Customise `c`. Left out, no key is shown.
    */
   singleKeys?: boolean
   navigate?: Navigate
