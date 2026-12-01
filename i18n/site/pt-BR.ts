@@ -303,6 +303,20 @@ export default {
   "FeatureTelegramBot.notYetVoice": "Mensagens de voz e fotos de recibos que viram lançamentos",
   "FeatureTelegramBot.notYetSentences": "Digitar uma frase inteira em vez de um comando",
   "FeatureTelegramBot.code": "Ler o código do bot",
+  "FeatureImport.nav": "Importar extratos",
+  "FeatureImport.title": "Importe seu extrato bancário",
+  "FeatureImport.lead":
+    "Envie o arquivo que seu banco exporta de uma conta, confira cada linha e salve tudo como uma única importação que você pode desfazer.",
+  "FeatureImport.fact1": "Lê CSV dos bancos que conhece, OFX, QFX, QIF, CAMT.053 e MT940",
+  "FeatureImport.fact2": "Linhas que já estão na conta são puladas, então nada é salvo duas vezes",
+  "FeatureImport.fact3":
+    "Cada linha recebe uma categoria pelo favorecido, e um par em outra conta vira transferência",
+  "FeatureImport.fact4": "Um único Desfazer remove a importação inteira",
+  "FeatureImport.notYetPdf": "Extratos em PDF e formatos de banco que o Financy não conhece",
+  "FeatureImport.notYetHistory": "Seu histórico do Firefly III, YNAB ou Actual Budget",
+  "FeatureImport.notYetPhoneApps":
+    "Exportações CSV de apps de celular como Wallet, Toshl e Spendee",
+  "FeatureImport.code": "Ler o código da importação de extratos",
   "FeatureDeploy.nav": "Hospedagem própria",
   "FeatureDeploy.title": "Roda no seu próprio servidor",
   "FeatureDeploy.lead":
@@ -600,7 +614,7 @@ export default {
   "FeaturePageTransfers.statementQuestion":
     "O Financy encontra transferências no meu extrato bancário?",
   "FeaturePageTransfers.statementAnswer":
-    "Ainda não. O app não tem uma tela para importar extratos bancários, então não consegue sugerir transferências a partir deles.",
+    "Sim. Ao importar um extrato, uma linha cujo valor oposto está em outra conta sua, na mesma moeda e com até 3 dias de diferença, é sugerida como transferência entre as duas. Você pode aceitar ou salvar a linha como lançamento.",
   "FeaturePageTransfers.alt":
     "Tela de transferência do Financy: 500.00 EUR enviados de Salary account e 18250.00 THB recebidos em Bangkok account, na sua própria cotação de 1 EUR = 36.5 THB.",
   "FeaturePageTransfers.caption":
@@ -667,6 +681,40 @@ export default {
     "Janela Vincular Telegram do Financy, com o botão Abrir o Telegram, uma mensagem de vinculação de uso único para copiar e um aviso de que o código funciona uma vez, por 10 minutos.",
   "FeaturePageTelegramBot.caption":
     "Tela de exemplo. Vincule uma vez aqui e depois adicione lançamentos no chat do Telegram.",
+  "FeaturePageImport.name": "Importar extratos",
+  "FeaturePageImport.title": "Importe extratos bancários: CSV, OFX, QIF e mais",
+  "FeaturePageImport.description":
+    "Importe o CSV, OFX, QIF, CAMT.053 ou MT940 do seu banco. Confira cada linha, pule duplicados e desfaça a importação inteira de uma vez.",
+  "FeaturePageImport.h1": "Posso importar meu extrato bancário no Financy?",
+  "FeaturePageImport.answer":
+    "Sim. Abra uma conta, escolha Importar extrato e selecione o arquivo que seu banco exportou. O Financy sugere uma categoria para cada linha e identifica transferências para suas outras contas, e você confere cada linha antes de qualquer coisa ser salva.",
+  "FeaturePageImport.summary":
+    "Traga um extrato bancário, confira cada linha e desfaça tudo de uma vez.",
+  "FeaturePageImport.how1":
+    "Escolha a conta do extrato, uma categoria para o dinheiro que sai e outra para o que entra. O Financy lê o arquivo e associa as colunas à data, ao valor, ao favorecido, à descrição e à referência do banco. Você pode mudar essa associação, e cada linha mostra se será importada ou pulada.",
+  "FeaturePageImport.how2":
+    "Uma linha recebe a categoria que você escolheu da última vez para o favorecido ou, se não houver, a que você indicou para o dinheiro que sai ou entra. Quando outra conta sua tem o valor oposto na mesma moeda com até 3 dias de diferença, a linha é sugerida como transferência, para o dinheiro contar uma vez só. A importação salva as linhas juntas, e Desfazer a importação as remove juntas.",
+  "FeaturePageImport.duplicatesQuestion":
+    "Importar o mesmo extrato duas vezes cria lançamentos duplicados?",
+  "FeaturePageImport.duplicatesAnswer":
+    "Não. Uma linha é pulada quando a conta já tem um lançamento com a mesma referência do banco ou, na falta dela, com a mesma data, valor e descrição.",
+  "FeaturePageImport.undoQuestion": "Posso desfazer uma importação?",
+  "FeaturePageImport.undoAnswer":
+    "Sim. Desfazer a importação move todos os lançamentos e transferências dela para os lançamentos excluídos, onde podem ser restaurados por 30 dias, e traz de volta qualquer lançamento que a importação transformou em transferência.",
+  "FeaturePageImport.categoriesQuestion": "O Financy adivinha a categoria de cada linha?",
+  "FeaturePageImport.categoriesAnswer":
+    "Sim. Ele lembra a categoria que você escolheu para cada favorecido e sugere essa mesma na próxima vez. Você pode mudar a categoria de qualquer linha antes de importar.",
+  "FeaturePageImport.historyQuestion":
+    "Posso trazer meu histórico do Firefly III, YNAB ou Actual Budget?",
+  "FeaturePageImport.historyAnswer":
+    "Ainda não. O app importa o extrato de uma conta por vez. Uma tela para as exportações desses apps ainda vai chegar.",
+  "FeaturePageImport.pdfQuestion": "Posso importar um extrato em PDF?",
+  "FeaturePageImport.pdfAnswer":
+    "Não. O Financy recusa PDF e pede o arquivo que seu banco exporta em CSV, OFX, QFX, QIF, CAMT.053 ou MT940.",
+  "FeaturePageImport.alt":
+    "A tela de lançamentos do Financy com despesas de exemplo, incluindo um pagamento em outra moeda com os dois valores.",
+  "FeaturePageImport.caption":
+    "Dados de exemplo. As linhas importadas vão para seus lançamentos, como qualquer um que você digita.",
   "FeaturePageMissing.title": "Esta página de recurso não está aqui",
   "FeaturePageMissing.description":
     "Talvez tenha mudado de lugar. Todos os recursos estão na página de recursos.",
@@ -1034,8 +1082,6 @@ export default {
   "FeatureTransfers.fact3":
     "Uma transferência adicionada offline espera no seu dispositivo e é enviada quando você se reconecta",
   "FeatureTransfers.fact4": "Uma transferência excluída pode ser restaurada por 30 dias",
-  "FeatureTransfers.notYetStatement":
-    "Transferências sugeridas a partir de um extrato bancário importado",
   "FeatureTransfers.notYetRepeating": "Transferências recorrentes",
   "FeatureTransfers.code": "Ler o código das transferências",
   "AudiencePage.demo": "Experimente a demo",

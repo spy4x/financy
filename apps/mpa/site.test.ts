@@ -1031,7 +1031,7 @@ describe("the public website", () => {
       ...Object.fromEntries(DOC_SLUGS.map((slug) => [`/docs/${slug}`, "2026-11-01T00:00:00.000Z"])),
       "/changelog": "2026-11-01T00:00:00.000Z",
       "/subscribe": "2026-11-04T00:00:00.000Z",
-      "/privacy": "2026-11-15T00:00:00.000Z",
+      "/privacy": "2026-12-01T00:00:00.000Z",
       "/terms": "2026-11-07T00:00:00.000Z",
     })
   })
@@ -1076,13 +1076,31 @@ describe("the public website", () => {
         `Every transfer between your accounts: the two accounts, the amount sent and the amount`,
         `Categories, monthly budgets and recurring transactions`,
         `Savings goals: the name, the target, the amount saved so far, the currency, the target`,
-        `A bank statement you upload, until its import is saved or abandoned`,
+        `A bank statement you upload, until its import is saved or fails`,
         `your Telegram account&#39;s id`,
         `Stripe&#39;s customer and subscription numbers`,
       ]
     ) expect(html).toContain(record)
     expect(html).toContain(`Frankfurter`)
     expect(html).toContain(`It is not end-to-end encrypted`)
+  })
+
+  it("says on the privacy page what a statement import keeps and when its file is deleted (#370)", async () => {
+    const { html } = await page("/privacy")
+    const imports = html.slice(html.indexOf(`>Imports</h3>`), html.indexOf(`>Connections</h3>`))
+    const text = imports.replace(/\s+/g, ` `).replaceAll(`&#39;`, `'`)
+
+    for (
+      const fact of [
+        `until its import is saved or fails. Then the file is deleted.`,
+        `by the nightly cleanup once it is a day old, so within two days of the upload`,
+        `its first 20 rows as Financy read them`,
+        `It is deleted with its household, or with the member who uploaded it.`,
+        `the bank's own reference for that payment and which import it came from`,
+        `The payee memory: for each payee`,
+        `never the file, its name or its rows`,
+      ]
+    ) expect(text).toContain(fact)
   })
 
   it("says on the privacy page that a deleted household stays restorable for 30 days and leaves the backups about seven months after the delete (#86)", async () => {

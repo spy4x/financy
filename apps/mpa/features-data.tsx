@@ -42,7 +42,8 @@ export interface Tier extends Omit<FeatureTierProps, "children"> {
 /**
  * What works in Financy today, one tier, each claim checked against the code on 2026-11-16, the
  * currencies, households, live sync and self-hosting sections on 2026-11-18, and the transfers,
- * budgets and Telegram bot sections on 2026-11-19; the "where in the code" link of each section
+ * budgets and Telegram bot sections on 2026-11-19, and the statement import section on
+ * 2026-12-01; the "where in the code" link of each section
  * points at it.
  */
 export function tiers({ t, language }: Site): readonly Tier[] {
@@ -108,10 +109,7 @@ export function tiers({ t, language }: Site): readonly Tier[] {
             t.t(`FeatureTransfers.fact3`),
             t.t(`FeatureTransfers.fact4`),
           ],
-          notYet: [
-            { label: t.t(`FeatureTransfers.notYetStatement`), issue: issue(300) },
-            { label: t.t(`FeatureTransfers.notYetRepeating`) },
-          ],
+          notYet: [{ label: t.t(`FeatureTransfers.notYetRepeating`) }],
           code: { label: t.t(`FeatureTransfers.code`), href: source(`libs/domain/transfers/`) },
         },
         {
@@ -228,6 +226,27 @@ export function tiers({ t, language }: Site): readonly Tier[] {
           code: { label: t.t(`FeatureTelegramBot.code`), href: source(`apps/api/telegram/`) },
         },
         {
+          id: `import`,
+          nav: t.t(`FeatureImport.nav`),
+          title: t.t(`FeatureImport.title`),
+          lead: t.t(`FeatureImport.lead`),
+          facts: [
+            t.t(`FeatureImport.fact1`),
+            t.t(`FeatureImport.fact2`),
+            t.t(`FeatureImport.fact3`),
+            t.t(`FeatureImport.fact4`),
+          ],
+          notYet: [
+            { label: t.t(`FeatureImport.notYetPdf`), issue: issue(101) },
+            { label: t.t(`FeatureImport.notYetHistory`) },
+            { label: t.t(`FeatureImport.notYetPhoneApps`), issue: issue(314) },
+          ],
+          code: {
+            label: t.t(`FeatureImport.code`),
+            href: source(`libs/server/transactions/statement-import.ts`),
+          },
+        },
+        {
           id: `export`,
           nav: t.t(`FeatureExport.nav`),
           title: t.t(`FeatureExport.title`),
@@ -332,7 +351,8 @@ export interface FeaturePage {
 /**
  * The feature pages, in the order "Other features" lists them, with their words as catalog keys.
  * Every claim was checked against the code and docs on `main` on 2026-11-18, and those of the
- * transfers, budgets and Telegram bot pages on 2026-11-19; the pull request that added each page
+ * transfers, budgets and Telegram bot pages on 2026-11-19, and those of the statement import page
+ * on 2026-12-01; the pull request that added each page
  * lists its claims with the file behind them.
  */
 export const FEATURE_PAGES: readonly FeaturePage[] = [
@@ -632,6 +652,53 @@ export const FEATURE_PAGES: readonly FeaturePage[] = [
       caption: `FeaturePageTelegramBot.caption`,
     },
     updated: `2026-11-19`,
+  },
+  {
+    slug: `import`,
+    name: `FeaturePageImport.name`,
+    title: `FeaturePageImport.title`,
+    description: `FeaturePageImport.description`,
+    h1: `FeaturePageImport.h1`,
+    answer: `FeaturePageImport.answer`,
+    summary: `FeaturePageImport.summary`,
+    how: [`FeaturePageImport.how1`, `FeaturePageImport.how2`],
+    guide: source(`docs/imports.md`),
+    questions: [
+      {
+        id: `faq-duplicates`,
+        question: `FeaturePageImport.duplicatesQuestion`,
+        answer: `FeaturePageImport.duplicatesAnswer`,
+      },
+      {
+        id: `faq-undo`,
+        question: `FeaturePageImport.undoQuestion`,
+        answer: `FeaturePageImport.undoAnswer`,
+      },
+      {
+        id: `faq-categories`,
+        question: `FeaturePageImport.categoriesQuestion`,
+        answer: `FeaturePageImport.categoriesAnswer`,
+      },
+      {
+        id: `faq-history`,
+        question: `FeaturePageImport.historyQuestion`,
+        answer: `FeaturePageImport.historyAnswer`,
+      },
+      {
+        id: `faq-pdf`,
+        question: `FeaturePageImport.pdfQuestion`,
+        answer: `FeaturePageImport.pdfAnswer`,
+      },
+    ],
+    // The transactions list the imported rows land in: the statement import screen has no
+    // capture recipe yet, so this page reuses the small-business page's picture.
+    shot: {
+      name: `for-small-business`,
+      height: 1096,
+      alt: `FeaturePageImport.alt`,
+      caption: `FeaturePageImport.caption`,
+    },
+    updated: `2026-12-01`,
   },
 ]
 

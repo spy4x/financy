@@ -306,6 +306,20 @@ export default {
     "Notas de voz y fotos de recibos que se convierten en movimientos",
   "FeatureTelegramBot.notYetSentences": "Escribir una frase entera en lugar de un comando",
   "FeatureTelegramBot.code": "Ver el código del bot",
+  "FeatureImport.nav": "Importar extractos",
+  "FeatureImport.title": "Importa tu extracto bancario",
+  "FeatureImport.lead":
+    "Sube el archivo que tu banco exporta de una cuenta, revisa cada fila y guárdalo como una sola importación que puedes deshacer.",
+  "FeatureImport.fact1": "Lee CSV de bancos que conoce, OFX, QFX, QIF, CAMT.053 y MT940",
+  "FeatureImport.fact2":
+    "Las filas que ya están en la cuenta se saltan, así nada se guarda dos veces",
+  "FeatureImport.fact3":
+    "Cada fila toma una categoría según su beneficiario, y una coincidencia en otra cuenta se vuelve transferencia",
+  "FeatureImport.fact4": "Un solo Deshacer quita toda la importación",
+  "FeatureImport.notYetPdf": "Extractos en PDF y formatos de bancos que Financy no conoce",
+  "FeatureImport.notYetHistory": "Tu historial de Firefly III, YNAB o Actual Budget",
+  "FeatureImport.notYetPhoneApps": "Exportaciones CSV de apps móviles como Wallet, Toshl y Spendee",
+  "FeatureImport.code": "Ver el código de la importación de extractos",
   "FeatureDeploy.nav": "Alojamiento propio",
   "FeatureDeploy.title": "Funciona en tu propio servidor",
   "FeatureDeploy.lead":
@@ -609,7 +623,7 @@ export default {
   "FeaturePageTransfers.statementQuestion":
     "¿Financy puede encontrar transferencias en mi extracto bancario?",
   "FeaturePageTransfers.statementAnswer":
-    "Todavía no. La app no tiene una pantalla para importar extractos bancarios, así que no puede proponer transferencias a partir de uno.",
+    "Sí. Al importar un extracto, una fila cuyo importe contrario está en otra de tus cuentas, en la misma moneda y con 3 días de diferencia como mucho, se propone como transferencia entre ambas. Puedes aceptarla o guardar la fila como movimiento.",
   "FeaturePageTransfers.alt":
     "Pantalla de transferencia de Financy: 500.00 EUR enviados desde Salary account y 18250.00 THB recibidos en Bangkok account, a tu propio tipo de cambio de 1 EUR = 36.5 THB.",
   "FeaturePageTransfers.caption":
@@ -676,6 +690,40 @@ export default {
     "Diálogo Vincular Telegram de Financy, con un botón Abrir Telegram, un mensaje de vinculación de un solo uso para copiar y un aviso de que el código funciona una vez, durante 10 minutos.",
   "FeaturePageTelegramBot.caption":
     "Pantalla de ejemplo. Vincula Telegram una vez aquí y añade movimientos desde el chat.",
+  "FeaturePageImport.name": "Importar extractos",
+  "FeaturePageImport.title": "Importa extractos bancarios: CSV, OFX, QIF y más",
+  "FeaturePageImport.description":
+    "Importa el CSV, OFX, QIF, CAMT.053 o MT940 de tu banco. Revisa cada fila, sáltate los duplicados y deshaz la importación en un solo paso.",
+  "FeaturePageImport.h1": "¿Puedo importar mi extracto bancario en Financy?",
+  "FeaturePageImport.answer":
+    "Sí. Abre una cuenta, elige Importar un extracto y selecciona el archivo que exportó tu banco. Financy sugiere una categoría para cada fila y detecta transferencias a tus otras cuentas, y tú revisas cada fila antes de que se guarde nada.",
+  "FeaturePageImport.summary":
+    "Trae un extracto bancario, revisa cada fila y deshazlo en un solo paso.",
+  "FeaturePageImport.how1":
+    "Elige la cuenta del extracto, una categoría para el dinero que sale y otra para el que entra. Financy lee el archivo y asigna sus columnas a la fecha, el importe, el beneficiario, el concepto y la referencia del banco. Puedes cambiar esa asignación, y cada fila muestra si se importará o se saltará.",
+  "FeaturePageImport.how2":
+    "Una fila toma la categoría que elegiste la última vez para su beneficiario o, si no, la que indicaste para el dinero que sale o entra. Si otra de tus cuentas tiene el importe contrario en la misma moneda con 3 días de diferencia como mucho, la fila se propone como transferencia, para que el dinero cuente una sola vez. Al importar, las filas se guardan juntas, y Deshacer la importación las quita juntas.",
+  "FeaturePageImport.duplicatesQuestion":
+    "¿Si importo el mismo extracto dos veces, se duplican los movimientos?",
+  "FeaturePageImport.duplicatesAnswer":
+    "No. Una fila se salta cuando la cuenta ya tiene un movimiento con su referencia bancaria o, si no la hay, con la misma fecha, importe y concepto.",
+  "FeaturePageImport.undoQuestion": "¿Puedo deshacer una importación?",
+  "FeaturePageImport.undoAnswer":
+    "Sí. Deshacer la importación lleva todos sus movimientos y transferencias a los movimientos eliminados, donde puedes restaurarlos durante 30 días, y recupera cualquier movimiento que la importación convirtió en transferencia.",
+  "FeaturePageImport.categoriesQuestion": "¿Financy adivina la categoría de cada fila?",
+  "FeaturePageImport.categoriesAnswer":
+    "Sí. Recuerda la categoría que elegiste para cada beneficiario y te la sugiere la próxima vez que aparezca. Puedes cambiar la categoría de cualquier fila antes de importar.",
+  "FeaturePageImport.historyQuestion":
+    "¿Puedo traer mi historial de Firefly III, YNAB o Actual Budget?",
+  "FeaturePageImport.historyAnswer":
+    "Todavía no. La app importa el extracto de una cuenta cada vez. Una pantalla para las exportaciones de esas apps está por llegar.",
+  "FeaturePageImport.pdfQuestion": "¿Puedo importar un extracto en PDF?",
+  "FeaturePageImport.pdfAnswer":
+    "No. Financy rechaza los PDF y te pide el archivo que tu banco exporta en CSV, OFX, QFX, QIF, CAMT.053 o MT940.",
+  "FeaturePageImport.alt":
+    "La pantalla de movimientos de Financy con gastos de ejemplo, entre ellos un pago en otra moneda con ambos importes.",
+  "FeaturePageImport.caption":
+    "Datos de ejemplo. Las filas importadas llegan a tus movimientos, como cualquiera que escribas.",
   "FeaturePageMissing.title": "Esta página de función no existe",
   "FeaturePageMissing.description":
     "Puede que se haya movido. Todas las funciones están en la página de funciones.",
@@ -1045,8 +1093,6 @@ export default {
   "FeatureTransfers.fact3":
     "Una transferencia añadida sin conexión espera en tu dispositivo y se envía cuando vuelves a tener conexión",
   "FeatureTransfers.fact4": "Una transferencia eliminada se puede restaurar durante 30 días",
-  "FeatureTransfers.notYetStatement":
-    "Transferencias propuestas a partir de un extracto bancario importado",
   "FeatureTransfers.notYetRepeating": "Transferencias que se repiten de forma programada",
   "FeatureTransfers.code": "Ver el código de las transferencias",
   "AudiencePage.demo": "Probar la demo",

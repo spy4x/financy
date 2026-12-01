@@ -290,6 +290,18 @@ export default {
   "FeatureTelegramBot.notYetVoice": "رسائل صوتية وصور إيصالات تتحوّل إلى معاملات",
   "FeatureTelegramBot.notYetSentences": "كتابة جملة كاملة بدلًا من أمر",
   "FeatureTelegramBot.code": "اقرأ شيفرة البوت",
+  "FeatureImport.nav": "استيراد كشوف الحساب",
+  "FeatureImport.title": "استورد كشف حسابك البنكي",
+  "FeatureImport.lead":
+    "ارفع الملف الذي يصدّره بنكك لحساب واحد، وراجع كل سطر، واحفظ الكل كعملية استيراد واحدة يمكنك التراجع عنها.",
+  "FeatureImport.fact1": "يقرأ ملفات CSV من البنوك التي يعرفها، وOFX وQFX وQIF وCAMT.053 وMT940",
+  "FeatureImport.fact2": "تُتخطّى الأسطر الموجودة في الحساب أصلًا، فلا يُحفظ شيء مرتين",
+  "FeatureImport.fact3": "يأخذ كل سطر فئة حسب المستفيد، والسطر المقابل في حساب آخر يصبح تحويلًا",
+  "FeatureImport.fact4": "تراجع واحد يزيل الاستيراد كله",
+  "FeatureImport.notYetPdf": "كشوف PDF وصيغ البنوك التي لا يعرفها Financy",
+  "FeatureImport.notYetHistory": "نقل سجلك من Firefly III أو YNAB أو Actual Budget",
+  "FeatureImport.notYetPhoneApps": "ملفات CSV من تطبيقات الهاتف مثل Wallet وToshl وSpendee",
+  "FeatureImport.code": "اقرأ شيفرة استيراد كشوف الحساب",
   "FeatureDeploy.nav": "الاستضافة الذاتية",
   "FeatureDeploy.title": "يعمل على خادمك الخاص",
   "FeatureDeploy.lead":
@@ -576,7 +588,7 @@ export default {
   "FeaturePageTransfers.statementQuestion":
     "هل يستطيع Financy العثور على التحويلات في كشف حسابي البنكي؟",
   "FeaturePageTransfers.statementAnswer":
-    "ليس بعد. لا توجد في التطبيق شاشة لاستيراد كشف الحساب البنكي، لذا لا يستطيع Financy اقتراح تحويلات منه.",
+    "نعم. عند استيراد كشف حساب، يُقترح السطر الذي يوجد مبلغه المعاكس في حساب آخر لك بالعملة نفسها خلال 3 أيام كتحويل بين الحسابين، ويمكنك إبقاؤه أو حفظ السطر كمعاملة.",
   "FeaturePageTransfers.alt":
     "شاشة التحويل في Financy: إرسال 500.00 EUR من Salary account واستلام 18250.00 THB في Bangkok account، بسعرك الخاص 1 EUR = 36.5 THB.",
   "FeaturePageTransfers.caption": "بيانات تجريبية. يحتفظ التحويل بالمبلغين، كلٌّ بعملة حسابه.",
@@ -641,6 +653,38 @@ export default {
     "نافذة ربط Telegram في Financy، وفيها زر فتح Telegram، ورسالة ربط لمرة واحدة يمكنك نسخها، وتنبيه بأن الرمز يعمل مرة واحدة خلال 10 دقائق.",
   "FeaturePageTelegramBot.caption":
     "شاشة تجريبية. اربط حسابك هنا مرة واحدة، ثم أضف معاملاتك من محادثة Telegram.",
+  "FeaturePageImport.name": "استيراد كشوف الحساب",
+  "FeaturePageImport.title": "استيراد كشف الحساب البنكي: CSV وOFX وQIF وغيرها",
+  "FeaturePageImport.description":
+    "استورد ملف CSV أو OFX أو QIF أو CAMT.053 أو MT940 من بنكك. راجع كل سطر، وتخطَّ المكرر، وتراجع عن الاستيراد كله بخطوة واحدة.",
+  "FeaturePageImport.h1": "هل يمكنني استيراد كشف حسابي البنكي إلى Financy؟",
+  "FeaturePageImport.answer":
+    "نعم. افتح حسابًا، واختر استيراد كشف حساب، ثم اختر الملف الذي صدّره بنكك. يقترح Financy فئة لكل سطر ويكتشف التحويلات إلى حساباتك الأخرى، وتراجع أنت كل سطر قبل أن يُحفظ أي شيء.",
+  "FeaturePageImport.summary": "استورد كشف حساب بنكي، وراجع كل سطر، وتراجع عنه بخطوة واحدة.",
+  "FeaturePageImport.how1":
+    "اختر الحساب الذي يخصه الكشف، وفئة للمال الخارج وأخرى للمال الداخل. يقرأ Financy الملف ويربط أعمدته بالتاريخ والمبلغ والمستفيد والوصف والرقم المرجعي للبنك. يمكنك تغيير هذا الربط، ويُظهر كل سطر هل سيُستورد أم سيُتخطّى.",
+  "FeaturePageImport.how2":
+    "يأخذ السطر الفئة التي اخترتها آخر مرة لمستفيده، وإلا فالفئة التي حددتها للمال الخارج أو الداخل. وإذا كان في حساب آخر لك المبلغ المعاكس بالعملة نفسها خلال 3 أيام، يُقترح السطر كتحويل، فلا يُحسب المال إلا مرة واحدة. يحفظ الاستيراد الأسطر معًا، ويزيلها التراجع عن الاستيراد معًا.",
+  "FeaturePageImport.duplicatesQuestion": "هل يؤدي استيراد الكشف نفسه مرتين إلى تكرار المعاملات؟",
+  "FeaturePageImport.duplicatesAnswer":
+    "لا. يُتخطّى السطر إذا كان في الحساب معاملة بالرقم المرجعي البنكي نفسه، أو، إن لم يوجد، بالتاريخ والمبلغ والوصف أنفسها.",
+  "FeaturePageImport.undoQuestion": "هل يمكنني التراجع عن الاستيراد؟",
+  "FeaturePageImport.undoAnswer":
+    "نعم. ينقل التراجع عن الاستيراد كل معاملات ذلك الاستيراد وتحويلاته إلى المعاملات المحذوفة، حيث يمكن استعادتها خلال 30 يومًا، ويعيد أي معاملة حوّلها الاستيراد إلى تحويل.",
+  "FeaturePageImport.categoriesQuestion": "هل يخمّن Financy فئة كل سطر؟",
+  "FeaturePageImport.categoriesAnswer":
+    "نعم. يتذكر الفئة التي اخترتها لكل مستفيد ويقترحها في المرة التالية التي يظهر فيها. ويمكنك تغيير فئة أي سطر قبل الاستيراد.",
+  "FeaturePageImport.historyQuestion":
+    "هل يمكنني نقل سجلي من Firefly III أو YNAB أو Actual Budget؟",
+  "FeaturePageImport.historyAnswer":
+    "ليس بعد. يستورد التطبيق كشف حساب واحد في كل مرة. أما شاشة لملفات تلك التطبيقات فلم تأتِ بعد.",
+  "FeaturePageImport.pdfQuestion": "هل يمكنني استيراد كشف حساب بصيغة PDF؟",
+  "FeaturePageImport.pdfAnswer":
+    "لا. يرفض Financy ملفات PDF ويطلب الملف الذي يصدّره بنكك بصيغة CSV أو OFX أو QFX أو QIF أو CAMT.053 أو MT940.",
+  "FeaturePageImport.alt":
+    "شاشة المعاملات في Financy مع مصروفات تجريبية، منها دفعة بعملة أخرى تظهر بالمبلغين.",
+  "FeaturePageImport.caption":
+    "بيانات تجريبية. تظهر الأسطر المستوردة في معاملاتك، مثل أي معاملة تكتبها بنفسك.",
   "FeaturePageMissing.title": "صفحة هذه الميزة غير موجودة",
   "FeaturePageMissing.description": "ربما انتقلت. كل الميزات موجودة في صفحة الميزات.",
   "FeaturePageMissing.action": "عرض كل الميزات",
@@ -987,7 +1031,6 @@ export default {
   "FeatureTransfers.fact2": "ليس للتحويل فئة، ولا يدخل في أي رقم للدخل أو الإنفاق",
   "FeatureTransfers.fact3": "التحويل المضاف دون اتصال ينتظر على جهازك ويُرسل حين يعود الاتصال",
   "FeatureTransfers.fact4": "يمكن استعادة التحويل المحذوف خلال 30 يومًا",
-  "FeatureTransfers.notYetStatement": "اقتراح التحويلات من كشف حساب بنكي مستورد",
   "FeatureTransfers.notYetRepeating": "تحويلات تتكرر وفق جدول زمني",
   "FeatureTransfers.code": "اقرأ شيفرة التحويلات",
   "AudiencePage.demo": "جرّب العرض التجريبي",

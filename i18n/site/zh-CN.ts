@@ -268,6 +268,17 @@ export default {
   "FeatureTelegramBot.notYetVoice": "把语音消息和小票照片变成交易",
   "FeatureTelegramBot.notYetSentences": "直接输入一整句话，不用命令",
   "FeatureTelegramBot.code": "阅读机器人代码",
+  "FeatureImport.nav": "导入对账单",
+  "FeatureImport.title": "导入你的银行对账单",
+  "FeatureImport.lead": "上传银行为某个账户导出的文件，逐行核对，然后作为一次可撤销的导入保存。",
+  "FeatureImport.fact1": "支持已知银行的 CSV，以及 OFX、QFX、QIF、CAMT.053 和 MT940",
+  "FeatureImport.fact2": "账户里已有的行会被跳过，不会重复保存",
+  "FeatureImport.fact3": "每一行按收款方自动带出分类，其他账户里对应的一笔会变成转账",
+  "FeatureImport.fact4": "一次撤销即可移除整次导入",
+  "FeatureImport.notYetPdf": "PDF 对账单，以及 Financy 不认识的银行格式",
+  "FeatureImport.notYetHistory": "从 Firefly III、YNAB 或 Actual Budget 迁移历史记录",
+  "FeatureImport.notYetPhoneApps": "Wallet、Toshl、Spendee 等手机应用导出的 CSV",
+  "FeatureImport.code": "阅读对账单导入的代码",
   "FeatureDeploy.nav": "自托管",
   "FeatureDeploy.title": "运行在你自己的服务器上",
   "FeatureDeploy.lead":
@@ -537,7 +548,7 @@ export default {
     "还不能。定期规则只能生成支出或收入，所以目前每笔转账都需要你自己添加。",
   "FeaturePageTransfers.statementQuestion": "Financy 能从银行对账单里找出转账吗？",
   "FeaturePageTransfers.statementAnswer":
-    "还不能。应用还没有导入银行对账单的页面，所以无法根据对账单建议转账。",
+    "可以。导入对账单时，如果你的另一个账户在 3 天内有同币种、金额相反的一笔，这一行会被建议为两个账户之间的转账。你可以保留转账，也可以把这一行存为普通交易。",
   "FeaturePageTransfers.alt":
     "Financy 的转账页面：从 Salary account 转出 500.00 EUR，Bangkok account 收到 18250.00 THB，使用你自己的汇率 1 EUR = 36.5 THB。",
   "FeaturePageTransfers.caption": "示例数据。转账会保留两笔金额，各用对应账户的币种。",
@@ -600,6 +611,35 @@ export default {
   "FeaturePageTelegramBot.alt":
     "Financy 的“关联 Telegram”对话框，包含“打开 Telegram”按钮、一条可复制的一次性关联消息，以及验证码只能使用一次、10 分钟内有效的提示。",
   "FeaturePageTelegramBot.caption": "示例页面。在这里关联一次，之后就能在 Telegram 聊天中记账。",
+  "FeaturePageImport.name": "导入对账单",
+  "FeaturePageImport.title": "导入银行对账单：CSV、OFX、QIF 等格式",
+  "FeaturePageImport.description":
+    "导入银行导出的 CSV、OFX、QIF、CAMT.053 或 MT940 文件。逐行核对，跳过重复，整次导入一步撤销。",
+  "FeaturePageImport.h1": "可以把银行对账单导入 Financy 吗？",
+  "FeaturePageImport.answer":
+    "可以。打开一个账户，选择“导入对账单”，再选中银行导出的文件。Financy 会为每一行建议分类，并找出转到你其他账户的转账；保存之前，你会逐行核对。",
+  "FeaturePageImport.summary": "导入银行对账单，逐行核对，一步撤销。",
+  "FeaturePageImport.how1":
+    "选择对账单所属的账户，再分别选一个支出分类和一个收入分类。Financy 读取文件，把各列对应到日期、金额、收款方、备注和银行流水号。对应关系可以修改，每一行都会显示将被导入还是跳过。",
+  "FeaturePageImport.how2":
+    "每一行会沿用你上次为这个收款方选的分类，没有的话就用你为支出或收入选的分类。如果你的另一个账户在 3 天内有同币种、金额相反的一笔，这一行会被建议为转账，这样这笔钱只算一次。导入时所有行一起保存，“撤销导入”时一起移除。",
+  "FeaturePageImport.duplicatesQuestion": "同一份对账单导入两次会重复吗？",
+  "FeaturePageImport.duplicatesAnswer":
+    "不会。如果账户里已有相同银行流水号的交易，或在没有流水号时已有日期、金额和备注都相同的交易，这一行就会被跳过。",
+  "FeaturePageImport.undoQuestion": "导入可以撤销吗？",
+  "FeaturePageImport.undoAnswer":
+    "可以。“撤销导入”会把这次导入的所有交易和转账移到“已删除的交易”，30 天内都能恢复，并把被这次导入改成转账的交易还原回来。",
+  "FeaturePageImport.categoriesQuestion": "Financy 会猜每一行的分类吗？",
+  "FeaturePageImport.categoriesAnswer":
+    "会。它会记住你为每个收款方选的分类，下次遇到同一收款方时自动建议。导入前，任何一行的分类都可以修改。",
+  "FeaturePageImport.historyQuestion": "能从 Firefly III、YNAB 或 Actual Budget 迁移历史记录吗？",
+  "FeaturePageImport.historyAnswer":
+    "还不能。目前一次只能导入一个账户的银行对账单。导入这些应用导出数据的页面还在路上。",
+  "FeaturePageImport.pdfQuestion": "可以导入 PDF 对账单吗？",
+  "FeaturePageImport.pdfAnswer":
+    "不能。Financy 不接受 PDF，需要银行导出的 CSV、OFX、QFX、QIF、CAMT.053 或 MT940 文件。",
+  "FeaturePageImport.alt": "Financy 的交易页面，显示示例支出，其中一笔外币付款同时显示两种金额。",
+  "FeaturePageImport.caption": "示例数据。导入的行会出现在你的交易里，和手动输入的一样。",
   "FeaturePageMissing.title": "这个功能页面不存在",
   "FeaturePageMissing.description": "这个页面可能已经搬家了。所有功能都在功能页上。",
   "FeaturePageMissing.action": "查看所有功能",
@@ -924,7 +964,6 @@ export default {
   "FeatureTransfers.fact2": "转账没有分类，不计入任何收入或支出数字",
   "FeatureTransfers.fact3": "离线添加的转账会先保存在设备上，恢复联网后再发送",
   "FeatureTransfers.fact4": "删除的转账可在 30 天内恢复",
-  "FeatureTransfers.notYetStatement": "根据导入的银行对账单建议转账",
   "FeatureTransfers.notYetRepeating": "按计划自动重复的转账",
   "FeatureTransfers.code": "阅读转账代码",
   "AudiencePage.demo": "试用演示版",

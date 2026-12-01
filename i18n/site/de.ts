@@ -305,6 +305,19 @@ export default {
   "FeatureTelegramBot.notYetVoice": "Sprachnachrichten und Belegfotos, aus denen Buchungen werden",
   "FeatureTelegramBot.notYetSentences": "Ganze Sätze statt eines Befehls eintippen",
   "FeatureTelegramBot.code": "Code des Bots lesen",
+  "FeatureImport.nav": "Kontoauszug-Import",
+  "FeatureImport.title": "Kontoauszug einfach importieren",
+  "FeatureImport.lead":
+    "Lade die Datei hoch, die deine Bank für ein Konto exportiert, prüfe jede Zeile und speichere alles als einen Import, den du rückgängig machen kannst.",
+  "FeatureImport.fact1": "Liest CSV bekannter Banken, OFX, QFX, QIF, CAMT.053 und MT940",
+  "FeatureImport.fact2": "Zeilen, die schon im Konto stehen, werden übersprungen: nichts doppelt",
+  "FeatureImport.fact3":
+    "Jede Zeile bekommt die Kategorie ihres Empfängers, ein Gegenstück in einem anderen Konto wird zur Umbuchung",
+  "FeatureImport.fact4": "Ein Klick auf Rückgängig entfernt den ganzen Import",
+  "FeatureImport.notYetPdf": "PDF-Auszüge und Bankformate, die Financy nicht kennt",
+  "FeatureImport.notYetHistory": "Deine Daten aus Firefly III, YNAB oder Actual Budget",
+  "FeatureImport.notYetPhoneApps": "CSV-Exporte von Handy-Apps wie Wallet, Toshl und Spendee",
+  "FeatureImport.code": "Code des Kontoauszug-Imports lesen",
   "FeatureDeploy.nav": "Selbst hosten",
   "FeatureDeploy.title": "Läuft auf deinem eigenen Server",
   "FeatureDeploy.lead":
@@ -600,7 +613,7 @@ export default {
   "FeaturePageTransfers.statementQuestion":
     "Kann Financy Umbuchungen in meinem Kontoauszug erkennen?",
   "FeaturePageTransfers.statementAnswer":
-    "Noch nicht. Die App hat keine Ansicht zum Importieren von Kontoauszügen, daher kann sie daraus auch keine Umbuchungen vorschlagen.",
+    "Ja. Beim Import eines Kontoauszugs wird eine Zeile, deren Betrag mit umgekehrtem Vorzeichen in derselben Währung höchstens 3 Tage entfernt in einem anderen deiner Konten steht, als Umbuchung zwischen beiden vorgeschlagen. Du kannst sie übernehmen oder die Zeile als Buchung speichern.",
   "FeaturePageTransfers.alt":
     "Die Umbuchungsansicht von Financy: 500.00 EUR von Salary account gesendet und 18250.00 THB auf Bangkok account erhalten, zu deinem eigenen Kurs von 1 EUR = 36.5 THB.",
   "FeaturePageTransfers.caption":
@@ -670,6 +683,40 @@ export default {
     "Der Dialog „Telegram verknüpfen“ in Financy mit der Schaltfläche „Telegram öffnen“, einer einmaligen Nachricht zum Kopieren und dem Hinweis, dass der Code einmal und 10 Minuten lang gilt.",
   "FeaturePageTelegramBot.caption":
     "Beispielansicht. Verknüpfe Telegram hier einmal und trage Buchungen danach direkt im Chat ein.",
+  "FeaturePageImport.name": "Kontoauszug-Import",
+  "FeaturePageImport.title": "Kontoauszug importieren: CSV, OFX, QIF und mehr",
+  "FeaturePageImport.description":
+    "Importiere die CSV-, OFX-, QIF-, CAMT.053- oder MT940-Datei deiner Bank. Prüfe jede Zeile, überspringe Doppelte, mach alles in einem Schritt rückgängig.",
+  "FeaturePageImport.h1": "Kann ich meinen Kontoauszug in Financy importieren?",
+  "FeaturePageImport.answer":
+    "Ja. Öffne ein Konto, wähle Kontoauszug importieren und such die Datei aus, die deine Bank exportiert hat. Financy schlägt für jede Zeile eine Kategorie vor und erkennt Umbuchungen auf deine anderen Konten. Du prüfst jede Zeile, bevor etwas gespeichert wird.",
+  "FeaturePageImport.summary":
+    "Kontoauszug einlesen, jede Zeile prüfen und alles in einem Schritt rückgängig machen.",
+  "FeaturePageImport.how1":
+    "Wähle das Konto, zu dem der Auszug gehört, und je eine Kategorie für Geld raus und Geld rein. Financy liest die Datei und ordnet ihre Spalten Datum, Betrag, Empfänger, Verwendungszweck und Bankreferenz zu. Du kannst die Zuordnung ändern, und jede Zeile zeigt, ob sie importiert oder übersprungen wird.",
+  "FeaturePageImport.how2":
+    "Eine Zeile bekommt die Kategorie, die du zuletzt für ihren Empfänger gewählt hast, sonst die für Geld raus oder rein. Steht in einem anderen deiner Konten derselbe Betrag mit umgekehrtem Vorzeichen in derselben Währung, höchstens 3 Tage entfernt, wird die Zeile als Umbuchung vorgeschlagen, damit das Geld nur einmal zählt. Der Import speichert alle Zeilen zusammen, Import rückgängig machen entfernt sie zusammen.",
+  "FeaturePageImport.duplicatesQuestion":
+    "Entstehen Duplikate, wenn ich denselben Auszug zweimal importiere?",
+  "FeaturePageImport.duplicatesAnswer":
+    "Nein. Eine Zeile wird übersprungen, wenn das Konto schon eine Buchung mit ihrer Bankreferenz hat, oder sonst eine mit demselben Datum, Betrag und Verwendungszweck.",
+  "FeaturePageImport.undoQuestion": "Kann ich einen Import rückgängig machen?",
+  "FeaturePageImport.undoAnswer":
+    "Ja. Import rückgängig machen verschiebt alle Buchungen und Umbuchungen dieses Imports in die gelöschten Buchungen, wo du sie 30 Tage lang wiederherstellen kannst, und holt jede Buchung zurück, die der Import zu einer Umbuchung gemacht hat.",
+  "FeaturePageImport.categoriesQuestion": "Errät Financy die Kategorie jeder Zeile?",
+  "FeaturePageImport.categoriesAnswer":
+    "Ja. Financy merkt sich, welche Kategorie du für jeden Empfänger gewählt hast, und schlägt sie beim nächsten Mal vor. Vor dem Import kannst du die Kategorie jeder Zeile ändern.",
+  "FeaturePageImport.historyQuestion":
+    "Kann ich meine Daten aus Firefly III, YNAB oder Actual Budget übernehmen?",
+  "FeaturePageImport.historyAnswer":
+    "Noch nicht. Die App importiert jeweils den Kontoauszug eines Kontos. Eine Ansicht für die Exporte dieser Apps kommt noch.",
+  "FeaturePageImport.pdfQuestion": "Kann ich einen Kontoauszug als PDF importieren?",
+  "FeaturePageImport.pdfAnswer":
+    "Nein. Financy lehnt PDFs ab und bittet um die Datei, die deine Bank als CSV, OFX, QFX, QIF, CAMT.053 oder MT940 exportiert.",
+  "FeaturePageImport.alt":
+    "Die Buchungsansicht von Financy mit Beispielausgaben, darunter eine Zahlung in einer anderen Währung mit beiden Beträgen.",
+  "FeaturePageImport.caption":
+    "Beispieldaten. Importierte Zeilen landen bei deinen Buchungen, wie jede Buchung, die du eintippst.",
   "FeaturePageMissing.title": "Diese Funktionsseite gibt es hier nicht",
   "FeaturePageMissing.description":
     "Vielleicht ist sie umgezogen. Alle Funktionen findest du auf der Funktionsseite.",
@@ -1034,7 +1081,6 @@ export default {
   "FeatureTransfers.fact3":
     "Eine offline eingetragene Umbuchung wartet auf deinem Gerät und wird gesendet, sobald du wieder online bist",
   "FeatureTransfers.fact4": "Eine gelöschte Umbuchung lässt sich 30 Tage lang wiederherstellen",
-  "FeatureTransfers.notYetStatement": "Umbuchungsvorschläge aus einem importierten Kontoauszug",
   "FeatureTransfers.notYetRepeating": "Umbuchungen, die sich nach Zeitplan wiederholen",
   "FeatureTransfers.code": "Code der Umbuchungen lesen",
   "AudiencePage.demo": "Demo ausprobieren",
