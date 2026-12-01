@@ -26,11 +26,12 @@ etc etc. This is a local (or global?) AGENTS.md rule."
 
 ## The old Financy is a reference for what, never for how
 
-The first version, called Financy, lives on the branch `legacy`, frozen. Read it, and its docs (`docs/`,
-`MULTI_CURRENCIES_FEATURE.md`, `DASHBOARD_ISSUES.md`), for what Pursekin does: its features, its
-finance rules, its edge cases. Never for how: its structure, transport, state handling, sync and
-code are not ported, not even a helper. The owner, 2026-11-03: "never blindly taking old code (it
-was implemented using outdated AI models and the code is probably shit and full of bugs)".
+The first version, called Financy, lives on the branch `legacy`, frozen. Read it, and its docs
+(`docs/`, `MULTI_CURRENCIES_FEATURE.md`, `DASHBOARD_ISSUES.md`), for what Pursekin does: its
+features, its finance rules, its edge cases. Never for how: its structure, transport, state
+handling, sync and code are not ported, not even a helper. The owner, 2026-11-03: "never blindly
+taking old code (it was implemented using outdated AI models and the code is probably shit and full
+of bugs)".
 
 - A finance rule taken from `legacy` is a hypothesis. Write it down as a test from the rule
   itself, check it against the issue, then write new code that passes it.
@@ -75,15 +76,15 @@ there. Code from an outside contributor stays in Pursekin.
 ## Seed's rules hold here
 
 Read Seed's `AGENTS.md` and `AGENTS.seed.md` (`~/sync/code/seed/`, or on GitHub) before working
-here. Their sections apply to Pursekin as written, with "Seed" read as "Pursekin" where they name the
-product: "Three layers of UI", "Adding a feature", "The admin panel stays in sync", "The public
+here. Their sections apply to Pursekin as written, with "Seed" read as "Pursekin" where they name
+the product: "Three layers of UI", "Adding a feature", "The admin panel stays in sync", "The public
 website stays in sync", "Product screenshots" (in `AGENTS.seed.md`), "Blog" (in both files) and
-"Handoff". Under "Blog", Pursekin's posts are a
-product's: written in Pursekin's admin app, not as Markdown files in the repository, and the
-monthly changelog is "What's new in Pursekin". Three sections do not apply: "The live demo is not
-production", "Products built on Seed" (Seed's rule for its own sync doc; "Taking Seed's changes"
-below is Pursekin's side) and "Pursekin". "The public demo" applies to Pursekin's demo, which is its
-own deployment with its own database: `DEMO_MODE` is never on in production.
+"Handoff". Under "Blog", Pursekin's posts are a product's: written in Pursekin's admin app, not as
+Markdown files in the repository, and the monthly changelog is "What's new in Pursekin". Three
+sections do not apply: "The live demo is not production", "Products built on Seed" (Seed's rule for
+its own sync doc; "Taking Seed's changes" below is Pursekin's side) and "Pursekin". "The public
+demo" applies to Pursekin's demo, which is its own deployment with its own database: `DEMO_MODE` is
+never on in production.
 
 A Pursekin aggregate (accounts, transactions, budgets and the rest) copies Seed's aggregate shape
 file by file ([docs/aggregates.md](docs/aggregates.md)). Seed's example content (the notes
@@ -110,24 +111,24 @@ feature; a feature it does not list needs the owner first.
 
 ## Production
 
-Pursekin runs at pursekin.com (website), app.pursekin.com (app) and admin.pursekin.com (admin panel),
-on the homelab's `portable` server (the owner's workstation) next to Seed, behind its rostok
+Pursekin runs at pursekin.com (website), app.pursekin.com (app) and admin.pursekin.com (admin
+panel), on the homelab's `portable` server (the owner's workstation) next to Seed, behind its rostok
 Traefik and the Pangolin tunnel. Its env file is `infra/envs/.env.prod.age`. Since 2026-11-30
 Woodpecker no longer deploys (`.woodpecker/deploy.yml` is paused): CI gets no SSH key to the
-workstation. So the agent that merges deploys `main` by hand from a clean checkout of it: `deno
-task deploy`, then `deno task deploy infra/envs/.env.demo`. A merge is not done until both deploys
+workstation. So the agent that merges deploys `main` by hand from a clean checkout of it: `deno task
+deploy`, then `deno task deploy infra/envs/.env.demo`. A merge is not done until both deploys
 finished without error and the push pipeline is green; a red deploy is fixed before the next merge.
-Release tags and images start with the
-rest of [#88](https://github.com/spy4x/pursekin/issues/88).
+Release tags and images start with the rest of [#88](https://github.com/spy4x/pursekin/issues/88).
 
 The public demo runs at demo.pursekin.com on the same server as a project of its own,
 `pursekin-demo`, with its own database and its own env file, `infra/envs/.env.demo.age`, which
 shares no secret with production; it is deployed right after production
 ([docs/demo.md](docs/demo.md), "Pursekin's demo").
 
-Backups run nightly from the homelab's backup runner (`servers/portable/configs/backup/pursekin.backup.ts`
-in spy4x/homelab). Uptime checks with alerts run on the cloud server's Gatus; metrics, logs and
-Grafana run in this project's `monitoring` profile, with Grafana on `127.0.0.1:13001` on the server.
+Backups run nightly from the homelab's backup runner
+(`servers/portable/configs/backup/pursekin.backup.ts` in spy4x/homelab). Uptime checks with alerts
+run on the cloud server's Gatus; metrics, logs and Grafana run in this project's `monitoring`
+profile, with Grafana on `127.0.0.1:13001` on the server.
 
 Sign-up is closed (`SIGN_UP=invite`) until live Stripe keys are in the env file, because without
 billing every household would get everything for free.

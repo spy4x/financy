@@ -655,7 +655,7 @@ export default {
     "L’écran des budgets de Pursekin pour ce mois-ci : Groceries €286.40 sur €250.00, €36.40 au-dessus du plafond ; Rent €1,100.00 sur €1,200.00, proche du plafond avec €100.00 restants ; Travel sous son plafond de €400.00.",
   "FeaturePageBudgets.caption": "Données d’exemple. La barre vous alerte dès 80 % du plafond.",
   "FeaturePageTelegramBot.name": "Bot Telegram",
-  "FeaturePageTelegramBot.title": "Notez vos dépenses et soldes sur Telegram",
+  "FeaturePageTelegramBot.title": "Dépenses et soldes sur Telegram",
   "FeaturePageTelegramBot.description":
     "Ajoutez une dépense ou un revenu dans une conversation Telegram privée, et consultez vos soldes et l’argent du mois. Tout arrive dans votre foyer.",
   "FeaturePageTelegramBot.h1": "Puis-je ajouter une dépense depuis Telegram ?",

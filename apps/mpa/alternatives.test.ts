@@ -66,7 +66,7 @@ describe("the comparison pages", () => {
         expect(row.source?.label, label).toBeTruthy()
         const url = new URL(row.source?.href ?? ``)
         expect(url.protocol, label).toBe(`https:`)
-        expect(url.hostname, label).not.toMatch(/(^|\.)pursekin\.dev$/)
+        expect(url.hostname, label).not.toMatch(/(^|\.)pursekin\.com$/)
       }
       for (const [tag, href] of Object.entries(page.betterLinks)) {
         expect(new URL(href).protocol, `${page.slug} ${tag}`).toBe(`https:`)
