@@ -9,6 +9,7 @@ import { signIn } from "./fixtures/app.ts"
 import { uuidV7 } from "@jsr/spy4x__platform/universal/uuid"
 import { openAccounts, openCategories } from "./fixtures/groups.ts"
 import { payForGroup, signUpWithCode } from "./fixtures/sign-up.ts"
+import { TagsPage } from "./fixtures/tags.ts"
 
 const apiBase = "http://app.localhost"
 const headers = { origin: apiBase, "sec-fetch-site": "same-origin" }
@@ -48,7 +49,7 @@ const chosen = (page: Page, field: string) =>
 test.describe("transactions", () => {
   test.describe.configure({ timeout: 90_000 })
 
-  test("t on the accounts page, an amount and Enter add an entry like the last one and go back to the accounts", async ({ page, request }) => {
+  test("t on the accounts page, an amount and Enter add an entry like the last one and go back to the accounts; a tag picked on an entry filters the list", async ({ page, request }) => {
     const owner = "e2e_transactions_quick@example.com"
     await cleanup(request, owner)
     try {
@@ -132,6 +133,24 @@ test.describe("transactions", () => {
       await expect(rows.first()).toHaveAttribute("aria-label", "Expense of €3.00 in Coffee, Today")
       await expect(rows.first().locator("[data-e2e=transaction-meta]")).toHaveText("Wallet · You")
       await expect(rows.nth(1)).toHaveAttribute("aria-label", "Expense of €4.50 in Coffee, Today")
+
+      // A tag picked on an entry shows on its row, and the Tag filter keeps only that entry.
+      const tags = new TagsPage(page)
+      await tags.open()
+      await tags.create("Trip")
+      await rail(page).getByRole("link", { name: "Transactions" }).click()
+      await rows.nth(1).click()
+      await page.locator("[data-e2e=transaction-tags-picker]").getByText("Trip", { exact: true })
+        .click()
+      await page.locator("[data-e2e=transaction-save]").click()
+      await expect(page).toHaveURL("/transactions")
+      await expect(rows.nth(1).locator("[data-e2e=note-tag]")).toHaveText(["Trip"])
+      await expect(rows.first().locator("[data-e2e=note-tag]")).toHaveCount(0)
+      await page.locator("[data-e2e=filter-tag]").click()
+      await page.locator("[role=menu] [role^=menuitem]").filter({ hasText: "Trip" }).click()
+      await expect(page).toHaveURL(/[?&]tag=/)
+      await expect(rows).toHaveCount(1)
+      await expect(rows.first()).toHaveAttribute("aria-label", "Expense of €4.50 in Coffee, Today")
     } finally {
       await cleanup(request, owner)
     }

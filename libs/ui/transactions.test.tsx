@@ -243,10 +243,11 @@ describe("filterTransactions", () => {
   })
 
   it("keeps only the entries that carry the chosen tag, and no transfer", () => {
-    // Only what `filterTransactions` reads of a transfer: its id, date and accounts.
+    // Only what `filterTransactions` reads of a transfer: its id, date, memo and accounts.
     const transfer = {
       id: "t-move",
       date: "2026-11-13",
+      memo: "",
       fromAccountId: euros.id,
       toAccountId: dollars.id,
     } as unknown as TransactionRow

@@ -393,7 +393,7 @@ describe("an entry's tags", () => {
     expect("tagIds" in sent[0].payload).toBe(false)
   })
 
-  it("is sent after a tag created offline, even when the entry was queued first", async () => {
+  it("is sent after a tag created offline, and waits for the person while that tag is refused", async () => {
     const { dependencies, tags, state, collections, sent } = harness()
     state.online = false
     await dependencies.create({ ...typed, tagIds: ["tag-new"] })
@@ -403,13 +403,17 @@ describe("an entry's tags", () => {
       payload: { groupId, name: "Trip", color: "#b91c1c" },
     })
     state.online = true
+    state.server = (call) => {
+      if (call.name === "tag.create") throw refused("TAG_NAME_TAKEN")
+      return { transaction: entry(String(call.payload.id)) }
+    }
     sent.length = 0
 
     await collections.flush()
 
-    expect(sent.map((call) => [call.name, call.payload.id])).toEqual([
-      ["tag.create", "tag-new"],
-      ["transaction.create", "t-new"],
+    expect(sent.map((call) => [call.name, call.payload.id])).toEqual([["tag.create", "tag-new"]])
+    expect(collections.waiting().map((w) => [w.collection, w.entityId, w.onPerson])).toEqual([
+      ["transactions", "t-new", true],
     ])
   })
 
