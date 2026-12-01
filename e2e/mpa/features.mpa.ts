@@ -17,6 +17,7 @@ const SECTIONS = [
   `teams`,
   `live-sync`,
   `telegram-bot`,
+  `import`,
   `export`,
   `languages`,
   `deploy`,
