@@ -3315,7 +3315,7 @@ export default {
   "Recurring.loading": "Cargando movimientos recurrentes…",
   "Recurring.empty": "Aún no hay movimientos recurrentes",
   "Recurring.emptyHint":
-    "Alquiler, sueldo, suscripciones: añádelos una vez y Financy añadirá el movimiento en cada fecha.",
+    "Alquiler, sueldo, suscripciones: añádelos una vez y Pursekin añadirá el movimiento en cada fecha.",
   "Recurring.readOnly":
     "Puedes ver los movimientos recurrentes. Solo los editores pueden cambiarlos.",
   "Recurring.upcoming": "Próximos 30 días",

@@ -206,7 +206,7 @@ of `kind=notes` is refused, and a notes import made before the switch fails when
 
 ## The bank statement kind
 
-Financy's `bank-statement` kind (`libs/server/transactions/statement-import.ts`) turns a bank's
+Pursekin's `bank-statement` kind (`libs/server/transactions/statement-import.ts`) turns a bank's
 export into entries of one account, and into transfers where a row is the other side of an entry
 in another of the household's accounts. `@spy4x/bank-statements` reads the file: CSV in a built-in bank
 layout, OFX or QFX, QIF, CAMT.053 and MT940, at most 5 MiB and 5,000 entries. The format comes
@@ -260,7 +260,7 @@ from the bytes, never the file name.
 
 ## The app history kind
 
-Financy's `app-history` kind (`libs/server/transactions/history-import.ts`) brings a household's
+Pursekin's `app-history` kind (`libs/server/transactions/history-import.ts`) brings a household's
 history over from another finance app: Firefly III's transactions CSV, YNAB's register (the CSV, or
 the "Export budget" zip) and Actual Budget's "Export data" zip. `@spy4x/bank-statements` reads the
 file, at most 5 MiB and 20,000 rows. The app comes from the bytes, never the file name. There is no

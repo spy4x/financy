@@ -254,7 +254,7 @@ git tag ci-image-2 origin/main && git push origin ci-image-2
 ```
 
 `.woodpecker/ci-image.yml` builds it with kaniko and pushes it with crane as
-`<IMAGE_PREFIX>-ci:<n>` (here `antonshubin/financy-ci:2`), with the same secrets and guard as
+`<IMAGE_PREFIX>-ci:<n>` (here `antonshubin/pursekin-ci:2`), with the same secrets and guard as
 releases. It never moves `latest`. A product changes `IMAGE_PREFIX` at the top of `ci-image.yml`.
 Then pin the new tag by its digest in the four browser steps of `ci-browser.yml`
 (`image: <IMAGE_PREFIX>-ci:<n>@sha256:<digest>`; a product that changed `IMAGE_PREFIX` changes the

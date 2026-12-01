@@ -322,7 +322,7 @@ Deno.test("with the notes off, sign-up still queues the starter data, and the jo
   })
 })
 
-// Financy: its starter categories do not depend on the notes switch, unlike Seed's welcome note.
+// Pursekin: its starter categories do not depend on the notes switch, unlike Seed's welcome note.
 Deno.test("with the notes off and no sample data, the job writes the starter categories and no note, and closes the request", async () => {
   await withSchema(async (sql) => {
     const { userId, groupId } = await signedUpPerson(sql)

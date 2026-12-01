@@ -134,7 +134,7 @@ function noteWords(t: Translator<string>): ImportKindWords {
 
 /**
  * The kind with id `kind`, or `null` for a kind this app does not take: one the server lacks, or
- * the notes while the product turns them off (`notes` false). `statement` is what Financy's bank
+ * the notes while the product turns them off (`notes` false). `statement` is what Pursekin's bank
  * statement kind reads from the app: the household's accounts and categories.
  */
 export function importKindView(

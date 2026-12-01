@@ -302,7 +302,7 @@ function entryBot(options: Options = {}) {
   const store = memoryStore()
   const bot = createSeedBot({
     client: telegram.client,
-    username: `financy_bot`,
+    username: `pursekin_bot`,
     store,
     webAppUrl: `https://app.example.com`,
     links,

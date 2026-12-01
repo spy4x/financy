@@ -58,7 +58,7 @@ import { createAdminBlog } from "../../apps/api/routes/admin/blog.ts"
 import { applyMigrations } from "./migrations.ts"
 import { fromFileUrl } from "@std/path"
 
-/** The post files the Lighthouse run serves, the only post files Financy keeps. */
+/** The post files the Lighthouse run serves, the only post files Pursekin keeps. */
 const FIXTURE_POSTS_DIR = fromFileUrl(new URL(`../../apps/mpa/lighthouse/posts/`, import.meta.url))
 
 /**
@@ -1149,7 +1149,7 @@ Deno.test(`blog: Seed's post files load only in demo mode, and loading twice wri
       expect(posts).toBe(0)
     })
 
-    // Financy keeps no post files, so the load reads the Lighthouse run's fixture folder.
+    // Pursekin keeps no post files, so the load reads the Lighthouse run's fixture folder.
     const demo = { demo: true, fs: denoFileSystem, dir: FIXTURE_POSTS_DIR }
     const files = await readSeedPosts(denoFileSystem, FIXTURE_POSTS_DIR)
     await t.step(`demo on loads every file, with its author and no account`, async () => {

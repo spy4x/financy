@@ -8,12 +8,12 @@ Each visitor works in groups nobody else can see. Where mail, Google or GitHub a
 can also sign up with their own address, and where the admin panel runs, its public administrator
 is the one shared account, which the API limits ("Visitors try the admin panel too" below).
 
-It is off unless `DEMO_MODE=true`, and never on in Financy's production, whose server holds real
-people's financial data. Financy's demo is a deployment of its own at demo.financy.dev, below.
+It is off unless `DEMO_MODE=true`, and never on in Pursekin's production, whose server holds real
+people's financial data. Pursekin's demo is a deployment of its own at demo.pursekin.com, below.
 
-## Financy's demo
+## Pursekin's demo
 
-demo.financy.dev is a second Compose project, `financy-demo`, on the same server as production. Its
+demo.pursekin.com is a second Compose project, `pursekin-demo`, on the same server as production. Its
 env file is `infra/envs/.env.demo.age`. It is deployed by hand right after production, with `deno
 task deploy infra/envs/.env.demo`, so the demo runs the code production runs. The worker wipes and seeds
 it every night.
@@ -21,7 +21,7 @@ it every night.
 Why it is safe next to production:
 
 - **Another database.** The project has its own directory on the server
-  (`/home/spy4x/apps/financy-demo`), so its own data under `.volumes/`, and its own
+  (`/home/spy4x/apps/pursekin-demo`), so its own data under `.volumes/`, and its own
   Postgres, Valkey and file store on its own network ([several projects](several-projects.md)).
 - **Another env file, no shared secret.** Every password, key and secret in `.env.demo` was made
   for the demo. Mail, billing, Google, GitHub, Telegram and analytics are off: it calls no provider
@@ -40,7 +40,7 @@ What the two projects share is the server, its Traefik and the `proxy` network
 ## A demo on its own host
 
 A product with real users keeps guests off its production app and runs the demo as a deployment
-of its own, with its own database, as Financy does above. The website's try links then go to that
+of its own, with its own database, as Pursekin does above. The website's try links then go to that
 demo:
 
 | Deployment | Env file lines                                                                          |

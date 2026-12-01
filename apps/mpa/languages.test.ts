@@ -217,12 +217,12 @@ describe("a page's head in each language", () => {
     const { html } = await get(pages, `/de/pricing`)
 
     expect(html).toContain(
-      `<title>Financy-Preise: Cloud 4\u00a0$ im Monat, selbst hosten gratis</title>`,
+      `<title>Pursekin-Preise: Cloud 4\u00a0$ im Monat, selbst hosten gratis</title>`,
     )
     expect(html).toContain(
-      `<meta name="description" content="Die Financy-Cloud kostet 4 $ im Monat oder 40 $ im Jahr pro Haushalt`,
+      `<meta name="description" content="Die Pursekin-Cloud kostet 4 $ im Monat oder 40 $ im Jahr pro Haushalt`,
     )
-    expect(html).not.toContain(`Financy pricing`)
+    expect(html).not.toContain(`Pursekin pricing`)
   })
 
   it("writes the prices as the page's language writes US dollars", async () => {

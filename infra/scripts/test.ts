@@ -35,7 +35,7 @@ const TIMING_SENSITIVE = [
 
 /**
  * libs/ui's interaction tests load happy-dom, whose WebSocket package reads the two WS_* variables;
- * the blog's tests read its post-file folder, which Financy keeps empty.
+ * the blog's tests read its post-file folder, which Pursekin keeps empty.
  */
 const APP_FLAGS = [
   `--allow-env=WS_NO_BUFFER_UTIL,WS_NO_UTF_8_VALIDATE`,
@@ -187,7 +187,7 @@ export const GROUPS: TestGroup[] = [
     flags: [
       `--allow-read=.woodpecker/ci.yml,.woodpecker/ci-browser.yml,.woodpecker/wip.yml,.woodpecker/release.yml,.woodpecker/deploy.yml.example,.woodpecker/deploy.yml,e2e,docs/browser-tests.md,docs/woodpecker-ci-setup.md`,
     ],
-    // ci-notes-off is Financy's: it holds the notes-off spec in the pull-request check.
+    // ci-notes-off is Pursekin's: it holds the notes-off spec in the pull-request check.
     paths: [`tests/ci-browser-tests.test.ts`, `tests/ci-notes-off.test.ts`],
   },
   // Reads every file git tracks (docs/ids.md), which `git ls-files` lists.
@@ -271,9 +271,9 @@ export const RUN_ALL = [
   `libs/server/blog/seed-posts`,
   `e2e/fixtures`,
   `apps/mpa/testdata`,
-  // Financy: the blog and demo integration tests load the Lighthouse fixture posts.
+  // Pursekin: the blog and demo integration tests load the Lighthouse fixture posts.
   `apps/mpa/lighthouse/posts`,
-  // Financy: the bank statement import tests read their synthetic statements.
+  // Pursekin: the bank statement import tests read their synthetic statements.
   `tests/integration/statements`,
   `infra/scripts/test.ts`,
   `infra/scripts/test-integration.ts`,

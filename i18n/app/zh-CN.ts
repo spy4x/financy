@@ -2705,7 +2705,7 @@ export default {
   "Recurring.new": "新建定期交易",
   "Recurring.loading": "正在加载定期交易…",
   "Recurring.empty": "还没有定期交易",
-  "Recurring.emptyHint": "房租、工资、订阅：添加一次，Financy 会在每个日期自动记一笔。",
+  "Recurring.emptyHint": "房租、工资、订阅：添加一次，Pursekin 会在每个日期自动记一笔。",
   "Recurring.readOnly": "你可以查看定期交易，但只有编辑者可以更改。",
   "Recurring.upcoming": "未来 30 天",
   "Recurring.upcomingEmpty": "未来 30 天内没有待记的交易。",

@@ -3,8 +3,8 @@
  * Off camera: starts this checkout's development stack for the demo video, apart from any other
  * stack on this machine, and removes it again.
  *
- * - Its own Compose project and container names (`financy-video`), its own hosts
- *   (`app.financy-video.localhost`, `admin.financy-video.localhost`) and spare host ports.
+ * - Its own Compose project and container names (`pursekin-video`), its own hosts
+ *   (`app.pursekin-video.localhost`, `admin.pursekin-video.localhost`) and spare host ports.
  * - Its own env file, made from `.env.example` by `deno task init`'s own `prepareEnv`, with fresh
  *   secrets; its own web push keys; its database and key-value data in its temporary folder, never
  *   in the checkout's `.volumes/`, which a developer's own stack may be using.
@@ -23,7 +23,7 @@ import { generateVapidKeyPair } from "@spy4x/integrations/push"
 import { prepareEnv } from "../../../infra/scripts/init.ts"
 import { PROXY_NETWORK } from "../../../infra/scripts/proxy-network.ts"
 
-export const PROJECT = `financy-video`
+export const PROJECT = `pursekin-video`
 export const HOSTS = {
   app: `http://app.${PROJECT}.localhost`,
   admin: `http://admin.${PROJECT}.localhost`,

@@ -59,14 +59,14 @@ function escaped(text: string): string {
 }
 
 describe("the comparison pages", () => {
-  it("gives every row a source on the other tool's own https site, never on Financy's", () => {
+  it("gives every row a source on the other tool's own https site, never on Pursekin's", () => {
     for (const page of KEYED) {
       for (const row of page.rows) {
         const label = `${page.slug}: ${row.capability}`
         expect(row.source?.label, label).toBeTruthy()
         const url = new URL(row.source?.href ?? ``)
         expect(url.protocol, label).toBe(`https:`)
-        expect(url.hostname, label).not.toMatch(/(^|\.)financy\.dev$/)
+        expect(url.hostname, label).not.toMatch(/(^|\.)pursekin\.dev$/)
       }
       for (const [tag, href] of Object.entries(page.betterLinks)) {
         expect(new URL(href).protocol, `${page.slug} ${tag}`).toBe(`https:`)
@@ -167,7 +167,7 @@ describe("the comparison pages", () => {
         itemListElement: { name: string }[]
       }
       expect(trail.itemListElement.map(({ name }) => name)).toEqual(
-        [`Financy`, `Alternatives`, page.competitor],
+        [`Pursekin`, `Alternatives`, page.competitor],
       )
       expect(graph.map((entity) => entity["@type"])).not.toContain(`Review`)
       expect(html).not.toContain(`AggregateRating`)
@@ -211,14 +211,14 @@ describe("the comparison pages", () => {
       }
       for (const page of [hub, ...KEYED.map((keys) => alternativeIn(t, keys))]) {
         const label = `${language} ${page.slug}`
-        const title = page.title.includes(`Financy`) ? page.title : `${page.title} · Financy`
+        const title = page.title.includes(`Pursekin`) ? page.title : `${page.title} · Pursekin`
         expect(title.length, `${label}: ${title}`).toBeLessThan(60)
         expect(page.description.length, `${label}: ${page.description}`).toBeLessThan(155)
       }
     }
   })
 
-  it("claims statement import for Financy only once the app has a screen for it", () => {
+  it("claims statement import for Pursekin only once the app has a screen for it", () => {
     const rows = KEYED.flatMap((page) => page.rows)
     const screen = importKindView(`bank-statement`, true)
     for (const key of [`AlternativeFirefly.rowImport`, `AlternativeActual.rowImport`]) {

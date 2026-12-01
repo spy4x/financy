@@ -3048,7 +3048,7 @@ export default {
   "Recurring.loading": "Loading repeating entries…",
   "Recurring.empty": "No repeating entries yet",
   "Recurring.emptyHint":
-    "Rent, salary, subscriptions: add one once, and Financy adds the transaction on each date.",
+    "Rent, salary, subscriptions: add one once, and Pursekin adds the transaction on each date.",
   "Recurring.readOnly": "You can view repeating entries. Only editors can change them.",
   "Recurring.upcoming": "Next 30 days",
   "Recurring.upcomingEmpty": "Nothing is due in the next 30 days.",

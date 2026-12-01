@@ -163,7 +163,7 @@ provider with the product's translator.
 the transcript into `admin-video.ts` (this one under `apps/mpa/`), which the website reads for the
 line under the player and the structured data.
 
-The feature loops show Financy's own app: a shared household's live budget, an expense added
+The feature loops show Pursekin's own app: a shared household's live budget, an expense added
 offline, and the keyboard shortcuts with search. `screenshots/loops.ts` records them, `loops.ts`
 names them and `components/feature-loop.tsx` draws them on the website.
 

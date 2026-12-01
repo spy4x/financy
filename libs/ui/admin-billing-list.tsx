@@ -55,7 +55,7 @@ export const ADMIN_BILLING_PATHS = {
 } as const
 
 /** Where the billing setup is described, for the action of the "Billing is off" state. */
-export const ADMIN_BILLING_SETUP_URL = `https://github.com/spy4x/financy/blob/main/docs/billing.md`
+export const ADMIN_BILLING_SETUP_URL = `https://github.com/spy4x/pursekin/blob/main/docs/billing.md`
 
 /**
  * What each billing action is called in the audit log and on the person page, as a catalog key per

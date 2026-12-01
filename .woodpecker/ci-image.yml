@@ -19,7 +19,7 @@ variables:
   # The image is named `<IMAGE_PREFIX>-ci`, as release.yml names its images.
   # Seed's own site: see docs/start-a-product.md
   - &image_env
-    IMAGE_PREFIX: antonshubin/financy
+    IMAGE_PREFIX: antonshubin/pursekin
 
 steps:
   guard:

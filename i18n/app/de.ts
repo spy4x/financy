@@ -3207,7 +3207,7 @@ export default {
   "Recurring.loading": "Wiederkehrende Buchungen werden geladen …",
   "Recurring.empty": "Noch keine wiederkehrenden Buchungen",
   "Recurring.emptyHint":
-    "Miete, Gehalt, Abos: einmal anlegen, und Financy bucht an jedem Termin automatisch.",
+    "Miete, Gehalt, Abos: einmal anlegen, und Pursekin bucht an jedem Termin automatisch.",
   "Recurring.readOnly":
     "Du kannst wiederkehrende Buchungen ansehen. Nur Bearbeiter können sie ändern.",
   "Recurring.upcoming": "Nächste 30 Tage",

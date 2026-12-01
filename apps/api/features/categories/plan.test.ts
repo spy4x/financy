@@ -23,7 +23,7 @@ import {
 } from "./handlers.ts"
 
 /**
- * Financy's own plan catalog over the category commands: a household without the paid plan keeps
+ * Pursekin's own plan catalog over the category commands: a household without the paid plan keeps
  * reading, editing and archiving its categories but adds none and brings none back (D1), the
  * Household plan has no cap, and with billing off nothing is capped.
  */
@@ -72,7 +72,7 @@ const createCommand = (name = "Travel") =>
 const archiveCommand = (id: string, version: number, archived: boolean) =>
   new CategoryArchiveCommand({ actor, groupId, id, version, archived })
 
-describe("categories under Financy's plans", () => {
+describe("categories under Pursekin's plans", () => {
   it("refuses a new category in a household without the paid plan", async () => {
     const s = stack(FREE_PLAN_ID)
     await expect(s.commands.execute(createCommand())).rejects.toThrow(PlanError)

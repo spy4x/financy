@@ -115,35 +115,35 @@ Pick the guide that fits. New here? Start with [Get started](get-started.md). Th
 - [Design brief](design/brief.md): what every screen of Seed is for and how it should feel.
 - [Laying out a screen](design/ui-layout.md): how the SPA's screens place preact-components'
   primitives.
-- [Financy extraction inventory](financy-extraction-inventory.md)
+- [Pursekin extraction inventory](pursekin-extraction-inventory.md)
 - [Screenshots](screenshots/): `record.ts` re-records the README's pictures, and `admin-video.ts`
   (`deno task video:admin`) the website's admin panel video, under [its music](screenshots/MUSIC.md).
 
-## Financy
+## Pursekin
 
-- [Finance glossary](financy/glossary.md): the finance words of Financy's screens in all nine
+- [Finance glossary](pursekin/glossary.md): the finance words of Pursekin's screens in all nine
   languages, next to the shared glossary in `i18n/TRANSLATING.md`.
-- [Exchange rates](financy/exchange-rates.md): where the daily rates come from, the paid
+- [Exchange rates](pursekin/exchange-rates.md): where the daily rates come from, the paid
   fallback and its cap, and how a rate is chosen.
-- [The Android app](financy/android.md): its app id, name and address, and how its icon and
-  splash are made from Financy's logo.
-- [What we are building](financy/product.md): who Financy is for, the first version, the price,
+- [The Android app](pursekin/android.md): its app id, name and address, and how its icon and
+  splash are made from Pursekin's logo.
+- [What we are building](pursekin/product.md): who Pursekin is for, the first version, the price,
   and the owner's decisions.
-- Self-hosting, also on financy.dev/docs: [install](financy/self-host.md) Financy on your own
-  server, [upgrade](financy/upgrade.md) it to a newer release, and [back it up](financy/backups.md)
+- Self-hosting, also on pursekin.com/docs: [install](pursekin/self-host.md) Pursekin on your own
+  server, [upgrade](pursekin/upgrade.md) it to a newer release, and [back it up](pursekin/backups.md)
   and rehearse a restore.
-- [Research for the rebuild on Seed](financy/research/README.md), and its parts:
-  [product](financy/research/product.md), [marketing](financy/research/marketing.md),
-  [legacy features](financy/research/legacy-features.md),
-  [issue triage](financy/research/issue-triage.md),
-  [library gaps](financy/research/libs-gap.md),
-  [Seed's surface](financy/research/seed-surface.md),
-  [CEO plan](financy/research/gtm/ceo-plan.md),
-  [channels and launch](financy/research/gtm/channels-and-launch.md),
-  [bank sync](financy/research/market/bank-sync.md),
-  [competitors](financy/research/market/competitors.md),
-  [needs](financy/research/market/needs.md) and
-  [positioning](financy/research/market/positioning.md).
+- [Research for the rebuild on Seed](pursekin/research/README.md), and its parts:
+  [product](pursekin/research/product.md), [marketing](pursekin/research/marketing.md),
+  [legacy features](pursekin/research/legacy-features.md),
+  [issue triage](pursekin/research/issue-triage.md),
+  [library gaps](pursekin/research/libs-gap.md),
+  [Seed's surface](pursekin/research/seed-surface.md),
+  [CEO plan](pursekin/research/gtm/ceo-plan.md),
+  [channels and launch](pursekin/research/gtm/channels-and-launch.md),
+  [bank sync](pursekin/research/market/bank-sync.md),
+  [competitors](pursekin/research/market/competitors.md),
+  [needs](pursekin/research/market/needs.md) and
+  [positioning](pursekin/research/market/positioning.md).
 
 ## Archive
 

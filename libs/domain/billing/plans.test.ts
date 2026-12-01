@@ -19,8 +19,8 @@ import {
 } from "./+lib.ts"
 
 /**
- * Financy's own catalog (`docs/financy/product.md`, "Price"). Seed's tests run on a test catalog,
- * so these are the tests that hold Financy's prices and caps.
+ * Pursekin's own catalog (`docs/pursekin/product.md`, "Price"). Seed's tests run on a test catalog,
+ * so these are the tests that hold Pursekin's prices and caps.
  */
 
 const NOW = new Date("2026-11-08T10:00:00Z")
@@ -29,7 +29,7 @@ const free = PLANS.find((plan) => plan.id === FREE_PLAN_ID)!
 const firstScreen = (role: GroupRole) =>
   needsFirstPlan(toGroupBilling(null, role, true, false, NOW, 7, 1, false, PLANS), PLANS)
 
-describe("Financy's plans", () => {
+describe("Pursekin's plans", () => {
   it("sells one Household plan at $4 a month or $40 a year, with no trial", () => {
     expect(PAID_PLANS.map((plan) => plan.id)).toEqual([PRO_PLAN_ID])
     expect(household).toMatchObject({

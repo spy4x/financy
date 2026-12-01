@@ -12,7 +12,7 @@ const info = {
 const serve = new App<State>().get("/blog/og/:file", handler.GET!).handler()
 const get = (name: string) => serve(new Request(`https://www.example.com/blog/og/${name}`), info)
 
-// Financy's posts are written in the admin app and have no card file, so the folder holds none.
+// Pursekin's posts are written in the admin app and have no card file, so the folder holds none.
 describe("the blog's link-preview card files (#733)", () => {
   it("answers 404 for a name it does not hold, and for one that climbs out of the folder", async () => {
     for (

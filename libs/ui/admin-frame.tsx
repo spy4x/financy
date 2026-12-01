@@ -177,9 +177,9 @@ export function AdminShell(
 }
 
 /**
- * The browser tab's title for an admin page: `Users · Admin · Financy`, named after the entry whose
+ * The browser tab's title for an admin page: `Users · Admin · Pursekin`, named after the entry whose
  * page it is or is under, so the tab itself says it is the operator area. A page under no entry
- * reads `Admin · Financy`. `tag` is "Admin" in the operator's language.
+ * reads `Admin · Pursekin`. `tag` is "Admin" in the operator's language.
  */
 export function adminPageTitle(
   navItems: readonly Pick<AdminNavItem, "href" | "name">[],

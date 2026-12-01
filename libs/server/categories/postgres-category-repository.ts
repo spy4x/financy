@@ -220,7 +220,7 @@ export class PostgresCategoryRepository implements CategoryRepository {
   }
 
   /**
-   * Refuses a write that just brought categories into use in a household past its caps: Financy's
+   * Refuses a write that just brought categories into use in a household past its caps: Pursekin's
    * own and the plan's `allowance`. Every live category counts, so the room left is checked as if
    * the last one came alone: `live - 1` must be below the plan's cap.
    */

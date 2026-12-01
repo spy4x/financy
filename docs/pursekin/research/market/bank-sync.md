@@ -1,6 +1,6 @@
 # Automatic bank sync: providers and options
 
-Input for [spy4x/financy#3](https://github.com/spy4x/financy/issues/3). Financy's first version
+Input for [spy4x/pursekin#3](https://github.com/spy4x/pursekin/issues/3). Pursekin's first version
 imports bank statement files (CSV, OFX, QIF, CAMT.053, MT940 and PDF, with AI help). Automatic sync
 comes later. This file lists the providers that could feed it, where each one works, what it costs
 a small app, and whether a self-hoster can bring their own key. It also shows which open-source
@@ -15,7 +15,7 @@ Salt Edge, Akahu, and the prices of SimpleFIN, Teller and Lunch Flow.
   free EU option that most open-source apps were built on. Do not build on it.
 - **Enable Banking is the EU replacement the open-source apps moved to.** Its free restricted mode
   lets each self-hoster connect their own accounts with their own key. Its terms forbid that mode
-  for a hosted service, so Financy's cloud needs a contract with it.
+  for a hosted service, so Pursekin's cloud needs a contract with it.
 - **SimpleFIN Bridge covers the US and Canada,** and the user pays $15 a year directly.
 - **For the cloud, most aggregators hide their price** behind a sales call; Teller, Basiq and
   Pluggy publish theirs. A small app needs a quote from Enable Banking (EU) and possibly Plaid
@@ -60,7 +60,7 @@ Sources: the provider pages linked in the table, plus:
   evaluation purposes or for the personal use of private individuals." They exclude "accessing
   account information that does not belong to the Control Panel user who associated the Linked
   Accounts" and "using the API for any commercial purpose whatsoever". So a self-hoster may use it
-  for their own household, and Financy's cloud may not. The pricing page linked on 2026-11-03 now
+  for their own household, and Pursekin's cloud may not. The pricing page linked on 2026-11-03 now
   returns 404.
 - Salt Edge: Firefly III's [Salt Edge doc](https://github.com/firefly-iii/docs/blob/main/docs/docs/how-to/data-importer/import/salt-edge.md)
   says "As of October 31st, 2025 Salt Edge no longer offers free-tier access for Firefly III
@@ -90,7 +90,7 @@ directly.
 
 ## Bring your own key
 
-A self-hoster can connect their own bank accounts without Financy paying anything, through four
+A self-hoster can connect their own bank accounts without Pursekin paying anything, through four
 providers:
 
 1. **Enable Banking.** Sign up, create an application, whitelist your own accounts. This is free,
@@ -102,7 +102,7 @@ providers:
    reviews come from expats who moved between the US, UK and EU.
 4. **Teller or Akahu**, for US and New Zealand users who want a free personal token.
 
-This is the same set Firefly III, Actual and Sure offer. A Financy self-hoster expects it.
+This is the same set Firefly III, Actual and Sure offer. A Pursekin self-hoster expects it.
 
 ## For the cloud
 
@@ -130,7 +130,7 @@ ended on 2025-10-31.
 - **One provider interface.** Firefly III, Actual and Sure each started with one provider and then
   bolted on more. Sure lists more than 15.
 - **The import pipeline as the base.** Sync only fetches the transactions; the matching, duplicate
-  detection and rules come from the file import Financy already plans.
+  detection and rules come from the file import Pursekin already plans.
 - **The original currency kept.** Aggregators return the amount in the account's currency, and the
   conversion rules of `needs.md` apply unchanged.
 - **Sync status shown plainly.** Bank links break, and YNAB's status page lists repeated incidents
@@ -153,7 +153,7 @@ Following `AGENTS.md`, "Where code goes":
   What Seed lacks is a place to keep a user's third-party secret, such as a bank-link token,
   encrypted at rest: today its secrets live only in the server's env file. That store goes to Seed
   first, because any product that connects a user's outside account needs it.
-- **Financy:** turning fetched rows into transactions, matching them to accounts and finding
+- **Pursekin:** turning fetched rows into transactions, matching them to accounts and finding
   duplicates. This reuses the statement import of
-  [#100](https://github.com/spy4x/financy/issues/100), so a synced row and an imported row go
-  through the same path. The sync status per account and the reconnect action are Financy screens.
+  [#100](https://github.com/spy4x/pursekin/issues/100), so a synced row and an imported row go
+  through the same path. The sync status per account and the reconnect action are Pursekin screens.

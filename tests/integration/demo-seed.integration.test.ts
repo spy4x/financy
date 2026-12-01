@@ -938,7 +938,7 @@ Deno.test("the wipe empties every table but the kept ones, keeps the blog, its o
   await withSnapshot("seeded", async (sql) => {
     await sql`INSERT INTO backup_status (target, succeeded_at) VALUES ('database', now())`
     const [{ before }] = await sql<{ before: number }[]>`SELECT max(id) AS before FROM users`
-    // Posts loaded from files: Financy keeps none, so the Lighthouse run's fixture post.
+    // Posts loaded from files: Pursekin keeps none, so the Lighthouse run's fixture post.
     const seedPosts = await readSeedPosts(
       denoFileSystem,
       fromFileUrl(new URL(`../../apps/mpa/lighthouse/posts/`, import.meta.url)),
@@ -1605,7 +1605,7 @@ Deno.test("with notes off, the demo seed writes every person and group but no no
     // Every starter-data request is closed, so the job writes no welcome note later.
     expect(await sql`SELECT 1 FROM starter_data_requests WHERE done_at IS NULL`).toHaveLength(0)
     // The imported group's import counts nothing it does not hold.
-    // Financy's accounts and categories still move with the notes off.
+    // Pursekin's accounts and categories still move with the notes off.
     const [imported] = await sql<{ groupId: string; details: Record<string, number> }[]>`
       SELECT group_id, details FROM audit_events WHERE event_kind = 'group.imported'
     `

@@ -16,7 +16,7 @@ export interface RatesFallback {
 /**
  * Where the rate jobs fetch from: the ECB through Frankfurter, always, the paid fallback only when
  * its key is set, and coin prices from CoinGecko only when its key is set
- * (docs/financy/exchange-rates.md). `ecb` also answers for a range of days, which the backfill job
+ * (docs/pursekin/exchange-rates.md). `ecb` also answers for a range of days, which the backfill job
  * asks for.
  */
 export interface RatesSetup {

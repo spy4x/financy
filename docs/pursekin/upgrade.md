@@ -1,17 +1,17 @@
-# Upgrade Financy
+# Upgrade Pursekin
 
-> Also on the website: [financy.dev/docs/upgrade](https://financy.dev/docs/upgrade).
+> Also on the website: [pursekin.com/docs/upgrade](https://pursekin.com/docs/upgrade).
 
-Move a self-hosted Financy to a newer release, keeping the household's records. Run every command on
+Move a self-hosted Pursekin to a newer release, keeping the household's records. Run every command on
 your computer, in the repository you deployed from, unless it says the server.
 
-**You need** a server set up as [Self-host Financy](self-host.md) says, with
+**You need** a server set up as [Self-host Pursekin](self-host.md) says, with
 [backups](backups.md) on.
 
 ## Upgrade
 
-1. Read what changed since your release, at [financy.dev/changelog](https://financy.dev/changelog).
-2. Back up now, on the server, in Financy's folder, and wait for the line `Backup done.`:
+1. Read what changed since your release, at [pursekin.com/changelog](https://pursekin.com/changelog).
+2. Back up now, on the server, in Pursekin's folder, and wait for the line `Backup done.`:
 
    ```sh
    deno task compose run --rm backup once
@@ -37,7 +37,7 @@ your computer, in the repository you deployed from, unless it says the server.
    deno task deploy
    ```
 
-6. Check that Financy answers. It must print `"status":"ok"` and `200`:
+6. Check that Pursekin answers. It must print `"status":"ok"` and `200`:
 
    ```sh
    curl -sS -w '\n%{http_code}\n' https://money.example.com/api/health

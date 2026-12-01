@@ -7,7 +7,7 @@
   Kept as the analysis record; the decision lives in the ADR.
 - Date: 2026-08-19
 - Related: [ADR 001](../decisions/001-deno-platform-template.md), [group sync design](group-sync.md),
-  [Financy inventory](../financy-extraction-inventory.md)
+  [Pursekin inventory](../pursekin-extraction-inventory.md)
 
 ## The questions
 
@@ -27,7 +27,7 @@ holds no business logic, validates no commands, and owns no data. It is a fan-ou
 conflict rejection — lives in the REST/CQRS path and is exercised identically whether or not a
 socket is connected.
 
-This is the main lesson from Financy, where the opposite choice was made: its WS service is 1232
+This is the main lesson from Pursekin, where the opposite choice was made: its WS service is 1232
 lines because it dispatches all 19 CQRS commands, validates every model, and streams entity lists.
 That makes the socket a second mutation path with its own validation and its own security surface,
 and it means the app does not work when the socket is down.
@@ -100,9 +100,9 @@ The flow:
    latency differs. This is the property ADR 001 asks for, and it is the reason this design is
    testable without a browser.
 
-### Why not Financy's approach
+### Why not Pursekin's approach
 
-Financy sends `SYNC_START` with a `lastSyncAt` timestamp and the server streams back full entity
+Pursekin sends `SYNC_START` with a `lastSyncAt` timestamp and the server streams back full entity
 lists per model. Three problems, all avoided above:
 
 - **Timestamps cannot order writes.** Two commits in the same millisecond have no defined order,

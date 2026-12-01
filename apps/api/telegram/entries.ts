@@ -1,5 +1,5 @@
 /**
- * `/expense` and `/income` in the Telegram chat (spy4x/financy#103): the amount, then a summary
+ * `/expense` and `/income` in the Telegram chat (spy4x/pursekin#103): the amount, then a summary
  * with Save, Account, Category and Cancel; `/expense 12.50` saves at once with every default.
  *
  * The talk's state is one draft per person in Valkey, made when the command starts. Its id is the
@@ -250,7 +250,7 @@ export async function editPressed(
  * starting one makes the buttons of the one before stale.
  */
 export const talkKey = (ctx: TelegramContext, { userId }: TelegramAccount): string =>
-  `financy:telegram:entry:${ctx.from?.id}:${userId}`
+  `pursekin:telegram:entry:${ctx.from?.id}:${userId}`
 
 /** `/expense`, `/income`, their buttons and the conversation that reads a typed amount. */
 export function createEntryCommands({ queryBus, commandBus, store }: EntryDeps): TelegramProduct {

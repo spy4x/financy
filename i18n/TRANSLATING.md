@@ -1,9 +1,9 @@
 # Translating
 
-Every word Financy's screens show lives in a catalog: `i18n/<namespace>/<language>.ts`, with
+Every word Pursekin's screens show lives in a catalog: `i18n/<namespace>/<language>.ts`, with
 `en.ts` as the source. Each catalog is a TypeScript module, `export default { … } satisfies
 Catalog`, with its keys and messages in double quotes. The components of preact-components bring
-their own catalogs; this folder holds only Financy's words.
+their own catalogs; this folder holds only Pursekin's words.
 
 | Namespace | What it holds                                                   | Loaded by      |
 | --------- | --------------------------------------------------------------- | -------------- |
@@ -133,7 +133,7 @@ sentence needs another grammatical form of it.
 | sign-in method          | способ входа              | método de inicio de sesión  | Anmeldemethode           | forma de entrar                   | طريقة تسجيل الدخول        | 登录方式        | ログイン方法                    | méthode de connexion      |
 | trash                   | корзина                   | papelera                    | Papierkorb               | lixeira                           | سلة المهملات              | 回收站          | ゴミ箱                          | corbeille                 |
 
-"Account" means two things in Financy: the account a person signs in to, and a money account (cash,
+"Account" means two things in Pursekin: the account a person signs in to, and a money account (cash,
 a card, savings). Where one word would serve both, as in de, es, fr, pt-BR and ar, the sign-in sense
 always takes the longer term, so "Delete my account" can never be read as deleting a money account.
 A compound that already says whose account it is (de Gastkonto, es cuenta de invitado) stays as it
@@ -165,7 +165,7 @@ The operator area (`admin`) speaks of the person whose account it shows in the t
 
 ## Terms kept in English
 
-- The product's name (Financy), brand names, and file formats.
+- The product's name (Pursekin), brand names, and file formats.
 - Key names on the keyboard: Enter, Tab, Esc, Shift, Ctrl, Alt, Command.
 - Offsets such as `GMT+2`.
 

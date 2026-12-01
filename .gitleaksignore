@@ -48,7 +48,7 @@ e33c4e94a332771b51fbfcb01e154e6d20d438be:infra/envs/.env.example:generic-api-key
 3d267c6fde8fa39ae020bcebe94aed0c223e2a53:tests/integration/subscribers.integration.test.ts:generic-api-key:34
 3d267c6fde8fa39ae020bcebe94aed0c223e2a53:tests/integration/api-tokens.integration.test.ts:generic-api-key:705
 
-# The first Financy's .env.example held a Fixer.io key, replaced with a placeholder in 69d19c79.
+# The first Pursekin's .env.example held a Fixer.io key, replaced with a placeholder in 69d19c79.
 2fb8cb6411afebbbeb4188cdd431d1554e3728b5:infra/envs/.env.example:generic-api-key:95
 
 # IndexNow test keys and the old example value of INDEXNOW_KEY, which is public by design (search
