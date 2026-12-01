@@ -138,7 +138,9 @@ test.describe("group overview", () => {
         const groupId = uuidV7()
         const created = await page.request.post(`${appBase}/api/groups`, {
           headers,
-          data: { id: groupId, name },
+          // In UTC, the zone this spec picks its days and months in; left out, the household
+          // takes the browser's zone, whose day and month differ from UTC's near midnight.
+          data: { id: groupId, name, timeZone: "UTC" },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -222,7 +224,9 @@ test.describe("group overview", () => {
         const groupId = uuidV7()
         const created = await page.request.post(`${appBase}/api/groups`, {
           headers,
-          data: { id: groupId, name },
+          // In UTC, the zone this spec picks its days and months in; left out, the household
+          // takes the browser's zone, whose day and month differ from UTC's near midnight.
+          data: { id: groupId, name, timeZone: "UTC" },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -327,7 +331,9 @@ test.describe("group overview", () => {
         const groupId = uuidV7()
         const created = await page.request.post(`${appBase}/api/groups`, {
           headers,
-          data: { id: groupId, name },
+          // In UTC, the zone this spec picks its days and months in; left out, the household
+          // takes the browser's zone, whose day and month differ from UTC's near midnight.
+          data: { id: groupId, name, timeZone: "UTC" },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -490,7 +496,9 @@ test.describe("group overview", () => {
         const groupId = uuidV7()
         const created = await page.request.post(`${appBase}/api/groups`, {
           headers,
-          data: { id: groupId, name },
+          // In UTC, the zone this spec picks its days and months in; left out, the household
+          // takes the browser's zone, whose day and month differ from UTC's near midnight.
+          data: { id: groupId, name, timeZone: "UTC" },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
