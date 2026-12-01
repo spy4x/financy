@@ -3213,6 +3213,7 @@ export default {
   "TransactionEditor.transfer": "Transferência",
   "Transactions.transfers": "Transferências",
   "Search.newTransfer": "Nova transferência",
+  "Search.importStatement": "Importar extrato",
   "Transfers.new": "Nova transferência",
   "Transfers.empty": "Nenhuma transferência nessas datas",
   "Transfers.emptyHint":

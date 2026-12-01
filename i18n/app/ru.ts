@@ -3346,6 +3346,7 @@ export default {
   "TransactionEditor.transfer": "Перевод",
   "Transactions.transfers": "Переводы",
   "Search.newTransfer": "Новый перевод",
+  "Search.importStatement": "Импорт выписки",
   "Transfers.new": "Новый перевод",
   "Transfers.empty": "Нет переводов за эти даты",
   "Transfers.emptyHint":

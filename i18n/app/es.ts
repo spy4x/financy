@@ -3236,6 +3236,7 @@ export default {
   "TransactionEditor.transfer": "Transferencia",
   "Transactions.transfers": "Transferencias",
   "Search.newTransfer": "Nueva transferencia",
+  "Search.importStatement": "Importar extracto",
   "Transfers.new": "Nueva transferencia",
   "Transfers.empty": "No hay transferencias en estas fechas",
   "Transfers.emptyHint":

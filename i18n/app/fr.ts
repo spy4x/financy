@@ -3321,6 +3321,7 @@ export default {
   "TransactionEditor.transfer": "Virement",
   "Transactions.transfers": "Virements",
   "Search.newTransfer": "Nouveau virement",
+  "Search.importStatement": "Importer un relevé",
   "Transfers.new": "Nouveau virement",
   "Transfers.empty": "Aucun virement à ces dates",
   "Transfers.emptyHint":

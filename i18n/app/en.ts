@@ -2972,6 +2972,7 @@ export default {
   "TransactionEditor.transfer": "Transfer",
   "Transactions.transfers": "Transfers",
   "Search.newTransfer": "New transfer",
+  "Search.importStatement": "Import statement",
   "Transfers.new": "New transfer",
   "Transfers.empty": "No transfers in these dates",
   "Transfers.emptyHint":
