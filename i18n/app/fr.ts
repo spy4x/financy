@@ -1591,11 +1591,11 @@ export default {
   "OfflineStatus.tagNoName": "Étiquette sans nom",
   "OfflineStatus.tagTakenOffEntries": {
     "one":
-      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opération. L’opération est enregistrée sans elle.",
+      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opération. L’opération est enregistrée sans elle.",
     "many":
-      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opérations. Les opérations sont enregistrées sans elle.",
+      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opérations. Les opérations sont enregistrées sans elle.",
     "other":
-      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opérations. Les opérations sont enregistrées sans elle.",
+      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opérations. Les opérations sont enregistrées sans elle.",
   },
   "OfflineStatus.tagTakenOff": {
     "one":
