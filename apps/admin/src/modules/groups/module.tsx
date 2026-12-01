@@ -62,9 +62,11 @@ function GroupsView({ context }: { context: AdminContext }): JSX.Element {
   // `null` until `GET /api/admin/modules` is read: drawn as with the notes on, like the group page.
   const moduleIds = context.moduleIds.value
   const notes = moduleIds === null || moduleIds.has(`notes`)
-  const go = (next: AdminGroupFilter) => {
+  const go = (next: AdminGroupFilter, replace?: boolean) => {
     const query = adminGroupFilterQuery(next)
-    context.navigate(query ? `${ADMIN_GROUP_PATHS.list}?${query}` : ADMIN_GROUP_PATHS.list)
+    context.navigate(query ? `${ADMIN_GROUP_PATHS.list}?${query}` : ADMIN_GROUP_PATHS.list, {
+      replace,
+    })
   }
   return (
     <AdminGroupsListScreen
@@ -136,6 +138,10 @@ function GroupView(
   const viewerTimeZone = useFormat().timeZone
   const shownGroup = current ? group.detail?.group : undefined
   const timeZone = shownGroup ? groupTimeZone(shownGroup, viewerTimeZone) : viewerTimeZone
+  // Once the group's name is known, the palette lists it under Recent.
+  useEffect(() => {
+    if (shownGroup) context.opened?.({ kind: `group`, id: shownGroup.id, name: shownGroup.name })
+  }, [shownGroup?.id])
   const now = useMemo(() => new Date(), [groupId])
   const [range, setRange] = useState<DateRangeChoice>(() => ({
     preset: OVERVIEW_DEFAULT_PRESET,

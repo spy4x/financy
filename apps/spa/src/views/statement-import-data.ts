@@ -9,13 +9,11 @@ import { transactionCategories } from "./transaction-rows.ts"
 /**
  * What the bank statement kind of the import pages reads from the app: the selected household's
  * accounts and categories, opened here so the form and the review have them, and the account of
- * an entry a transfer proposal names. `accountId` is the account the link named; `saved` the open
- * import's stored options.
+ * an entry a transfer proposal names. `saved` is the open import's stored options.
  */
 export function useStatementImportData(
   groupId: string | null,
-  { accountId, saved, navigate }: {
-    accountId?: string | null
+  { saved, navigate }: {
     saved?: unknown
     navigate?: Navigate
   },
@@ -36,7 +34,6 @@ export function useStatementImportData(
       isDefault: account.isDefault,
     })),
     categories: transactionCategories(categoriesStore.categories.value),
-    accountId,
     saved,
     entryAccount(entryId) {
       const entry = transactionsStore.byId.value.get(entryId)

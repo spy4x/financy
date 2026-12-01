@@ -617,7 +617,7 @@ describe("SearchPalette", () => {
     expect(picked).toEqual([choice, choice])
   })
 
-  it("with the notes off, never asks for notes and lists no notes, tags or note commands", async () => {
+  it("with the notes off, never asks for notes and lists no notes or note commands, but keeps the tags", async () => {
     const { asked } = await mount({ notes: false })
 
     await open()
@@ -625,6 +625,7 @@ describe("SearchPalette", () => {
     await type("notes")
     const notesQuery = listed()
     await type("tag")
+    const tagQuery = listed()
 
     expect(asked).toEqual([])
     expect(before).toEqual([
@@ -633,9 +634,10 @@ describe("SearchPalette", () => {
       "New transfer | In Home",
       "New account | In Home",
     ])
-    for (const row of [...before, ...notesQuery, ...listed()]) {
-      expect(row).not.toMatch(/^(# Notes|Notes|Tags|New note|New tag)\b/)
+    for (const row of [...before, ...notesQuery, ...tagQuery]) {
+      expect(row).not.toMatch(/^(# Notes|Notes|New note|Import notes)\b/)
     }
+    expect(tagQuery.some((row) => row.startsWith("Tags"))).toBe(true)
   })
 
   it("with the notes off, says Download my data makes a ZIP of the profile and groups", async () => {
@@ -655,7 +657,7 @@ describe("SearchPalette", () => {
     expect(await fileCommandsFound(false)).toBe(0)
   })
 
-  it("with the notes off, offers only New transaction and New group from a query nothing else matches", async () => {
+  it("with the notes off, offers New transaction, New tag and New group but no New note from a query nothing else matches", async () => {
     await mount({ notes: false })
     await open()
 
@@ -665,6 +667,7 @@ describe("SearchPalette", () => {
     expect(listed()).toEqual([
       "# Create",
       `New transaction: “${isolated("7")}” | In Home`,
+      `New tag: “${isolated("7")}” | In Home`,
       `New group: “${isolated("7")}”`,
     ])
   })
