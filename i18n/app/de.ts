@@ -3137,6 +3137,7 @@ export default {
   "TransactionEditor.transfer": "Umbuchung",
   "Transactions.transfers": "Umbuchungen",
   "Search.newTransfer": "Neue Umbuchung",
+  "Search.importStatement": "Kontoauszug importieren",
   "Transfers.new": "Neue Umbuchung",
   "Transfers.empty": "Keine Umbuchungen in diesem Zeitraum",
   "Transfers.emptyHint":

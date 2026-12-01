@@ -2870,6 +2870,7 @@ export default {
   "TransactionEditor.transfer": "振替",
   "Transactions.transfers": "振替",
   "Search.newTransfer": "新しい振替",
+  "Search.importStatement": "明細をインポート",
   "Transfers.new": "新しい振替",
   "Transfers.empty": "この期間の振替はありません",
   "Transfers.emptyHint":

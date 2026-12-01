@@ -3473,6 +3473,7 @@ export default {
   "TransactionEditor.transfer": "تحويل",
   "Transactions.transfers": "التحويلات",
   "Search.newTransfer": "تحويل جديد",
+  "Search.importStatement": "استيراد كشف حساب",
   "Transfers.new": "تحويل جديد",
   "Transfers.empty": "لا توجد تحويلات في هذه التواريخ",
   "Transfers.emptyHint": "التحويل ينقل المال بين حسابين من حساباتك، مثل سحب نقد من بطاقة.",

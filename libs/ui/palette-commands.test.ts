@@ -176,6 +176,7 @@ describe(`the palette's commands`, () => {
       )
     expect(new Set(dimmed(false))).toEqual(
       new Set([
+        `Import statement`,
         `Import notes`,
         `New group`,
         `Keep your account`,
@@ -197,6 +198,20 @@ describe(`the palette's commands`, () => {
     expect(importNotes({ online: false })?.disabledReason).toBe(`Needs a connection`)
     expect(importNotes({ currentGroup: { ...HOME, canWrite: false } })).toBeUndefined()
     expect(importNotes({ notes: false })).toBeUndefined()
+  })
+
+  it(`offer Import statement to a writer, not a reader, opening the bank statement import`, () => {
+    const importStatement = (overrides: Partial<PaletteContext> = {}) =>
+      paletteCommands(context(overrides), () => {}).find((o) => o.label === `Import statement`)
+    expect(importStatement()?.choice).toEqual({
+      kind: `page`,
+      href: `/imports/new?kind=bank-statement`,
+    })
+    for (const words of [`import bank`, `upload statement`, `выписка`, `импорт выписки`]) {
+      expect(top(words)).toBe(`Import statement`)
+    }
+    expect(importStatement({ online: false })?.disabledReason).toBe(`Needs a connection`)
+    expect(importStatement({ currentGroup: { ...HOME, canWrite: false } })).toBeUndefined()
   })
 
   it(`ask the app to sign out through its own sign-out, never directly`, () => {
