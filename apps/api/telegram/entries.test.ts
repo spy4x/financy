@@ -24,7 +24,7 @@ import {
   GroupSelectCommand,
   GroupSelectedQuery,
 } from "@domain/groups"
-import { DEFAULT_PREFERENCES, UserMFAStatus } from "@domain/identity"
+import { DEFAULT_PREFERENCES, LANGUAGES, UserMFAStatus } from "@domain/identity"
 import {
   type Transaction,
   TransactionCreateCommand,
@@ -454,7 +454,9 @@ describe(`/expense and /income in the Telegram bot`, () => {
 
         await bot.send(typed)
 
-        expect(bot.shown().at(-1)).toBe(`${reason} ${EN.askAmount(`USD`, `Cash`)}`)
+        expect(bot.shown().at(-1)).toBe(
+          `${reason} ${EN.askAmount(TransactionKind.EXPENSE, `USD`, `Cash`)}`,
+        )
         expect(bot.entries()).toEqual([])
       }
     })
@@ -467,6 +469,23 @@ describe(`/expense and /income in the Telegram bot`, () => {
       await bot.send(`/expense`)
 
       expect(bot.sent()).toEqual([`How much? In USD, from ${iso(`Cash`)}.`])
+    })
+
+    it(`asks for an income's amount going into the account, in every language`, async () => {
+      const bot = entryBot()
+
+      await bot.send(`/income`)
+      await bot.send(`/income`, TELEGRAM_USER_ID, undefined, `ru`)
+
+      expect(bot.sent()).toEqual([
+        `How much? In USD, into ${iso(`Cash`)}.`,
+        `Сколько? В USD, на счёт ${iso(`Cash`)}.`,
+      ])
+      for (const language of LANGUAGES) {
+        const words = entryText(language)
+        expect(words.askAmount(TransactionKind.INCOME, `USD`, `Cash`))
+          .not.toBe(words.askAmount(TransactionKind.EXPENSE, `USD`, `Cash`))
+      }
     })
 
     it(`saves /expense 12.50 at once in the account and category of the person's last expense`, async () => {
@@ -495,7 +514,7 @@ describe(`/expense and /income in the Telegram bot`, () => {
 
       await bot.send(`/expense`)
 
-      expect(bot.sent()).toEqual([EN.askAmount(`USD`, `Cash`)])
+      expect(bot.sent()).toEqual([EN.askAmount(TransactionKind.EXPENSE, `USD`, `Cash`)])
     })
 
     it(`starts in the default account when the last entry's account is archived`, async () => {
@@ -597,7 +616,7 @@ describe(`/expense and /income in the Telegram bot`, () => {
       await bot.press(bot.data(`Wallet · JPY`))
 
       expect(bot.sent().at(-1)).toBe(
-        `${EN.tooManyDecimals(`JPY`)} ${EN.askAmount(`JPY`, `Wallet`)}`,
+        `${EN.tooManyDecimals(`JPY`)} ${EN.askAmount(TransactionKind.EXPENSE, `JPY`, `Wallet`)}`,
       )
       await bot.send(`1250`)
       await bot.press(bot.data(EN.save))
@@ -695,7 +714,7 @@ describe(`/expense and /income in the Telegram bot`, () => {
       await bot.press(bot.data(`Other`))
 
       expect(bot.selected).toEqual([{ groupId: OTHER, userId: OWNER }])
-      expect(bot.sent().at(-1)).toBe(EN.askAmount(`USD`, `Theirs`))
+      expect(bot.sent().at(-1)).toBe(EN.askAmount(TransactionKind.EXPENSE, `USD`, `Theirs`))
     })
 
     it(`does not ask which household when the person chose one before`, async () => {
@@ -703,7 +722,7 @@ describe(`/expense and /income in the Telegram bot`, () => {
 
       await bot.send(`/expense`)
 
-      expect(bot.sent()).toEqual([EN.askAmount(`USD`, `Theirs`)])
+      expect(bot.sent()).toEqual([EN.askAmount(TransactionKind.EXPENSE, `USD`, `Theirs`)])
     })
 
     it(`refuses a household button naming a household the person is not in`, async () => {

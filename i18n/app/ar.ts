@@ -2357,6 +2357,7 @@ export default {
   "TelegramBot.expense": "مصروف",
   "TelegramBot.income": "دخل",
   "TelegramBot.askAmount": "كم المبلغ؟ بعملة {currency}، من {account}.",
+  "TelegramBot.askIncomeAmount": "كم المبلغ؟ بعملة {currency}، إلى {account}.",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · اليوم",
   "TelegramBot.noCategory": "بلا فئة",
   "TelegramBot.save": "حفظ",

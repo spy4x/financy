@@ -1907,6 +1907,7 @@ export default {
   "TelegramBot.expense": "支出",
   "TelegramBot.income": "収入",
   "TelegramBot.askAmount": "金額は？ {currency}、{account} から。",
+  "TelegramBot.askIncomeAmount": "金額は？ {currency}、{account} に入金。",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · 今日",
   "TelegramBot.noCategory": "カテゴリなし",
   "TelegramBot.save": "保存",

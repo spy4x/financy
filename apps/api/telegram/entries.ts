@@ -98,8 +98,11 @@ export function entryText(language: Language) {
   return {
     kind: (kind: TransactionKind) =>
       kind === TransactionKind.EXPENSE ? t.t(`TelegramBot.expense`) : t.t(`TelegramBot.income`),
-    askAmount: (currency: string, account: string) =>
-      t.t(`TelegramBot.askAmount`, { currency, account: isolate(account) }),
+    /** Income goes into the account, an expense comes from it. */
+    askAmount: (kind: TransactionKind, currency: string, account: string) =>
+      kind === TransactionKind.INCOME
+        ? t.t(`TelegramBot.askIncomeAmount`, { currency, account: isolate(account) })
+        : t.t(`TelegramBot.askAmount`, { currency, account: isolate(account) }),
     summary: (values: { kind: string; amount: string; account: string; category: string }) =>
       t.t(`TelegramBot.summary`, values),
     noCategory: t.t(`TelegramBot.noCategory`),
@@ -329,7 +332,7 @@ export function createEntryCommands({ queryBus, commandBus, store }: EntryDeps):
         }),
       ))
     await keep(ctx, account, draft)
-    const question = textOf(ctx).askAmount(into.currency, into.name)
+    const question = textOf(ctx).askAmount(draft.kind, into.currency, into.name)
     await ctx.reply(why ? `${why} ${question}` : question)
     await ctx.conversation.start(ENTRY_CONVERSATION)
   }
@@ -461,7 +464,8 @@ export function createEntryCommands({ queryBus, commandBus, store }: EntryDeps):
       const typed = ctx.text!.trim()
       const read = readAmount(typed, into.currency, draft.locale, words)
       if (`refusal` in read) {
-        return void await ctx.reply(`${read.refusal} ${words.askAmount(into.currency, into.name)}`)
+        const question = words.askAmount(draft.kind, into.currency, into.name)
+        return void await ctx.reply(`${read.refusal} ${question}`)
       }
       const next = { ...draft, amountText: typed, amount: read.amount }
       await keep(ctx, account, next)
