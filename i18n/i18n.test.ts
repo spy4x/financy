@@ -14,6 +14,7 @@ import { categoryPortable } from "@server/categories/category-portable.ts"
 import { transactionPortable } from "@server/transactions/transaction-portable.ts"
 import { transferPortable } from "@server/transfers/transfer-portable.ts"
 import { importCatalog, NAMESPACES, readCatalogs } from "./stamp.ts"
+import { SKIPPED_PATHS } from "../infra/scripts/skipped-paths.ts"
 
 const root = new URL(`../`, import.meta.url)
 
@@ -25,7 +26,7 @@ async function sourceTexts(): Promise<string[]> {
       const entry of walk(new URL(folder, root), {
         exts: [`.ts`, `.tsx`],
         includeDirs: false,
-        skip: [/\/(node_modules|dist|build|\.vite)\//, /\.test\.tsx?$/],
+        skip: [...SKIPPED_PATHS, /\.test\.tsx?$/],
       })
     ) texts.push(await Deno.readTextFile(entry.path))
   }

@@ -334,6 +334,8 @@ export default {
   "FeatureVisuals.deployCaption":
     "Resumido: se omite la salida de rsync y Compose entre los pasos.",
   "FeatureVisuals.services": "Servicios en el servidor",
+  "FeatureVisuals.serviceFiles": "Almacén de archivos Garage",
+  "FeatureVisuals.serviceBackups": "Copias de seguridad con restic",
   "Loops.realtimeName": "Sincronización en vivo",
   "Loops.realtimeTitle":
     "Un gasto de €64.50 añadido en la ventana izquierda sube el presupuesto de Travel en la ventana derecha de €171.80 a €236.30, sin recargar.",

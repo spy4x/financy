@@ -38,8 +38,8 @@ export interface SpaShortcutPorts {
    */
   benchmarkPage?: boolean
   /**
-   * Whether the notes example is on (`SPA_NOTES`); left out, it is. Off, no row names notes or
-   * tags: no `n`, Undo, `g n`, `g t` or the New note dialog's keys.
+   * Whether the notes example is on (`SPA_NOTES`); left out, it is. Off, no row names notes: no
+   * `n`, Undo, `g n` or the New note dialog's keys. `g t` stays, as the tags do.
    */
   notes?: boolean
 }
@@ -86,9 +86,8 @@ export function spaShortcutRows(ports: SpaShortcutPorts): ShortcutRow[] {
     go("g o", `Frame.overview`, OVERVIEW_PATHS.root),
     ...(ports.openNewTransaction ? [go("g x", `Frame.transactions`, TRANSACTION_PATHS.list)] : []),
     go("g f", `Frame.accounts`, ACCOUNT_PATHS.list),
-    ...(notes
-      ? [go("g n", `Frame.notes`, NOTE_PATHS.list), go("g t", `Frame.tags`, TAG_PATHS.list)]
-      : []),
+    ...(notes ? [go("g n", `Frame.notes`, NOTE_PATHS.list)] : []),
+    go("g t", `Frame.tags`, TAG_PATHS.list),
     go("g c", `Frame.categories`, CATEGORY_PATHS.list),
     go("g b", `Frame.budgets`, BUDGET_PATHS.list),
     go("g r", `Frame.recurring`, RECURRING_PATHS.list),

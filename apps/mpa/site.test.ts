@@ -99,6 +99,16 @@ function siteWith(newsletter: () => boolean, siteConfig: MpaConfig = config) {
     .handler()
 }
 const handler = siteWith(() => true)
+/**
+ * The home page in another language (`/de`, `/fr`). `siteWith` has no `/:lang` route, since one
+ * would answer every unknown address with the home page.
+ */
+const languageHome = new App<State>()
+  .use(pageMiddleware(config, neverCalled, () => true))
+  .appWrapper(view(AppWrapper))
+  .layout("*", view(Layout))
+  .route("/:lang", { component: view(Home) })
+  .handler()
 /** The same website while the API takes no subscriptions. */
 const withoutNewsletter = siteWith(() => false)
 /** The same website of a product that turns the notes example off (`NOTES=false`). */
@@ -434,6 +444,22 @@ describe("the public website", () => {
       "https://antonshubin.com",
     )
     expect(linkNamed(footer, "Hire me")).toBeUndefined()
+  })
+
+  it("never announces a footer link to a part of the home page as the current page", async () => {
+    const sections = [
+      [`/`, handler, `#`],
+      [`/fr`, languageHome, `#`],
+      [`/fr/features`, handler, `/fr#`],
+    ] as const
+    for (const [path, app, prefix] of sections) {
+      const { html } = await page(path, app)
+      if (prefix === `#`) expect(html, path).toContain(`id="status"`)
+      const footer = element(html, `footer`)!
+      const anchors = [...footer.matchAll(/<a\b[^>]*href="[^"]*#[^"]*"[^>]*>/g)].map((m) => m[0])
+      expect(anchors.map(hrefOf), path).toEqual([`${prefix}status`])
+      for (const anchor of anchors) expect(anchor, path).not.toContain(`aria-current="page"`)
+    }
   })
 
   it("links a Not built yet item that has an open issue to that issue, by its number", () => {

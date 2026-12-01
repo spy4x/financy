@@ -28,11 +28,11 @@ import { amountDecimals, COINS, isCoin } from "@domain/money"
 import { ListEmpty, NoGroup, type NotesGroup } from "./notes-screen.tsx"
 import { type AccountRow, kindOptions } from "./account-parts.tsx"
 import { FORM_WIDTH, useWaited } from "./tag-editor-screen.tsx"
-import { ACCOUNT_PATHS, type Navigate, ScreenForm } from "./progressive.tsx"
+import { ACCOUNT_PATHS, IMPORT_PATHS, type Navigate, ScreenForm } from "./progressive.tsx"
 import { useAppText } from "./i18n.ts"
 import { type Message, messageText } from "./message.ts"
 import { PlanRefusalNotice } from "./plan-refusal.tsx"
-import { statementImportHref } from "./statement-import.tsx"
+import { BANK_STATEMENT_IMPORT_KIND } from "@domain/transactions"
 import type { PlanRefusal } from "@domain/billing"
 
 /** What the account's fields show: what the person typed, or the account as saved. */
@@ -222,7 +222,7 @@ function Editor(props: AccountEditorScreenProps & { group: NotesGroup }): JSX.El
     <>
       {!account.archived && account.kind !== AccountKind.CRYPTO && (
         <DropdownItem
-          href={statementImportHref(account.id)}
+          href={IMPORT_PATHS.new(BANK_STATEMENT_IMPORT_KIND.id, { accountId: account.id })}
           navigate={navigate}
           dataE2E="account-editor-import"
         >

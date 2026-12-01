@@ -81,13 +81,13 @@ import { groupEditorPageActions } from "./GroupEditorView.tsx"
 import { useAppText } from "@ui/i18n.ts"
 
 /**
- * The open note, tag or group page's palette actions. With the notes off (`notes`), no note or tag
- * page offers any.
+ * The open note, tag or group page's palette actions. With the notes off (`notes`), no note page
+ * offers any.
  */
 function actionPages(notes: boolean): ActionPages {
   return {
     noteEditor: notes ? noteEditorPageActions.value : null,
-    tagEditor: notes ? tagEditorPageActions.value : null,
+    tagEditor: tagEditorPageActions.value,
     groupEditor: groupEditorPageActions.value,
   }
 }
@@ -191,12 +191,13 @@ function useSignOut(guest: boolean): { onSignOut: () => void; dialog: ComponentC
           onReview={(groupId, path) => {
             close()
             // That page of the group shows the writes with their choices. On the notes page focus
-            // lands on the strip's chooser; the transactions list marks its own rows.
+            // lands on the strip's chooser; the transactions list marks its own rows. With the
+            // notes off the transactions list shows the same strip, tags and entries included.
             if (groupId) {
               if (path === NOTE_PATHS.list) reviewConflicts(groupId)
               void selectionStore.select(groupId)
             }
-            navigate(path)
+            navigate(path === NOTE_PATHS.list && !notesOn() ? TRANSACTION_PATHS.list : path)
           }}
         />
       )
@@ -255,7 +256,7 @@ function NewNoteLayer({ navigate }: { navigate: (href: string) => void }) {
  * Wires the signed-in `AppFrame` to this app's router, stores and `signOut`: the groups and the
  * selected one for the switcher and the Activity entry, the name and address for the account menu,
  * and the keyboard shortcuts with the New note dialog. With the notes off (`notesOn`), nothing
- * here offers notes or tags, and the New note dialog is not mounted.
+ * here offers notes, and the New note dialog is not mounted; tags stay.
  */
 export function AppShell(
   { user, wsStatus, children }: {
