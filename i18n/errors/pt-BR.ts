@@ -249,6 +249,8 @@ export default {
   "Reason.ACCOUNT_LIMIT_REACHED":
     "Esta família não pode ter mais contas. Arquive ou exclua uma primeiro.",
   "Reason.ACCOUNT_NOT_FOUND": "Esta conta não existe mais.",
+  "Reason.ACCOUNT_NOT_VALUED":
+    "Só um bem ou uma dívida tem um valor para atualizar. Adicione um lançamento para mudar este saldo.",
   "Reason.CATEGORY_LIMIT_REACHED":
     "Esta família não pode ter mais categorias. Arquive uma primeiro.",
   "Reason.CATEGORY_NAME_TAKEN": "Outra categoria ao lado já tem este nome.",

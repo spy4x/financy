@@ -164,6 +164,7 @@ import {
   AccountListQuery,
   AccountRestoreCommand,
   AccountSetDefaultCommand,
+  AccountSetValueCommand,
   AccountTotalQuery,
   AccountUpdateCommand,
   AccountWidgetQuery,
@@ -172,6 +173,7 @@ import { accountCreateHandler } from "@api/cqrs/command-handlers/account-create.
 import { accountUpdateHandler } from "@api/cqrs/command-handlers/account-update.ts"
 import { accountArchiveHandler } from "@api/cqrs/command-handlers/account-archive.ts"
 import { accountSetDefaultHandler } from "@api/cqrs/command-handlers/account-set-default.ts"
+import { accountSetValueHandler } from "@api/cqrs/command-handlers/account-set-value.ts"
 import { accountDeleteHandler } from "@api/cqrs/command-handlers/account-delete.ts"
 import { accountRestoreHandler } from "@api/cqrs/command-handlers/account-restore.ts"
 import { accountListHandler } from "@api/cqrs/query-handlers/account-list.ts"
@@ -419,6 +421,7 @@ commandBus.register(AccountCreateCommand, accountCreateHandler)
 commandBus.register(AccountUpdateCommand, accountUpdateHandler)
 commandBus.register(AccountArchiveCommand, accountArchiveHandler)
 commandBus.register(AccountSetDefaultCommand, accountSetDefaultHandler)
+commandBus.register(AccountSetValueCommand, accountSetValueHandler)
 commandBus.register(AccountDeleteCommand, accountDeleteHandler)
 commandBus.register(AccountRestoreCommand, accountRestoreHandler)
 commandBus.register(CategoryCreateCommand, categoryCreateHandler)

@@ -118,6 +118,8 @@ export default {
   "Reason.ACCOUNT_LIMIT_REACHED":
     "This household can't have any more accounts. Archive or delete one first.",
   "Reason.ACCOUNT_NOT_FOUND": "This account no longer exists.",
+  "Reason.ACCOUNT_NOT_VALUED":
+    "Only an asset or a liability has a value to update. Add an entry to change this balance.",
   "Reason.ADDRESS_NOT_PROVEN": "Confirm your email in your profile first.",
   "Reason.ALREADY_MEMBER": "You're already a member of this group.",
   "Reason.ALREADY_SUBSCRIBED": "This group already has a subscription.",

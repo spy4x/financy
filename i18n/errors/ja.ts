@@ -243,6 +243,8 @@ export default {
   "Reason.ACCOUNT_LIMIT_REACHED":
     "この世帯にはこれ以上口座を追加できません。先にどれかをアーカイブするか削除してください。",
   "Reason.ACCOUNT_NOT_FOUND": "この口座はもうありません。",
+  "Reason.ACCOUNT_NOT_VALUED":
+    "評価額を更新できるのは資産か負債だけです。この残高を変えるには取引を追加してください。",
   "Reason.CATEGORY_LIMIT_REACHED":
     "この世帯にはこれ以上カテゴリを追加できません。先に1つアーカイブしてください。",
   "Reason.CATEGORY_NAME_TAKEN": "隣に同じ名前のカテゴリがすでにあります。",

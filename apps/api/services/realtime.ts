@@ -349,6 +349,7 @@ const ACCOUNT_ERROR_CODES: Record<
   ACCOUNT_HAS_RECURRING_RULES: "conflict",
   ACCOUNT_LIMIT_REACHED: "conflict",
   ACCOUNT_NOT_FOUND: "not_found",
+  ACCOUNT_NOT_VALUED: "conflict",
   CURRENCY_KIND_MISMATCH: "bad_request",
   CURRENCY_LOCKED: "conflict",
   GROUP_NOT_FOUND: "not_found",

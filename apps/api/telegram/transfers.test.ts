@@ -102,6 +102,7 @@ function account(
     aliases: [],
     archivedAt: null,
     isDefault: false,
+    valueSetOn: null,
     version: 1,
     changeSequence: `1`,
     createdByUserId: OWNER,
@@ -309,6 +310,8 @@ function transferBot(options: Options = {}) {
         coinPriceDate: null,
         leftOut: [],
         tooLarge: false,
+        assets: 0,
+        debts: 0,
       },
     }))
   queryBus.register(GroupGetQuery, ({ data }) =>

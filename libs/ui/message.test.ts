@@ -23,6 +23,7 @@ const REASONS: Record<ErrorReason, true> = {
   ACCOUNT_HAS_RECURRING_RULES: true,
   ACCOUNT_LIMIT_REACHED: true,
   ACCOUNT_NOT_FOUND: true,
+  ACCOUNT_NOT_VALUED: true,
   ADDRESS_NOT_PROVEN: true,
   ALREADY_MEMBER: true,
   ALREADY_SUBSCRIBED: true,

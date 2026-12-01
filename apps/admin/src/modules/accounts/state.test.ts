@@ -8,6 +8,7 @@ const overview: AdminAccountsOverview = {
   accounts: 3,
   withAliases: 1,
   households: 1,
+  valueUpdates: 0,
   byKind: [],
   byCurrency: [],
   topHouseholds: [],

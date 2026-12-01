@@ -1593,6 +1593,7 @@ CREATE TABLE accounts (
     updated_at TIMESTAMPTZ(3) DEFAULT CURRENT_TIMESTAMP NOT NULL,
     deleted_at TIMESTAMPTZ(3),
     aliases TEXT[] DEFAULT '{}' NOT NULL,
+    value_set_on DATE,
     CONSTRAINT accounts_group_id_id_key UNIQUE (group_id, id),
     CONSTRAINT accounts_name_check CHECK (length(btrim(name)) BETWEEN 1 AND 60),
     CONSTRAINT accounts_kind_check CHECK (kind BETWEEN 1 AND 7),

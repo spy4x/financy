@@ -15,6 +15,8 @@ import {
   accountRestorePayloadSchema,
   AccountSetDefaultCommand,
   accountSetDefaultPayloadSchema,
+  AccountSetValueCommand,
+  accountSetValuePayloadSchema,
   accountTotalPayloadSchema,
   AccountTotalQuery,
   AccountUpdateCommand,
@@ -36,6 +38,7 @@ export interface AccountOperationDependencies {
   update(command: AccountUpdateCommand): Promise<{ account: Account }>
   archive(command: AccountArchiveCommand): Promise<{ account: Account }>
   setDefault(command: AccountSetDefaultCommand): Promise<{ account: Account }>
+  setValue(command: AccountSetValueCommand): Promise<{ account: ListedAccount }>
   delete(command: AccountDeleteCommand): Promise<{ account: Account }>
   restore(command: AccountRestoreCommand): Promise<{ account: Account }>
   get(query: AccountGetQuery): Promise<{ account: ListedAccount }>
@@ -87,6 +90,15 @@ export function createAccountOperations(
         const input = parseAccountRequest(accountSetDefaultPayloadSchema, payload)
         return await dependencies.setDefault(
           new AccountSetDefaultCommand({ actor, ...input, requestId, idempotencyKey }),
+        )
+      },
+    },
+    "account.setValue": {
+      kind: "command",
+      handle: async ({ actor, requestId, payload, idempotencyKey }) => {
+        const input = parseAccountRequest(accountSetValuePayloadSchema, payload)
+        return await dependencies.setValue(
+          new AccountSetValueCommand({ actor, ...input, requestId, idempotencyKey }),
         )
       },
     },

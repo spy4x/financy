@@ -263,6 +263,8 @@ export default {
   "Reason.ACCOUNT_LIMIT_REACHED":
     "Dieser Haushalt kann keine weiteren Konten haben. Archiviere oder lösche zuerst eins.",
   "Reason.ACCOUNT_NOT_FOUND": "Dieses Konto gibt es nicht mehr.",
+  "Reason.ACCOUNT_NOT_VALUED":
+    "Nur ein Vermögenswert oder eine Verbindlichkeit hat einen Wert zum Aktualisieren. Füge einen Eintrag hinzu, um diesen Saldo zu ändern.",
   "Reason.CATEGORY_LIMIT_REACHED":
     "Dieser Haushalt kann keine weiteren Kategorien haben. Archiviere zuerst eine.",
   "Reason.CATEGORY_NAME_TAKEN": "Eine andere Kategorie daneben heißt schon so.",

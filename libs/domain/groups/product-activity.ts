@@ -168,6 +168,12 @@ export const PRODUCT_ACTIVITY_KINDS: readonly ProductActivityKind[] = [
     (account) => `stopped using ${account} as the default`,
   ),
   accountKind(
+    `account.value_set`,
+    `AdminAuditEvent.financeAccountValueSet`,
+    `GroupActivity.accountValueSet`,
+    (account) => `updated the value of ${account}`,
+  ),
+  accountKind(
     `account.deleted`,
     `AdminAuditEvent.financeAccountDeleted`,
     `GroupActivity.accountDeleted`,

@@ -5,6 +5,7 @@ import { CommandBus, QueryBus } from "@spy4x/platform/cqrs"
 import { SecondFactorStatus } from "@spy4x/server/sign-in"
 import { type Actor, UserMFAStatus } from "@domain/identity"
 import {
+  ACCOUNT_AMOUNT_MAX,
   ACCOUNT_MAX_PER_GROUP,
   ACCOUNT_RESTORE_DAYS,
   AccountArchiveCommand,
@@ -15,8 +16,11 @@ import {
   AccountListQuery,
   AccountRestoreCommand,
   AccountSetDefaultCommand,
+  AccountSetValueCommand,
   AccountUpdateCommand,
 } from "@domain/accounts"
+import { TransactionKind } from "@domain/transactions"
+import { createIdempotencyMiddleware, PostgresIdempotencyStore } from "@spy4x/server/idempotency"
 import { COINS } from "@domain/money"
 import { PostgresGroupRepository } from "@server/groups/postgres-group-repository.ts"
 import { PostgresAccountRepository } from "@server/accounts/postgres-account-repository.ts"
@@ -35,6 +39,7 @@ import {
   createAccountListHandler,
   createAccountRestoreHandler,
   createAccountSetDefaultHandler,
+  createAccountSetValueHandler,
   createAccountUpdateHandler,
 } from "../../apps/api/features/accounts/handlers.ts"
 import { uuidV7 } from "@spy4x/platform/universal/uuid"
@@ -63,6 +68,7 @@ function buses(sql: postgres.Sql) {
   const dependencies = { accounts: new PostgresAccountRepository(sql), groups: { roleOf } }
   const commands = new CommandBus()
   commands.use(createSessionGate([]))
+  commands.use(createIdempotencyMiddleware({ store: new PostgresIdempotencyStore(sql) }))
   // As the API wires it, with billing off: these steps are about accounts. The plan's re-count
   // under the household lock has its own step below.
   commands.use(createEntitlementGate({
@@ -75,6 +81,7 @@ function buses(sql: postgres.Sql) {
   commands.register(AccountUpdateCommand, createAccountUpdateHandler(dependencies))
   commands.register(AccountArchiveCommand, createAccountArchiveHandler(dependencies))
   commands.register(AccountSetDefaultCommand, createAccountSetDefaultHandler(dependencies))
+  commands.register(AccountSetValueCommand, createAccountSetValueHandler(dependencies))
   commands.register(AccountDeleteCommand, createAccountDeleteHandler(dependencies))
   commands.register(AccountRestoreCommand, createAccountRestoreHandler(dependencies))
   const queries = new QueryBus()
@@ -371,6 +378,122 @@ Deno.test("accounts against Postgres", async (t) => {
     )
 
     await t.step(
+      "sets an asset's value past its entries in one write, dated today, and a retry with the same key writes once",
+      async () => {
+        const { groupId, owner, editor, viewer } = await team(sql)
+        const today = (await sql<{ today: string }[]>`
+          SELECT (CURRENT_TIMESTAMP AT TIME ZONE time_zone)::date::text AS today
+          FROM groups WHERE id = ${groupId}
+        `)[0].today
+        const { account } = await create(owner, groupId, {
+          name: "Flat",
+          kind: AccountKind.ASSET,
+          startingBalance: 10_000,
+        })
+        expect(account.valueSetOn).toBe(today)
+        const categoryId = uuidV7()
+        await sql`
+          INSERT INTO categories (id, group_id, name, kind, icon, color, change_sequence)
+          VALUES (${categoryId}, ${groupId}, 'Repairs', 1, 'wrench', '#c2410c', 1)
+        `
+        await sql`
+          INSERT INTO transactions (id, group_id, account_id, category_id, kind, account_amount,
+            amount, currency, converted, memo, date, change_sequence, created_by_user_id,
+            updated_by_user_id)
+          VALUES (${uuidV7()}, ${groupId}, ${account.id}, ${categoryId},
+            ${TransactionKind.EXPENSE}, -2500, -2500, 'USD', false, '', '2020-01-01', 1,
+            ${owner}, ${owner})
+        `
+        const set = (userId: number, value: number, idempotencyKey?: string) =>
+          commands.execute(
+            new AccountSetValueCommand({
+              actor: actor(userId),
+              groupId,
+              id: account.id,
+              version: 1,
+              value,
+              idempotencyKey,
+            }),
+          )
+
+        expect(await refusal(set(viewer, 12_000))).toMatchObject({ code: "ROLE_INSUFFICIENT" })
+        const first = await set(editor, 12_000, "value-1")
+        const again = await set(editor, 12_000, "value-1")
+
+        expect(first.account).toMatchObject({
+          balance: 12_000,
+          startingBalance: 14_500,
+          version: 2,
+        })
+        expect(again.account).toMatchObject({ id: account.id, balance: 12_000, version: 2 })
+        const [row] = await sql`
+          SELECT starting_balance::text AS starting_balance, value_set_on::text AS value_set_on,
+            version
+          FROM accounts WHERE id = ${account.id}
+        `
+        expect(row).toEqual({ startingBalance: "14500", valueSetOn: today, version: 2 })
+        const audit = await sql<{ details: object }[]>`
+          SELECT details FROM audit_events
+          WHERE entity_id = ${account.id} AND event_kind = 'account.value_set'
+        `
+        expect(audit.map((event) => event.details)).toEqual([
+          { name: "Flat", currency: "USD", from: 7_500, to: 12_000, on: today },
+        ])
+      },
+    )
+
+    await t.step(
+      "sets a liability's balance, and refuses a bank account and a value past the bound without writing",
+      async () => {
+        const { groupId, owner } = await team(sql)
+        const { account: loan } = await create(owner, groupId, {
+          name: "Mortgage",
+          kind: AccountKind.LIABILITY,
+          startingBalance: -50_000,
+        })
+        const { account: bank } = await create(owner, groupId, { name: "Bank" })
+        expect(bank.valueSetOn).toBeNull()
+        const set = (id: string, value: number) =>
+          commands.execute(
+            new AccountSetValueCommand({ actor: actor(owner), groupId, id, version: 1, value }),
+          )
+
+        expect((await set(loan.id, -45_000)).account).toMatchObject({
+          balance: -45_000,
+          startingBalance: -45_000,
+        })
+        expect(await refusal(set(bank.id, 100))).toMatchObject({ code: "ACCOUNT_NOT_VALUED" })
+        // An expense of 100 under a value of the bound would move the starting balance to the
+        // bound plus 100, which the column cannot hold.
+        const { account: flat } = await create(owner, groupId, {
+          name: "Flat",
+          kind: AccountKind.ASSET,
+          startingBalance: 0,
+        })
+        const categoryId = uuidV7()
+        await sql`
+          INSERT INTO categories (id, group_id, name, kind, icon, color, change_sequence)
+          VALUES (${categoryId}, ${groupId}, 'Repairs', 1, 'wrench', '#c2410c', 1)
+        `
+        await sql`
+          INSERT INTO transactions (id, group_id, account_id, category_id, kind, account_amount,
+            amount, currency, converted, memo, date, change_sequence, created_by_user_id,
+            updated_by_user_id)
+          VALUES (${uuidV7()}, ${groupId}, ${flat.id}, ${categoryId},
+            ${TransactionKind.EXPENSE}, -100, -100, 'USD', false, '', '2020-01-01', 1,
+            ${owner}, ${owner})
+        `
+        expect(await refusal(set(flat.id, ACCOUNT_AMOUNT_MAX))).toMatchObject({
+          code: "INVALID_REQUEST",
+        })
+        const rows = await sql<{ version: number }[]>`
+          SELECT version FROM accounts WHERE id IN ${sql([bank.id, flat.id])}
+        `
+        expect(rows.map((row) => row.version)).toEqual([1, 1])
+      },
+    )
+
+    await t.step(
       "a viewer reads the accounts and cannot write one; a stranger sees no household",
       async () => {
         const { groupId, owner, viewer, stranger } = await team(sql)
@@ -541,6 +664,13 @@ Deno.test("the operator's accounts read counts live accounts by kind, currency a
     // A deleted account's aliases are not counted.
     const { account } = await add({ kind: AccountKind.CARD, currency: "USD", aliases: ["Visa"] })
     await sql`UPDATE accounts SET deleted_at = now() WHERE id = ${account.id}`
+    // Two value updates this month count; one from 31 days ago does not.
+    await sql`
+      INSERT INTO audit_events (event_kind, group_id, created_at) VALUES
+        ('account.value_set', ${groupId}, now()),
+        ('account.value_set', ${groupId}, now() - INTERVAL '29 days'),
+        ('account.value_set', ${groupId}, now() - INTERVAL '31 days')
+    `
 
     const overview = await readAdminAccounts(sql)
 
@@ -548,6 +678,7 @@ Deno.test("the operator's accounts read counts live accounts by kind, currency a
       accounts: 2,
       withAliases: 1,
       households: 1,
+      valueUpdates: 2,
       byKind: [
         { kind: AccountKind.CASH, accounts: 1 },
         { kind: AccountKind.BANK, accounts: 1 },

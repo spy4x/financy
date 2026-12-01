@@ -21,6 +21,7 @@ const overview: AdminAccountsOverview = {
   accounts: 3,
   withAliases: 1,
   households: 1,
+  valueUpdates: 0,
   byKind: [{ kind: AccountKind.BANK, accounts: 3 }],
   byCurrency: [{ currency: "EUR", accounts: 2 }, { currency: "VND", accounts: 1 }],
   topHouseholds: [{

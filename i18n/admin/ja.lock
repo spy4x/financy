@@ -19,6 +19,8 @@ AdminAccounts.retry	d8b8392e2c542950
 AdminAccounts.subtitle	3977f65f2430a99f
 AdminAccounts.title	8a7c8b67fe8bde8b
 AdminAccounts.topHouseholds	1209fab7d7acc309
+AdminAccounts.valueUpdates	1098db3bd7b9a9dd
+AdminAccounts.valueUpdatesHint	f8f03fb441b8b4ae
 AdminAccounts.withAliases	0e7f1467d76fd7d7
 AdminAccounts.withAliasesHint	b0430bf779763f85
 AdminApiTokens.actions	ff8059dc6752afdd
@@ -184,6 +186,7 @@ AdminAuditEvent.financeAccountDeleted	38f18d1e30803637
 AdminAuditEvent.financeAccountRestored	e94732aa8cfc2f09
 AdminAuditEvent.financeAccountUnarchived	56c10594d43f7abe
 AdminAuditEvent.financeAccountUpdated	9fabb37fff73fb75
+AdminAuditEvent.financeAccountValueSet	de2c370a92569e33
 AdminAuditEvent.groupCreated	52dbe4ab97f200b4
 AdminAuditEvent.groupDataMovedIn	ac16b2a876788374
 AdminAuditEvent.groupDataMovedOut	e4c844fa17ea4d88
