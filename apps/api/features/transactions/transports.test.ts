@@ -8,6 +8,7 @@ import { CategoryError, CategoryKind } from "@domain/categories"
 import { GroupRole } from "@domain/groups"
 import type { ExchangeRate } from "@spy4x/platform/universal/money"
 import {
+  TRANSACTION_TAG_MAX,
   TransactionCategoryWidgetQuery,
   TransactionCreateCommand,
   TransactionDeleteCommand,
@@ -389,6 +390,39 @@ for (const [via, open] of TRANSPORTS) {
       expect(payloadOf(manual)).toMatchObject({
         transaction: { amount: -50_000_000, accountAmount: -3_000_000, converted: false },
       })
+      as.shutdown()
+    })
+
+    it("passes an entry's tags through a create and an update, keeps them when an edit names none, and clears them with an empty list", async () => {
+      const s = stack()
+      const as = open(s, EDITOR)
+      const [work, trip] = [uuidV7(), uuidV7()]
+      const id = uuidV7()
+
+      const created = await as.command(
+        "transaction.create",
+        lunch({ id, tagIds: [trip, work, trip] }),
+      )
+      expect(payloadOf(created)).toMatchObject({ transaction: { tagIds: [work, trip].sort() } })
+
+      const edit = { ...lunch({ id }), memo: "", version: 1 }
+      const kept = await as.command("transaction.update", edit)
+      expect(payloadOf(kept)).toMatchObject({ transaction: { tagIds: [work, trip].sort() } })
+
+      const cleared = await as.command("transaction.update", { ...edit, version: 2, tagIds: [] })
+      expect(payloadOf(cleared)).toMatchObject({ transaction: { tagIds: [], version: 3 } })
+      as.shutdown()
+    })
+
+    it("refuses an entry with more distinct tags than the cap, and writes nothing", async () => {
+      const s = stack()
+      const as = open(s, EDITOR)
+      const tagIds = Array.from({ length: TRANSACTION_TAG_MAX + 1 }, () => uuidV7())
+
+      expect(await as.command("transaction.create", lunch({ tagIds }))).toMatchObject(
+        refused("bad_request", "INVALID_REQUEST"),
+      )
+      expect(s.transactions.writes).toBe(0)
       as.shutdown()
     })
 

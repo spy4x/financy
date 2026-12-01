@@ -161,13 +161,15 @@ async function storedEntry(sql: postgres.Sql, h: Household, entry: {
 }) {
   const kind = entry.amount < 0 ? TransactionKind.EXPENSE : TransactionKind.INCOME
   const createdBy = entry.createdBy === undefined ? h.owner : entry.createdBy
+  const id = uuidV7()
   await sql`
     INSERT INTO transactions (id, group_id, account_id, category_id, kind, account_amount, amount,
       currency, converted, memo, date, change_sequence, created_by_user_id, updated_by_user_id)
-    VALUES (${uuidV7()}, ${h.groupId}, ${entry.accountId}, ${entry.categoryId}, ${kind},
+    VALUES (${id}, ${h.groupId}, ${entry.accountId}, ${entry.categoryId}, ${kind},
       ${entry.accountAmount}, ${entry.amount}, ${entry.currency}, false, ${entry.memo ?? ``},
       ${entry.date}, 1, ${createdBy}, ${createdBy})
   `
+  return id
 }
 
 /** A transfer whose two amounts may differ, between accounts of two currencies. */
@@ -644,7 +646,45 @@ Deno.test(`the transactions spreadsheet shows a ¥1,500 expense from a yen accou
       `1500`,
       `JPY`,
       `Unnamed member`,
+      ``,
     ]])
+  })
+})
+
+Deno.test(`the transactions spreadsheet lists each entry's tags by name, sorted and joined with commas`, async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const account = await h.account(`Main`, `EUR`)
+    const category = await h.category(`Food`)
+    const tagged = await storedEntry(sql, h, {
+      accountId: account,
+      categoryId: category,
+      amount: -100,
+      currency: `EUR`,
+      accountAmount: -100,
+      date: `2026-03-01`,
+    })
+    await storedEntry(sql, h, {
+      accountId: account,
+      categoryId: category,
+      amount: -200,
+      currency: `EUR`,
+      accountAmount: -200,
+      date: `2026-03-02`,
+    })
+    const tagIds: string[] = []
+    for (const name of [`work`, `Trip`, `Alps`]) {
+      const id = uuidV7()
+      tagIds.push(id)
+      await sql`
+        INSERT INTO tags (id, group_id, name, color, change_sequence, created_by_user_id)
+        VALUES (${id}, ${h.groupId}, ${name}, '#2563eb', 1, ${h.owner})
+      `
+      await sql`INSERT INTO transaction_tags (transaction_id, tag_id) VALUES (${tagged}, ${id})`
+    }
+    const { transactions } = await sheets(sql, h)
+    expect(transactions[0].at(-1)).toBe(`Tags`)
+    expect(transactions.slice(1).map((row) => row.at(-1))).toEqual([`Alps, Trip, work`, ``])
   })
 })
 

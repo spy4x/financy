@@ -264,7 +264,7 @@ export default {
   "FeatureExport.fileBudgets":
     "budgets.csv: Mes, Categoría, Límite, Moneda del límite, Gastado, Monedas no incluidas (sin tipo de cambio)",
   "FeatureExport.fileTransactions":
-    "transactions.csv: Fecha, Tipo, Cuenta, Categoría, Categoría principal, Concepto, Importe, Moneda, Importe en moneda principal, Moneda principal, Tipo de cambio (1 unidad de la moneda de la cuenta en moneda principal), Fecha del tipo de cambio, Fuente del tipo de cambio, Importe en la cuenta, Moneda de la cuenta, Añadido por",
+    "transactions.csv: Fecha, Tipo, Cuenta, Categoría, Categoría principal, Concepto, Importe, Moneda, Importe en moneda principal, Moneda principal, Tipo de cambio (1 unidad de la moneda de la cuenta en moneda principal), Fecha del tipo de cambio, Fuente del tipo de cambio, Importe en la cuenta, Moneda de la cuenta, Añadido por, Etiquetas",
   "FeatureExport.fileTransfers":
     "transfers.csv: Fecha, Cuenta de origen, Importe enviado, Moneda enviada, Cuenta de destino, Importe recibido, Moneda recibida, Tipo de cambio implícito (recibido por cada unidad enviada), Concepto",
   "FeatureExport.code": "Ver el código de exportación",

@@ -57,3 +57,8 @@ e33c4e94a332771b51fbfcb01e154e6d20d438be:infra/envs/.env.example:generic-api-key
 1a024628d54382c9c5b175d7e831eab1453e6ffe:apps/mpa/config.test.ts:generic-api-key:88
 1a024628d54382c9c5b175d7e831eab1453e6ffe:infra/envs/.env.example:generic-api-key:42
 ac2f7282c48007fd615c5b42df979e8ad1e118b0:tests/integration/blog-auto-post.integration.test.ts:linkedin-client-id:37
+
+# Fake AI provider key in the AI review tests (#428), replaced by a low-entropy value later on the
+# same branch.
+a8376b914d51f64fd85e7bca7387819b581c04e9:apps/api/features/insights/transports.test.ts:generic-api-key:43
+d07cd167aeb0c266683fbdaae27a751fa1068ca0:libs/server/money/ai-setup.test.ts:generic-api-key:5

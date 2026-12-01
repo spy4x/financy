@@ -20,7 +20,9 @@ import {
   summarizeLedger,
   summarizeLedgerMonths,
   TRANSACTION_MEMO_MAX_LENGTH,
+  TRANSACTION_TAG_MAX,
   transactionCreatePayloadSchema,
+  TransactionError,
   type TransactionFields,
   TransactionKind,
   transactionLedgerPayloadSchema,
@@ -194,6 +196,75 @@ describe("parsing a transaction request", () => {
     expect(period("2026-11-05", "2026-11-05").from).toBe("2026-11-05")
     expect(() => period("2026-11-05", "2026-11-04")).toThrow("runs forward")
     expect(() => period("2024-01-01", "2025-01-01")).toThrow(`${LEDGER_MAX_DAYS} days`)
+  })
+})
+
+describe("the tags of a transaction request", () => {
+  const tag = (n: number) => `019a5b0e-1af5-7f04-8ae4-${String(n).padStart(12, "0")}`
+  const edit = { ...base, memo: "", date: "2026-11-05", version: 1 }
+
+  it("leaves the tags out when the request names none, so an update keeps them", () => {
+    expect(parseTransactionRequest(transactionCreatePayloadSchema, base)).not.toHaveProperty(
+      "tagIds",
+    )
+    expect(parseTransactionRequest(transactionUpdatePayloadSchema, edit)).not.toHaveProperty(
+      "tagIds",
+    )
+  })
+
+  it("keeps an empty list, which clears the tags of an update", () => {
+    expect(parseTransactionRequest(transactionUpdatePayloadSchema, { ...edit, tagIds: [] }).tagIds)
+      .toEqual([])
+  })
+
+  it("collapses a repeated tag id to one", () => {
+    const tagIds = [tag(1), tag(2), tag(1)]
+    expect(parseTransactionRequest(transactionCreatePayloadSchema, { ...base, tagIds }).tagIds)
+      .toEqual([tag(1), tag(2)])
+  })
+
+  it(`takes ${TRANSACTION_TAG_MAX} distinct tags, and ${TRANSACTION_TAG_MAX} more when repeated`, () => {
+    const tagIds = Array.from({ length: TRANSACTION_TAG_MAX }, (_, n) => tag(n))
+    const twice = [...tagIds, ...tagIds]
+    expect(
+      parseTransactionRequest(transactionCreatePayloadSchema, { ...base, tagIds: twice }).tagIds,
+    )
+      .toEqual(tagIds)
+  })
+
+  it(`refuses ${TRANSACTION_TAG_MAX + 1} distinct tags with a field error, on a create and an update`, () => {
+    const tagIds = Array.from({ length: TRANSACTION_TAG_MAX + 1 }, (_, n) => tag(n))
+    for (
+      const [schema, value] of [
+        [transactionCreatePayloadSchema, { ...base, tagIds }],
+        [transactionUpdatePayloadSchema, { ...edit, tagIds }],
+      ] as const
+    ) {
+      try {
+        parseTransactionRequest(schema, value)
+        throw new Error("expected a refusal")
+      } catch (error) {
+        expect(error).toBeInstanceOf(TransactionError)
+        expect((error as TransactionError).code).toBe("INVALID_REQUEST")
+        expect((error as TransactionError).fields).toEqual({
+          tagIds: { code: "transactionTags", values: { rule: TRANSACTION_TAG_MAX } },
+        })
+      }
+    }
+  })
+
+  it("refuses 10,000 distinct tags in the parse, before a repository could read one", () => {
+    const tagIds = Array.from({ length: 10_000 }, (_, n) => tag(n))
+    expect(
+      codeOf(() => parseTransactionRequest(transactionCreatePayloadSchema, { ...base, tagIds })),
+    )
+      .toBe("INVALID_REQUEST")
+  })
+
+  it("refuses a tag id that is not a UUID", () => {
+    expect(() =>
+      parseTransactionRequest(transactionCreatePayloadSchema, { ...base, tagIds: ["work"] })
+    ).toThrow("tagIds")
   })
 })
 
@@ -694,6 +765,19 @@ describe("an entry in a household's export file", () => {
       "control or invisible",
     )
     expect(() => parseTransactionExportEntry({ ...entry, date: "2026-02-30" })).toThrow()
+  })
+
+  it("keeps the entry's tags by their file ids, and reads a file written before entries had tags", () => {
+    const tagIds = ["019a5b0e-1af5-7f04-8ae4-b1ee5d115001"]
+    expect(parseTransactionExportEntry({ ...entry, tagIds }).tagIds).toEqual(tagIds)
+    expect(parseTransactionExportEntry(entry)).not.toHaveProperty("tagIds")
+  })
+
+  it(`refuses an entry with more than ${TRANSACTION_TAG_MAX} tags before the schema reads each one`, () => {
+    const tagIds = Array.from({ length: 10_000 }, () => "not a uuid")
+    expect(() => parseTransactionExportEntry({ ...entry, tagIds })).toThrow(
+      `at most ${TRANSACTION_TAG_MAX} tags`,
+    )
   })
 })
 

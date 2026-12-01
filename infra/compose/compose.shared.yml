@@ -926,6 +926,14 @@ services:
       # The admin's rates page shows the fallback's calls this month against its cap. The API never
       # calls a rate source, so it gets no key.
       - RATES_FALLBACK_MONTHLY_CAP=${RATES_FALLBACK_MONTHLY_CAP:-}
+      # The AI review (docs/settings.md, "AI"): off while AI_PROVIDER is empty. Only the API calls
+      # the provider, so only it receives the key.
+      - AI_PROVIDER=${AI_PROVIDER:-}
+      - AI_BASE_URL=${AI_BASE_URL:-}
+      - AI_API_KEY=${AI_API_KEY:-}
+      - AI_MODEL=${AI_MODEL:-}
+      - AI_REVIEWS_PER_HOUSEHOLD_MONTH=${AI_REVIEWS_PER_HOUSEHOLD_MONTH:-}
+      - AI_REVIEWS_SERVER_MONTH=${AI_REVIEWS_SERVER_MONTH:-}
       # The port apps/healthcheck.ts probes.
       - HEALTHCHECK_PORT=${API_PORT}
       - DENO_LOG=${DENO_LOG}

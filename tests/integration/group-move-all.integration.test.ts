@@ -537,6 +537,7 @@ Deno.test("moving all of a group's data", async (t) => {
             budgets: 0,
             budgetMoves: 0,
             payeeMemory: 0,
+            transactionTags: 0,
             tags: 4,
             notes: 1,
           },
@@ -772,6 +773,41 @@ Deno.test("moving all of a group's data", async (t) => {
           { id: live, ...moved, deleted: false },
           { id: binned, ...moved, deleted: true },
         ])
+      },
+    )
+
+    await t.step(
+      "the registered aggregates keep every entry's tags: a tag that moves keeps its links, and one the target has by name takes them over",
+      async () => {
+        const app = new PostgresGroupDataMover(sql, MOVABLE_AGGREGATES)
+        const { editor, from, to } = await seed(sql, [])
+        const refs = {
+          accountId: await insertAccount(sql, from, "Main", editor),
+          categoryId: await insertCategory(sql, from, "Food", editor),
+        }
+        const live = await insertEntry(sql, from, refs, editor)
+        const binned = await insertEntry(sql, from, refs, editor, true)
+        const onlyHere = await insertTag(sql, from, "Trip", editor)
+        const sharedHere = await insertTag(sql, from, "Wedding", editor)
+        const sharedThere = await insertTag(sql, to, "wedding", editor)
+        const entryLinks = (id: string) =>
+          sql<{ tagId: string }[]>`
+            SELECT tag_id FROM transaction_tags WHERE transaction_id = ${id} ORDER BY tag_id
+          `.then((rows) => rows.map((row) => row.tagId))
+        await sql`
+          INSERT INTO transaction_tags (transaction_id, tag_id) VALUES
+            (${live}, ${onlyHere}), (${live}, ${sharedHere}), (${binned}, ${sharedHere})
+        `
+
+        const result = await app.moveAll({ fromGroupId: from, toGroupId: to }, editor, NO_CAP)
+
+        // Two entries, one account, one category and two tags; the links count nothing.
+        expect(result).toMatchObject({ moved: 6, counts: { transactionTags: 0, tags: 2 } })
+        expect(await tagsOf(sql, from)).toEqual([])
+        expect((await tagsOf(sql, to)).map((tag) => tag.id)).toEqual([onlyHere, sharedThere])
+        expect(await entryLinks(live)).toEqual([onlyHere, sharedThere].sort())
+        // The entry in the trash moved too, and its link followed it.
+        expect(await entryLinks(binned)).toEqual([sharedThere])
       },
     )
 
@@ -1241,6 +1277,7 @@ Deno.test("moving all of a group's data", async (t) => {
         expect(result).toEqual({
           moved: 1,
           counts: {
+            transactionTags: 0,
             tags: 0,
             accounts: 1,
             categories: 0,

@@ -263,7 +263,7 @@ export default {
   "FeatureExport.fileBudgets":
     "budgets.csv: Month, Category, Limit, Limit currency, Spent, Currencies left out (no exchange rate)",
   "FeatureExport.fileTransactions":
-    "transactions.csv: Date, Type, Account, Category, Parent category, Memo, Amount, Currency, Amount in main currency, Main currency, Exchange rate (1 unit of account currency in main currency), Rate date, Rate source, Amount in account, Account currency, Added by",
+    "transactions.csv: Date, Type, Account, Category, Parent category, Memo, Amount, Currency, Amount in main currency, Main currency, Exchange rate (1 unit of account currency in main currency), Rate date, Rate source, Amount in account, Account currency, Added by, Tags",
   "FeatureExport.fileTransfers":
     "transfers.csv: Date, From account, Amount sent, Currency sent, To account, Amount received, Currency received, Implied rate (received for 1 unit sent), Memo",
   "FeatureExport.code": "Read the export code",

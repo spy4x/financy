@@ -31,6 +31,7 @@ Deno.test("household settings: a new group has the euro, unchosen, at version 0"
       baseCurrency: `EUR`,
       version: 0,
       chosen: false,
+      aiReview: false,
       updatedAt: null,
     })
   })
@@ -59,6 +60,30 @@ Deno.test("household settings: an admin's save is chosen, versioned, audited and
       WHERE group_id = ${groupId} AND event_kind = ${HOUSEHOLD_EVENTS.settingsUpdated}
     `
     expect(changes[0].count).toBe(2)
+  })
+})
+
+Deno.test("household settings: the AI review switch is saved, audited once per change, kept when left out, and exported", async () => {
+  await withSchema(async (sql) => {
+    const { groupId, admin } = await team(sql)
+    const settings = new PostgresHouseholdSettingsRepository(sql)
+    const on = await settings.update(
+      { groupId, baseCurrency: `EUR`, expectedVersion: 0, aiReview: true },
+      admin,
+    )
+    expect(on).toMatchObject({ aiReview: true, version: 1 })
+    const kept = await settings.update({ groupId, baseCurrency: `JPY`, expectedVersion: 1 }, admin)
+    expect(kept).toMatchObject({ aiReview: true, baseCurrency: `JPY` })
+    expect(await settings.get(groupId)).toMatchObject({ aiReview: true })
+
+    const audit = await sql<{ details: unknown }[]>`
+      SELECT details FROM audit_events
+      WHERE group_id = ${groupId} AND event_kind = ${HOUSEHOLD_EVENTS.aiReviewChanged}
+    `
+    expect(audit).toEqual([{ details: { from: `off`, to: `on` } }])
+    const exported = []
+    for await (const entries of householdPortable.read(sql, groupId)) exported.push(...entries)
+    expect(exported).toEqual([{ id: groupId, baseCurrency: `JPY`, chosen: true, aiReview: true }])
   })
 })
 
@@ -143,7 +168,7 @@ Deno.test("household settings: the currency stays chosen after its saver's accou
     expect((await readOnboarding(sql, owner))?.steps.currencyChosen).toBe(true)
     const exported = []
     for await (const entries of householdPortable.read(sql, groupId)) exported.push(...entries)
-    expect(exported).toEqual([{ id: groupId, baseCurrency: `JPY`, chosen: true }])
+    expect(exported).toEqual([{ id: groupId, baseCurrency: `JPY`, chosen: true, aiReview: false }])
   })
 })
 

@@ -274,6 +274,23 @@ routes answer 404. Register `https://<DOMAIN>/api/auth/google/callback`, or `/gi
 | `RATES_COINGECKO_KEY` | The CoinGecko key that prices the listed coins once a day, worker only. Empty turns coin prices off and deletes the stored ones at the next run. | [Exchange rates](financy/exchange-rates.md) |
 | `RATES_COINGECKO_PLAN` | The key's CoinGecko plan: `demo` (empty) or `pro`. | [Exchange rates](financy/exchange-rates.md) |
 
+## AI
+
+The operator sets one provider for the whole server; a household only turns the AI review on or
+off (its settings, admin or owner). The review sends the household's computed figures and its
+category names, never a memo, a bank reference, the payee memory, an account's name or a member's
+name or address. A review is counted before its one call, which is never retried; a failed call
+keeps its count.
+
+| Variable                         | What it does                                                                                                     |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `AI_PROVIDER`                    | `openai`, `deepseek`, `gemini` or `ollama`. Empty turns AI off: the server makes no call.                        |
+| `AI_BASE_URL`                    | Another host for the preset, such as `http://ollama:11434/v1`. A key is sent only over https or to `localhost`.  |
+| `AI_API_KEY`                     | The provider's key. Required unless `AI_PROVIDER=ollama`; the API refuses to start without it.                   |
+| `AI_MODEL`                       | The model name, such as `deepseek-chat`. Required with a provider.                                               |
+| `AI_REVIEWS_PER_HOUSEHOLD_MONTH` | The most reviews one household gets in a UTC month, `0` to `1000000`. Empty: `10`.                               |
+| `AI_REVIEWS_SERVER_MONTH`        | The most reviews the whole server sends in a UTC month, `0` to `1000000`. Empty: `500`.                          |
+
 ## Error tracking and the SPA's modules
 
 | Variable                         | What it does                                                                                        | Guide                                |

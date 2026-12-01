@@ -5,7 +5,15 @@ import { AccountError, AccountKind } from "@domain/accounts"
 import { PlanError } from "@domain/billing"
 import { CategoryError, type CategoryIcon, CategoryKind } from "@domain/categories"
 import { COINS, RATE_SOURCES } from "@domain/money"
-import { TRANSACTION_RESTORE_DAYS, TransactionError, TransactionKind } from "@domain/transactions"
+import {
+  type Transaction,
+  TRANSACTION_RESTORE_DAYS,
+  TransactionError,
+  TransactionKind,
+} from "@domain/transactions"
+import { readGroupChanges } from "@server/groups/group-changes.ts"
+import { PostgresTagRepository } from "@server/tags/postgres-tag-repository.ts"
+import { transactionChanges } from "@server/transactions/transaction-changes.ts"
 import { PostgresAccountRepository } from "@server/accounts/postgres-account-repository.ts"
 import { PostgresCategoryRepository } from "@server/categories/postgres-category-repository.ts"
 import { PostgresRateRepository } from "@server/money/postgres-rate-repository.ts"
@@ -594,5 +602,176 @@ Deno.test("entries against Postgres", async (t) => {
         expect(deleted.deletedAt).not.toBeNull()
       },
     )
+  })
+})
+
+Deno.test("an entry's tags against Postgres", async (t) => {
+  await withSchema(async (sql) => {
+    const transactions = new PostgresTransactionRepository(sql)
+    const tags = new PostgresTagRepository(sql)
+
+    /** A household with one account, one expense category and two tags, made by its owner. */
+    async function household() {
+      const members = await team(sql)
+      const { groupId, owner } = members
+      const { account } = await new PostgresAccountRepository(sql).create({
+        groupId,
+        id: uuidV7(),
+        name: "Main",
+        kind: AccountKind.BANK,
+        currency: "USD",
+        startingBalance: 0,
+        allowance: null,
+      }, owner)
+      const { category } = await new PostgresCategoryRepository(sql).create({
+        groupId,
+        id: uuidV7(),
+        name: "Food",
+        kind: CategoryKind.EXPENSE,
+        icon: "utensils" as CategoryIcon,
+        color: "#c2410c",
+        parentId: null,
+        allowance: null,
+      }, owner)
+      const tag = async (name: string) =>
+        (await tags.create({ groupId, id: uuidV7(), name, color: "#2563eb" }, owner)).tag.id
+      const fields = {
+        groupId,
+        accountId: account.id,
+        categoryId: category.id,
+        kind: TransactionKind.EXPENSE,
+        amount: 1234,
+        currency: "USD",
+        memo: "",
+        date: "2026-11-05",
+      }
+      const entry = async (tagIds?: string[]) =>
+        (await transactions.create(
+          { ...fields, id: uuidV7(), allowance: null, ...(tagIds && { tagIds }) },
+          owner,
+        )).transaction
+      return { ...members, fields, tag, entry, trip: await tag("Trip"), work: await tag("Work") }
+    }
+
+    /** The tag ids stored for an entry, in id order. */
+    const linksOf = async (transactionId: string) =>
+      (await sql<{ tagId: string }[]>`
+        SELECT tag_id FROM transaction_tags WHERE transaction_id = ${transactionId} ORDER BY tag_id
+      `).map((row) => row.tagId)
+
+    await t.step(
+      "a create links the household's tags and every read returns them sorted",
+      async () => {
+        const h = await household()
+        const created = await h.entry([h.work, h.trip])
+        const sorted = [h.trip, h.work].sort()
+
+        expect(created.tagIds).toEqual(sorted)
+        expect((await transactions.get(h.groupId, created.id))?.tagIds).toEqual(sorted)
+        expect(await linksOf(created.id)).toEqual(sorted)
+      },
+    )
+
+    await t.step("a create ignores another household's tag and an unknown id", async () => {
+      const h = await household()
+      const other = await household()
+
+      const created = await h.entry([h.trip, other.trip, uuidV7()])
+
+      expect(created.tagIds).toEqual([h.trip])
+      expect(await linksOf(created.id)).toEqual([h.trip])
+    })
+
+    await t.step(
+      "a create links a repeated id once, and one without tags carries none",
+      async () => {
+        const h = await household()
+
+        expect((await h.entry([h.trip, h.trip])).tagIds).toEqual([h.trip])
+        expect((await h.entry()).tagIds).toEqual([])
+      },
+    )
+
+    await t.step(
+      "an update replaces the set, keeps it when it names no tags, and clears it with an empty list",
+      async () => {
+        const h = await household()
+        const created = await h.entry([h.trip])
+        const edit = { ...h.fields, id: created.id }
+
+        const replaced = await transactions.update(
+          { ...edit, tagIds: [h.work], expectedVersion: 1 },
+          h.owner,
+        )
+        expect(replaced).toMatchObject({ tagIds: [h.work], version: 2 })
+
+        const kept = await transactions.update(
+          { ...edit, memo: "Lunch", expectedVersion: 2 },
+          h.owner,
+        )
+        expect(kept).toMatchObject({ tagIds: [h.work], version: 3 })
+
+        const cleared = await transactions.update(
+          { ...edit, tagIds: [], expectedVersion: 3 },
+          h.owner,
+        )
+        expect(cleared).toMatchObject({ tagIds: [], version: 4 })
+        expect(await linksOf(created.id)).toEqual([])
+      },
+    )
+
+    await t.step(
+      "deleting a tag drops its links and leaves the entry's version and change sequence",
+      async () => {
+        const h = await household()
+        const created = await h.entry([h.trip, h.work])
+        const [{ version }] = await sql<{ version: number }[]>`
+          SELECT version FROM tags WHERE id = ${h.trip}
+        `
+
+        await tags.delete({ groupId: h.groupId, id: h.trip, expectedVersion: version }, h.owner)
+
+        const after = await transactions.get(h.groupId, created.id)
+        expect(after).toMatchObject({
+          tagIds: [h.work],
+          version: created.version,
+          changeSequence: created.changeSequence,
+        })
+      },
+    )
+
+    await t.step(
+      "an entry in the trash keeps its tags, and a restore shows them again",
+      async () => {
+        const h = await household()
+        const created = await h.entry([h.trip])
+
+        const deleted = await transactions.delete(
+          { groupId: h.groupId, id: created.id, expectedVersion: 1 },
+          h.owner,
+        )
+        expect(deleted.tagIds).toEqual([h.trip])
+        expect((await transactions.listDeleted(h.groupId, 10))[0].tagIds).toEqual([h.trip])
+
+        const restored = await transactions.restore(
+          { groupId: h.groupId, id: created.id, allowance: null },
+          h.owner,
+        )
+        expect(restored.tagIds).toEqual([h.trip])
+      },
+    )
+
+    await t.step("the changes pull sends each entry with its tags", async () => {
+      const h = await household()
+      const tagged = await h.entry([h.trip])
+      const plain = await h.entry()
+
+      const answer = await readGroupChanges(sql, [transactionChanges], h.groupId, 0)
+
+      if (answer?.status !== `changes`) throw new Error(`Expected a page, got ${answer?.status}`)
+      const sent = (answer.upserts.transactions as Transaction[])
+        .map(({ id, tagIds }) => ({ id, tagIds }))
+      expect(sent).toEqual([{ id: tagged.id, tagIds: [h.trip] }, { id: plain.id, tagIds: [] }])
+    })
   })
 })

@@ -5,6 +5,7 @@ import { isSpaOn, readApiEnv, vapidKeysPath } from "./config-env.ts"
 import { isDemoMode } from "@server/auth/demo-accounts.ts"
 import type { SignUpMode } from "./sign-up-gate.ts"
 import { readNotesSetup } from "@server/notes/setup.ts"
+import { readAiSetup } from "@server/money/ai-setup.ts"
 
 const env = readApiEnv(processEnv)
 // loadConfig names a failing variable but not the rule it broke, so this one says it outright.
@@ -47,6 +48,8 @@ export class Config {
   spa = isSpaOn(env)
   /** The notes example: on unless `NOTES=false` (`readNotesSetup`); off, nothing serves notes. */
   notes = readNotesSetup(processEnv)
+  /** The server's AI provider (`readAiSetup`), `null` while `AI_PROVIDER` is empty. */
+  ai = readAiSetup(processEnv)
   /** What one person may upload to note attachments per hour (docs/files.md, "Upload budget"). */
   attachmentUploadBudget = {
     files: wholeNumber(

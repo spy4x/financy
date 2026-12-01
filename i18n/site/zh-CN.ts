@@ -232,7 +232,7 @@ export default {
   "FeatureExport.fileBudgets":
     "budgets.csv：月份、分类、限额、限额币种、已支出、未计入的币种（无汇率）",
   "FeatureExport.fileTransactions":
-    "transactions.csv：日期、类型、账户、分类、上级分类、备注、金额、币种、主货币金额、主货币、汇率（1 单位账户币种折合主货币）、汇率日期、汇率来源、账户币种金额、账户币种、添加人",
+    "transactions.csv：日期、类型、账户、分类、上级分类、备注、金额、币种、主货币金额、主货币、汇率（1 单位账户币种折合主货币）、汇率日期、汇率来源、账户币种金额、账户币种、添加人、标签",
   "FeatureExport.fileTransfers":
     "transfers.csv：日期、转出账户、转出金额、转出币种、转入账户、到账金额、到账币种、隐含汇率（每 1 单位转出币种的到账金额）、备注",
   "FeatureExport.code": "阅读导出代码",

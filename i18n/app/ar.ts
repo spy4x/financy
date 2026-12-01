@@ -2902,6 +2902,7 @@ export default {
   "TransactionSpreadsheet.category": "الفئة",
   "TransactionSpreadsheet.parentCategory": "الفئة الأم",
   "TransactionSpreadsheet.note": "البيان",
+  "TransactionSpreadsheet.tags": "الوسوم",
   "TransactionSpreadsheet.amount": "المبلغ",
   "TransactionSpreadsheet.currency": "العملة",
   "TransactionSpreadsheet.baseAmount": "المبلغ بالعملة الرئيسية",
