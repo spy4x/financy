@@ -63,7 +63,7 @@ async function household(
   const created = await owner.request.post(`${apiBase}/api/groups`, {
     headers,
     // Pinned to UTC, the zone `monthFromNow` counts in; left out, it would be the browser's.
-    data: { id: groupId, name, timeZone: "UTC" },
+    data: { id: groupId, name, timeZone: `UTC` },
   })
   expect(created.status(), await created.text()).toBe(201)
   await payForGroup(owner.request, apiBase, groupId)

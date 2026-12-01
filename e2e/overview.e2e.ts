@@ -144,7 +144,7 @@ test.describe("group overview", () => {
           headers,
           // In UTC, the zone this spec picks its days and months in; left out, the household
           // takes the browser's zone, whose day and month differ from UTC's near midnight.
-          data: { id: groupId, name, timeZone: "UTC" },
+          data: { id: groupId, name, timeZone: `UTC` },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -183,8 +183,8 @@ test.describe("group overview", () => {
       const work = await household("Work")
       await call(`group.select`, { groupId: work })
 
-      await page.goto(`/overview/${home}`)
       const income = page.locator(`[data-e2e="overview-widget-money.income"]`)
+      await gotoApp(page, `/overview/${home}`, income)
       await expect(income).toContainText("€3,000.00")
       await expect(page.locator(`[data-e2e=overview-empty-group]`)).toHaveCount(0)
 
@@ -230,7 +230,7 @@ test.describe("group overview", () => {
           headers,
           // In UTC, the zone this spec picks its days and months in; left out, the household
           // takes the browser's zone, whose day and month differ from UTC's near midnight.
-          data: { id: groupId, name, timeZone: "UTC" },
+          data: { id: groupId, name, timeZone: `UTC` },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -278,8 +278,8 @@ test.describe("group overview", () => {
       const work = await household("Work")
       await call(`group.select`, { groupId: work })
 
-      await page.goto(`/overview/${home}`)
       const card = page.locator(`[data-e2e="overview-widget-budgets.month"]`)
+      await gotoApp(page, `/overview/${home}`, card)
       await expect(card.locator(`[data-e2e=budget-widget-sentence]`)).toHaveText(
         /^0 of 1 budget on track; .Groceries and household supplies for the whole family. is .₫124,000,000. over\.$/,
       )
@@ -337,7 +337,7 @@ test.describe("group overview", () => {
           headers,
           // In UTC, the zone this spec picks its days and months in; left out, the household
           // takes the browser's zone, whose day and month differ from UTC's near midnight.
-          data: { id: groupId, name, timeZone: "UTC" },
+          data: { id: groupId, name, timeZone: `UTC` },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -396,8 +396,8 @@ test.describe("group overview", () => {
       const work = await household("Work")
       await call(`group.select`, { groupId: work })
 
-      await page.goto(`/overview/${home}`)
       const card = page.locator(`[data-e2e="overview-widget-money.categories"]`)
+      await gotoApp(page, `/overview/${home}`, card)
       // 128,000,000 of 168,000,000 is 76%, rounded down; Rice counts under its parent only.
       await expect(card.locator(`[data-e2e=category-widget-sentence]`)).toHaveText(
         `Most went to ⁨${longName}⁩: 76% of the spending in your categories.`,
@@ -450,7 +450,7 @@ test.describe("group overview", () => {
         currency: "GEL",
         memo: "Rent in lari",
       })
-      await page.goto(`/overview/${home}`)
+      await gotoApp(page, `/overview/${home}`, card)
       await expect(card.locator(`[data-e2e=category-widget-left-out]`)).toHaveText(
         "Leaves out spending in ⁨GEL⁩: no exchange rate for it yet.",
       )
@@ -502,7 +502,7 @@ test.describe("group overview", () => {
           headers,
           // In UTC, the zone this spec picks its days and months in; left out, the household
           // takes the browser's zone, whose day and month differ from UTC's near midnight.
-          data: { id: groupId, name, timeZone: "UTC" },
+          data: { id: groupId, name, timeZone: `UTC` },
         })
         expect(created.status(), await created.text()).toBe(201)
         await payForGroup(page.request, appBase, groupId)
@@ -535,8 +535,8 @@ test.describe("group overview", () => {
       const work = await household("Work")
       await call(`group.select`, { groupId: work })
 
-      await page.goto(`/overview/${home}`)
       const card = page.locator(`[data-e2e="overview-widget-accounts.balances"]`)
+      await gotoApp(page, `/overview/${home}`, card)
       await expect(card.locator(`[data-e2e=accounts-total-amount]`)).toHaveText(
         /^.?₫9,876,544,210,000.?$/,
       )
@@ -571,7 +571,7 @@ test.describe("group overview", () => {
         date: new Date().toISOString().slice(0, 10),
         memo: "To the pot",
       })
-      await page.goto(`/overview/${home}`)
+      await gotoApp(page, `/overview/${home}`, card)
       await expect(rows.nth(1).locator(`[data-e2e=account-widget-balance]`)).toHaveText(
         /^.?₫1,210,000.?$/,
       )
@@ -654,8 +654,8 @@ test.describe("group overview", () => {
         })
       await entry(300_000)
 
-      await page.goto(`/overview/${home}`)
       const income = page.locator(`[data-e2e="overview-widget-money.income"]`)
+      await gotoApp(page, `/overview/${home}`, income)
       await expect(income).toContainText(`€3,000.00`)
       await entry(100_000)
 
