@@ -1433,6 +1433,12 @@ export default {
   "OfflineStatus.tag": "Tag {name}",
   "OfflineStatus.tagGone": "The tag is no longer in this group.",
   "OfflineStatus.tagNoName": "Tag without a name",
+  "OfflineStatus.tagTakenOffEntries": {
+    "one":
+      "A tag you created offline could not be saved, so we removed it from {count} transaction. The transaction is saved without it.",
+    "other":
+      "A tag you created offline could not be saved, so we removed it from {count} transactions. The transactions are saved without it.",
+  },
   "OfflineStatus.tagTakenOff": {
     "one":
       "A tag you created offline could not be saved, so we removed it from {count} note. The note is saved without it.",
@@ -2865,6 +2871,8 @@ export default {
   "Transactions.allAccounts": "All accounts",
   "Transactions.category": "Category",
   "Transactions.allCategories": "All categories",
+  "Transactions.tag": "Tag",
+  "Transactions.allTags": "All tags",
   "Transactions.kind": "Kind",
   "Transactions.anyKind": "All kinds",
   "Transactions.expenses": "Expenses",
@@ -2935,6 +2943,7 @@ export default {
   "TransactionEditor.date": "Date",
   "TransactionEditor.memo": "Memo (optional)",
   "TransactionEditor.memoLabel": "Memo",
+  "TransactionEditor.tags": "Tags",
   "TransactionEditor.memoCount": "{count} of {max} characters",
   "TransactionEditor.enterHint": "<key>{key}</key> adds the transaction",
   "TransactionEditor.cancel": "Cancel",
