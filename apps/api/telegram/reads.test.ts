@@ -62,6 +62,7 @@ function account(name: string, currency: string, more: Partial<Account> = {}): A
     aliases: [],
     archivedAt: null,
     isDefault: false,
+    valueSetOn: null,
     version: 1,
     changeSequence: `1`,
     createdByUserId: OWNER,
@@ -286,7 +287,7 @@ describe(`/balance in the Telegram bot`, () => {
 
     const reply = await bot.ask(`/balance`)
 
-    expect(reply).toContain(`Total: about ${usd(10_000 + 6_500)}`)
+    expect(reply).toContain(`Net worth: about ${usd(10_000 + 6_500)}`)
     expect(reply).toContain(`At the exchange rates of ${iso(RATE_DATE_TEXT)}`)
   })
 
@@ -306,7 +307,7 @@ describe(`/balance in the Telegram bot`, () => {
 
     const reply = await bot.ask(`/balance`)
 
-    expect(reply).toContain(`Total: ${usd(10_000)}`)
+    expect(reply).toContain(`Net worth: ${usd(10_000)}`)
     expect(reply).not.toContain(`about`)
     expect(reply).not.toContain(`exchange rates of`)
   })
@@ -318,7 +319,7 @@ describe(`/balance in the Telegram bot`, () => {
 
     const reply = await bot.ask(`/balance`)
 
-    expect(reply).toContain(`Total: ${usd(10_000)}`)
+    expect(reply).toContain(`Net worth: ${usd(10_000)}`)
     expect(reply).toContain(`Leaves out 1 account: no exchange rate for ${iso(`THB`)} yet.`)
   })
 
@@ -328,7 +329,7 @@ describe(`/balance in the Telegram bot`, () => {
     const reply = await bot.ask(`/balance`)
 
     expect(reply).toContain(EN.t(`TelegramBot.noTotal`))
-    expect(reply).not.toContain(`Total:`)
+    expect(reply).not.toContain(`Net worth:`)
   })
 
   it(`gives no number for a total too large to be exact`, async () => {
@@ -342,7 +343,7 @@ describe(`/balance in the Telegram bot`, () => {
     const reply = await bot.ask(`/balance`)
 
     expect(reply).toContain(EN.t(`AccountsTotal.tooLarge`))
-    expect(reply).not.toContain(`Total:`)
+    expect(reply).not.toContain(`Net worth:`)
   })
 
   it(`counts an archived account in the total and does not list it`, async () => {
@@ -352,7 +353,7 @@ describe(`/balance in the Telegram bot`, () => {
 
     const reply = await bot.ask(`/balance`)
 
-    expect(reply).toContain(`Total: ${usd(12_500)}`)
+    expect(reply).toContain(`Net worth: ${usd(12_500)}`)
     expect(reply).toContain(EN.t(`AccountWidgets.archived`, { count: 1 }))
     expect(reply).not.toContain(iso(`Old`))
   })
@@ -390,7 +391,7 @@ describe(`/balance in the Telegram bot`, () => {
 
     expect(reply.split(`\n`)).toEqual([
       iso(`Home`),
-      `Total: ${usd(2_500)}`,
+      `Net worth: ${usd(2_500)}`,
       EN.t(`AccountWidgets.archived`, { count: 1 }),
     ])
   })
@@ -402,7 +403,7 @@ describe(`/balance in the Telegram bot`, () => {
     const reported = await readBot({ accounts: [cash()] })
       .ask(`/balance`, TELEGRAM_USER_ID, `de`)
 
-    expect(saved).toContain(`Total: ${german}`)
+    expect(saved).toContain(`Net worth: ${german}`)
     expect(reported).toContain(german)
   })
 
@@ -608,7 +609,7 @@ describe(`who may read a household`, () => {
     const bot = readBot({ accounts: [dollars], categories: [groceries] })
     await bot.entry(dollars, groceries, TransactionKind.EXPENSE, 1_000)
 
-    expect(await bot.ask(`/balance`, TG_VIEWER)).toContain(`Total: ${usd(10_000)}`)
+    expect(await bot.ask(`/balance`, TG_VIEWER)).toContain(`Net worth: ${usd(10_000)}`)
     expect(await bot.ask(`/month`, TG_VIEWER)).toContain(`Spending: ${usd(1_000)}`)
   })
 
@@ -700,7 +701,7 @@ describe(`every language`, () => {
 
     const reply = await bot.ask(`/balance`, TELEGRAM_USER_ID, `x`.repeat(10_000))
 
-    expect(reply).toContain(`Total: ${usd(10_000)}`)
+    expect(reply).toContain(`Net worth: ${usd(10_000)}`)
   })
 })
 

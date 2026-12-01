@@ -13,6 +13,8 @@ const totalOf = (amount: number): HouseholdTotal => ({
   coinPriceDate: null,
   leftOut: [],
   tooLarge: false,
+  assets: amount,
+  debts: 0,
 })
 
 /** A fetch whose answers the test releases one by one, in any order. */

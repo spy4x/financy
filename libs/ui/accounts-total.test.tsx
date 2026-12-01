@@ -86,6 +86,8 @@ const exact: HouseholdTotal = {
   coinPriceDate: null,
   leftOut: [],
   tooLarge: false,
+  assets: 1_234_567,
+  debts: 0,
 }
 
 describe("the household total card", () => {
@@ -96,7 +98,22 @@ describe("the household total card", () => {
     expect(amount.textContent).toBe("about \u2068€12,345.67\u2069")
     expect(amount.childNodes.length).toBe(1)
     expect(text("[data-e2e=accounts-total-rates]")).toBe("At the exchange rates of 6 Nov 2026")
-    expect(text("[data-e2e=accounts-total] h2")).toBe("Total")
+    expect(text("[data-e2e=accounts-total] h2")).toBe("Net worth")
+  })
+
+  it("splits the net worth into assets and debts once the household owes something", async () => {
+    await mount(
+      <AccountsScreen {...screen} total={{ ...exact, amount: 1_000_000, debts: 234_567 }} />,
+    )
+
+    expect(text("[data-e2e=accounts-total-assets]")).toBe("⁨€12,345.67⁩")
+    expect(text("[data-e2e=accounts-total-debts]")).toBe("⁨€2,345.67⁩")
+  })
+
+  it("shows no assets and debts line while nothing is owed", async () => {
+    await mount(<AccountsScreen {...screen} total={exact} />)
+
+    expect(count("[data-e2e=accounts-total-split]")).toBe(0)
   })
 
   it("shows an exact total, with no 'about' and no rate date, when no rate was used", async () => {
