@@ -9,12 +9,14 @@ import {
   ImportScreen,
 } from "@ui/import-screen.tsx"
 import { NotFoundScreen } from "@ui/not-found-screen.tsx"
-import { IMPORT_PATHS } from "@ui/progressive.tsx"
+import { IMPORT_PATHS, TRANSACTION_PATHS } from "@ui/progressive.tsx"
+import { BANK_STATEMENT_IMPORT_KIND } from "@domain/transactions"
 import { groupsStore } from "../state/groups.ts"
 import { importsStore } from "../state/imports.ts"
 import { notesStore } from "../state/notes.ts"
 import { selectionStore } from "../state/selection.ts"
 import { notesOn } from "../modules.ts"
+import { useStatementImportData } from "./statement-import-data.ts"
 
 const network = createOnlineStatus()
 
@@ -35,8 +37,10 @@ function selectedMembership() {
  */
 export function ImportNewView() {
   const [, navigate] = useLocation()
-  const kind = importKindView(new URLSearchParams(useSearch()).get(`kind`), notesOn())
+  const search = new URLSearchParams(useSearch())
   const { groupId, membership } = selectedMembership()
+  const statement = useStatementImportData(groupId, { accountId: search.get(`account`), navigate })
+  const kind = importKindView(search.get(`kind`), notesOn(), statement)
   const store = importsStore
   useEffect(() => network.watch(), [])
   useEffect(() => {
@@ -82,9 +86,10 @@ export function ImportView({ importId }: { importId: string }) {
     return () => store.close()
   }, [groupId, importId])
   const summary = store.current.value
+  const statement = useStatementImportData(groupId, { saved: summary?.options, navigate })
   if (store.gone.value) return <ImportGoneScreen />
   if (summary === null || summary.id !== importId) return <ImportLoadingScreen />
-  const kind = importKindView(summary.kind, notesOn())
+  const kind = importKindView(summary.kind, notesOn(), statement)
   if (!kind) return <NotFoundScreen audience="member" navigate={navigate} notes={notesOn()} />
   const forbidden = store.forbidden.value || (membership ? !kind.canCreate(membership.role) : false)
   return (
@@ -109,6 +114,10 @@ export function ImportView({ importId }: { importId: string }) {
       onCommit={() => void store.commit()}
       onUndo={() => void store.undo()}
       onShowRemoved={() => {
+        // A statement's entries go to the deleted transactions, which their own address shows.
+        if (kind.limits.id === BANK_STATEMENT_IMPORT_KIND.id) {
+          return navigate(TRANSACTION_PATHS.deleted)
+        }
         void notesStore.setShowDeleted(true)
         navigate(kind.href)
       }}

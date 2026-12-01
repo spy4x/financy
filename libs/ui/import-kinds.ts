@@ -10,7 +10,13 @@ import type { Translator } from "@spy4x/platform/universal/i18n"
 import { canMutateNotes, type GroupRole } from "@domain/groups"
 import type { ImportKindLimits, ImportRowReview } from "@domain/imports"
 import { NOTE_IMPORT_KIND, NOTE_RESTORE_DAYS } from "@domain/notes"
+import { BANK_STATEMENT_IMPORT_KIND } from "@domain/transactions"
 import { NOTE_PATHS } from "./progressive.tsx"
+import {
+  NO_STATEMENT_DATA,
+  type StatementImportData,
+  statementImportView,
+} from "./statement-import.tsx"
 
 /** Every sentence of the import pages that names the kind's records, in the person's language. */
 export interface ImportKindWords {
@@ -128,12 +134,15 @@ function noteWords(t: Translator<string>): ImportKindWords {
 
 /**
  * The kind with id `kind`, or `null` for a kind this app does not take: one the server lacks, or
- * the notes while the product turns them off (`notes` false).
+ * the notes while the product turns them off (`notes` false). `statement` is what Financy's bank
+ * statement kind reads from the app: the household's accounts and categories.
  */
 export function importKindView(
   kind: string | null,
   notes: boolean,
+  statement: StatementImportData = NO_STATEMENT_DATA,
 ): ImportKindView | null {
+  if (kind === BANK_STATEMENT_IMPORT_KIND.id) return statementImportView(statement)
   if (kind === NOTE_IMPORT_KIND.id && notes) {
     return {
       limits: NOTE_IMPORT_KIND,

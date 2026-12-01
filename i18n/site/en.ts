@@ -740,7 +740,7 @@ export default {
   "AlternativeActual.rowBankSync": "Automatic bank sync",
   "AlternativeActual.rowBankSyncNote": "Actual Budget: through providers that differ by region.",
   "AlternativeActual.rowImport": "Import bank statement files",
-  "AlternativeActual.rowImportNote": "Financy: not in the app yet.",
+  "AlternativeActual.rowImportNote": "Financy: CSV, OFX, QIF, CAMT.053 and MT940.",
   "AlternativeActual.rowNoServer": "Works without a server",
   "AlternativeActual.rowOpenSource": "Free and open source",
   "AlternativeActual.rowOpenSourceNote": "Financy: AGPL-3.0. Actual Budget: MIT.",
@@ -791,7 +791,7 @@ export default {
   "AlternativeFirefly.rowDoubleEntry": "Double-entry bookkeeping",
   "AlternativeFirefly.rowImport": "Import bank statement files",
   "AlternativeFirefly.rowImportNote":
-    "Financy: not in the app yet. Firefly III: through its separate Data Importer.",
+    "Financy: CSV, OFX, QIF, CAMT.053 and MT940, in the app. Firefly III: through its separate Data Importer.",
   "AlternativeFirefly.rowSelfHost": "Free to self-host under AGPL-3.0",
   "AlternativeFirefly.sourceFaq": "Firefly III FAQ",
   "AlternativeFirefly.sourceCurrencies": "Firefly III docs: currencies",

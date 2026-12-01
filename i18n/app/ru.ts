@@ -542,6 +542,83 @@ export default {
   "ImportNotes.showRemoved": "Показать удалённые заметки",
   "ImportNotes.goTo": "К заметкам",
   "ImportNotes.viewerTitle": "Здесь вы не можете импортировать заметки",
+  "ImportStatement.title": "Импорт банковской выписки",
+  "ImportStatement.fieldDate": "Дата",
+  "ImportStatement.fieldAmount": "Сумма",
+  "ImportStatement.fieldCurrency": "Валюта",
+  "ImportStatement.fieldPayee": "Контрагент",
+  "ImportStatement.fieldMemo": "Комментарий",
+  "ImportStatement.fieldReference": "Номер в банке",
+  "ImportStatement.fieldCategory": "Категория",
+  "ImportStatement.fieldTransfer": "Перевод",
+  "ImportStatement.submit": {
+    "one": "Импортировать {count} операцию",
+    "few": "Импортировать {count} операции",
+    "many": "Импортировать {count} операций",
+    "other": "Импортировать {count} операции",
+  },
+  "ImportStatement.committing": {
+    "one": "Импортируем {count} операцию…",
+    "few": "Импортируем {count} операции…",
+    "many": "Импортируем {count} операций…",
+    "other": "Импортируем {count} операции…",
+  },
+  "ImportStatement.committingUncounted": "Импортируем операции…",
+  "ImportStatement.committed": {
+    "one": "Импортирована {count} операция",
+    "few": "Импортировано {count} операции",
+    "many": "Импортировано {count} операций",
+    "other": "Импортировано {count} операции",
+  },
+  "ImportStatement.undoTitle": {
+    "one": "Удалить операцию из этого импорта?",
+    "few": "Удалить {count} операции из этого импорта?",
+    "many": "Удалить {count} операций из этого импорта?",
+    "other": "Удалить {count} операции из этого импорта?",
+  },
+  "ImportStatement.undoText": {
+    "one":
+      "Они попадут в удалённые операции, где любой в группе сможет восстановить их в течение {count} дня. Операции, которые вы изменили после импорта, тоже удалятся.",
+    "few":
+      "Они попадут в удалённые операции, где любой в группе сможет восстановить их в течение {count} дней. Операции, которые вы изменили после импорта, тоже удалятся.",
+    "many":
+      "Они попадут в удалённые операции, где любой в группе сможет восстановить их в течение {count} дней. Операции, которые вы изменили после импорта, тоже удалятся.",
+    "other":
+      "Они попадут в удалённые операции, где любой в группе сможет восстановить их в течение {count} дня. Операции, которые вы изменили после импорта, тоже удалятся.",
+  },
+  "ImportStatement.undoConfirm": {
+    "one": "Удалить {count} операцию",
+    "few": "Удалить {count} операции",
+    "many": "Удалить {count} операций",
+    "other": "Удалить {count} операции",
+  },
+  "ImportStatement.undone": {
+    "one": "{count} операция перемещена в удалённые.",
+    "few": "{count} операции перемещены в удалённые.",
+    "many": "{count} операций перемещены в удалённые.",
+    "other": "{count} операции перемещены в удалённые.",
+  },
+  "ImportStatement.showRemoved": "Показать удалённые операции",
+  "ImportStatement.goTo": "К операциям",
+  "ImportStatement.viewerTitle": "Здесь вы не можете импортировать выписки",
+  "ImportStatement.account": "Счёт",
+  "ImportStatement.accountHint": "Счёт, к которому относится выписка. Валюты должны совпадать.",
+  "ImportStatement.chooseAccount": "Выберите счёт",
+  "ImportStatement.expenseCategory": "Категория для расходов",
+  "ImportStatement.incomeCategory": "Категория для доходов",
+  "ImportStatement.categoryHint":
+    "Для строк, у контрагента которых ещё нет категории. Перед импортом можно поменять категорию любой строки.",
+  "ImportStatement.chooseCategory": "Выберите категорию",
+  "ImportStatement.noAccounts":
+    "Сначала добавьте банковский счёт или карту, а затем импортируйте выписку.",
+  "ImportStatement.addAccount": "Добавить счёт",
+  "ImportStatement.noCategories":
+    "Сначала добавьте хотя бы одну категорию расходов и одну категорию доходов, чтобы у каждой строки была категория.",
+  "ImportStatement.addCategory": "Добавить категорию",
+  "ImportStatement.defaultCategory": "{category} (по умолчанию)",
+  "ImportStatement.defaultCategoryUnknown": "Категория по умолчанию",
+  "ImportStatement.transferWith": "Перевод: {account}",
+  "ImportStatement.transferUnknown": "Сохранить как перевод",
   "GroupInvitations.viewersOnly":
     "На тарифе этой группы можно приглашать только читателей. Чтобы приглашать редакторов и администраторов, перейдите на платный тариф.",
   "GroupInvitations.copyNow": "Скопируйте ссылку сейчас — больше вы её не увидите.",
@@ -2716,6 +2793,7 @@ export default {
   "Accounts.clearDefault": "Сделать не основным",
   "Accounts.defaultBadge": "Основной",
   "Accounts.delete": "Удалить",
+  "Accounts.importStatement": "Импортировать выписку…",
   "Accounts.edit": "Изменить счёт",
   "Accounts.empty": "Добавьте первый счёт",
   "Accounts.emptyHint":

@@ -508,6 +508,75 @@ export default {
   "ImportNotes.showRemoved": "Mostrar notas eliminadas",
   "ImportNotes.goTo": "Ir a las notas",
   "ImportNotes.viewerTitle": "No puedes importar notas aquí",
+  "ImportStatement.title": "Importar un extracto bancario",
+  "ImportStatement.fieldDate": "Fecha",
+  "ImportStatement.fieldAmount": "Importe",
+  "ImportStatement.fieldCurrency": "Moneda",
+  "ImportStatement.fieldPayee": "Beneficiario",
+  "ImportStatement.fieldMemo": "Concepto",
+  "ImportStatement.fieldReference": "Referencia",
+  "ImportStatement.fieldCategory": "Categoría",
+  "ImportStatement.fieldTransfer": "Transferencia",
+  "ImportStatement.submit": {
+    "one": "Importar {count} movimiento",
+    "many": "Importar {count} movimientos",
+    "other": "Importar {count} movimientos",
+  },
+  "ImportStatement.committing": {
+    "one": "Importando {count} movimiento…",
+    "many": "Importando {count} movimientos…",
+    "other": "Importando {count} movimientos…",
+  },
+  "ImportStatement.committingUncounted": "Importando los movimientos…",
+  "ImportStatement.committed": {
+    "one": "{count} movimiento importado",
+    "many": "{count} movimientos importados",
+    "other": "{count} movimientos importados",
+  },
+  "ImportStatement.undoTitle": {
+    "one": "¿Eliminar el movimiento de esta importación?",
+    "many": "¿Eliminar los {count} movimientos de esta importación?",
+    "other": "¿Eliminar los {count} movimientos de esta importación?",
+  },
+  "ImportStatement.undoText": {
+    "one":
+      "Pasan a los movimientos eliminados, donde cualquiera del grupo puede restaurarlos durante {count} día. Los movimientos que editaste después de la importación también se eliminan.",
+    "many":
+      "Pasan a los movimientos eliminados, donde cualquiera del grupo puede restaurarlos durante {count} días. Los movimientos que editaste después de la importación también se eliminan.",
+    "other":
+      "Pasan a los movimientos eliminados, donde cualquiera del grupo puede restaurarlos durante {count} días. Los movimientos que editaste después de la importación también se eliminan.",
+  },
+  "ImportStatement.undoConfirm": {
+    "one": "Eliminar {count} movimiento",
+    "many": "Eliminar {count} movimientos",
+    "other": "Eliminar {count} movimientos",
+  },
+  "ImportStatement.undone": {
+    "one": "{count} movimiento pasó a los movimientos eliminados.",
+    "many": "{count} movimientos pasaron a los movimientos eliminados.",
+    "other": "{count} movimientos pasaron a los movimientos eliminados.",
+  },
+  "ImportStatement.showRemoved": "Mostrar movimientos eliminados",
+  "ImportStatement.goTo": "Ir a movimientos",
+  "ImportStatement.viewerTitle": "No puedes importar extractos aquí",
+  "ImportStatement.account": "Cuenta",
+  "ImportStatement.accountHint": "La cuenta de este extracto. Su moneda debe coincidir.",
+  "ImportStatement.chooseAccount": "Elige una cuenta",
+  "ImportStatement.expenseCategory": "Categoría para gastos",
+  "ImportStatement.incomeCategory": "Categoría para ingresos",
+  "ImportStatement.categoryHint":
+    "Para las filas cuyo beneficiario aún no tiene categoría. Puedes cambiar cualquier fila antes de importar.",
+  "ImportStatement.chooseCategory": "Elige una categoría",
+  "ImportStatement.noAccounts":
+    "Primero añade una cuenta bancaria o una tarjeta y luego importa su extracto.",
+  "ImportStatement.addAccount": "Añadir una cuenta",
+  "ImportStatement.noCategories":
+    "Primero añade al menos una categoría de gastos y una de ingresos, para que cada fila tenga categoría.",
+  "ImportStatement.addCategory": "Añadir una categoría",
+  "ImportStatement.defaultCategory": "{category} (predeterminada)",
+  "ImportStatement.defaultCategoryUnknown": "Categoría predeterminada",
+  "ImportStatement.transferWith": "Transferencia con {account}",
+  "ImportStatement.transferUnknown": "Guardar como transferencia",
   "GroupInvitations.viewersOnly":
     "Con el plan de este grupo, las invitaciones solo pueden añadir lectores. Pasa a un plan de pago para invitar también a editores y administradores.",
   "GroupInvitations.copyNow": "Copia este enlace ahora. No podrás volver a verlo.",
@@ -2629,6 +2698,7 @@ export default {
   "Accounts.clearDefault": "Quitar como predeterminada",
   "Accounts.defaultBadge": "Predeterminada",
   "Accounts.delete": "Eliminar",
+  "Accounts.importStatement": "Importar un extracto…",
   "Accounts.edit": "Editar cuenta",
   "Accounts.empty": "Añade tu primera cuenta",
   "Accounts.emptyHint":

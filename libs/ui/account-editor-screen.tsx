@@ -26,6 +26,7 @@ import { ACCOUNT_PATHS, type Navigate, ScreenForm } from "./progressive.tsx"
 import { useAppText } from "./i18n.ts"
 import { type Message, messageText } from "./message.ts"
 import { PlanRefusalNotice } from "./plan-refusal.tsx"
+import { statementImportHref } from "./statement-import.tsx"
 import type { PlanRefusal } from "@domain/billing"
 
 /** What the account's fields show: what the person typed, or the account as saved. */
@@ -186,6 +187,15 @@ function Editor(props: AccountEditorScreenProps & { group: NotesGroup }): JSX.El
   const showFooter = canWrite && (account === null || props.dirty)
   const menu = canWrite && account && (
     <>
+      {!account.archived && account.kind !== AccountKind.CRYPTO && (
+        <DropdownItem
+          href={statementImportHref(account.id)}
+          navigate={navigate}
+          dataE2E="account-editor-import"
+        >
+          {t.t(`Accounts.importStatement`)}
+        </DropdownItem>
+      )}
       {!account.archived && props.onSetDefault && (
         <DropdownItem
           onClick={() => props.onSetDefault!(!account.isDefault)}

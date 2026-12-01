@@ -759,7 +759,7 @@ export default {
   "AlternativeActual.rowBankSyncNote":
     "Actual Budget: a través de proveedores que varían según la región.",
   "AlternativeActual.rowImport": "Importar extractos bancarios desde archivo",
-  "AlternativeActual.rowImportNote": "Financy: todavía no está en la app.",
+  "AlternativeActual.rowImportNote": "Financy: CSV, OFX, QIF, CAMT.053 y MT940.",
   "AlternativeActual.rowNoServer": "Funciona sin servidor",
   "AlternativeActual.rowOpenSource": "Gratis y de código abierto",
   "AlternativeActual.rowOpenSourceNote": "Financy: AGPL-3.0. Actual Budget: MIT.",
@@ -812,7 +812,7 @@ export default {
   "AlternativeFirefly.rowDoubleEntry": "Contabilidad por partida doble",
   "AlternativeFirefly.rowImport": "Importar extractos bancarios desde archivo",
   "AlternativeFirefly.rowImportNote":
-    "Financy: todavía no está en la app. Firefly III: con su Data Importer, que va aparte.",
+    "Financy: CSV, OFX, QIF, CAMT.053 y MT940, en la propia app. Firefly III: con su Data Importer, que va aparte.",
   "AlternativeFirefly.rowSelfHost": "Gratis para alojarlo tú, con licencia AGPL-3.0",
   "AlternativeFirefly.sourceFaq": "FAQ de Firefly III",
   "AlternativeFirefly.sourceCurrencies": "Docs de Firefly III: monedas",

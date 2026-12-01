@@ -231,7 +231,7 @@ export const ALTERNATIVES: readonly Alternative[] = [
       },
       {
         capability: `AlternativeActual.rowImport`,
-        values: [`no`, `yes`],
+        values: [`yes`, `yes`],
         note: `AlternativeActual.rowImportNote`,
         source: { label: `AlternativeActual.sourceImporting`, href: ACTUAL.importing },
       },
@@ -315,7 +315,7 @@ export const ALTERNATIVES: readonly Alternative[] = [
       },
       {
         capability: `AlternativeFirefly.rowImport`,
-        values: [`no`, `partial`],
+        values: [`yes`, `partial`],
         note: `AlternativeFirefly.rowImportNote`,
         source: { label: `AlternativeFirefly.sourceImporter`, href: FIREFLY.importer },
       },

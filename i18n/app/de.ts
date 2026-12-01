@@ -486,6 +486,67 @@ export default {
   "ImportNotes.showRemoved": "Gelöschte Notizen anzeigen",
   "ImportNotes.goTo": "Zu den Notizen",
   "ImportNotes.viewerTitle": "Du kannst hier keine Notizen importieren",
+  "ImportStatement.title": "Kontoauszug importieren",
+  "ImportStatement.fieldDate": "Datum",
+  "ImportStatement.fieldAmount": "Betrag",
+  "ImportStatement.fieldCurrency": "Währung",
+  "ImportStatement.fieldPayee": "Empfänger",
+  "ImportStatement.fieldMemo": "Vermerk",
+  "ImportStatement.fieldReference": "Referenz",
+  "ImportStatement.fieldCategory": "Kategorie",
+  "ImportStatement.fieldTransfer": "Umbuchung",
+  "ImportStatement.submit": {
+    "one": "{count} Buchung importieren",
+    "other": "{count} Buchungen importieren",
+  },
+  "ImportStatement.committing": {
+    "one": "{count} Buchung wird importiert…",
+    "other": "{count} Buchungen werden importiert…",
+  },
+  "ImportStatement.committingUncounted": "Die Buchungen werden importiert…",
+  "ImportStatement.committed": {
+    "one": "{count} Buchung importiert",
+    "other": "{count} Buchungen importiert",
+  },
+  "ImportStatement.undoTitle": {
+    "one": "Die Buchung aus diesem Import löschen?",
+    "other": "Die {count} Buchungen aus diesem Import löschen?",
+  },
+  "ImportStatement.undoText": {
+    "one":
+      "Sie kommen zu den gelöschten Buchungen, wo jeder in der Gruppe sie {count} Tag lang wiederherstellen kann. Buchungen, die du seit dem Import bearbeitet hast, werden auch gelöscht.",
+    "other":
+      "Sie kommen zu den gelöschten Buchungen, wo jeder in der Gruppe sie {count} Tage lang wiederherstellen kann. Buchungen, die du seit dem Import bearbeitet hast, werden auch gelöscht.",
+  },
+  "ImportStatement.undoConfirm": {
+    "one": "{count} Buchung löschen",
+    "other": "{count} Buchungen löschen",
+  },
+  "ImportStatement.undone": {
+    "one": "{count} Buchung zu den gelöschten Buchungen verschoben.",
+    "other": "{count} Buchungen zu den gelöschten Buchungen verschoben.",
+  },
+  "ImportStatement.showRemoved": "Gelöschte Buchungen anzeigen",
+  "ImportStatement.goTo": "Zu den Buchungen",
+  "ImportStatement.viewerTitle": "Du kannst hier keine Kontoauszüge importieren",
+  "ImportStatement.account": "Konto",
+  "ImportStatement.accountHint": "Das Konto, zu dem dieser Auszug gehört. Die Währung muss passen.",
+  "ImportStatement.chooseAccount": "Konto wählen",
+  "ImportStatement.expenseCategory": "Kategorie für Ausgaben",
+  "ImportStatement.incomeCategory": "Kategorie für Einnahmen",
+  "ImportStatement.categoryHint":
+    "Für Zeilen, deren Empfänger noch keine Kategorie hat. Vor dem Import kannst du jede Zeile ändern.",
+  "ImportStatement.chooseCategory": "Kategorie wählen",
+  "ImportStatement.noAccounts":
+    "Lege zuerst ein Bank- oder Kartenkonto an und importiere dann seinen Auszug.",
+  "ImportStatement.addAccount": "Konto anlegen",
+  "ImportStatement.noCategories":
+    "Lege zuerst mindestens eine Ausgaben- und eine Einnahmenkategorie an, damit jede Zeile eine Kategorie hat.",
+  "ImportStatement.addCategory": "Kategorie anlegen",
+  "ImportStatement.defaultCategory": "{category} (Standard)",
+  "ImportStatement.defaultCategoryUnknown": "Standardkategorie",
+  "ImportStatement.transferWith": "Umbuchung mit {account}",
+  "ImportStatement.transferUnknown": "Als Umbuchung speichern",
   "GroupInvitations.viewersOnly":
     "Im Tarif dieser Gruppe können Einladungen nur Betrachter hinzufügen. Wechsle auf einen bezahlten Tarif, um auch Bearbeiter und Admins einzuladen.",
   "GroupInvitations.copyNow": "Kopiere diesen Link jetzt. Du siehst ihn nicht noch einmal.",
@@ -2545,6 +2606,7 @@ export default {
   "Accounts.clearDefault": "Nicht mehr Standard",
   "Accounts.defaultBadge": "Standard",
   "Accounts.delete": "Löschen",
+  "Accounts.importStatement": "Kontoauszug importieren…",
   "Accounts.edit": "Konto bearbeiten",
   "Accounts.empty": "Füge dein erstes Konto hinzu",
   "Accounts.emptyHint":

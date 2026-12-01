@@ -739,7 +739,7 @@ export default {
   "AlternativeActual.rowBankSyncNote":
     "Actual Budget: через провайдеров, набор которых зависит от региона.",
   "AlternativeActual.rowImport": "Импорт файлов банковских выписок",
-  "AlternativeActual.rowImportNote": "Financy: в приложении пока нет.",
+  "AlternativeActual.rowImportNote": "Financy: CSV, OFX, QIF, CAMT.053 и MT940.",
   "AlternativeActual.rowNoServer": "Работает без сервера",
   "AlternativeActual.rowOpenSource": "Бесплатно и с открытым кодом",
   "AlternativeActual.rowOpenSourceNote": "Financy: AGPL-3.0. Actual Budget: MIT.",
@@ -788,7 +788,7 @@ export default {
   "AlternativeFirefly.rowDoubleEntry": "Двойная запись",
   "AlternativeFirefly.rowImport": "Импорт банковских выписок из файлов",
   "AlternativeFirefly.rowImportNote":
-    "Financy: в приложении пока нет. Firefly III: через отдельный Data Importer.",
+    "Financy: CSV, OFX, QIF, CAMT.053 и MT940 прямо в приложении. Firefly III: через отдельный Data Importer.",
   "AlternativeFirefly.rowSelfHost": "Бесплатно на своём сервере под AGPL-3.0",
   "AlternativeFirefly.sourceFaq": "FAQ Firefly III",
   "AlternativeFirefly.sourceCurrencies": "Документация Firefly III: валюты",
