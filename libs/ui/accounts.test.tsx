@@ -353,6 +353,49 @@ describe("AccountEditorScreen", () => {
     expect(count("[data-e2e=account-read-only]")).toBe(1)
   })
 
+  it("hides a saved asset's starting balance and offers Update value with its key instead", async () => {
+    const car = account({
+      id: "019a0000-0000-7000-8000-0000000000a2",
+      name: "Car",
+      kind: AccountKind.ASSET,
+      currency: "EUR",
+      startingBalance: 900000,
+      balance: 900000,
+    })
+    let asked = 0
+    await mount(
+      <Editor
+        account={car}
+        start={{
+          name: "Car",
+          kind: AccountKind.ASSET,
+          currency: "EUR",
+          startingBalance: 900000,
+          aliases: [],
+        }}
+        seen={[]}
+        onUpdateValue={() => void asked++}
+        valueKey
+      />,
+    )
+
+    expect(count("[data-e2e=account-starting-balance]")).toBe(0)
+    const action = find("[data-e2e=account-update-value]")
+    expect(action.getAttribute("aria-keyshortcuts")).toBe("U")
+    await act(() => {
+      action.dispatchEvent(new window.MouseEvent("click", { bubbles: true }) as unknown as Event)
+    })
+    expect(asked).toBe(1)
+  })
+
+  it("asks a new asset for its value now, with the hint under the field", async () => {
+    await mount(<Editor start={{ ...NEW_FORM, kind: AccountKind.ASSET }} seen={[]} />)
+
+    const field = find("[data-e2e=account-starting-balance]")
+    expect(field.querySelector("label")?.textContent).toContain("Value now")
+    expect(count("[data-e2e=account-update-value]")).toBe(0)
+  })
+
   it("adds an alias typed into Also known as, with the hint under it, and names each remove button for the alias", async () => {
     const seen: AccountFormValue[] = []
     await mount(<Editor start={{ ...NEW_FORM, name: "Cash", aliases: ["Wallet"] }} seen={seen} />)
@@ -525,7 +568,8 @@ describe("AccountsScreen", () => {
     // Nothing else shares the name's line: the badges sit with the currency code under it.
     expect(name.textContent).toBe(long.name)
     const meta = find(`${row} [data-e2e=account-meta]`)
-    expect(name.nextElementSibling).toBe(meta)
+    // The name sits in a column with the value date, and the meta line follows that column.
+    expect(name.parentElement?.nextElementSibling === meta).toBe(true)
     expect(meta.textContent).toContain("EUR")
     expect(meta.textContent).toContain("Default")
     expect(meta.textContent).toContain("Archived")
@@ -585,6 +629,40 @@ describe("AccountsScreen", () => {
     expect(count("[data-e2e=account-menu]")).toBe(2)
     expect(find<HTMLAnchorElement>(`[data-e2e=account-${wallet.id}] a`).getAttribute("href"))
       .toBe(`/accounts/${wallet.id}`)
+  })
+
+  it("offers Update value on an asset, Update balance on a liability, and neither on a bank account", async () => {
+    const car = account({
+      id: "019a0000-0000-7000-8000-0000000000b6",
+      name: "Car",
+      kind: AccountKind.ASSET,
+      currency: "EUR",
+      balance: 900000,
+      valueSetOn: "2026-11-20",
+    })
+    const opened: string[] = []
+    await mount(
+      <AccountsScreen
+        {...listDefaults}
+        accounts={[car, loan, checking]}
+        actions={{ ...actions, onUpdateValue: (id) => void opened.push(id) }}
+      />,
+    )
+
+    const item = (id: string) =>
+      document.querySelector(`[data-e2e=account-${id}] [data-e2e=account-update-value]`)
+    expect(item(car.id)?.textContent).toBe("Update value…")
+    expect(item(loan.id)?.textContent).toBe("Update balance…")
+    expect(item(checking.id)).toBeNull()
+    expect(find(`[data-e2e=account-${car.id}] [data-e2e=account-value-date]`).textContent)
+      .toBe("Value as of 20 Nov 2026")
+    expect(count(`[data-e2e=account-${loan.id}] [data-e2e=account-value-date]`)).toBe(0)
+    await act(() => {
+      item(car.id)!.dispatchEvent(
+        new window.MouseEvent("click", { bubbles: true }) as unknown as Event,
+      )
+    })
+    expect(opened).toEqual([car.id])
   })
 
   it("lists deleted accounts in the trash with Restore, and hands the restore to the app", async () => {

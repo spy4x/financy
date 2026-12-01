@@ -12,12 +12,18 @@ import { Stack } from "@spy4x/preact-ui/layout"
 import { MoneyDisplay } from "@spy4x/preact-ui/money-display"
 import { MoneyInput } from "@spy4x/preact-ui/money-input"
 import { Notice } from "@spy4x/preact-ui/notice"
-import { PageHeader } from "@spy4x/preact-ui/page-header"
+import { PageAction, PageHeader } from "@spy4x/preact-ui/page-header"
+import { IconPencilSquare } from "@spy4x/preact-icons"
 import { FactList } from "@spy4x/preact-ui/fact-list"
 import { TagInput } from "@spy4x/preact-ui/tag-input"
 import { isolate } from "@spy4x/preact-ui/bdi"
 import { currencyOptions, formatMoney } from "@spy4x/platform/universal/money-core"
-import { ACCOUNT_AMOUNT_MAX, ACCOUNT_NAME_MAX_LENGTH, AccountKind } from "@domain/accounts"
+import {
+  ACCOUNT_AMOUNT_MAX,
+  ACCOUNT_NAME_MAX_LENGTH,
+  AccountKind,
+  isValuedKind,
+} from "@domain/accounts"
 import { amountDecimals, COINS, isCoin } from "@domain/money"
 import { ListEmpty, NoGroup, type NotesGroup } from "./notes-screen.tsx"
 import { type AccountRow, kindOptions } from "./account-parts.tsx"
@@ -96,6 +102,10 @@ export interface AccountEditorScreenProps {
   onDelete?: () => void
   /** The device has no network: changes are refused until it is back, which the page says. */
   offline?: boolean
+  /** Opens "Update value" for a saved asset or liability; left out for a viewer. */
+  onUpdateValue?: () => void
+  /** `u` opens "Update value" (single-key shortcuts are on): the action shows the key. */
+  valueKey?: boolean
   navigate?: Navigate
 }
 
@@ -185,6 +195,29 @@ function Editor(props: AccountEditorScreenProps & { group: NotesGroup }): JSX.El
     )
   }
   const showFooter = canWrite && (account === null || props.dirty)
+  // The saved kind decides, not the draft: a kind changed in the form is not saved yet.
+  const valued = account !== null && isValuedKind(account.kind)
+  const action = valued && !account.archived && canWrite && props.onUpdateValue && (
+    <PageAction
+      label={account.kind === AccountKind.LIABILITY
+        ? t.t(`AccountValue.titleLiability`)
+        : t.t(`AccountValue.titleAsset`)}
+      Icon={IconPencilSquare}
+      onClick={props.onUpdateValue}
+      disabled={props.offline}
+      keyshortcuts={props.valueKey ? [`u`] : undefined}
+      dataE2E="account-update-value"
+    />
+  )
+  // An existing asset's or liability's starting balance moves with each value update, so it means
+  // nothing to a person; its balance is changed through "Update value" instead. On a new one, the
+  // field is the value today.
+  const startingField = !(valued && account !== null)
+  const startingLabel = account === null && value.kind === AccountKind.ASSET
+    ? t.t(`AccountEditor.valueNow`)
+    : account === null && value.kind === AccountKind.LIABILITY
+    ? t.t(`AccountEditor.balanceNow`)
+    : t.t(`AccountEditor.startingBalance`)
   const menu = canWrite && account && (
     <>
       {!account.archived && account.kind !== AccountKind.CRYPTO && (
@@ -243,6 +276,7 @@ function Editor(props: AccountEditorScreenProps & { group: NotesGroup }): JSX.El
         titleDataE2E="account-title"
         subtitle={account ? <Summary account={account} /> : group.name}
         subtitleDataE2E="account-summary"
+        action={action}
         menuDataE2E="account-editor-menu"
         menu={menu}
       />
@@ -353,52 +387,56 @@ function Editor(props: AccountEditorScreenProps & { group: NotesGroup }): JSX.El
                 </div>
               </Field>
               {/* The test hook stays outside Field, which would wire a wrapper instead of the input. */}
-              <div data-e2e="account-starting-balance">
-                <Field
-                  id="account-starting-balance"
-                  label={t.t(`AccountEditor.startingBalance`)}
-                  error={cleared}
-                  hint={value.currency === null
-                    ? t.t(`AccountEditor.chooseCurrencyFirst`)
-                    : value.kind === AccountKind.LIABILITY
-                    ? t.t(`AccountEditor.liabilityHint`)
-                    : t.t(`AccountEditor.startingBalanceHint`)}
-                >
-                  {(wiring) => (
-                    <MoneyInput
-                      id={wiring.id}
-                      aria-describedby={wiring["aria-describedby"]}
-                      aria-invalid={cleared !== null}
-                      // An amount needs its currency's decimals to be drawn, so the field stays
-                      // empty, and disabled, until a currency is chosen.
-                      value={value.currency === null ? null : value.startingBalance}
-                      onChange={(startingBalance) => {
-                        setCleared(null)
-                        onChange?.({ ...value, startingBalance })
-                      }}
-                      currency={value.currency ?? ""}
-                      decimals={value.currency === null
-                        ? undefined
-                        : amountDecimals(value.currency)}
-                      disabled={value.currency === null}
-                      min={-ACCOUNT_AMOUNT_MAX}
-                      max={ACCOUNT_AMOUNT_MAX}
-                      placeholder="0"
-                      invalidMessage={t.t(`AccountEditor.amountInvalid`)}
-                      rangeMessage={() => t.t(`AccountEditor.amountTooLarge`)}
-                      decimalsMessage={(decimals) =>
-                        decimals === 0
-                          ? t.t(`AccountEditor.amountNoDecimals`, {
-                            currency: value.currency ?? "",
-                          })
-                          : t.t(`AccountEditor.amountDecimals`, {
-                            count: decimals,
-                            currency: value.currency ?? "",
-                          })}
-                    />
-                  )}
-                </Field>
-              </div>
+              {startingField && (
+                <div data-e2e="account-starting-balance">
+                  <Field
+                    id="account-starting-balance"
+                    label={startingLabel}
+                    error={cleared}
+                    hint={value.currency === null
+                      ? t.t(`AccountEditor.chooseCurrencyFirst`)
+                      : value.kind === AccountKind.LIABILITY
+                      ? t.t(`AccountEditor.liabilityHint`)
+                      : value.kind === AccountKind.ASSET && account === null
+                      ? t.t(`AccountEditor.assetHint`)
+                      : t.t(`AccountEditor.startingBalanceHint`)}
+                  >
+                    {(wiring) => (
+                      <MoneyInput
+                        id={wiring.id}
+                        aria-describedby={wiring["aria-describedby"]}
+                        aria-invalid={cleared !== null}
+                        // An amount needs its currency's decimals to be drawn, so the field stays
+                        // empty, and disabled, until a currency is chosen.
+                        value={value.currency === null ? null : value.startingBalance}
+                        onChange={(startingBalance) => {
+                          setCleared(null)
+                          onChange?.({ ...value, startingBalance })
+                        }}
+                        currency={value.currency ?? ""}
+                        decimals={value.currency === null
+                          ? undefined
+                          : amountDecimals(value.currency)}
+                        disabled={value.currency === null}
+                        min={-ACCOUNT_AMOUNT_MAX}
+                        max={ACCOUNT_AMOUNT_MAX}
+                        placeholder="0"
+                        invalidMessage={t.t(`AccountEditor.amountInvalid`)}
+                        rangeMessage={() => t.t(`AccountEditor.amountTooLarge`)}
+                        decimalsMessage={(decimals) =>
+                          decimals === 0
+                            ? t.t(`AccountEditor.amountNoDecimals`, {
+                              currency: value.currency ?? "",
+                            })
+                            : t.t(`AccountEditor.amountDecimals`, {
+                              count: decimals,
+                              currency: value.currency ?? "",
+                            })}
+                      />
+                    )}
+                  </Field>
+                </div>
+              )}
             </Stack>
           </fieldset>
           {errors.plan
@@ -446,18 +484,41 @@ function Editor(props: AccountEditorScreenProps & { group: NotesGroup }): JSX.El
   )
 }
 
-/** A saved account's balance, and "Default" or "Archived" when either holds. */
+/**
+ * A saved account's balance, and "Default" or "Archived" when either holds. An asset with a value
+ * date reads "Value €4,300.00 · as of 1 Dec 2026", a liability "Balance −€12,400.00 · as of …".
+ */
 function Summary({ account }: { account: AccountRow }): JSX.Element {
   const t = useAppText()
+  const format = useFormat()
+  const dated = !!account.valueSetOn && isValuedKind(account.kind)
   return (
     <span>
-      {t.t(`AccountEditor.balance`)}{" "}
-      <MoneyDisplay
-        amount={account.balance}
-        currency={account.currency}
-        decimals={amountDecimals(account.currency)}
-        tone="negative"
-      />
+      {dated
+        ? t.t(
+          account.kind === AccountKind.LIABILITY
+            ? `AccountEditor.balanceSummary`
+            : `AccountEditor.valueSummary`,
+          {
+            amount: isolate(
+              formatMoney(account.balance, account.currency, format.locale, {
+                decimals: amountDecimals(account.currency),
+              }),
+            ),
+            date: format.utc().date(account.valueSetOn!),
+          },
+        )
+        : (
+          <>
+            {t.t(`AccountEditor.balance`)}{" "}
+            <MoneyDisplay
+              amount={account.balance}
+              currency={account.currency}
+              decimals={amountDecimals(account.currency)}
+              tone="negative"
+            />
+          </>
+        )}
       {account.isDefault && ` · ${t.t(`Accounts.defaultBadge`)}`}
       {account.archived && ` · ${t.t(`Accounts.archivedBadge`)}`}
     </span>

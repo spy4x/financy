@@ -16,6 +16,11 @@ export interface AccountRow {
   balance: number
   isDefault: boolean
   archived: boolean
+  /**
+   * The household's day (`YYYY-MM-DD`) an asset's or a liability's value was last set; `null` for
+   * other kinds, for accounts made before values had dates, and when left out.
+   */
+  valueSetOn?: string | null
 }
 
 /** The glyph of each kind, from the icon registry, so the categories' picker draws the same set. */
@@ -48,6 +53,22 @@ export function kindName(t: Translator<string>, kind: AccountKind): string {
 /** Every kind as a picker option, in the list's order. */
 export function kindOptions(t: Translator<string>): { value: string; label: string }[] {
   return ACCOUNT_KINDS.map((kind) => ({ value: String(kind), label: kindName(t, kind) }))
+}
+
+/**
+ * "Value as of 1 Dec 2026" for an asset, "Balance as of 20 Nov 2026" for a liability, in the region
+ * format; `null` for other kinds and when no value date is known.
+ */
+export function valueDateLine(
+  t: Translator<string>,
+  format: { utc(): { date(value: string): string } },
+  account: Pick<AccountRow, "kind" | "valueSetOn">,
+): string | null {
+  if (!account.valueSetOn) return null
+  const date = format.utc().date(account.valueSetOn)
+  if (account.kind === AccountKind.ASSET) return t.t(`Accounts.valueAsOf`, { date })
+  if (account.kind === AccountKind.LIABILITY) return t.t(`Accounts.balanceAsOf`, { date })
+  return null
 }
 
 /** The kind's icon in a small tile; decorative, since the row names the kind in its group heading. */

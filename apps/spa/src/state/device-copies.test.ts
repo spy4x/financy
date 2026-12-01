@@ -113,6 +113,7 @@ const CASES: ListCase[] = [
         setDefault: unused,
         delete: unused,
         restore: unused,
+        setValue: unused,
         newId: () => "unused",
       }, device)
       return { load: () => store.open(groupId), shown: () => store.accounts.value }

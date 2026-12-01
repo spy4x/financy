@@ -420,4 +420,58 @@ test.describe("accounts", () => {
       await cleanup(request, user)
     }
   })
+
+  test("a car's value updated from the list moves the net worth, splits assets from debts, and Undo puts it back", async ({ browser, request }) => {
+    const user = "e2e_accounts_net_worth@example.com"
+    await cleanup(request, user)
+    const context = await browser.newContext({ baseURL: test.info().project.use.baseURL })
+    try {
+      await signUp(request, user)
+      const page = await context.newPage()
+      await signInOnline(page, user)
+      const groupId = await household(page, request, "Net worth")
+      await openAccounts(page, "Net worth")
+
+      for (
+        const [kind, name, balance] of [["Asset", "Car", "9000"], ["Liability", "Loan", "-12000"]]
+      ) {
+        await page.locator("[data-e2e=account-new]").click()
+        await expect(page).toHaveURL("/accounts/new")
+        await page.locator("[data-e2e=account-kind]").selectOption({ label: kind })
+        await fillAccount(page, { name, currency: "EUR", balance })
+        await saveAndBack(page)
+      }
+      const total = page.locator("[data-e2e=accounts-total]")
+      await expect(total.locator("h2")).toHaveText("Net worth")
+      await expect(total.locator("[data-e2e=accounts-total-amount]")).toHaveText(/-€3,000\.00/)
+      await expect(total.locator("[data-e2e=accounts-total-assets]")).toHaveText(/€9,000\.00/)
+      await expect(total.locator("[data-e2e=accounts-total-debts]")).toHaveText(/€12,000\.00/)
+
+      const car = page.locator("li", { has: page.getByRole("link", { name: "Car", exact: true }) })
+      await car.locator("[data-e2e=account-menu]").click()
+      await car.locator("[data-e2e=account-update-value]").click()
+      const dialog = page.locator("[data-e2e=account-value-dialog]")
+      const amount = dialog.getByLabel("Value now")
+      await expect(amount).toBeFocused()
+      await amount.fill("8500")
+      await expect(dialog.locator("[data-e2e=account-value-change]")).toHaveText(
+        /^Change: .?-€500\.00.? from .?€9,000\.00.?$/,
+      )
+      await dialog.locator("[data-e2e=account-value-submit]").click()
+      await expect(dialog).toBeHidden()
+
+      await expect(car.locator("[data-e2e=account-balance]")).toContainText("8,500.00")
+      await expect(car.locator("[data-e2e=account-value-date]")).toHaveText(/^Value as of /)
+      await expect(total.locator("[data-e2e=accounts-total-amount]")).toHaveText(/-€3,500\.00/)
+      const stored = (await serverAccounts(page, groupId)).find((one) => one.name === "Car")!
+      expect([stored.startingBalance, stored.balance]).toEqual([850000, 850000])
+
+      await page.locator("[data-e2e=account-value-undo]").click()
+      await expect(car.locator("[data-e2e=account-balance]")).toContainText("9,000.00")
+      await expect(total.locator("[data-e2e=accounts-total-amount]")).toHaveText(/-€3,000\.00/)
+    } finally {
+      await context.close()
+      await cleanup(request, user)
+    }
+  })
 })
