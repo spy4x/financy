@@ -144,11 +144,6 @@ export interface NotesScreenProps {
   /** The error of the list itself, such as a failed read. */
   listError: Message | null
   /**
-   * Whether the app's single keys work, `n` among them: only then does New note show and announce
-   * `n`. Left out, no key is shown.
-   */
-  singleKeys?: boolean
-  /**
    * The other groups the person may move notes to. Empty (or left out) hides every move, so a
    * person with nowhere to move to sees a plain list.
    */
@@ -204,6 +199,11 @@ export interface NotesScreenProps {
   /** The person's own id, for "Created by me". Left out, there is no such toggle. */
   youId?: string | null
   navigate?: Navigate
+  /**
+   * Whether the app binds `n` to a new note: it passes its single-keys setting. Only then does New
+   * note show `n`. Left out, no key is shown.
+   */
+  singleKeys?: boolean
   /** Drawn right under the page header, above the list: the app's offline status and first steps. */
   intro?: ComponentChildren
 }

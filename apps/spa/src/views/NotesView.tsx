@@ -152,6 +152,8 @@ export function NotesView() {
           : undefined,
       }))}
       tags={tagsStore.tags.value}
+      // `n` is bound while the notes are on (`shortcutRows`), and only then is this page routed.
+      singleKeys={singleKeys.on.value}
       filters={filters}
       onFiltersChange={(next) => {
         if (next.tagIds.join() !== filters.tagIds.join()) return setTags(next.tagIds)
@@ -176,7 +178,6 @@ export function NotesView() {
       youId={youId === null ? null : String(youId)}
       loading={store.loading.value || groupsStore.loading.value || groupId === null}
       listError={store.listError.value}
-      singleKeys={singleKeys.on.value}
       moveTargets={moveTargets}
       onMove={async ({ toGroupId, noteIds }) => {
         if (!await store.move(toGroupId, noteIds)) return

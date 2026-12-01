@@ -154,17 +154,16 @@ describe(`the palette's commands`, () => {
     expect(install?.choice).toEqual({ kind: `install` })
   })
 
-  it(`offer New transaction and New category with the notes off, but not New note or New tag`, () => {
+  it(`offer New transaction, New category and New tag with the notes off, but not New note`, () => {
     const ids = (notes?: boolean) =>
       paletteCommands(context({ notes }), () => {}).map((option) => option.id)
     expect(ids()).toEqual(
       expect.arrayContaining([`action-new-note`, `action-new-tag`, `action-new-transaction`]),
     )
     expect(ids(false)).toEqual(
-      expect.arrayContaining([`action-new-transaction`, `action-new-category`]),
+      expect.arrayContaining([`action-new-transaction`, `action-new-category`, `action-new-tag`]),
     )
     expect(ids(false)).not.toContain(`action-new-note`)
-    expect(ids(false)).not.toContain(`action-new-tag`)
   })
 
   it(`keep each command the server must run listed offline, dimmed with why, and dim none online`, () => {
@@ -392,9 +391,10 @@ describe(`the quick-create rows`, () => {
     expect(rows(`milk`, { currentGroup: { ...HOME, canWrite: false } })).toEqual(groupOnly)
   })
 
-  it(`keep the transaction and the group with the notes off`, () => {
+  it(`keep the transaction, the tag and the group but no note with the notes off`, () => {
     expect(rows(`milk`, { notes: false })).toEqual([
       [`New transaction: “${shown(`milk`)}”`, `In Home`, null],
+      [`New tag: “${shown(`milk`)}”`, `In Home`, null],
       [`New group: “${shown(`milk`)}”`, null, null],
     ])
   })
