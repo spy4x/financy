@@ -319,12 +319,12 @@ and in "Read next": the first row of `/blog` loads at once, the others lazily.
 
 - **A post file** keeps its cover as WebP files in `libs/server/blog/seed-posts/covers/`
   (`<slug>.webp` at 1600 px, `<slug>-960.webp` and `<slug>-640.webp`), served at
-  `/blog/covers/<file>`; a translation shares its original's. Financy keeps no post file, so the
+  `/blog/covers/<file>`; a translation shares its original's. Pursekin keeps no post file, so the
   only cover there is the Lighthouse fixture post's.
 - **A post written in the admin** names an `https://` picture as its cover.
 - **The link preview.** A post file's card, 1200×630, would be `<slug>.jpg` in
   `libs/server/blog/seed-posts/og/`, served at `/blog/og/<slug>.jpg` as the post's `og:image`.
-  Financy deleted Seed's cards and the script that drew them, so the folder is empty. A post
+  Pursekin deleted Seed's cards and the script that drew them, so the folder is empty. A post
   written in the admin shares its cover, or the site's own image without one.
 
 Both kinds of file are cached for a month and then checked against their ETag.

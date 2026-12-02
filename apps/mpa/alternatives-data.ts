@@ -20,7 +20,7 @@ export interface AlternativeSource {
   href: string
 }
 
-/** One capability of a comparison: a value per product, Financy first. */
+/** One capability of a comparison: a value per product, Pursekin first. */
 export interface AlternativeRow {
   capability: string
   values: readonly [ComparisonValue, ComparisonValue]
@@ -38,17 +38,17 @@ export interface Alternative {
   slug: string
   /** The other tool's name, as its makers write it: the table's column and the last crumb. */
   competitor: string
-  /** The `<title>`, under 60 characters with " · Financy" after it, in the words people search. */
+  /** The `<title>`, under 60 characters with " · Pursekin" after it, in the words people search. */
   title: string
   /** The meta description, under 155 characters. */
   description: string
   h1: string
-  /** Two sentences: when to stay on the other tool, then when to choose Financy. */
+  /** Two sentences: when to stay on the other tool, then when to choose Pursekin. */
   answer: string
   rows: readonly AlternativeRow[]
   /** How the table was made: a message with a `<mail>` tag around `{email}`. */
   method: string
-  /** What Financy is not, for a reader it does not fit. */
+  /** What Pursekin is not, for a reader it does not fit. */
   fit: string
   /** "When another tool fits better": a message whose tags are the keys of `betterLinks`. */
   better: string
@@ -113,15 +113,15 @@ const MONARCH = {
   investments: `https://help.monarch.com/hc/en-us/articles/41855507661076-Investments-in-Monarch`,
 } as const
 
-/** Sure's repository: the open-source tracker closest to Financy, named on every comparison. */
+/** Sure's repository: the open-source tracker closest to Pursekin, named on every comparison. */
 const SURE = `https://github.com/we-promise/sure`
 
 /**
  * The comparisons, in the order the hub lists them: the largest search first. Each YNAB and Actual
- * Budget fact was read on that tool's own pages on 2026-11-19 (financy#381 has each quote), each
- * Firefly III fact in Firefly III's docs and README on 2026-11-18 (financy#107 has each quote),
+ * Budget fact was read on that tool's own pages on 2026-11-19 (pursekin#381 has each quote), each
+ * Firefly III fact in Firefly III's docs and README on 2026-11-18 (pursekin#107 has each quote),
  * each Monarch Money fact on Monarch's help center, pricing page and terms on 2026-11-29
- * (financy#435 has each quote), and each Financy row in the app on the day its page was checked.
+ * (pursekin#435 has each quote), and each Pursekin row in the app on the day its page was checked.
  */
 export const ALTERNATIVES: readonly Alternative[] = [
   {

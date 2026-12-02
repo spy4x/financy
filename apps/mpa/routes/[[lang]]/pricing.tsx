@@ -124,7 +124,7 @@ const PROMISES = [
 
 const NOTE_LINK = `underline underline-offset-2 hover:text-foreground`
 
-/** The two ways to have Financy, side by side: the Household cloud plan and self-hosting. */
+/** The two ways to have Pursekin, side by side: the Household cloud plan and self-hosting. */
 function PricingPlans({ spaOrigin }: { spaOrigin: string }): JSX.Element {
   const { t, href, language } = useSite()
   const values = householdValues(language)

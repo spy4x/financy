@@ -3410,7 +3410,7 @@ export default {
   "Recurring.loading": "Chargement des opérations récurrentes…",
   "Recurring.empty": "Aucune opération récurrente pour l’instant",
   "Recurring.emptyHint":
-    "Loyer, salaire, abonnements : ajoutez-les une fois, et Financy ajoute l’opération à chaque date.",
+    "Loyer, salaire, abonnements : ajoutez-les une fois, et Pursekin ajoute l’opération à chaque date.",
   "Recurring.readOnly":
     "Vous pouvez consulter les opérations récurrentes. Seuls les éditeurs peuvent les modifier.",
   "Recurring.upcoming": "30 prochains jours",

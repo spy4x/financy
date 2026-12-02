@@ -1,6 +1,6 @@
-# Financy's demo video
+# Pursekin's demo video
 
-The recipe of `media/demo/`: about a minute of Financy's app in the light theme, with the
+The recipe of `media/demo/`: about a minute of Pursekin's app in the light theme, with the
 website's sample household (four people, accounts in euros, pounds, baht and dollars). It shows the
 accounts and their total in euros, a transfer from euros to baht at the day's rate, a dinner in baht
 added with the `t` shortcut, a partner's entry arriving live, the overview and the month's budgets.
@@ -22,7 +22,7 @@ A recording writes `captions.vtt` anew, with each caption timed from the moment 
    drawtext.
 2. Chromium of the pinned Playwright (`deno run -A npm:playwright@1.57.0 install chromium`).
 3. Ports 80 and 443 free, or held by a container named `traefik` (the proxy `deno task dev`
-   reuses). No container named `financy-video-*`.
+   reuses). No container named `pursekin-video-*`.
 4. Passwordless `sudo -n`, to delete the stack's database files, which Postgres and Valkey write as
    their own users.
 5. Network access: the admin panel fetches the day's exchange rates.
@@ -30,7 +30,7 @@ A recording writes `captions.vtt` anew, with each caption timed from the moment 
 ## What a run does
 
 1. Off camera, `stack.ts` starts this checkout's development stack as the Compose project
-   `financy-video`, on `app.financy-video.localhost` and `admin.financy-video.localhost`, with
+   `pursekin-video`, on `app.pursekin-video.localhost` and `admin.pursekin-video.localhost`, with
    spare host ports, its own env file made by `deno task init`'s `prepareEnv`, and its data in a
    temporary folder. It runs beside any other stack on the machine and reuses a running `traefik`.
 2. Off camera, `record.ts` builds the sample household with the exported helpers of

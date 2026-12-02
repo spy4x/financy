@@ -185,7 +185,7 @@ Deno.test("Telegram entries against Postgres", async (t) => {
         const telegram = fakeTelegram()
         const bot = createSeedBot({
           client: telegram.client,
-          username: "financy_bot",
+          username: "pursekin_bot",
           store,
           webAppUrl: "https://app.example.com",
           links,
@@ -263,7 +263,7 @@ Deno.test("Telegram entries against Postgres", async (t) => {
       const values = new Map<string, string>()
       const bot = createSeedBot({
         client: telegram.client,
-        username: "financy_bot",
+        username: "pursekin_bot",
         store: {
           get: (key) => Promise.resolve(values.get(key) ?? null),
           set: (key, value) => (values.set(key, value), Promise.resolve()),
@@ -396,7 +396,7 @@ Deno.test("Telegram entries against Postgres", async (t) => {
         const telegram = fakeTelegram()
         const bot = createSeedBot({
           client: telegram.client,
-          username: "financy_bot",
+          username: "pursekin_bot",
           store,
           webAppUrl: "https://app.example.com",
           links: {

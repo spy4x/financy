@@ -57,7 +57,7 @@ const FULL_HTML = `<p>The worker <strong>wakes</strong> every second.</p>`
 /** The newer post as the API answers it in full, with a cover and an update. */
 const FULL: PublicBlogPost = {
   ...NEWER,
-  seoTitle: `Cron jobs in Financy`,
+  seoTitle: `Cron jobs in Pursekin`,
   tldr: [`One table holds every job.`, `A failed job is tried again.`],
   coverUrl: `https://images.example.com/cron.png`,
   coverAlt: `A clock over a server rack`,
@@ -461,7 +461,7 @@ describe("a blog post", () => {
     const { body } = await get("/blog/cron-jobs")
 
     // The SEO title names the site already, so the site's name is not added again.
-    expect(body).toContain(`<title>Cron jobs in Financy</title>`)
+    expect(body).toContain(`<title>Cron jobs in Pursekin</title>`)
     expect(metaContent(body, "description")).toBe(FULL.description)
     expect(canonical(body)).toBe(`${site}/blog/cron-jobs`)
     expect(metaContent(body, "og:type")).toBe(`article`)
@@ -488,7 +488,7 @@ describe("a blog post", () => {
     expect(trail).toMatchObject({
       "@type": `BreadcrumbList`,
       itemListElement: [
-        { position: 1, name: `Financy` },
+        { position: 1, name: `Pursekin` },
         { position: 2, name: `Blog`, item: `${site}/blog` },
         { position: 3, name: FULL.title },
       ],
@@ -908,7 +908,7 @@ describe("the Blog link", () => {
     expect(header(body)).toContain(`href="/blog"`)
     expect(footer(body)).toContain(`href="/blog"`)
     expect(body).toContain(
-      `<link rel="alternate" type="application/rss+xml" title="Financy blog" href="${site}/rss.xml"`,
+      `<link rel="alternate" type="application/rss+xml" title="Pursekin blog" href="${site}/rss.xml"`,
     )
   })
 

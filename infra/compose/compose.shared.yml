@@ -1159,7 +1159,7 @@ services:
       - TELEGRAM_BOT_USERNAME=${TELEGRAM_BOT_USERNAME:-}
       - TELEGRAM_POLLING=${TELEGRAM_POLLING:-}
       - TELEGRAM_API_URL=${TELEGRAM_API_URL:-}
-      # Exchange rates (docs/financy/exchange-rates.md): the worker fetches them and the coin
+      # Exchange rates (docs/pursekin/exchange-rates.md): the worker fetches them and the coin
       # prices. Only it receives the fallback's and CoinGecko's keys.
       - RATES_FRANKFURTER_URL=${RATES_FRANKFURTER_URL:-}
       - RATES_FALLBACK_KEY=${RATES_FALLBACK_KEY:-}

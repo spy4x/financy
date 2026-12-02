@@ -12,7 +12,7 @@ import { statementImportKind } from "../transactions/statement-import.ts"
 import type { ImportKind } from "./import-kind.ts"
 
 /**
- * The kinds the API offers and the jobs run. Financy's bank statement and app history kinds are
+ * The kinds the API offers and the jobs run. Pursekin's bank statement and app history kinds are
  * always on. With the notes off (`NOTES=false`) the notes kind is left out, so no import creates a
  * note and one made before the switch fails when its job runs.
  */

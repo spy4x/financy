@@ -156,7 +156,7 @@ if (!crosspost && processEnv.get("DEVTO_API_KEY")?.trim()) {
   console.warn("The Dev.to cross-post is off: DEVTO_API_KEY is set, but MPA_DOMAIN is not")
 }
 
-// Exchange rates (docs/financy/exchange-rates.md): the ECB's through Frankfurter in every
+// Exchange rates (docs/pursekin/exchange-rates.md): the ECB's through Frankfurter in every
 // environment, the paid fallback only with `RATES_FALLBACK_KEY`, under its monthly cap, and coin
 // prices only with `RATES_COINGECKO_KEY`. A fallback key without a cap, or a malformed CoinGecko
 // key or plan, stops the worker here; the message names the variable, never the key.

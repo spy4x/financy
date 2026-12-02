@@ -1,11 +1,11 @@
-# Financy before the rebuild: what it does and the rules it encodes
+# Pursekin before the rebuild: what it does and the rules it encodes
 
-This file describes what the old Financy product does, so the rebuild on Seed can keep the
-behaviour and drop the code. It was written on 2026-11-03 from the `financy` checkout at commit
+This file describes what the old Pursekin product does, so the rebuild on Seed can keep the
+behaviour and drop the code. It was written on 2026-11-03 from the `pursekin` checkout at commit
 `bd3b956` (2026-10-20), by reading its docs, migrations, API handlers, shared helpers and web
 screens. Nothing here proposes porting a file. The owner said on 2026-11-03 that the old code
 should never be taken blindly: it "was implemented using outdated AI models and the code is
-probably shit and full of bugs". Paths below are relative to the `financy` repository root.
+probably shit and full of bugs". Paths below are relative to the `pursekin` repository root.
 
 Status words:
 
@@ -14,13 +14,13 @@ Status words:
   job, or it works with a defect that changes the numbers.
 - **Planned**: only the docs describe it.
 
-Where it belongs follows Financy's `AGENTS.md` order (ts-libs, then Seed, then Financy):
+Where it belongs follows Pursekin's `AGENTS.md` order (ts-libs, then Seed, then Pursekin):
 
 - **Seed**: anything any product needs (sign-in, groups, members, roles, sync, notifications,
   the Telegram bot itself).
 - **ts-libs**: code with no UI that another project could use (money maths, rate maths).
 - **preact-components**: generic UI (an amount input, a meter, charts).
-- **Financy**: the finance domain itself.
+- **Pursekin**: the finance domain itself.
 
 ## 1. Feature inventory
 
@@ -35,48 +35,48 @@ Where it belongs follows Financy's `AGENTS.md` order (ts-libs, then Seed, then F
 | A5 | Sign up or sign in from Telegram with `/start`         | Built   | `apps/api/services/auth/telegram.ts:49-160`                                  | Seed           |
 | A6 | Link Telegram to an existing account with a code       | Built   | `apps/api/services/auth/telegram.ts:194-300`; profile page                   | Seed           |
 | A7 | Choose a light, dark or system theme                   | Built   | `libs/server/db/schema.sql:277-283`                                          | Seed           |
-| A8 | Receive push notifications                             | Partly  | Subscribing works; nothing calls `send` (`apps/api/services/webPush.ts:132`) | Seed sends; Financy decides when |
+| A8 | Receive push notifications                             | Partly  | Subscribing works; nothing calls `send` (`apps/api/services/webPush.ts:132`) | Seed sends; Pursekin decides when |
 
 ### Groups and members
 
 | #  | What a person can do                                         | Status  | Evidence                                                                  | Home    |
 | -- | ------------------------------------------------------------ | ------- | ------------------------------------------------------------------------- | ------- |
 | G1 | Create, rename, delete and restore a group                   | Built   | `apps/api/cqrs/command-handlers/group-{create,update,delete,undelete}.ts` | Seed    |
-| G2 | Give a group a base currency and a default account           | Built   | `libs/server/db/schema.sql:246-249`                                       | Financy |
+| G2 | Give a group a base currency and a default account           | Built   | `libs/server/db/schema.sql:246-249`                                       | Pursekin |
 | G3 | Switch between groups                                        | Built   | `user_settings.selected_group_id`, `schema.sql:280`                       | Seed    |
 | G4 | Invite members, change their roles, remove them, hand over ownership | Planned | `docs/roadmap.md` "Member Invitations"; no member screen in `apps/web/src/routes/groups/` | Seed |
-| G5 | Rely on roles: a viewer only reads, an editor writes         | Partly  | Only `group-update.ts:25` and `group-delete.ts`/`group-undelete.ts:25` check a role | Seed shape, Financy handlers |
-| G6 | Share one account between several groups                     | Planned | `docs/2.features.md` "Accounts across Groups"                             | Financy, if kept |
+| G5 | Rely on roles: a viewer only reads, an editor writes         | Partly  | Only `group-update.ts:25` and `group-delete.ts`/`group-undelete.ts:25` check a role | Seed shape, Pursekin handlers |
+| G6 | Share one account between several groups                     | Planned | `docs/2.features.md` "Accounts across Groups"                             | Pursekin, if kept |
 
 ### Money
 
 | #   | What a person can do                                                         | Status  | Evidence                                                                 | Home    |
 | --- | ---------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------ | ------- |
-| M1  | Create, edit, archive and restore accounts, each with a currency and a starting balance | Built | `apps/api/cqrs/command-handlers/account-*.ts`                 | Financy |
-| M2  | See each account's current balance                                           | Built   | `libs/shared/helpers/account-balance.ts:9-17` (computed in the browser)  | Financy |
-| M3  | Record an expense or income: amount, account, category, memo, time           | Built   | `apps/api/cqrs/command-handlers/transaction-create.ts`                   | Financy |
-| M4  | Record a purchase made in another currency and correct what the bank charged | Built   | `apps/web/src/components/ui/EnhancedMultiCurrencyInput.tsx:288-302`      | Financy; the amount input in preact-components |
-| M5  | Edit, delete and restore a transaction; a transfer's two legs go together    | Built   | `transaction-delete.ts:40-56`, `transaction-undelete.ts:43-56`           | Financy |
-| M6  | Move money between two accounts, also across currencies                      | Partly  | Works, but uses today's rate and drops the date (section 4, items 5 and 6) | Financy |
-| M7  | Search and filter transactions by text, account, category, currency, type, status and dates, kept in the URL | Built | `apps/web/src/routes/transactions/list.tsx:18-110` | Financy; filter bar from preact-components |
-| M8  | Keep expense and income categories with an icon and a colour                 | Built   | `apps/api/cqrs/command-handlers/category-*.ts`, `schema.sql:306-318`     | Financy |
-| M9  | Set a monthly spending limit per expense category and watch a coloured bar   | Partly  | `apps/web/src/routes/dashboard/components/budget-progress-bars.tsx:17-60`; wrong period and mixed currencies | Financy; the meter from preact-components |
-| M10 | Tag transactions                                                             | Partly  | Tables only, tags are global (`schema.sql:151-153`); no screen           | Financy |
-| M11 | Start with a ready "Personal" group, two USD accounts and 12 categories with limits | Built | `apps/api/cqrs/event-handlers/seed-preset-entities-on-user-signed-up.ts:13-120` | Financy, on Seed's sign-up event |
+| M1  | Create, edit, archive and restore accounts, each with a currency and a starting balance | Built | `apps/api/cqrs/command-handlers/account-*.ts`                 | Pursekin |
+| M2  | See each account's current balance                                           | Built   | `libs/shared/helpers/account-balance.ts:9-17` (computed in the browser)  | Pursekin |
+| M3  | Record an expense or income: amount, account, category, memo, time           | Built   | `apps/api/cqrs/command-handlers/transaction-create.ts`                   | Pursekin |
+| M4  | Record a purchase made in another currency and correct what the bank charged | Built   | `apps/web/src/components/ui/EnhancedMultiCurrencyInput.tsx:288-302`      | Pursekin; the amount input in preact-components |
+| M5  | Edit, delete and restore a transaction; a transfer's two legs go together    | Built   | `transaction-delete.ts:40-56`, `transaction-undelete.ts:43-56`           | Pursekin |
+| M6  | Move money between two accounts, also across currencies                      | Partly  | Works, but uses today's rate and drops the date (section 4, items 5 and 6) | Pursekin |
+| M7  | Search and filter transactions by text, account, category, currency, type, status and dates, kept in the URL | Built | `apps/web/src/routes/transactions/list.tsx:18-110` | Pursekin; filter bar from preact-components |
+| M8  | Keep expense and income categories with an icon and a colour                 | Built   | `apps/api/cqrs/command-handlers/category-*.ts`, `schema.sql:306-318`     | Pursekin |
+| M9  | Set a monthly spending limit per expense category and watch a coloured bar   | Partly  | `apps/web/src/routes/dashboard/components/budget-progress-bars.tsx:17-60`; wrong period and mixed currencies | Pursekin; the meter from preact-components |
+| M10 | Tag transactions                                                             | Partly  | Tables only, tags are global (`schema.sql:151-153`); no screen           | Pursekin |
+| M11 | Start with a ready "Personal" group, two USD accounts and 12 categories with limits | Built | `apps/api/cqrs/event-handlers/seed-preset-entities-on-user-signed-up.ts:13-120` | Pursekin, on Seed's sign-up event |
 
 ### Dashboard and reports
 
 | #  | What a person can do                                                       | Status  | Evidence                                                         | Home    |
 | -- | -------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- | ------- |
-| D1 | See total balance, income, expenses and net worth in the group's currency  | Built   | `routes/dashboard/components/financial-overview-cards.tsx:40-133` | Financy |
-| D2 | Compare cash flow with the previous period                                 | Built   | `cash-flow-summary.tsx:52-132`                                   | Financy |
-| D3 | See six months of income and spending                                      | Partly  | `monthly-spending-trends.tsx:14-37` adds up different currencies | Financy; charts from `@spy4x/preact-charts` |
-| D4 | See spending and income by category                                        | Partly  | `category-spending-breakdown.tsx:66`, `income-by-category-widget.tsx`; mixed currencies | Financy; donut and bars from preact-charts |
-| D5 | See the largest transactions of the period                                 | Built   | `top-transactions-list.tsx`                                      | Financy |
-| D6 | See each account's balance and its change over the period                  | Built   | `account-balances-overview.tsx:9-61`                             | Financy |
-| D7 | See current exchange rates for the group's currencies                      | Built   | `exchange-rate-widget.tsx`                                       | Financy |
-| D8 | Pick the period: this or last month, quarter or year, last 30 days, last 12 months, custom | Built | `apps/web/src/state/dashboard.ts:31-150` | Financy; date maths in preact-charts `DateRange` |
-| D9 | Read monthly and yearly reports, set and track goals                       | Planned | `docs/roadmap.md` "Advanced Reports", "Goal Setting"             | Financy |
+| D1 | See total balance, income, expenses and net worth in the group's currency  | Built   | `routes/dashboard/components/financial-overview-cards.tsx:40-133` | Pursekin |
+| D2 | Compare cash flow with the previous period                                 | Built   | `cash-flow-summary.tsx:52-132`                                   | Pursekin |
+| D3 | See six months of income and spending                                      | Partly  | `monthly-spending-trends.tsx:14-37` adds up different currencies | Pursekin; charts from `@spy4x/preact-charts` |
+| D4 | See spending and income by category                                        | Partly  | `category-spending-breakdown.tsx:66`, `income-by-category-widget.tsx`; mixed currencies | Pursekin; donut and bars from preact-charts |
+| D5 | See the largest transactions of the period                                 | Built   | `top-transactions-list.tsx`                                      | Pursekin |
+| D6 | See each account's balance and its change over the period                  | Built   | `account-balances-overview.tsx:9-61`                             | Pursekin |
+| D7 | See current exchange rates for the group's currencies                      | Built   | `exchange-rate-widget.tsx`                                       | Pursekin |
+| D8 | Pick the period: this or last month, quarter or year, last 30 days, last 12 months, custom | Built | `apps/web/src/state/dashboard.ts:31-150` | Pursekin; date maths in preact-charts `DateRange` |
+| D9 | Read monthly and yearly reports, set and track goals                       | Planned | `docs/roadmap.md` "Advanced Reports", "Goal Setting"             | Pursekin |
 
 All dashboard paths above are under `apps/web/src/routes/dashboard/components/`.
 
@@ -84,20 +84,20 @@ All dashboard paths above are under `apps/web/src/routes/dashboard/components/`.
 
 | #  | What a person can do                                               | Status  | Evidence                                                                 | Home    |
 | -- | ------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------ | ------- |
-| X1 | Get rates fetched once a day, with a second provider as fallback   | Partly  | Production only: `apps/api/workers/exchange-rate-fetcher.ts:33-40,110-116`; `apps/api/services/exchange-rate-provider.ts:405-460` | Financy; the job runs on Seed's worker |
-| X2 | Let an operator override a rate for a period                       | Partly  | Table and use at fetch time (`exchange-rate-provider.ts:497-516`); no screen | Financy admin |
-| X3 | Be told when a rate moves 2, 5 or 10 percent                       | Partly  | Rows written (`exchange-rate-provider.ts:393-395,527-560`); never delivered | Financy |
-| X4 | Use the rate of the day a transaction happened                     | Partly  | Rates are stored per date (`schema.sql:159-175`) but read without one    | Financy |
-| X5 | Watch rates and provider usage on an admin page                    | Planned | `MULTI_CURRENCIES_FEATURE.md`                                            | Financy admin |
+| X1 | Get rates fetched once a day, with a second provider as fallback   | Partly  | Production only: `apps/api/workers/exchange-rate-fetcher.ts:33-40,110-116`; `apps/api/services/exchange-rate-provider.ts:405-460` | Pursekin; the job runs on Seed's worker |
+| X2 | Let an operator override a rate for a period                       | Partly  | Table and use at fetch time (`exchange-rate-provider.ts:497-516`); no screen | Pursekin admin |
+| X3 | Be told when a rate moves 2, 5 or 10 percent                       | Partly  | Rows written (`exchange-rate-provider.ts:393-395,527-560`); never delivered | Pursekin |
+| X4 | Use the rate of the day a transaction happened                     | Partly  | Rates are stored per date (`schema.sql:159-175`) but read without one    | Pursekin |
+| X5 | Watch rates and provider usage on an admin page                    | Planned | `MULTI_CURRENCIES_FEATURE.md`                                            | Pursekin admin |
 
 ### Telegram
 
 | #  | What a person can do                                          | Status  | Evidence                                                              | Home    |
 | -- | ------------------------------------------------------------- | ------- | --------------------------------------------------------------------- | ------- |
-| T1 | Open a menu with accounts, categories and the last 10 transactions | Built | `apps/api/handlers/telegram/updates.ts:318-336`                     | Financy commands on Seed's bot |
-| T2 | Add an expense, an income or a transfer step by step          | Built   | `apps/api/services/telegram/transaction-wizard.ts:67-78,521-540` (`docs/telegram-bot.md` says no transfers; the code has them) | Financy |
-| T3 | Read this month's totals in the chat                          | Partly  | `apps/api/cqrs/query-handlers/analytics.ts:25-56` mixes currencies and assumes USD | Financy |
-| T4 | Type "Add $25 for McDonald's" and get a categorised entry     | Planned | `docs/2.features.md` section 3                                        | Financy |
+| T1 | Open a menu with accounts, categories and the last 10 transactions | Built | `apps/api/handlers/telegram/updates.ts:318-336`                     | Pursekin commands on Seed's bot |
+| T2 | Add an expense, an income or a transfer step by step          | Built   | `apps/api/services/telegram/transaction-wizard.ts:67-78,521-540` (`docs/telegram-bot.md` says no transfers; the code has them) | Pursekin |
+| T3 | Read this month's totals in the chat                          | Partly  | `apps/api/cqrs/query-handlers/analytics.ts:25-56` mixes currencies and assumes USD | Pursekin |
+| T4 | Type "Add $25 for McDonald's" and get a categorised entry     | Planned | `docs/2.features.md` section 3                                        | Pursekin |
 
 ### Platform
 
@@ -110,22 +110,22 @@ All dashboard paths above are under `apps/web/src/routes/dashboard/components/`.
 ### Planned only, from the docs
 
 Each row is one feature that no code implements yet. Sources are `docs/2.features.md`,
-`docs/roadmap.md` and Financy's `AGENTS.md`.
+`docs/roadmap.md` and Pursekin's `AGENTS.md`.
 
 | #   | Feature                                                        | Home                       |
 | --- | -------------------------------------------------------------- | -------------------------- |
-| N1  | Import bank statements and CSV files                           | Financy                    |
-| N2  | Export everything and restore it into new groups               | Seed (export), Financy (data) |
-| N3  | Recurring transactions                                         | Financy                    |
-| N4  | Transaction templates                                          | Financy                    |
-| N5  | Bill reminders                                                 | Financy, on Seed's notifications |
-| N6  | Split an expense between members                               | Financy                    |
-| N7  | Track debts owed and lent                                      | Financy                    |
-| N8  | Track investments and crypto holdings                          | Financy                    |
-| N9  | Scan receipts                                                  | Financy                    |
-| N10 | Public API with tokens                                         | Seed (tokens), Financy (endpoints) |
+| N1  | Import bank statements and CSV files                           | Pursekin                    |
+| N2  | Export everything and restore it into new groups               | Seed (export), Pursekin (data) |
+| N3  | Recurring transactions                                         | Pursekin                    |
+| N4  | Transaction templates                                          | Pursekin                    |
+| N5  | Bill reminders                                                 | Pursekin, on Seed's notifications |
+| N6  | Split an expense between members                               | Pursekin                    |
+| N7  | Track debts owed and lent                                      | Pursekin                    |
+| N8  | Track investments and crypto holdings                          | Pursekin                    |
+| N9  | Scan receipts                                                  | Pursekin                    |
+| N10 | Public API with tokens                                         | Seed (tokens), Pursekin (endpoints) |
 | N11 | History of who changed what                                    | Seed                       |
-| N12 | Notify members when someone adds to a shared account           | Financy, on Seed's notifications |
+| N12 | Notify members when someone adds to a shared account           | Pursekin, on Seed's notifications |
 | N13 | Several languages                                              | Seed                       |
 | N14 | Keyboard shortcuts                                             | Seed and preact-components |
 | N15 | Mobile apps                                                    | Seed                       |
@@ -269,13 +269,13 @@ subcategories' limits that month (their limits, not their spending), converted t
 currency at the month's rate (R6); one with no rate is left out and named (R8). A parent's own
 limit is never below its live subcategories' sum. A parent whose limit is its subcategories' sum
 caps nothing, and removing a limit is always allowed. Only the month being set is checked. New in
-the rebuild (spy4x/financy#358); the old product had no hierarchy (R13).
+the rebuild (spy4x/pursekin#358); the old product had no hierarchy (R13).
 
 ## 3. Data model sketch for the rebuild
 
 Every row carries Seed's columns: a UUID version 7 `id`, `group_id` where scoped, `version`,
 `created_at`, `updated_at`, `deleted_at` (`docs/aggregates.md` in Seed). The table lists only
-what Financy adds. "Old got wrong" names what the old schema did that the rebuild should not.
+what Pursekin adds. "Old got wrong" names what the old schema did that the rebuild should not.
 
 | Entity | Scope | Key fields | Relations | Old got wrong |
 | --- | --- | --- | --- | --- |
@@ -293,13 +293,13 @@ what Financy adds. "Old got wrong" names what the old schema did that the rebuil
 
 Seed already owns users, sessions, two-factor keys, Telegram links, push subscriptions, groups,
 memberships and roles. The old schema put a global `role` and `mfa` on `users` and let a user
-update them (section 4, item 10); the rebuild keeps them out of Financy entirely.
+update them (section 4, item 10); the rebuild keeps them out of Pursekin entirely.
 
 Offline: the rebuild's default is offline-readable (Seed's level 2) for accounts, categories,
 transactions and rates, and offline-writable (level 3) for adding a transaction, since the old
 principles promise offline entry (`docs/1.principles.md` section 3).
 
-**Importing the old database.** Financy's `AGENTS.md` says production data is real, so the
+**Importing the old database.** Pursekin's `AGENTS.md` says production data is real, so the
 rebuild needs a one-time import from the old schema. It has to map integer ids to new UUID
 version 7 ids, widen amounts to `BIGINT`, rescale amounts stored with a wrong exponent (ISK
 amounts are in hundredths), turn the global tags into per-group tags, fill `original_*` where it

@@ -13,9 +13,9 @@ import { define } from "../../../utils.ts"
 
 /** The index's title and description, for its head, the sitemap and `llms.txt`. */
 export const DOCS_HEAD = {
-  title: `Financy docs: self-host it, upgrade it, back it up`,
+  title: `Pursekin docs: self-host it, upgrade it, back it up`,
   description:
-    `How to run Financy on your own server, upgrade it and back it up. The same guides as the repository's docs folder, kept in step with main.`,
+    `How to run Pursekin on your own server, upgrade it and back it up. The same guides as the repository's docs folder, kept in step with main.`,
 }
 
 /** One card of the index: a guide or the API reference. */

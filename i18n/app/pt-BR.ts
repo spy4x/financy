@@ -3301,7 +3301,7 @@ export default {
   "Recurring.loading": "Carregando lançamentos recorrentes…",
   "Recurring.empty": "Nenhum lançamento recorrente ainda",
   "Recurring.emptyHint":
-    "Aluguel, salário, assinaturas: cadastre uma vez e o Financy lança em cada data.",
+    "Aluguel, salário, assinaturas: cadastre uma vez e o Pursekin lança em cada data.",
   "Recurring.readOnly":
     "Você pode ver os lançamentos recorrentes, mas só editores podem alterá-los.",
   "Recurring.upcoming": "Próximos 30 dias",

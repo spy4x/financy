@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Financy</string>
+        <string>Pursekin</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -68,7 +68,7 @@
 	<true/>
 	<key>WKAppBoundDomains</key>
 	<array>
-		<string>app.financy.dev</string>
+		<string>app.pursekin.com</string>
 		<string>localhost</string>
 	</array>
 </dict>

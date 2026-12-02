@@ -174,7 +174,7 @@ steps:
           - apps/api/services/error-response.ts
           - i18n/**
           - docs/*.md
-          - docs/financy/*.md
+          - docs/pursekin/*.md
           - deno.json
           - deno.jsonc
           - deno.lock
@@ -242,7 +242,7 @@ steps:
       # Playwright stops after three failed tests. When sign-in itself is broken every test fails,
       # each after 30 s, and the step would otherwise run into the script's limit of 25 minutes.
       - deno task e2e:local --smoke --max-failures=3
-      # financy.dev runs with Seed's notes example off, so a second stack with it off runs the one
+      # pursekin.com runs with Seed's notes example off, so a second stack with it off runs the one
       # spec that checks nothing names notes then; every other spec expects the notes on. Seed's
       # own CI never runs this spec, and tests/ci-notes-off.test.ts keeps it here. The script
       # drops and recreates its database each run.

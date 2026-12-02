@@ -90,7 +90,7 @@ const BUILDING_NOW = [
   { key: `HomeStatus.month`, issue: 99 },
 ] as const
 
-/** Who Financy is for, by catalog key. */
+/** Who Pursekin is for, by catalog key. */
 const WHO = [
   { id: `who-keeper`, title: `HomeWho.keeperTitle`, text: `HomeWho.keeperText` },
   { id: `who-partner`, title: `HomeWho.partnerTitle`, text: `HomeWho.partnerText` },
@@ -148,7 +148,7 @@ function homeJsonLd(
 const TEXT_LINK = `font-medium text-primary underline`
 
 /**
- * The page's actions: "Self-host Financy" to its guide first, then "Get notified" to the form below
+ * The page's actions: "Self-host Pursekin" to its guide first, then "Get notified" to the form below
  * while the newsletter is on, else "Follow the build on GitHub".
  */
 function HeroActions({ newsletter }: { newsletter: boolean }): JSX.Element {
@@ -415,7 +415,7 @@ function Questions(): JSX.Element {
 }
 
 /**
- * The home page: what Financy is, its main action (self-host it, by the guide; then get notified,
+ * The home page: what Pursekin is, its main action (self-host it, by the guide; then get notified,
  * or follow the build when the newsletter is off), and an honest, dated account of where the rebuild
  * stands; then who it is for, how to run it, the questions and the newsletter. `/` in the default
  * language and `/<language>` in every other (`routes/[lang]/index.tsx`).

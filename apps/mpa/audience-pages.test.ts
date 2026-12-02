@@ -69,7 +69,7 @@ describe("the audience pages", () => {
       for (const keys of KEYED) {
         const page = audiencePageIn(siteTranslator(language), keys)
         const name = `${language} ${page.slug}`
-        expect(`${page.title} · Financy`.length, name).toBeLessThanOrEqual(60)
+        expect(`${page.title} · Pursekin`.length, name).toBeLessThanOrEqual(60)
         expect(page.description.length, name).toBeLessThan(155)
       }
     }

@@ -1,5 +1,5 @@
 /**
- * What the search palette finds Financy's records in: for the selected household, each list as its
+ * What the search palette finds Pursekin's records in: for the selected household, each list as its
  * store holds it, or, before its page has loaded it, as the device holds it. Nothing here asks the
  * server: a list the device has never kept is empty until its page is opened.
  *

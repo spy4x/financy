@@ -14,9 +14,9 @@ import { assertCanEditDetails, GroupError, type GroupRole } from "@domain/groups
 
 /**
  * A household's main currency and the exchange rates its totals convert through. The main
- * currency is a Financy setting of a group, kept in its own table (`household_settings`) so the
+ * currency is a Pursekin setting of a group, kept in its own table (`household_settings`) so the
  * group files stay Seed's. Rates are reference data the worker fetches each day; a household never
- * writes one. `docs/financy/exchange-rates.md` is the operator's guide.
+ * writes one. `docs/pursekin/exchange-rates.md` is the operator's guide.
  */
 
 /** The main currency of a group nobody has chosen one for. */
@@ -28,7 +28,7 @@ export const ECB_BASE = "EUR"
 /** The first day of the ECB's reference rates. Nothing earlier is fetched. */
 export const ECB_FIRST_DATE = "1999-01-04"
 
-/** A crypto coin Financy accepts as an account's currency, with its id at the price source. */
+/** A crypto coin Pursekin accepts as an account's currency, with its id at the price source. */
 export interface Coin extends CustomCurrency {
   /** The coin's id at CoinGecko, the price source: `bitcoin`, `ethereum`. */
   coingeckoId: string
@@ -57,7 +57,7 @@ export const coinCode = type.enumerated(...COINS.map((coin) => coin.code))
 export const accountCurrencyCode = currencyCode.or(coinCode)
 
 /**
- * The decimals of any currency Financy accepts: a listed coin's own, else the ISO 4217 table's.
+ * The decimals of any currency Pursekin accepts: a listed coin's own, else the ISO 4217 table's.
  * Every amount of an account is scaled and formatted with this, never with `Intl`'s guess, which
  * gives `BTC` two.
  */

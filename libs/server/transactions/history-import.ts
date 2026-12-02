@@ -1,5 +1,5 @@
 /**
- * Financy's app history import kind (`docs/imports.md`, "The app history kind"): a member uploads
+ * Pursekin's app history import kind (`docs/imports.md`, "The app history kind"): a member uploads
  * the export of another money app (Firefly III's transactions CSV, YNAB's export or its register
  * CSV, Actual Budget's export zip), the read job parses it with `@spy4x/bank-statements` into one
  * row per entry or transfer, the check marks the rows saved before and says which accounts and
@@ -517,7 +517,7 @@ async function readHistoryFile(bytes: Uint8Array): Promise<Result<ReadHistory, s
     maxRows: APP_HISTORY_IMPORT_KIND.maxRows,
   }
   const format = detectHistoryFormat(bytes)
-  if (format === `unknown`) return err(`The file is not an export Financy reads. ${FORMATS}`)
+  if (format === `unknown`) return err(`The file is not an export Pursekin reads. ${FORMATS}`)
   let read: ReadHistory
   try {
     if (format === `firefly-iii`) {
@@ -550,10 +550,10 @@ async function readHistoryFile(bytes: Uint8Array): Promise<Result<ReadHistory, s
     if (error.code === `too-large`) {
       return err(
         `The export holds more than ${APP_HISTORY_IMPORT_KIND.maxRows} rows or is larger than ` +
-          `Financy reads. Export a shorter period.`,
+          `Pursekin reads. Export a shorter period.`,
       )
     }
-    return err(`The file is not ${FORMAT_NAMES[format]} Financy can read. ${FORMATS}`)
+    return err(`The file is not ${FORMAT_NAMES[format]} Pursekin can read. ${FORMATS}`)
   }
   const { history } = read
   if (history.entries.length + history.transfers.length + history.rowErrors.length === 0) {

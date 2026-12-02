@@ -136,7 +136,7 @@ export interface JobDeps {
   fetch: typeof fetch
   /** The plan catalog the billing jobs read, `PLANS` unless a test passes its own. */
   plans?: readonly Plan[]
-  /** Where the rate jobs fetch from; without it they fetch nothing (docs/financy/exchange-rates.md). */
+  /** Where the rate jobs fetch from; without it they fetch nothing (docs/pursekin/exchange-rates.md). */
   rates?: RatesSetup | null
   /**
    * The notes example's switch (`readNotesSetup`), left out on. Off, a data export holds no notes,

@@ -112,7 +112,7 @@ export interface ImportKindApp {
   notes: boolean
   /** Turns on the notes list's deleted notes, which the notes' "Show removed" opens. */
   showDeletedNotes?(): void | Promise<void>
-  /** What Financy's bank statement kind reads: the household's accounts and categories. */
+  /** What Pursekin's bank statement kind reads: the household's accounts and categories. */
   statement?: StatementImportData
 }
 

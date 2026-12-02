@@ -1,6 +1,6 @@
-# Financy competitors
+# Pursekin competitors
 
-Financy is a finance tracker for a person, a couple or a household. It is free to self-host
+Pursekin is a finance tracker for a person, a couple or a household. It is free to self-host
 (AGPL-3.0) or paid in the cloud, works in any mix of currencies, works offline and syncs in real
 time, and is built for expats first. This file compares it with the apps people would otherwise
 use.
@@ -12,7 +12,7 @@ third-party site or a search snippet that I could not check on the vendor's own 
 
 ## In short
 
-- **The open-source field has two leaders, and neither does what Financy does.** Firefly III
+- **The open-source field has two leaders, and neither does what Pursekin does.** Firefly III
   handles many currencies but cannot be shared without sharing one password. Actual Budget can be
   shared but does not support more than one currency.
 - **Sure is the closest rival.** It is a fork of the shut-down Maybe Finance, also AGPL, with
@@ -20,7 +20,7 @@ third-party site or a search snippet that I could not check on the vendor's own 
 - **The paid US apps do not serve expats.** Monarch, Copilot and YNAB are built around US bank
   feeds and one currency.
 - **The paid multi-currency apps are closed and mostly mobile-only.** Lunch Money, PocketSmith,
-  Toshl, Wallet and Spendee charge more than Financy for households, and none can be self-hosted.
+  Toshl, Wallet and Spendee charge more than Pursekin for households, and none can be self-hosted.
 
 ## The twelve most relevant
 
@@ -90,7 +90,7 @@ unless noted.
     has 347 reactions. It was closed in 2023 but is still one of the most-reacted.
   - **Watch this.** An open PR, ["[AI] Add multi-currency support (experimental)" (#9356)](https://github.com/actualbudget/actual/pull/9356),
     opened 2026-10-27, adds currencies behind a feature flag with a table of dated rates. If it
-    merges, Financy's clearest edge over Actual narrows.
+    merges, Pursekin's clearest edge over Actual narrows.
 - **Sharing.** Several users per server, but only after setting up an OpenID provider
   ([docs](https://actualbudget.org/docs/config/multi-user)). That is a hurdle for a non-technical
   partner.
@@ -129,7 +129,7 @@ unless noted.
   - The pricing page still showed lorem-ipsum placeholder text.
 - **Activity.** 10,780 stars, v0.7.6 released 2026-10-31, 442 contributors, 460 open issues. It
   moves fast, and the repository is heavily AI-assisted.
-- **Why it matters.** It is the nearest thing to Financy: AGPL, self-hosted or hosted, households,
+- **Why it matters.** It is the nearest thing to Pursekin: AGPL, self-hosted or hosted, households,
   multiple currencies, and a lower top price. Google already suggests "firefly iii vs sure" and
   "actual budget vs sure".
 
@@ -204,7 +204,7 @@ unless noted.
   (digital nomads, expats, freelancers). Source:
   [multi-currency page](https://lunchmoney.app/features/multicurrency).
 - **Currencies.** 160+ currencies, daily rates, and the historic rate stored for each transaction.
-  This is the bar Financy must meet.
+  This is the bar Pursekin must meet.
 - **Price** ([pricing](https://lunchmoney.app/pricing)):
   - $10 a month, or a yearly price you choose (default $100).
   - The price is locked for life, with a 30-day trial.
@@ -235,7 +235,7 @@ unless noted.
   A free plan allows 2 accounts.
 - **Currencies and sharing.** Every plan includes multiple currencies and collaborator access, and
   it connects 14,000+ banks. It is the strongest paid rival on features, at two to six times
-  Financy's price for a household that wants bank feeds abroad.
+  Pursekin's price for a household that wants bank feeds abroad.
 
 ### 10. Toshl Finance
 
@@ -251,8 +251,8 @@ unless noted.
 - **Price.** **Unconfirmed**: the page renders prices with JavaScript. The only figure found is
   $1.99 a month or $19.99 a year, from a
   [2014 Toshl blog post](https://toshl.com/blog/the-road-to-2-0-toshl-pro-and-pricing-2/).
-- **Why it matters.** It already makes Financy's main promise (any currency, expats) and has a
-  ten-year head start on mobile. Financy must win on household sharing, self-hosting, offline web
+- **Why it matters.** It already makes Pursekin's main promise (any currency, expats) and has a
+  ten-year head start on mobile. Pursekin must win on household sharing, self-hosting, offline web
   and price.
 
 ### 11. Wallet by BudgetBakers
@@ -272,7 +272,7 @@ unless noted.
 - **What it is.** A money app with family sharing, searched for in Russian (see below). It connects
   3,300 UK and EU banks through GoCardless. Source: [zenmoney.app](https://zenmoney.app/).
 - **Price.** Varies by country (**unconfirmed**).
-- **Why it matters.** Russian-speaking expats are a natural first audience for Financy, which ships
+- **Why it matters.** Russian-speaking expats are a natural first audience for Pursekin, which ships
   in Russian. Google suggests "дзен мани альтернатива" ("Zenmoney alternative") and
   "zenmoney альтернатива google play". Its bank sync rests on GoCardless, which takes no new
   customers ([bank-sync.md](bank-sync.md)).
@@ -298,7 +298,7 @@ Open source and self-hosted:
 - **Maybe Finance**: AGPL, 54,202 stars, **archived 2025-07-27** after a pivot to B2B ([GitHub](https://github.com/maybe-finance/maybe)). Its rates service (Synth) closed with it. Sure is the fork.
 - **Ivy Wallet**: Android, GPL-3; 3,185 stars, **unmaintained since 2024-11-05**, now archived.
 - **Budget Zen**: archived; its author removed it from the awesome-privacy list in 2026-02.
-- **PikaPods**: not an app but a rival to Financy's cloud. It hosts Actual [from $2.00 a month](https://www.pikapods.com/apps/actual) and Firefly III [from $2.66](https://www.pikapods.com/apps/firefly-iii).
+- **PikaPods**: not an app but a rival to Pursekin's cloud. It hosts Actual [from $2.00 a month](https://www.pikapods.com/apps/actual) and Firefly III [from $2.66](https://www.pikapods.com/apps/firefly-iii).
 
 Paid (prices from the vendor's page unless marked):
 
@@ -317,4 +317,4 @@ Paid (prices from the vendor's page unless marked):
 - **Mint**: **shut down**. Announced 2023-11-02, with users moved to Credit Karma ([HN 38114512](https://news.ycombinator.com/item?id=38114512), 178 comments).
 
 Telegram trackers (no deep check): Cointry and Smart Budget Bot sell shared group-chat budgets in
-several currencies. Financy's bot will meet these, and its edge is the full app behind the bot.
+several currencies. Pursekin's bot will meet these, and its edge is the full app behind the bot.
