@@ -1,5 +1,5 @@
 /**
- * Financy's bank statement import kind (`docs/imports.md`, "The bank statement kind"): a member
+ * Pursekin's bank statement import kind (`docs/imports.md`, "The bank statement kind"): a member
  * uploads a statement for one of the household's accounts, the read job parses it with
  * `@spy4x/bank-statements` and checks its balances, the check marks the rows saved before, and
  * the save writes the rest as one batch that one undo removes: entries, and a transfer for each row
@@ -54,8 +54,8 @@ import { memoryKey, rememberedCategories, rememberPayees } from "./payee-memory.
 import { countPlanTransactions } from "./plan-count.ts"
 
 /** The columns every statement reads into, whatever its format, and the mapping they take. */
-const COLUMNS = [`Date`, `Amount`, `Currency`, `Payee`, `Memo`, `Reference`]
-const MAPPING = { date: 0, amount: 1, currency: 2, payee: 3, memo: 4, reference: 5 }
+export const COLUMNS = [`Date`, `Amount`, `Currency`, `Payee`, `Memo`, `Reference`]
+export const MAPPING = { date: 0, amount: 1, currency: 2, payee: 3, memo: 4, reference: 5 }
 
 /**
  * QIF names no currency, and the read job does not know the account yet. Its amounts are read in
@@ -194,8 +194,8 @@ export const statementImportKind = importKind<StatementValue>({
       parsed.expenseCategoryId,
       parsed.incomeCategoryId,
     ])
-    const expense = kinds.get(parsed.expenseCategoryId)
-    const income = kinds.get(parsed.incomeCategoryId)
+    const expense = kinds.get(parsed.expenseCategoryId)?.kind
+    const income = kinds.get(parsed.incomeCategoryId)?.kind
     if (expense === undefined || income === undefined) {
       throw new ImportError(`ITEM_NOT_FOUND`, `Category not found`)
     }
@@ -261,11 +261,15 @@ export const statementImportKind = importKind<StatementValue>({
       const kind = value.amount < 0 ? TransactionKind.EXPENSE : TransactionKind.INCOME
       const category = kinds.get(categoryIds[index])
       if (category === undefined) throw new ImportError(`ITEM_NOT_FOUND`, `Category not found`)
-      if (!categoryFitsKind(kind, category)) {
+      if (!categoryFitsKind(kind, category.kind)) {
         throw new ImportError(`INVALID_REQUEST`, `An expense needs an expense category`)
       }
       const key = memoryKey(value.payee)
-      if (context.choices[index]?.category && key !== ``) remembered.set(key, categoryIds[index])
+      // An archived category is saved on the entry but never remembered: the review would never
+      // suggest it, and it would replace the payee's live choice.
+      if (context.choices[index]?.category && key !== `` && !category.archived) {
+        remembered.set(key, categoryIds[index])
+      }
       const id = uuidV7()
       ids.push(id)
       return [{
@@ -407,7 +411,7 @@ function readStatementFile(bytes: Uint8Array): Result<{ statement: ParsedStateme
     profile = matchProfile(sample, builtInProfiles).find((match) => match.score === 1)?.profile
     if (!profile) {
       return err(
-        `This CSV file's columns match no bank layout Financy knows yet. ` +
+        `This CSV file's columns match no bank layout Pursekin knows yet. ` +
           `Export the statement as OFX, QIF, CAMT.053 or MT940 if the bank offers one.`,
       )
     }
@@ -440,11 +444,11 @@ function statementProblem(error: StatementError, format: StatementFormat): strin
       return `The statement holds more than ${BANK_STATEMENT_IMPORT_KIND.maxRows} entries ` +
         `or is too deeply nested. Split it into smaller files.`
     case `forbidden`:
-      return `The file declares XML entities, which Financy does not read.`
+      return `The file declares XML entities, which Pursekin does not read.`
     case `malformed`:
       return `The file is not a valid ${FORMAT_NAMES[format]} statement.`
     case `unsupported`:
-      return `Financy cannot read this ${FORMAT_NAMES[format]} statement: it may hold several ` +
+      return `Pursekin cannot read this ${FORMAT_NAMES[format]} statement: it may hold several ` +
         `accounts or investments. Export one bank account at a time.`
   }
 }
@@ -487,18 +491,22 @@ export function isCalendarDate(text: string): boolean {
   }
 }
 
-/** The kind of each category of `ids` in the household; archived ones count, as for any entry. */
+/**
+ * The kind of each category of `ids` in the household, and whether it is archived. Archived ones
+ * count, as for any entry; payee memory never learns one.
+ */
 async function categoryKinds(
   tx: postgres.TransactionSql,
   groupId: string,
   ids: readonly string[],
-): Promise<Map<string, CategoryKind>> {
+): Promise<Map<string, { kind: CategoryKind; archived: boolean }>> {
   const valid = ids.filter((id) => UUID_PATTERN.test(id))
   if (valid.length === 0) return new Map()
-  const rows = await tx<{ id: string; kind: CategoryKind }[]>`
-    SELECT id, kind FROM categories WHERE group_id = ${groupId} AND id IN ${tx(valid)}
+  const rows = await tx<{ id: string; kind: CategoryKind; archived: boolean }[]>`
+    SELECT id, kind, archived_at IS NOT NULL AS archived
+    FROM categories WHERE group_id = ${groupId} AND id IN ${tx(valid)}
   `
-  return new Map(rows.map((row) => [row.id, row.kind]))
+  return new Map(rows.map((row) => [row.id, { kind: row.kind, archived: row.archived }]))
 }
 
 /**

@@ -437,7 +437,7 @@ Deno.test("accounts against Postgres", async (t) => {
           WHERE entity_id = ${account.id} AND event_kind = 'account.value_set'
         `
         expect(audit.map((event) => event.details)).toEqual([
-          { name: "Flat", currency: "USD", from: 7_500, to: 12_000, on: today },
+          { name: "Flat", currency: "USD", decimals: 2, from: 7_500, to: 12_000, on: today },
         ])
       },
     )

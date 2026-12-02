@@ -112,25 +112,64 @@ Deno.test("Telegram entries against Postgres", async (t) => {
         allowance: null,
       }, actor)).transaction
 
-    await t.step("the latest entry is the person's own newest live one of the kind", async () => {
-      const older = await entry(members.editor)
-      const newest = await entry(members.editor)
-      await entry(members.editor, TransactionKind.INCOME, salary)
-      await entry(members.owner)
-      const deleted = await entry(members.editor)
-      await sql`UPDATE transactions SET deleted_at = now() WHERE id = ${deleted.id}`
+    await t.step(
+      "the latest entry is the person's own newest live one of the kind in this household",
+      async () => {
+        const older = await entry(members.editor)
+        const newest = await entry(members.editor)
+        await entry(members.editor, TransactionKind.INCOME, salary)
+        await entry(members.owner)
+        const deleted = await entry(members.editor)
+        await sql`UPDATE transactions SET deleted_at = now() WHERE id = ${deleted.id}`
+        const [own] = await sql<{ groupId: string }[]>`
+        SELECT group_id FROM group_members
+        WHERE user_id = ${members.editor} AND group_id <> ${members.groupId}
+      `
+        const ownAccount = (await accounts.create({
+          groupId: own.groupId,
+          id: uuidV7(),
+          name: "Own",
+          kind: AccountKind.BANK,
+          currency: "USD",
+          startingBalance: 0,
+          allowance: null,
+        }, members.editor)).account
+        const ownFood = (await categories.create({
+          groupId: own.groupId,
+          id: uuidV7(),
+          name: "Food",
+          kind: CategoryKind.EXPENSE,
+          icon: "utensils" as CategoryIcon,
+          color: "#c2410c",
+          parentId: null,
+          allowance: null,
+        }, members.editor)).category.id
+        // The same person's newer expense in another household of theirs.
+        await transactions.create({
+          groupId: own.groupId,
+          id: uuidV7(),
+          accountId: ownAccount.id,
+          categoryId: ownFood,
+          kind: TransactionKind.EXPENSE,
+          amount: 100,
+          currency: "USD",
+          memo: "",
+          date: "2026-11-05",
+          allowance: null,
+        }, members.editor)
 
-      const latest = await transactions.latest(
-        members.groupId,
-        members.editor,
-        TransactionKind.EXPENSE,
-      )
+        const latest = await transactions.latest(
+          members.groupId,
+          members.editor,
+          TransactionKind.EXPENSE,
+        )
 
-      expect(latest?.id).toBe(newest.id)
-      expect(latest?.id).not.toBe(older.id)
-      expect(await transactions.latest(members.groupId, members.viewer, TransactionKind.EXPENSE))
-        .toBeNull()
-    })
+        expect(latest?.id).toBe(newest.id)
+        expect(latest?.id).not.toBe(older.id)
+        expect(await transactions.latest(members.groupId, members.viewer, TransactionKind.EXPENSE))
+          .toBeNull()
+      },
+    )
 
     await t.step(
       "the bot's /expense leaves the same transaction.created row as the app",
@@ -185,7 +224,7 @@ Deno.test("Telegram entries against Postgres", async (t) => {
         const telegram = fakeTelegram()
         const bot = createSeedBot({
           client: telegram.client,
-          username: "financy_bot",
+          username: "pursekin_bot",
           store,
           webAppUrl: "https://app.example.com",
           links,
@@ -263,7 +302,7 @@ Deno.test("Telegram entries against Postgres", async (t) => {
       const values = new Map<string, string>()
       const bot = createSeedBot({
         client: telegram.client,
-        username: "financy_bot",
+        username: "pursekin_bot",
         store: {
           get: (key) => Promise.resolve(values.get(key) ?? null),
           set: (key, value) => (values.set(key, value), Promise.resolve()),
@@ -396,7 +435,7 @@ Deno.test("Telegram entries against Postgres", async (t) => {
         const telegram = fakeTelegram()
         const bot = createSeedBot({
           client: telegram.client,
-          username: "financy_bot",
+          username: "pursekin_bot",
           store,
           webAppUrl: "https://app.example.com",
           links: {

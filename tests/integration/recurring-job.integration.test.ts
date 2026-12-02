@@ -28,7 +28,7 @@ import { expectVersion7Ids } from "./ids.ts"
 
 /**
  * The job that makes repeating entries, against a real Postgres built from schema.sql: each rule of
- * spy4x/financy#219 is a step. Every step's rules are deleted when it ends, so one step's rules are
+ * spy4x/pursekin#219 is a step. Every step's rules are deleted when it ends, so one step's rules are
  * not made by the next step's runs. Needs `DB_HOST`, `DB_USER`, `DB_PASS` and `DB_NAME` (recipe in
  * docs/handoff.md); it fails when they are missing rather than skipping.
  */
@@ -511,7 +511,7 @@ Deno.test(`the repeating entries job against Postgres`, async (t) => {
     )
 
     await step(
-      `records a change of the rule when the run moves made_through past its last entry`,
+      `records no change of the rule on a day with no occurrence, but still makes the next one once`,
       async () => {
         const h = await household()
         const rule = await h.rule()
@@ -519,17 +519,49 @@ Deno.test(`the repeating entries job against Postgres`, async (t) => {
 
         await run(`2027-01-15T12:00:00Z`)
 
-        expect(await changesAfter(h.groupId, before))
-          .toEqual([`transaction.created`, `recurring_rule.advanced`])
-        expect(await pulled(h.groupId, before + 1n, rule.id)).toMatchObject({
-          madeThrough: `2027-01-15`,
-          changeSequence: `${before + 2n}`,
-        })
-        // The next day moves it again, with no entry to carry the change.
+        expect(await changesAfter(h.groupId, before)).toEqual([`transaction.created`])
+        expect((await state(rule.id)).madeThrough).toBe(`2027-01-15`)
+        // The next day moves it on the server only: no change, so no push to the devices.
         await run(`2027-01-16T12:00:00Z`)
-        expect(await changesAfter(h.groupId, before + 2n)).toEqual([`recurring_rule.advanced`])
-        expect((await pulled(h.groupId, before + 2n, rule.id))?.madeThrough).toBe(`2027-01-16`)
+        expect(await changesAfter(h.groupId, before + 1n)).toEqual([])
+        expect((await state(rule.id)).madeThrough).toBe(`2027-01-16`)
+        // A device that pulled after the entry gets nothing new about the rule.
+        expect(await pulled(h.groupId, before + 1n, rule.id)).toBeUndefined()
+
+        await run(`2027-02-01T12:00:00Z`)
+        await run(`2027-02-01T13:00:00Z`)
+        expect(await datesOf(rule.id)).toEqual([`2027-01-01`, `2027-02-01`])
+        expect(await changesAfter(h.groupId, before + 1n)).toEqual([`transaction.created`])
+        expect((await pulled(h.groupId, before + 1n, rule.id))?.madeThrough).toBe(`2027-02-01`)
         expect((await rules.get(h.groupId, rule.id))?.version).toBe(1)
+      },
+    )
+
+    await step(
+      `reads a rule whose count is used up no more, until an edit gives it more`,
+      async () => {
+        const h = await household()
+        const rule = await h.rule({ rrule: `FREQ=DAILY;INTERVAL=1`, count: 2 })
+
+        await run(`2027-01-02T12:00:00Z`)
+        expect(await datesOf(rule.id)).toEqual([`2027-01-01`, `2027-01-02`])
+        await run(`2027-01-05T12:00:00Z`)
+        // Left out of the job's read, so it stays made through its last occurrence.
+        expect((await state(rule.id)).madeThrough).toBe(`2027-01-02`)
+
+        await rules.update(
+          {
+            ...h.fields,
+            id: rule.id,
+            rrule: `FREQ=DAILY;INTERVAL=1`,
+            count: 4,
+            expectedVersion: 1,
+          } as Parameters<typeof rules.update>[0],
+          h.editor,
+        )
+        await run(`2027-01-06T12:00:00Z`)
+        expect(await datesOf(rule.id))
+          .toEqual([`2027-01-01`, `2027-01-02`, `2027-01-03`, `2027-01-04`])
       },
     )
 

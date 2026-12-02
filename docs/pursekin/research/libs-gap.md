@@ -1,4 +1,4 @@
-# Financy on the shared libraries: what exists, what is missing
+# Pursekin on the shared libraries: what exists, what is missing
 
 Checked on 2026-11-03 against `origin/main` of `spy4x/ts-libs` and `spy4x/preact-components`
 (their `llms.txt` export lists, the source of the modules named below, and their open issues),
@@ -26,14 +26,14 @@ ts-libs packages are `@spy4x/<pkg>`; UI packages are `@spy4x/preact-<pkg>`.
 | Parsing a typed amount | ts-libs | partial | `parseMoney` (money) | `"1 234,56"` (fr), `"-12.5"` work. `"€12"`, `"12 EUR"`, `"(12.50)"`, `"12.50-"` are refused. |
 | Safe arithmetic, allocation | ts-libs | missing | — | `sumMoney`, `allocate`, `splitEvenly`, rounding modes. |
 | Conversion with rate date and rounding | ts-libs | missing | — | `ExchangeRate`, `convertMoney`, `crossRate`, `rateOn`. |
-| Exchange-rate provider client | ts-libs | missing | — | Nothing. Old Financy has its own ExchangeRate-API and Fixer clients (`apps/api/services/exchange-rate-provider.ts`). |
+| Exchange-rate provider client | ts-libs | missing | — | Nothing. Old Pursekin has its own ExchangeRate-API and Fixer clients (`apps/api/services/exchange-rate-provider.ts`). |
 | Date ranges and periods | both | partial | `DateRange`, `startOfMonth`…`endOfYear`, `startOfWeek`, `shiftMonth` (`time/date`); `rangeForPreset` (`preact-ui`); `previousPeriod` (`preact-charts`) | No month starting on day N (the salary month), no stepping or listing periods, no period label. Open: ts-libs#691 moves `rangeForPreset` into `@spy4x/time` (p4-low). |
 | Repeat rules (RRULE) | ts-libs | partial | `parseRrule`, `formatRrule`, `nextOccurrence`, `describeRrule` (`time/rrule`) | No occurrences in a range. Description is English only. |
 | CSV writing | ts-libs | exists | `toCsvText`, `toCsvBytes`, `downloadCsv` (`platform/universal/csv`, `platform/browser`) | — |
 | CSV parsing | ts-libs | missing | — | Parse, guess the delimiter and header, decode a file's text encoding, size limits. |
 | Dates and numbers in imported columns | ts-libs | missing | `normalizeCalendarDate` reads only `YYYY.MM.DD` and `YYYY-MM-DD` | Guess and parse `DD.MM.YYYY` / `MM/DD/YYYY`, guess the decimal mark of a column. |
 | Bank formats (OFX, QIF, CAMT.053, MT940) | ts-libs | missing | `parseXml` exists, but in `@spy4x/caldav/xml` | All four parsers. |
-| Dedup / fingerprint of imported rows | ts-libs | partial | `sha256Hex` (`platform/tokens`), `similarity`, `levenshtein` (`platform/universal/text`), `fingerprint` (`server/idempotency`) | The hashing parts exist. The match rule (same amount, date ± n days, similar payee) is Financy's. |
+| Dedup / fingerprint of imported rows | ts-libs | partial | `sha256Hex` (`platform/tokens`), `similarity`, `levenshtein` (`platform/universal/text`), `fingerprint` (`server/idempotency`) | The hashing parts exist. The match rule (same amount, date ± n days, similar payee) is Pursekin's. |
 | Number and date format per person | both | partial | `FormatSettings`, `createFormatters` (`time/format`); `FormatContext`, `useFormat` (`preact-ui`) | `Formatters` has `number()` but no `money()`. `MoneyDisplay` and `MoneyInput` use the interface language instead of the person's region format. |
 | Forgiving search (aliases, typo, layout, Cyrillic/Latin) | ts-libs | exists | `searchEntries`, `matchEntry` (`platform/universal/text`) | — |
 | Sort rules | ts-libs | exists | `sortRows`, `toggleSort`, `parseSort` (`platform/universal/sort`) | — |
@@ -58,7 +58,7 @@ ts-libs packages are `@spy4x/<pkg>`; UI packages are `@spy4x/preact-<pkg>`.
 | CSV import column mapping | UI | missing | — | Map file columns to fields with a preview. |
 | File picker with drop zone | UI | exists | `FileInput` (`preact-ui`) | — |
 
-## Library issues, in the order Financy needs them
+## Library issues, in the order Pursekin needs them
 
 Order follows the MVP list in `product.md`. Items 1–9 block MVP features, 10–11 make them better,
 and 12–16 are for phase 2 and later. Every item passes the test "a future non-finance project would use it",
@@ -125,7 +125,7 @@ function withFallback(...sources: ExchangeRateSource[]): ExchangeRateSource
 
 Built on `@spy4x/net/safe-fetch` and the bounded body readers. ECB data covers about 30
 currencies, without VND (the MVP's own example is a dong card), so a second source is needed.
-Which one is a vendor choice: see "Questions" below. Storing and caching rates is Financy's.
+Which one is a vendor choice: see "Questions" below. Storing and caching rates is Pursekin's.
 Why other projects need it: any app that shows a price or a cost in the viewer's currency.
 
 ### 4. ts-libs: periods (`@spy4x/time/period`, new subpath)
@@ -300,7 +300,7 @@ MVP. ts-libs' AGENTS.md welcomes a domain package named for its domain, so it be
 not before CSV import ships. `parseXml` lives in `@spy4x/caldav/xml` today. CAMT.053 needs it
 outside the CalDAV package.
 
-### Stays in Financy
+### Stays in Pursekin
 
 These pieces pass no other project's test: the duplicate rule for imported rows (built from
 `sha256Hex` and `similarity`), the transfer that records sent and received amounts, account
@@ -311,8 +311,8 @@ The "about … at today's rates" wording also stays.
 
 - **Vendor choice (needs-decision on item 3):** a source that covers VND. Candidates:
   openexchangerates.org (free tier, 1,000 requests a month, key) and exchangerate-api.com
-  (1,500 a month, key; old Financy used it, with Fixer as fallback). Both have capped free tiers.
-- **Crypto precision:** old Financy supports crypto (`libs/shared/types/currency.ts`, `type:
+  (1,500 a month, key; old Pursekin used it, with Fixer as fallback). Both have capped free tiers.
+- **Crypto precision:** old Pursekin supports crypto (`libs/shared/types/currency.ts`, `type:
   "fiat" | "crypto"`). A safe-integer amount holds 8 decimals (BTC) but not 18 (1 ETH = 10^18 wei,
   above `MAX_SAFE_INTEGER`). Either cap crypto at 8 to 9 decimals or move amounts to `bigint`. The
   owner decides; it changes the money API.

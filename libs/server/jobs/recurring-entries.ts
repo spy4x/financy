@@ -2,6 +2,7 @@ import type postgres from "postgres"
 import { effectivePlanId, entitlementsOf, type Plan, PlanError, UNLIMITED } from "@domain/billing"
 import type { GroupRole } from "@domain/groups"
 import {
+  countUsedUp,
   dueOccurrences,
   pauseReasonOf,
   RECURRING_MAKE_MAX,
@@ -124,8 +125,8 @@ export function recurringEntriesJob(deps: RecurringEntriesDeps): JobHandler {
  * - The entry is written as the author through the entries' own path (`writeNew`): references,
  *   conversion at the occurrence's own date, the plan's room, the change pushed to the household's
  *   tabs. The unique key on rule and date turns a second write of a date into nothing.
- * - `made_through` moves forward to the date, and only forward, in the same transaction. Every
- *   move is a change of the rule: the entry's when one was written, else one of its own.
+ * - `made_through` moves forward to the date, and only forward, in the same transaction, as a
+ *   change of the rule: the entry's when one was written, else one of its own.
  *
  * A household whose plan allows no entries (read-only) or is full writes nothing this run, and is
  * not paused. Once every date of the run is made, the rule is made through the run's last day.
@@ -190,10 +191,15 @@ export async function makeRecurringEntries(
     })
 
   /**
-   * Moves `made_through` to `through` once every date before it is made, as a change of the rule's
-   * own, so a device pulls the rule again. A rule that was not paused takes only the household's
-   * lock, which the change needs: no entry is written, and the version guard skips a rule changed
-   * since. A paused one is checked again, and its pause cleared once the cause is gone.
+   * Moves `made_through` to `through` once every date before it is made. A rule that was not paused
+   * takes only the household's lock: no entry is written, and the version guard skips a rule
+   * changed since. A paused one is checked again, and its pause cleared once the cause is gone.
+   *
+   * Only a cleared pause is recorded as a change of the rule, so a device pulls it again. A plain
+   * move is not: every occurrence it passes was made by {@link makeOne}, whose change carried the
+   * rule, or is skipped, and a device lists the dates from today on, so an older `madeThrough`
+   * shows the same. A rule whose count is used up ({@link countUsedUp}) is marked ended at its
+   * version, and the job reads it no more.
    */
   const finish = async (rule: DueRule, through: string): Promise<Outcome> =>
     await sql.begin(async (tx: postgres.TransactionSql): Promise<Outcome> => {
@@ -205,16 +211,23 @@ export async function makeRecurringEntries(
         if (checked.outcome !== null) return checked.outcome
         pausedReason = checked.pausedReason
       }
+      const ended = countUsedUp(rule, through)
       const [moved] = await tx`
         UPDATE recurring_rules
-        SET made_through = ${through}::date,
-            paused_reason = ${rule.pausedReason === null ? tx`paused_reason` : null}
+        SET made_through = GREATEST(made_through, ${through}::date),
+            paused_reason = ${rule.pausedReason === null ? tx`paused_reason` : null},
+            ended_version = CASE WHEN ${ended}::boolean THEN version ELSE ended_version END
         WHERE id = ${rule.id} AND group_id = ${rule.groupId} AND deleted_at IS NULL
           AND version = ${rule.version}
-          AND (made_through IS NULL OR made_through < ${through}::date)
+          AND (
+            made_through IS NULL OR made_through < ${through}::date
+            OR (${ended}::boolean AND ended_version IS DISTINCT FROM version)
+          )
         RETURNING id
       `
-      if (moved) await stampRule(tx, rule, ruleEvent(pausedReason))
+      if (moved && pausedReason !== null) {
+        await stampRule(tx, rule, RECURRING_RULE_EVENTS.resumed)
+      }
       return `made`
     })
 
@@ -440,8 +453,8 @@ async function householdDays(
 /**
  * Live rules of live households whose next day to cover has begun in the household's time zone
  * (its date in `days`), after `after` in id order, at most `limit`. A household whose zone `days`
- * lacks is left out. A rule past its end date, made through it, is left out; a rule past its count
- * is read once a day and made through today.
+ * lacks is left out. A rule past its end date, made through it, is left out, and so is a rule the
+ * job marked ended at its current version: its count is used up.
  */
 async function readDueRules(
   sql: postgres.Sql,
@@ -471,6 +484,7 @@ async function readDueRules(
     WHERE rules.deleted_at IS NULL
       AND COALESCE(rules.made_through, rules.start_date - 1) < day.today
       AND (rules.end_date IS NULL OR COALESCE(rules.made_through, rules.start_date - 1) < rules.end_date)
+      AND rules.ended_version IS DISTINCT FROM rules.version
       AND (${after}::uuid IS NULL OR rules.id > ${after}::uuid)
     ORDER BY rules.id
     LIMIT ${limit}

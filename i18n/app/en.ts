@@ -182,6 +182,8 @@ export default {
   "GroupActivity.accountUnarchived":
     "<who>{who}</who> unarchived the account “<value>{name}</value>”",
   "GroupActivity.accountValueSet": "<who>{who}</who> updated the value of “<value>{name}</value>”",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who> updated the value of “<value>{name}</value>” from <value>{from}</value> to <value>{to}</value>",
   "GroupActivity.accountDefaultSet":
     "<who>{who}</who> made the account “<value>{name}</value>” the default",
   "GroupActivity.accountDefaultCleared":
@@ -2229,6 +2231,7 @@ export default {
   "TelegramBot.expense": "Expense",
   "TelegramBot.income": "Income",
   "TelegramBot.askAmount": "How much? In {currency}, from {account}.",
+  "TelegramBot.askIncomeAmount": "How much? In {currency}, into {account}.",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · today",
   "TelegramBot.noCategory": "no category",
   "TelegramBot.save": "Save",
@@ -3012,6 +3015,7 @@ export default {
   "TransactionEditor.transfer": "Transfer",
   "Transactions.transfers": "Transfers",
   "Search.newTransfer": "New transfer",
+  "Search.importStatement": "Import statement",
   "Transfers.new": "New transfer",
   "Transfers.empty": "No transfers in these dates",
   "Transfers.emptyHint":
@@ -3088,7 +3092,7 @@ export default {
   "Recurring.loading": "Loading repeating entries…",
   "Recurring.empty": "No repeating entries yet",
   "Recurring.emptyHint":
-    "Rent, salary, subscriptions: add one once, and Financy adds the transaction on each date.",
+    "Rent, salary, subscriptions: add one once, and Pursekin adds the transaction on each date.",
   "Recurring.readOnly": "You can view repeating entries. Only editors can change them.",
   "Recurring.upcoming": "Next 30 days",
   "Recurring.upcomingEmpty": "Nothing is due in the next 30 days.",

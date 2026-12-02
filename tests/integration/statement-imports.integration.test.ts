@@ -21,6 +21,8 @@ import {
 import { TransactionKind } from "@domain/transactions"
 import { PostgresAccountRepository } from "@server/accounts/postgres-account-repository.ts"
 import { PostgresCategoryRepository } from "@server/categories/postgres-category-repository.ts"
+import { PostgresGroupDataMover } from "@server/groups/postgres-group-data-mover.ts"
+import { PostgresGroupPorter } from "@server/groups/postgres-group-porter.ts"
 import { listAdminImports } from "@server/imports/admin-imports.ts"
 import {
   deleteStaleImports,
@@ -50,6 +52,7 @@ import type { APIContext } from "../../apps/api/_types.ts"
 import { apiError } from "../../apps/api/_testing/api-error.ts"
 import { buildAuthData } from "../../apps/api/_testing/fake-auth.ts"
 import { createImportsRoute } from "../../apps/api/routes/imports.ts"
+import { MOVABLE_AGGREGATES, PORTABLE_AGGREGATES } from "../../apps/api/services/db-base.ts"
 import { holdMemberChange, stillWaiting, team, withSchema } from "./group-team.ts"
 
 /**
@@ -373,6 +376,67 @@ Deno.test("statement imports: a file with one of two equal rows saved before sav
   })
 })
 
+Deno.test("statement imports: an equal entry in another account of the household is not saved before", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const file = await fixture(`statement.ofx`)
+    const intoSavings = await uploaded(sql, h, file, { ...h.options, accountId: h.savings })
+    await confirm(sql, h, intoSavings.id)
+
+    const read = await uploaded(sql, h, file)
+    expect((await preview(sql, h, read.id)).reviews!.map((review) => review.skip)).toEqual(
+      [null, null],
+    )
+  })
+})
+
+Deno.test("statement imports: an entry found by its reference does not also skip an equal row without one", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    await imported(sql, h, statement([[`2026-03-01`, `Coffee Bar`, -300, `REF-1`]]))
+
+    const read = await uploaded(
+      sql,
+      h,
+      statement([
+        [`2026-03-01`, `Coffee Bar`, -300, `REF-1`],
+        [`2026-03-01`, `Coffee Bar`, -300],
+      ]),
+    )
+    expect((await preview(sql, h, read.id)).reviews!.map((review) => review.skip)).toEqual(
+      [SKIP_SAVED_BEFORE, null],
+    )
+  })
+})
+
+Deno.test("statement imports: of two equal rows near one transfer side, only one is skipped", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    await new PostgresTransferRepository(sql).create(
+      {
+        groupId: h.groupId,
+        id: uuidV7(),
+        fromAccountId: h.savings,
+        toAccountId: h.bank,
+        sentAmount: 25_000,
+        memo: ``,
+        date: `2026-03-02`,
+        allowance: null,
+      } as Parameters<PostgresTransferRepository[`create`]>[0],
+      h.owner,
+    )
+
+    const read = await uploaded(
+      sql,
+      h,
+      statement([[`2026-03-01`, `From savings`, 25_000], [`2026-03-01`, `From savings`, 25_000]]),
+    )
+    expect((await preview(sql, h, read.id)).reviews!.map((review) => review.skip)).toEqual(
+      [SKIP_TRANSFER, null],
+    )
+  })
+})
+
 Deno.test("statement imports: a row matching a side of a transfer within three days is skipped", async () => {
   await withSchema(async (sql) => {
     const h = await household(sql)
@@ -542,13 +606,19 @@ Deno.test("statement imports: the admin list shows the kind and the counts, and 
 // #region Payee memory
 
 /**
- * A QIF statement, one row per `[date, payee, amount in cents]`. QIF names the payee in a field of
+ * A QIF statement, one row per `[date, payee, amount in cents, bank reference?]`, the reference in
+ * QIF's number field. QIF names the payee in a field of
  * its own; the built-in CSV layout of `signed.csv` has only a description, which is the memo.
  */
-function statement(rows: readonly (readonly [string, string, number])[]): Uint8Array<ArrayBuffer> {
-  const entries = rows.map(([date, payee, cents]) => {
+function statement(
+  rows: readonly (readonly [string, string, number, string?])[],
+): Uint8Array<ArrayBuffer> {
+  const entries = rows.map(([date, payee, cents, reference]) => {
     const [year, month, day] = date.split(`-`)
-    return `D${month}/${day}'${year.slice(2)}\nT${(cents / 100).toFixed(2)}\nP${payee}\n^\n`
+    const number = reference === undefined ? `` : `N${reference}\n`
+    return `D${month}/${day}'${year.slice(2)}\nT${
+      (cents / 100).toFixed(2)
+    }\n${number}P${payee}\n^\n`
   })
   return new TextEncoder().encode(`!Type:Bank\n${entries.join(``)}`)
 }
@@ -652,6 +722,43 @@ Deno.test("payee memory: an archived category is not suggested", async () => {
 
     const next = await suggested(sql, h, statement([[`2026-03-01`, `Coffee Bar`, -300]]))
     expect(next.categories).toEqual([null])
+  })
+})
+
+Deno.test("payee memory: a choice of an archived category is saved on the entry and leaves the payee's live choice remembered", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const read = await uploaded(sql, h, statement([[`2026-03-01`, `Coffee Bar`, -300]]))
+    await confirm(sql, h, read.id, { "1": { category: h.groceries } })
+    await sql`UPDATE categories SET archived_at = CURRENT_TIMESTAMP WHERE id = ${h.shopping}`
+
+    const later = await uploaded(sql, h, statement([[`2026-04-01`, `Coffee Bar`, -300]]))
+    await confirm(sql, h, later.id, { "1": { category: h.shopping } })
+    const saved = (await entries(sql, h.groupId)).find((row) => row.date === `2026-04-01`)
+    expect(saved?.categoryId).toBe(h.shopping)
+    expect(await memory(sql, h.groupId)).toEqual([
+      { payeeKey: `coffee bar`, categoryId: h.groceries },
+    ])
+  })
+})
+
+Deno.test("payee memory: a payee with an invisible character past the memo's 500 characters is not remembered, and the household's export still reads", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    // The memo keeps the payee's first 500 characters, all card-like numbers, so the row passes;
+    // the numbers drop out of the payee's key, which would hold the zero-width space.
+    const payee = `${`1234 `.repeat(110)}shop​name`
+    const read = await uploaded(sql, h, statement([[`2026-03-01`, payee, -300]]))
+    const done = await confirm(sql, h, read.id, { "1": { category: h.shopping } })
+    expect(done).toMatchObject({ status: ImportStatus.COMMITTED, savedCount: 1 })
+    expect(await memory(sql, h.groupId)).toEqual([])
+
+    const porter = new PostgresGroupPorter(sql, PORTABLE_AGGREGATES)
+    const exported = await porter.exportGroup(h.groupId, h.owner)
+    let text = ``
+    for await (const piece of exported.chunks) text += piece
+    const parts = porter.check(JSON.parse(text), {}).parts
+    expect(parts.find((part) => part.kind === `transactions`)?.count).toBe(1)
   })
 })
 
@@ -1114,6 +1221,94 @@ Deno.test("statement transfers: Undo does not bring back a replaced entry whose 
     expect(await entryRow(sql, saved)).toMatchObject({ live: false })
     expect(await transfers(sql, h.groupId)).toEqual([])
     expect(await h.balances()).toEqual({ Bank: 0, Savings: 0 })
+  })
+})
+
+/** Undoes the import as the household's editor. */
+async function undone(sql: postgres.Sql, h: Household, importId: string) {
+  await handlers(sql).undo(
+    new ImportUndoCommand({ actor: actor(h.editor), groupId: h.groupId, importId }),
+  )
+}
+
+Deno.test("statement transfers: a deleted entry is never proposed", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const other = await typed(sql, h, h.savings, 25_000, `2026-01-11`)
+    await new PostgresTransactionRepository(sql).delete(
+      { groupId: h.groupId, id: other, expectedVersion: 1 },
+      h.owner,
+    )
+
+    expect((await proposed(sql, h, TO_SAVINGS)).transfers).toEqual([null, null])
+  })
+})
+
+Deno.test("statement transfers: an entry restored by hand and deleted again stays deleted after the import's Undo", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const entriesRepository = new PostgresTransactionRepository(sql)
+    const other = await typed(sql, h, h.savings, 25_000, `2026-01-11`)
+    const read = await proposed(sql, h, TO_SAVINGS)
+    await confirm(sql, h, read.id)
+    expect(await entryRow(sql, other)).toMatchObject({ live: false, replaced: read.id })
+
+    await entriesRepository.restore({ groupId: h.groupId, id: other, allowance: null }, h.owner)
+    expect(await entryRow(sql, other)).toMatchObject({ live: true, replaced: null })
+    // An entry restored by hand before the restore cleared the mark still carries it.
+    await sql`UPDATE transactions SET replaced_by_import_id = ${read.id} WHERE id = ${other}`
+    const { version } = await entryRow(sql, other)
+    await entriesRepository.delete(
+      { groupId: h.groupId, id: other, expectedVersion: version },
+      h.owner,
+    )
+
+    await undone(sql, h, read.id)
+    expect(await entryRow(sql, other)).toMatchObject({ live: false, replaced: null })
+    expect(await transfers(sql, h.groupId)).toEqual([])
+  })
+})
+
+Deno.test("statement transfers: Undo in the old household after a move of all its data leaves the moved entry deleted", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const other = await typed(sql, h, h.savings, 25_000, `2026-01-11`)
+    const read = await proposed(sql, h, TO_SAVINGS)
+    await confirm(sql, h, read.id)
+    // The owner's own first household, where they are the owner too.
+    const [{ home }] = await sql<{ home: string }[]>`
+      SELECT group_id::text AS home FROM group_members
+      WHERE user_id = ${h.owner} AND group_id <> ${h.groupId}
+    `
+    await new PostgresGroupDataMover(sql, MOVABLE_AGGREGATES).moveAll(
+      { fromGroupId: h.groupId, toGroupId: home },
+      h.owner,
+      {},
+    )
+
+    await undone(sql, h, read.id)
+    expect(await entryRow(sql, other)).toMatchObject({ live: false, replaced: read.id })
+  })
+})
+
+Deno.test("statement transfers: Undo deletes only its own import's transfers, even when its records name another's", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    await typed(sql, h, h.savings, 25_000, `2026-01-11`)
+    await typed(sql, h, h.savings, 7_000, `2026-02-11`)
+    const first = await proposed(sql, h, TO_SAVINGS)
+    await confirm(sql, h, first.id)
+    const second = await proposed(sql, h, statement([[`2026-02-10`, `To savings`, -7_000]]))
+    await confirm(sql, h, second.id)
+    const [{ id: secondTransfer }] = await sql<{ id: string }[]>`
+      SELECT id::text FROM transfers WHERE import_batch_id = ${second.id}
+    `
+    await sql`
+      INSERT INTO import_records (import_id, record_id) VALUES (${first.id}, ${secondTransfer})
+    `
+
+    await undone(sql, h, first.id)
+    expect((await transfers(sql, h.groupId)).map((row) => row.sent)).toEqual([7_000])
   })
 })
 // #endregion Transfers between the household's accounts

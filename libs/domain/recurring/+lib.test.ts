@@ -7,6 +7,7 @@ import {
   assertCanReadRecurringRules,
   assertCanWriteRecurringRules,
   assertRuleReferences,
+  countUsedUp,
   dueOccurrences,
   isOccurrence,
   parseRecurrence,
@@ -373,6 +374,16 @@ describe(`the occurrences the job makes`, () => {
     const last = dueOccurrences({ ...old, madeThrough: `1992-09-25` }, `2026-11-15`)!
     expect(last).toEqual({ dates: [`1992-09-26`], through: `2026-11-15` })
     expect(performance.now() - started).toBeLessThan(5_000)
+  })
+
+  it(`finds a count used up only once its last occurrence, skipped or not, is covered`, () => {
+    const three = { ...daily, count: 3 }
+    expect(countUsedUp(three, `2027-01-02`)).toBe(false)
+    expect(countUsedUp(three, `2027-01-03`)).toBe(true)
+    const lastSkipped = { ...three, skippedDates: [`2027-01-03`] }
+    expect(countUsedUp(lastSkipped, `2027-01-02`)).toBe(false)
+    expect(countUsedUp(daily, `2099-01-01`)).toBe(false)
+    expect(countUsedUp({ ...three, rrule: `FREQ=NOPE` }, `2027-01-03`)).toBe(false)
   })
 
   it(`throws on a repeat it cannot parse`, () => {

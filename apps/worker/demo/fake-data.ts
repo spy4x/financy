@@ -177,6 +177,8 @@ export interface FakeEntry {
   author: FakeMember
   /** When it was written; its date is that moment's day in the group's time zone. */
   ago: number
+  /** It came from the group's one saved statement import ({@link withStatementImport}). */
+  fromStatement?: boolean
 }
 
 /**
@@ -1062,7 +1064,33 @@ export function fakeWorkspace(seed: number, now: Date = new Date()): FakeGroup[]
       recurringTools,
       withBudgets(budgetTools, withTransfers(transferTools, withEntries(entryTools, group)), now),
     )
+  ).map((group) => group.owner === `you` ? withStatementImport(group) : group)
+}
+
+/** The account a sample household's statement import belongs to: the travel card. */
+export const STATEMENT_ACCOUNT = 1
+
+/**
+ * How many of that account's entries {@link withStatementImport} marks at most: a young sample
+ * household's card has only two or three.
+ */
+export const STATEMENT_ENTRIES = 4
+
+/**
+ * Marks the {@link STATEMENT_ENTRIES} oldest entries of the {@link STATEMENT_ACCOUNT} as brought
+ * in from one bank statement of it, as one saved import, so the import page shows a past batch
+ * with its Undo. The seed writes it in the owner's name, saved just after the newest of them.
+ */
+function withStatementImport(group: FakeGroup): FakeGroup {
+  const picked = new Set(
+    group.entries
+      .flatMap((entry, index) => entry.account === STATEMENT_ACCOUNT ? [index] : [])
+      .slice(0, STATEMENT_ENTRIES),
   )
+  const entries = group.entries.map((entry, index) =>
+    picked.has(index) ? { ...entry, fromStatement: true } : entry
+  )
+  return { ...group, entries }
 }
 
 /** A photo and a PDF on the group's first note, and a photo on its second, named after them. */

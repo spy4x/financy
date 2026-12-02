@@ -56,19 +56,19 @@ export type OgImageKey =
 export const OG_IMAGES: Record<OgImageKey, { headline: string; line: string }> = {
   home: {
     headline: `A finance tracker for every currency you use.`,
-    line: `Financy · free to self-host · AGPL-3.0 · being rebuilt`,
+    line: `Pursekin · free to self-host · AGPL-3.0 · being rebuilt`,
   },
   features: {
-    headline: `What Financy does today, and what it does not yet.`,
+    headline: `What Pursekin does today, and what it does not yet.`,
     line: `Households · live updates · offline · nine languages`,
   },
   pricing: {
     headline: `$4 a month for your whole household.`,
-    line: `Financy · or self-host free · AGPL-3.0`,
+    line: `Pursekin · or self-host free · AGPL-3.0`,
   },
   subscribe: {
-    headline: `What shipped in Financy, briefly.`,
-    line: `A short email when Financy has news`,
+    headline: `What shipped in Pursekin, briefly.`,
+    line: `A short email when Pursekin has news`,
   },
 }
 
@@ -129,7 +129,7 @@ export function softwareId(origin: string): string {
 }
 
 /**
- * What Financy costs, as JSON-LD offers: self-hosting at no cost, then each paid plan of the catalog
+ * What Pursekin costs, as JSON-LD offers: self-hosting at no cost, then each paid plan of the catalog
  * (`PAID_PLANS`) once per period it is sold for, its price in the currency's main unit, before tax.
  */
 function softwareOffers(): unknown[] {
@@ -164,7 +164,7 @@ function softwareOffers(): unknown[] {
 }
 
 /**
- * Financy as one JSON-LD entity: free software and its source code under one id. Every page that
+ * Pursekin as one JSON-LD entity: free software and its source code under one id. Every page that
  * describes the product draws this node, so all copies agree; `extra` adds what only that page
  * shows, such as the feature list or the description in the page's language.
  */
@@ -304,7 +304,7 @@ export interface SiteFrameProps {
 
 /**
  * The header's links, in display order, by catalog key. The Blog link joins them once a post is
- * live. Pricing is left out until it describes Financy's own plan.
+ * live. Pricing is left out until it describes Pursekin's own plan.
  */
 export const NAV_LINKS = [
   { label: `SiteNav.features`, href: `/features` },
@@ -315,7 +315,7 @@ export const NAV_LINKS = [
 
 /**
  * The public demo's `/try`, which starts a guest account in sample data: on the demo's own host
- * when `DEMO_ORIGIN` sets one (demo.financy.dev), else on the app. Its links carry
+ * when `DEMO_ORIGIN` sets one (demo.pursekin.com), else on the app. Its links carry
  * `rel="nofollow"`, since opening it makes an account.
  */
 export function demoHref(

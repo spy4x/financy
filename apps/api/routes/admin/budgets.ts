@@ -22,7 +22,7 @@ export function createAdminBudgetsRoutes(
     .get(`/budgets`, dependencies.limit, async (c) => c.json(await dependencies.read()))
 }
 
-/** The budgets module: Financy's budgets counted across every household. */
+/** The budgets module: Pursekin's budgets counted across every household. */
 export const budgetsAdminModule: AdminApiModule = {
   id: `budgets`,
   routes: ({ sql, limit }) =>

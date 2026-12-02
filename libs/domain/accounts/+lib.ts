@@ -24,7 +24,7 @@ import { UUID_PATTERN } from "@spy4x/platform/universal/uuid"
 import { type FieldErrors, fieldErrors } from "@spy4x/validation"
 
 /**
- * Accounts: Financy's first finance aggregate, copied from Seed's notes and tags shape. An account
+ * Accounts: Pursekin's first finance aggregate, copied from Seed's notes and tags shape. An account
  * belongs to one household (a group), holds money in one currency, and has a starting balance; its
  * balance is derived by the server, never stored. Every member reads a household's accounts and an
  * editor or above writes them. `docs/aggregates.md` walks through the files.

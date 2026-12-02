@@ -126,7 +126,7 @@ export default {
   "Architecture.captionBottom": "con Valkey y Grafana",
   "Architecture.label":
     "Cómo encaja Seed: la aplicación web y el sitio web llaman a la API, la API guarda cada cambio y sus eventos en Postgres, y el worker envía correos y notificaciones push a partir de esos eventos. Todo funciona en un solo servidor.",
-  "Home.title": "Financy: finanzas personales en varias monedas, autoalojado",
+  "Home.title": "Pursekin: finanzas personales en varias monedas, autoalojado",
   "Home.description":
     "Control de finanzas gratis y de código abierto para ti o tu familia, en varias monedas. Alójalo tú bajo AGPL‑3.0; la nube de pago llegará después. En plena reconstrucción.",
   "HomeProof.tests": "archivos de pruebas en las apps y las bibliotecas, todos se ejecutan en CI",
@@ -138,11 +138,11 @@ export default {
   "HomeStatus.realtime":
     "Cambios al instante en cada dispositivo, y una app que se abre sin conexión",
   "HomeStatus.languages": "La app y este sitio en nueve idiomas",
-  "HomeFaq.freeQuestion": "¿Financy es gratis?",
+  "HomeFaq.freeQuestion": "¿Pursekin es gratis?",
   "HomeFaq.freeAnswer":
     "Alojarlo tú es gratis bajo AGPL‑3.0; solo pagas tu servidor. La nube será un plan de pago.",
   "HomeHero.title":
-    "Financy es un control de finanzas gratuito y de código abierto (AGPL‑3.0) para ti o tu familia, en cualquier combinación de monedas: alójalo tú o espera a la nube de pago.",
+    "Pursekin es un control de finanzas gratuito y de código abierto (AGPL‑3.0) para ti o tu familia, en cualquier combinación de monedas: alójalo tú o espera a la nube de pago.",
   "HomeHero.github": "Sigue el desarrollo en GitHub",
   "HomeHero.status":
     "Se está reconstruyendo en público y aún no se puede usar. Actualizado el {date}. <status>Cómo va</status>",
@@ -161,9 +161,9 @@ export default {
   "Pricing.crumb": "Precios",
   "PricingHero.eyebrow": "Precios",
   "PricingFaq.title": "Sobre el precio",
-  "Pricing.title": "Precios de Financy: nube a {monthly} al mes, autoalojado gratis",
+  "Pricing.title": "Precios de Pursekin: nube a {monthly} al mes, autoalojado gratis",
   "Pricing.description":
-    "La nube de Financy cuesta {monthly} al mes o {yearly} al año por hogar, hasta {members} personas, con garantía de reembolso de {days} días. Alojarlo tú es gratis (AGPL‑3.0).",
+    "La nube de Pursekin cuesta {monthly} al mes o {yearly} al año por hogar, hasta {members} personas, con garantía de reembolso de {days} días. Alojarlo tú es gratis (AGPL‑3.0).",
   "PricingHero.title": "{monthly} al mes para todo tu hogar",
   "PricingHero.lead":
     "O {yearly} al año, para hasta {members} personas, e invitar a tu pareja nunca cuesta más. Alojarlo en tu propio servidor es gratis con AGPL‑3.0.",
@@ -205,7 +205,7 @@ export default {
   "PricingPromise.moveText": "Exporta tu hogar e impórtalo en tu propio servidor.",
   "PricingFaq.trialQuestion": "¿Hay una prueba gratis?",
   "PricingFaq.trialAnswer":
-    "No. Pagas al crear la cuenta. Si Financy no es para ti, escribe a {email} en los {days} días siguientes a ese primer pago y te devolvemos todo. Si prefieres no pagar nada, alójalo tú gratis.",
+    "No. Pagas al crear la cuenta. Si Pursekin no es para ti, escribe a {email} en los {days} días siguientes a ese primer pago y te devolvemos todo. Si prefieres no pagar nada, alójalo tú gratis.",
   "PricingFaq.partnerQuestion": "¿Invitar a mi pareja cuesta más?",
   "PricingFaq.partnerAnswer":
     "No. El precio es por hogar, no por persona. Hasta {members} personas comparten un plan, cada una con su propia cuenta de usuario.",
@@ -280,7 +280,7 @@ export default {
   "FeatureLiveSync.nav": "Sincronización en vivo",
   "FeatureLiveSync.title": "En vivo en cada dispositivo, incluso sin conexión",
   "FeatureLiveSync.lead":
-    "Cuando alguien del hogar cambia algo, los demás lo ven al momento, sin recargar. Instala Financy en tu móvil o tu ordenador: se abre sin conexión y envía los movimientos que añadiste en cuanto vuelves a tener conexión.",
+    "Cuando alguien del hogar cambia algo, los demás lo ven al momento, sin recargar. Instala Pursekin en tu móvil o tu ordenador: se abre sin conexión y envía los movimientos que añadiste en cuanto vuelves a tener conexión.",
   "FeatureLiveSync.fact1": "Un WebSocket estándar, con un número de secuencia en cada cambio",
   "FeatureLiveSync.fact2": "Un dispositivo que se reconecta recupera lo que se perdió",
   "FeatureLiveSync.fact3":
@@ -306,10 +306,24 @@ export default {
     "Notas de voz y fotos de recibos que se convierten en movimientos",
   "FeatureTelegramBot.notYetSentences": "Escribir una frase entera en lugar de un comando",
   "FeatureTelegramBot.code": "Ver el código del bot",
+  "FeatureImport.nav": "Importar extractos",
+  "FeatureImport.title": "Importa tu extracto bancario",
+  "FeatureImport.lead":
+    "Sube el archivo que tu banco exporta de una cuenta, revisa cada fila y guárdalo como una sola importación que puedes deshacer.",
+  "FeatureImport.fact1": "Lee CSV de bancos que conoce, OFX, QFX, QIF, CAMT.053 y MT940",
+  "FeatureImport.fact2":
+    "Las filas que ya están en la cuenta se saltan, así nada se guarda dos veces",
+  "FeatureImport.fact3":
+    "Cada fila toma una categoría según su beneficiario, y una coincidencia en otra cuenta se vuelve transferencia",
+  "FeatureImport.fact4": "Un solo Deshacer quita toda la importación",
+  "FeatureImport.notYetPdf": "Extractos en PDF y formatos de bancos que Pursekin no conoce",
+  "FeatureImport.notYetHistory": "Tu historial de Firefly III, YNAB o Actual Budget",
+  "FeatureImport.notYetPhoneApps": "Exportaciones CSV de apps móviles como Wallet, Toshl y Spendee",
+  "FeatureImport.code": "Ver el código de la importación de extractos",
   "FeatureDeploy.nav": "Alojamiento propio",
   "FeatureDeploy.title": "Funciona en tu propio servidor",
   "FeatureDeploy.lead":
-    "Financy funciona en cualquier servidor Linux que alquiles o tengas, con Docker Compose. Alojarlo tú es gratis bajo la licencia AGPL‑3.0, y los datos de tu hogar se quedan en tu servidor.",
+    "Pursekin funciona en cualquier servidor Linux que alquiles o tengas, con Docker Compose. Alojarlo tú es gratis bajo la licencia AGPL‑3.0, y los datos de tu hogar se quedan en tu servidor.",
   "FeatureDeploy.fact1": "Traefik delante, con certificados automáticos",
   "FeatureDeploy.fact2": "Postgres y Valkey junto a las aplicaciones",
   "FeatureDeploy.fact3":
@@ -318,17 +332,17 @@ export default {
     "Una copia de seguridad diaria y cifrada de la base de datos, opcional, con los pasos de restauración por escrito",
   "FeatureDeploy.notYetRehearsed": "Un tiempo de instalación medido en un servidor recién creado",
   "FeatureDeploy.code": "Ver los archivos de Compose",
-  "FeaturesFaq.serverlessQuestion": "¿Puedo ejecutar Financy en hosting compartido o serverless?",
+  "FeaturesFaq.serverlessQuestion": "¿Puedo ejecutar Pursekin en hosting compartido o serverless?",
   "FeaturesFaq.serverlessAnswer":
-    "No. Financy funciona como contenedores permanentes con Docker Compose en un servidor Linux, porque la API mantiene abiertas conexiones WebSocket y un worker vacía una cola.",
-  "FeaturesFaq.databaseQuestion": "¿Qué base de datos usa Financy?",
+    "No. Pursekin funciona como contenedores permanentes con Docker Compose en un servidor Linux, porque la API mantiene abiertas conexiones WebSocket y un worker vacía una cola.",
+  "FeaturesFaq.databaseQuestion": "¿Qué base de datos usa Pursekin?",
   "FeaturesFaq.databaseAnswer":
     "Postgres. Las migraciones, las consultas y las pruebas de integración cuentan con él.",
   "FeaturesFaq.nativeQuestion": "¿Hay una app para el móvil?",
   "FeaturesFaq.nativeAnswer":
     "Todavía no está en las tiendas. Por ahora, la app web se instala desde el navegador en móviles y ordenadores y se abre sin conexión.",
-  "FeaturesHero.title": "Lo que Financy hace hoy, y lo que viene después",
-  "FeaturesFaq.title": "¿Financy puede hacer eso?",
+  "FeaturesHero.title": "Lo que Pursekin hace hoy, y lo que viene después",
+  "FeaturesFaq.title": "¿Pursekin puede hacer eso?",
   "FeatureSection.issue": "tarea #{number}",
   "FeatureSection.forDevelopers": "Para desarrolladores",
   "FeatureVisuals.deployCaption":
@@ -461,11 +475,11 @@ export default {
     "Lleva cada cuenta en su moneda y ve cada total en la moneda principal de tu hogar, al tipo de cambio del día en que se movió el dinero.",
   "FeaturePageMultiCurrency.h1": "Ve tus saldos en varias monedas como un solo total",
   "FeaturePageMultiCurrency.answer":
-    "Sí. Cada cuenta conserva su propia moneda, y Financy las suma en la moneda principal de tu hogar al tipo de cambio de cada día. Un movimiento pagado en otra moneda conserva su propio importe junto al convertido.",
+    "Sí. Cada cuenta conserva su propia moneda, y Pursekin las suma en la moneda principal de tu hogar al tipo de cambio de cada día. Un movimiento pagado en otra moneda conserva su propio importe junto al convertido.",
   "FeaturePageMultiCurrency.summary":
     "Cada cuenta en su propia moneda, cada total en tu moneda principal.",
   "FeaturePageMultiCurrency.how1":
-    "Tu hogar elige una moneda principal. Cada día, Financy obtiene los tipos de cambio del Banco Central Europeo. Cuando añades un movimiento en una moneda distinta de la de su cuenta, Financy lo convierte al tipo de cambio de la fecha del movimiento y guarda los dos importes. Si escribes tú los dos importes, se guarda tu propio tipo de cambio.",
+    "Tu hogar elige una moneda principal. Cada día, Pursekin obtiene los tipos de cambio del Banco Central Europeo. Cuando añades un movimiento en una moneda distinta de la de su cuenta, Pursekin lo convierte al tipo de cambio de la fecha del movimiento y guarda los dos importes. Si escribes tú los dos importes, se guarda tu propio tipo de cambio.",
   "FeaturePageMultiCurrency.how2":
     "El resumen muestra tus ingresos, tus gastos y el total del hogar en la moneda principal. Cuando una moneda no tiene tipo de cambio, el total la deja fuera y lo indica, en lugar de contarla como cero.",
   "FeaturePageMultiCurrency.historyQuestion":
@@ -479,13 +493,13 @@ export default {
   "FeaturePageMultiCurrency.ownRateQuestion":
     "¿Puedo poner el tipo de cambio que me cobró mi banco?",
   "FeaturePageMultiCurrency.ownRateAnswer":
-    "Sí. Escribe los dos importes, lo que pagaste y lo que salió de tu cuenta, y Financy guarda tu propio tipo de cambio en lugar del tipo del día.",
+    "Sí. Escribe los dos importes, lo que pagaste y lo que salió de tu cuenta, y Pursekin guarda tu propio tipo de cambio en lugar del tipo del día.",
   "FeaturePageMultiCurrency.everyCurrencyQuestion":
-    "¿Tiene Financy un tipo de cambio diario para todas las monedas?",
+    "¿Tiene Pursekin un tipo de cambio diario para todas las monedas?",
   "FeaturePageMultiCurrency.everyCurrencyAnswer":
     "No. Los tipos de cambio diarios y gratuitos del Banco Central Europeo cubren unas 30 monedas. Otras, como el dong vietnamita, necesitan una fuente de pago que active el propietario del servidor; sin ella, los totales dejan fuera esos importes y lo indican.",
   "FeaturePageMultiCurrency.alt":
-    "Pantalla de cuentas de Financy con un total en euros sobre cuatro cuentas de ejemplo: Bangkok account THB 104,750.00, London account £1,840.00, Salary account €5,965.80 y Dollar savings US$12,500.00.",
+    "Pantalla de cuentas de Pursekin con un total en euros sobre cuatro cuentas de ejemplo: Bangkok account THB 104,750.00, London account £1,840.00, Salary account €5,965.80 y Dollar savings US$12,500.00.",
   "FeaturePageMultiCurrency.caption":
     "Datos de ejemplo. Cada cuenta conserva su propia moneda y el total aparece en euros.",
   "FeaturePageHouseholds.name": "Hogares",
@@ -515,22 +529,22 @@ export default {
   "FeaturePageHouseholds.restoreAnswer":
     "Sí. Solo el propietario puede eliminar un hogar, y puede restaurarlo durante 30 días.",
   "FeaturePageHouseholds.alt":
-    "Pantalla de miembros de Financy con cuatro personas adultas de ejemplo: Ada Lovelace es propietaria, Grace Hopper administradora, Margaret Hamilton editora y Linus Torvalds lector.",
+    "Pantalla de miembros de Pursekin con cuatro personas adultas de ejemplo: Ada Lovelace es propietaria, Grace Hopper administradora, Margaret Hamilton editora y Linus Torvalds lector.",
   "FeaturePageHouseholds.caption":
     "Datos de ejemplo. Cada persona tiene su propia cuenta de usuario y su rol.",
   "FeaturePageLiveSync.name": "Sincronización en vivo",
   "FeaturePageLiveSync.title": "Tu presupuesto en vivo en cada dispositivo",
   "FeaturePageLiveSync.description":
-    "Cuando tu pareja añade un movimiento, aparece al momento en tu móvil. Financy también se abre sin conexión y envía tus cambios al recuperarla.",
+    "Cuando tu pareja añade un movimiento, aparece al momento en tu móvil. Pursekin también se abre sin conexión y envía tus cambios al recuperarla.",
   "FeaturePageLiveSync.h1": "Los cambios aparecen en el móvil de tu pareja sin recargar",
   "FeaturePageLiveSync.answer":
     "Sí. Cuando alguien de tu hogar añade o cambia algo, los demás lo ven al momento en cada dispositivo abierto. Un móvil que estaba sin conexión o en reposo se pone al día en cuanto se reconecta.",
   "FeaturePageLiveSync.summary":
     "Los cambios aparecen al momento en cada dispositivo, incluso tras un rato sin conexión.",
   "FeaturePageLiveSync.how1":
-    "Cada copia abierta de Financy mantiene una conexión con el servidor. Cuando alguien guarda un cambio, el servidor se lo envía al momento a todo el hogar. Un dispositivo que se perdió cambios mientras no estaba los pide al volver.",
+    "Cada copia abierta de Pursekin mantiene una conexión con el servidor. Cuando alguien guarda un cambio, el servidor se lo envía al momento a todo el hogar. Un dispositivo que se perdió cambios mientras no estaba los pide al volver.",
   "FeaturePageLiveSync.how2":
-    "Instala Financy desde el navegador en un móvil o un ordenador, y se abrirá sin conexión con lo último que vio. Los movimientos y las transferencias que añades, cambias o eliminas sin conexión esperan en el dispositivo y se envían al reconectarte.",
+    "Instala Pursekin desde el navegador en un móvil o un ordenador, y se abrirá sin conexión con lo último que vio. Los movimientos y las transferencias que añades, cambias o eliminas sin conexión esperan en el dispositivo y se envían al reconectarte.",
   "FeaturePageLiveSync.offlineEntriesQuestion": "¿Puedo añadir un movimiento sin internet?",
   "FeaturePageLiveSync.offlineEntriesAnswer":
     "Sí. Los movimientos y las transferencias que añades, cambias o eliminas sin conexión se guardan en tu dispositivo y se envían al servidor cuando vuelve la conexión.",
@@ -541,58 +555,58 @@ export default {
     "¿Un cambio hecho sin conexión puede sobrescribir el de mi pareja?",
   "FeaturePageLiveSync.overwriteAnswer":
     "No. Si el mismo movimiento cambió en el servidor mientras tanto, el servidor rechaza el tuyo y tu dispositivo lo guarda para que lo resuelvas. Nada se sobrescribe solo.",
-  "FeaturePageLiveSync.storesQuestion": "¿Está Financy en la App Store o en Google Play?",
+  "FeaturePageLiveSync.storesQuestion": "¿Está Pursekin en la App Store o en Google Play?",
   "FeaturePageLiveSync.storesAnswer":
-    "Todavía no. Por ahora instalas Financy desde el navegador en un móvil o un ordenador, y se abre sin conexión.",
+    "Todavía no. Por ahora instalas Pursekin desde el navegador en un móvil o un ordenador, y se abre sin conexión.",
   "FeaturePageLiveSync.alt":
-    "Pantalla de movimientos de Financy con el movimiento Farmers market de €18.40 de Grace Hopper al principio de la lista.",
+    "Pantalla de movimientos de Pursekin con el movimiento Farmers market de €18.40 de Grace Hopper al principio de la lista.",
   "FeaturePageLiveSync.caption":
     "Datos de ejemplo. El movimiento de Grace llegó a esta pantalla abierta sin recargarla.",
   "FeaturePageSelfHosting.name": "Alojamiento propio",
   "FeaturePageSelfHosting.title": "Una app de presupuesto en tu propio servidor",
   "FeaturePageSelfHosting.description":
-    "Instala Financy para tu hogar en un servidor que alquiles o tengas, con Docker Compose. Tus datos se quedan en tu servidor y solo pagas el servidor.",
+    "Instala Pursekin para tu hogar en un servidor que alquiles o tengas, con Docker Compose. Tus datos se quedan en tu servidor y solo pagas el servidor.",
   "FeaturePageSelfHosting.h1": "Instala una app de presupuesto en tu propio servidor",
   "FeaturePageSelfHosting.answer":
-    "Sí. Financy funciona con Docker Compose en un servidor Ubuntu que alquiles o tengas. Con la licencia AGPL‑3.0 solo pagas el servidor, y los datos de tu hogar se quedan en él.",
+    "Sí. Pursekin funciona con Docker Compose en un servidor Ubuntu que alquiles o tengas. Con la licencia AGPL‑3.0 solo pagas el servidor, y los datos de tu hogar se quedan en él.",
   "FeaturePageSelfHosting.summary": "Los datos de tu hogar en tu propio servidor.",
   "FeaturePageSelfHosting.how1":
-    "Necesitas un servidor, un dominio y una cuenta de correo para enviar los códigos de registro. Desde tu ordenador, un solo comando copia Financy al servidor, lo compila allí y lo arranca. Su certificado HTTPS se emite y se renueva solo.",
+    "Necesitas un servidor, un dominio y una cuenta de correo para enviar los códigos de registro. Desde tu ordenador, un solo comando copia Pursekin al servidor, lo compila allí y lo arranca. Su certificado HTTPS se emite y se renueva solo.",
   "FeaturePageSelfHosting.how2":
     "Deja la facturación desactivada y cada hogar de tu servidor tendrá todas las funciones, sin límites. Activa la copia de seguridad diaria y cifrada, y la guía de actualización te lleva a cada nueva versión.",
-  "FeaturePageSelfHosting.sameFeaturesQuestion": "¿Le falta alguna función a Financy autoalojado?",
+  "FeaturePageSelfHosting.sameFeaturesQuestion": "¿Le falta alguna función a Pursekin autoalojado?",
   "FeaturePageSelfHosting.sameFeaturesAnswer":
     "No. Es el mismo código. Con la facturación desactivada, cada hogar de tu servidor tiene todas las funciones, sin límite de miembros.",
-  "FeaturePageSelfHosting.mailQuestion": "¿Necesito una cuenta de correo para alojar Financy?",
+  "FeaturePageSelfHosting.mailQuestion": "¿Necesito una cuenta de correo para alojar Pursekin?",
   "FeaturePageSelfHosting.mailAnswer":
-    "Sí. Financy envía un código por correo a cada persona que se registra, así que el servidor necesita una cuenta SMTP de un proveedor de correo. Sin ella, nadie puede crear una cuenta de usuario.",
+    "Sí. Pursekin envía un código por correo a cada persona que se registra, así que el servidor necesita una cuenta SMTP de un proveedor de correo. Sin ella, nadie puede crear una cuenta de usuario.",
   "FeaturePageSelfHosting.moveQuestion":
-    "¿Puedo pasar mi hogar de financy.dev a mi propio servidor?",
+    "¿Puedo pasar mi hogar de pursekin.com a mi propio servidor?",
   "FeaturePageSelfHosting.moveAnswer":
     "Sí. El propietario del hogar lo exporta a un archivo, y tú importas ese archivo en tu servidor como un hogar nuevo.",
   "FeaturePageSelfHosting.backupQuestion":
-    "¿Financy puede hacer copias de seguridad de mi servidor?",
+    "¿Pursekin puede hacer copias de seguridad de mi servidor?",
   "FeaturePageSelfHosting.backupAnswer":
     "Sí. Activa la copia de seguridad diaria: cada 24 horas guarda los datos y los archivos de tu hogar, cifrados, en un almacenamiento fuera del servidor. La guía de copias de seguridad también te acompaña en una restauración de prueba.",
   "FeaturePageSelfHosting.installerQuestion": "¿Hay un instalador de un clic?",
   "FeaturePageSelfHosting.installerAnswer":
-    "Todavía no. Preparas Financy desde tu ordenador con Deno, rsync y git, y un solo comando lo despliega. La guía de alojamiento propio explica cada paso.",
+    "Todavía no. Preparas Pursekin desde tu ordenador con Deno, rsync y git, y un solo comando lo despliega. La guía de alojamiento propio explica cada paso.",
   "FeaturePageSelfHosting.alt":
-    "Página Sistema del panel de administración de Financy: indica que todo funciona, con la base de datos y la caché marcadas como OK.",
+    "Página Sistema del panel de administración de Pursekin: indica que todo funciona, con la base de datos y la caché marcadas como OK.",
   "FeaturePageSelfHosting.caption":
     "Servidor de ejemplo. El panel de administración muestra el estado del servidor que gestionas.",
   "FeaturePageTransfers.name": "Transferencias",
-  "FeaturePageTransfers.title": "Transferencias entre cuentas en distintas monedas",
+  "FeaturePageTransfers.title": "Transferencias entre cuentas en varias monedas",
   "FeaturePageTransfers.description":
-    "Anota el dinero que mueves entre tus cuentas en dos monedas. Financy guarda el importe enviado y el importe recibido.",
+    "Anota el dinero que mueves entre tus cuentas en dos monedas. Pursekin guarda el importe enviado y el importe recibido.",
   "FeaturePageTransfers.h1":
     "¿Puedo registrar una transferencia entre cuentas en distintas monedas?",
   "FeaturePageTransfers.answer":
-    "Sí. Añade una transferencia, elige las dos cuentas y escribe el importe enviado. Escribe también lo que llegó, o déjalo vacío y Financy lo convierte al tipo de cambio de la fecha de la transferencia. Se guardan los dos importes, cada uno en la moneda de su cuenta.",
+    "Sí. Añade una transferencia, elige las dos cuentas y escribe el importe enviado. Escribe también lo que llegó, o déjalo vacío y Pursekin lo convierte al tipo de cambio de la fecha de la transferencia. Se guardan los dos importes, cada uno en la moneda de su cuenta.",
   "FeaturePageTransfers.summary":
     "Registra el dinero que mueves entre tus cuentas y conserva los dos importes.",
   "FeaturePageTransfers.how1":
-    "Elige la cuenta de la que salió el dinero y la cuenta a la que llegó, y escribe el importe enviado. Entre dos monedas, un segundo campo pregunta cuánto llegó. Escríbelo para conservar el tipo de cambio que te cobró tu banco, o déjalo vacío para convertirlo al tipo de cambio de la fecha de la transferencia. Si Financy no tiene tipo de cambio para esa fecha, te pide que escribas el importe.",
+    "Elige la cuenta de la que salió el dinero y la cuenta a la que llegó, y escribe el importe enviado. Entre dos monedas, un segundo campo pregunta cuánto llegó. Escríbelo para conservar el tipo de cambio que te cobró tu banco, o déjalo vacío para convertirlo al tipo de cambio de la fecha de la transferencia. Si Pursekin no tiene tipo de cambio para esa fecha, te pide que escribas el importe.",
   "FeaturePageTransfers.how2":
     "El saldo de cada cuenta cambia según su propio importe. Una transferencia no tiene categoría, así que tus ingresos, tus gastos y tus presupuestos se quedan como estaban.",
   "FeaturePageTransfers.spendingQuestion": "¿Una transferencia cuenta como gasto o como ingreso?",
@@ -600,7 +614,7 @@ export default {
     "No. Una transferencia no tiene categoría y no cuenta en ninguna cifra de ingresos o gastos, tampoco en los presupuestos. Solo cambian los saldos de las dos cuentas.",
   "FeaturePageTransfers.ownAmountQuestion": "¿Puedo anotar el importe que llegó realmente?",
   "FeaturePageTransfers.ownAmountAnswer":
-    "Sí. Escribe lo que recibió la cuenta de destino y Financy guarda ese importe tal como lo escribiste, sin convertirlo. El tipo de cambio que te cobró tu banco queda registrado.",
+    "Sí. Escribe lo que recibió la cuenta de destino y Pursekin guarda ese importe tal como lo escribiste, sin convertirlo. El tipo de cambio que te cobró tu banco queda registrado.",
   "FeaturePageTransfers.feeQuestion":
     "¿Puedo registrar una comisión bancaria en una transferencia?",
   "FeaturePageTransfers.feeAnswer":
@@ -609,11 +623,11 @@ export default {
   "FeaturePageTransfers.repeatAnswer":
     "Todavía no. Una regla recurrente crea un gasto o un ingreso, así que por ahora cada transferencia la añades tú.",
   "FeaturePageTransfers.statementQuestion":
-    "¿Financy puede encontrar transferencias en mi extracto bancario?",
+    "¿Pursekin puede encontrar transferencias en mi extracto bancario?",
   "FeaturePageTransfers.statementAnswer":
-    "Todavía no. La app no tiene una pantalla para importar extractos bancarios, así que no puede proponer transferencias a partir de uno.",
+    "Sí. Al importar un extracto, una fila cuyo importe contrario está en otra de tus cuentas, en la misma moneda y con 3 días de diferencia como mucho, se propone como transferencia entre ambas. Puedes aceptarla o guardar la fila como movimiento.",
   "FeaturePageTransfers.alt":
-    "Pantalla de transferencia de Financy: 500.00 EUR enviados desde Salary account y 18250.00 THB recibidos en Bangkok account, a tu propio tipo de cambio de 1 EUR = 36.5 THB.",
+    "Pantalla de transferencia de Pursekin: 500.00 EUR enviados desde Salary account y 18250.00 THB recibidos en Bangkok account, a tu propio tipo de cambio de 1 EUR = 36.5 THB.",
   "FeaturePageTransfers.caption":
     "Datos de ejemplo. Una transferencia conserva ambos importes, cada uno en la moneda de su cuenta.",
   "FeaturePageBudgets.name": "Presupuestos",
@@ -622,7 +636,7 @@ export default {
     "Fija un límite mensual para cada categoría de gastos y síguelo en vivo con tu hogar. El límite sigue vigente hasta que lo cambies.",
   "FeaturePageBudgets.h1": "¿Puedo fijar un límite mensual por categoría?",
   "FeaturePageBudgets.answer":
-    "Sí. Fija un límite mensual en cualquier categoría de gastos y Financy muestra lo gastado frente a ese límite, en vivo para todo el hogar. El límite sigue vigente en los meses siguientes hasta que lo cambies.",
+    "Sí. Fija un límite mensual en cualquier categoría de gastos y Pursekin muestra lo gastado frente a ese límite, en vivo para todo el hogar. El límite sigue vigente en los meses siguientes hasta que lo cambies.",
   "FeaturePageBudgets.summary": "Un límite mensual por categoría, en vivo para todo el hogar.",
   "FeaturePageBudgets.how1":
     "Abre Presupuestos, elige una categoría de gastos y escribe su límite. El límite se aplica desde ese mes en adelante, y los meses anteriores conservan los límites que tenían. El gasto son los gastos del mes menos los reembolsos.",
@@ -633,18 +647,18 @@ export default {
     "No. Cada mes se mide con su propio límite, así que lo que no gastaste no se suma al mes siguiente.",
   "FeaturePageBudgets.currenciesQuestion": "¿Los gastos en otra moneda cuentan para el límite?",
   "FeaturePageBudgets.currenciesAnswer":
-    "Sí. Financy los convierte a la moneda del límite. Una moneda que aún no tiene tipo de cambio se nombra en la pantalla, en lugar de descartarse en silencio.",
-  "FeaturePageBudgets.warningQuestion": "¿Financy me envía un mensaje cuando supero un límite?",
+    "Sí. Pursekin los convierte a la moneda del límite. Una moneda que aún no tiene tipo de cambio se nombra en la pantalla, en lugar de descartarse en silencio.",
+  "FeaturePageBudgets.warningQuestion": "¿Pursekin me envía un mensaje cuando supero un límite?",
   "FeaturePageBudgets.warningAnswer":
-    "No. Financy no envía ningún mensaje sobre los presupuestos. La pantalla Presupuestos muestra cuánto se pasó del límite cada categoría.",
+    "No. Pursekin no envía ningún mensaje sobre los presupuestos. La pantalla Presupuestos muestra cuánto se pasó del límite cada categoría.",
   "FeaturePageBudgets.envelopesQuestion": "¿Puedo presupuestar con el método de los sobres?",
   "FeaturePageBudgets.envelopesAnswer":
     "Todavía no. Hoy cada categoría tiene un límite mensual. Las pantallas para meter dinero en sobres y moverlo entre ellos aún no existen.",
   "FeaturePageBudgets.planQuestion": "¿Los presupuestos requieren un plan de pago?",
   "FeaturePageBudgets.planAnswer":
-    "Sí. En la nube de Financy, fijar un límite requiere el plan Household; ver los presupuestos y quitar un límite, nunca. En tu propio servidor, con la facturación desactivada, cada hogar puede fijar límites.",
+    "Sí. En la nube de Pursekin, fijar un límite requiere el plan Household; ver los presupuestos y quitar un límite, nunca. En tu propio servidor, con la facturación desactivada, cada hogar puede fijar límites.",
   "FeaturePageBudgets.alt":
-    "Pantalla de presupuestos de Financy de este mes: Groceries €286.40 de €250.00, €36.40 por encima del límite; Rent €1,100.00 de €1,200.00, cerca del límite con €100.00 disponibles; Travel por debajo de su límite de €400.00.",
+    "Pantalla de presupuestos de Pursekin de este mes: Groceries €286.40 de €250.00, €36.40 por encima del límite; Rent €1,100.00 de €1,200.00, cerca del límite con €100.00 disponibles; Travel por debajo de su límite de €400.00.",
   "FeaturePageBudgets.caption": "Datos de ejemplo. La barra te avisa a partir del 80% del límite.",
   "FeaturePageTelegramBot.name": "Bot de Telegram",
   "FeaturePageTelegramBot.title": "Añade gastos y consulta saldos desde Telegram",
@@ -652,22 +666,22 @@ export default {
     "Añade un gasto o un ingreso desde un chat privado de Telegram y consulta tus saldos y el dinero de este mes. Todo va directo a tu hogar.",
   "FeaturePageTelegramBot.h1": "¿Puedo añadir un gasto desde Telegram?",
   "FeaturePageTelegramBot.answer":
-    "Sí. Vincula tu Telegram desde tu perfil de Financy y envía /expense en un chat privado. El bot te pide el importe, te muestra la cuenta y la categoría, y guarda el movimiento cuando pulsas «Guardar».",
+    "Sí. Vincula tu Telegram desde tu perfil de Pursekin y envía /expense en un chat privado. El bot te pide el importe, te muestra la cuenta y la categoría, y guarda el movimiento cuando pulsas «Guardar».",
   "FeaturePageTelegramBot.summary":
     "Añade movimientos y consulta tus saldos desde un chat privado.",
   "FeaturePageTelegramBot.how1":
-    "En tu perfil de Financy, pulsa «Vincular Telegram» y abre el chat. El código sirve una sola vez, durante 10 minutos, y el bot te dice a qué cuenta de usuario pertenece ese código antes de que pulses «Vincular».",
+    "En tu perfil de Pursekin, pulsa «Vincular Telegram» y abre el chat. El código sirve una sola vez, durante 10 minutos, y el bot te dice a qué cuenta de usuario pertenece ese código antes de que pulses «Vincular».",
   "FeaturePageTelegramBot.how2":
     "Envía /expense o /income y el bot te pide el importe. Con los botones cambias la cuenta o la categoría, y «Guardar» anota el movimiento. /balance y /month consultan tus cifras y no cambian nada.",
   "FeaturePageTelegramBot.selfHostQuestion": "¿El bot funciona en un servidor propio?",
   "FeaturePageTelegramBot.selfHostAnswer":
-    "Sí. Crea un bot con BotFather, de Telegram, y pon su token, su nombre de usuario y un secreto de webhook en los ajustes de tu servidor. Mientras no haya un token, el bot sigue apagado y el resto de Financy funciona sin él.",
+    "Sí. Crea un bot con BotFather, de Telegram, y pon su token, su nombre de usuario y un secreto de webhook en los ajustes de tu servidor. Mientras no haya un token, el bot sigue apagado y el resto de Pursekin funciona sin él.",
   "FeaturePageTelegramBot.groupQuestion": "¿Puedo usar el bot en un chat de grupo?",
   "FeaturePageTelegramBot.groupAnswer":
     "No. /expense, /income, /balance y /month solo funcionan en un chat privado, porque una respuesta mostraría las cifras de tu hogar a todo el grupo.",
   "FeaturePageTelegramBot.transferQuestion": "¿Puedo registrar una transferencia desde el bot?",
   "FeaturePageTelegramBot.transferAnswer":
-    "Todavía no. El bot añade gastos e ingresos. Las transferencias entre cuentas se registran en la app de Financy.",
+    "Todavía no. El bot añade gastos e ingresos. Las transferencias entre cuentas se registran en la app de Pursekin.",
   "FeaturePageTelegramBot.voiceQuestion": "¿Puedo enviar una nota de voz o la foto de un recibo?",
   "FeaturePageTelegramBot.voiceAnswer":
     "Todavía no. El bot lee importes escritos y pulsaciones de botones, así que una nota de voz o una foto no añaden nada.",
@@ -675,9 +689,43 @@ export default {
   "FeaturePageTelegramBot.costAnswer":
     "No. El bot no es un complemento de pago. Un movimiento desde el chat cuenta igual que uno desde la app, así que un hogar cuyo plan no admite más movimientos no puede añadirlo en ninguno de los dos sitios.",
   "FeaturePageTelegramBot.alt":
-    "Diálogo Vincular Telegram de Financy, con un botón Abrir Telegram, un mensaje de vinculación de un solo uso para copiar y un aviso de que el código funciona una vez, durante 10 minutos.",
+    "Diálogo Vincular Telegram de Pursekin, con un botón Abrir Telegram, un mensaje de vinculación de un solo uso para copiar y un aviso de que el código funciona una vez, durante 10 minutos.",
   "FeaturePageTelegramBot.caption":
     "Pantalla de ejemplo. Vincula Telegram una vez aquí y añade movimientos desde el chat.",
+  "FeaturePageImport.name": "Importar extractos",
+  "FeaturePageImport.title": "Importa extractos bancarios: CSV, OFX, QIF y más",
+  "FeaturePageImport.description":
+    "Importa el CSV, OFX, QIF, CAMT.053 o MT940 de tu banco. Revisa cada fila, sáltate los duplicados y deshaz la importación en un solo paso.",
+  "FeaturePageImport.h1": "¿Puedo importar mi extracto bancario en Pursekin?",
+  "FeaturePageImport.answer":
+    "Sí. Abre una cuenta, elige Importar un extracto y selecciona el archivo que exportó tu banco. Pursekin sugiere una categoría para cada fila y detecta transferencias a tus otras cuentas, y tú revisas cada fila antes de que se guarde nada.",
+  "FeaturePageImport.summary":
+    "Trae un extracto bancario, revisa cada fila y deshazlo en un solo paso.",
+  "FeaturePageImport.how1":
+    "Elige la cuenta del extracto, una categoría para el dinero que sale y otra para el que entra. Pursekin lee el archivo y asigna sus columnas a la fecha, el importe, el beneficiario, el concepto y la referencia del banco. Puedes cambiar esa asignación, y cada fila muestra si se importará o se saltará.",
+  "FeaturePageImport.how2":
+    "Una fila toma la categoría que elegiste la última vez para su beneficiario o, si no, la que indicaste para el dinero que sale o entra. Si otra de tus cuentas tiene el importe contrario en la misma moneda con 3 días de diferencia como mucho, la fila se propone como transferencia, para que el dinero cuente una sola vez. Al importar, las filas se guardan juntas, y Deshacer la importación las quita juntas.",
+  "FeaturePageImport.duplicatesQuestion":
+    "¿Si importo el mismo extracto dos veces, se duplican los movimientos?",
+  "FeaturePageImport.duplicatesAnswer":
+    "No. Una fila se salta cuando la cuenta ya tiene un movimiento con su referencia bancaria o, si no la hay, con la misma fecha, importe y concepto.",
+  "FeaturePageImport.undoQuestion": "¿Puedo deshacer una importación?",
+  "FeaturePageImport.undoAnswer":
+    "Sí. Deshacer la importación lleva todos sus movimientos y transferencias a los movimientos eliminados, donde puedes restaurarlos durante 30 días, y recupera cualquier movimiento que la importación convirtió en transferencia.",
+  "FeaturePageImport.categoriesQuestion": "¿Pursekin adivina la categoría de cada fila?",
+  "FeaturePageImport.categoriesAnswer":
+    "Sí. Recuerda la categoría que elegiste para cada beneficiario y te la sugiere la próxima vez que aparezca. Puedes cambiar la categoría de cualquier fila antes de importar.",
+  "FeaturePageImport.historyQuestion":
+    "¿Puedo traer mi historial de Firefly III, YNAB o Actual Budget?",
+  "FeaturePageImport.historyAnswer":
+    "Todavía no. La app importa el extracto de una cuenta cada vez. Una pantalla para las exportaciones de esas apps está por llegar.",
+  "FeaturePageImport.pdfQuestion": "¿Puedo importar un extracto en PDF?",
+  "FeaturePageImport.pdfAnswer":
+    "No. Pursekin rechaza los PDF y te pide el archivo que tu banco exporta en CSV, OFX, QFX, QIF, CAMT.053 o MT940.",
+  "FeaturePageImport.alt":
+    "La pantalla de movimientos de Pursekin con gastos de ejemplo, entre ellos un pago en otra moneda con ambos importes.",
+  "FeaturePageImport.caption":
+    "Datos de ejemplo. Las filas importadas llegan a tus movimientos, como cualquiera que escribas.",
   "FeaturePageMissing.title": "Esta página de función no existe",
   "FeaturePageMissing.description":
     "Puede que se haya movido. Todas las funciones están en la página de funciones.",
@@ -685,27 +733,27 @@ export default {
   "FeaturePage.comingFrom": "¿Vienes de {name}? <compare>Lee la comparativa</compare>.",
   "SiteFooter.alternatives": "Alternativas",
   "Alternatives.crumb": "Alternativas",
-  "Alternatives.title": "Financy frente a otras apps de finanzas",
+  "Alternatives.title": "Pursekin frente a otras apps de finanzas",
   "Alternatives.description":
-    "Comparativas de Financy con otras apps para controlar tu dinero. Cada una dice cuándo te conviene más la otra, con datos fechados y con fuente.",
-  "Alternatives.h1": "Financy frente a las herramientas que ya conoces",
+    "Comparativas de Pursekin con otras apps para controlar tu dinero. Cada una dice cuándo te conviene más la otra, con datos fechados y con fuente.",
+  "Alternatives.h1": "Pursekin frente a las herramientas que ya conoces",
   "Alternatives.lead":
     "Cada página dice primero cuándo te conviene más la otra herramienta, y enlaza cada dato sobre ella a sus propias páginas.",
   "Alternative.checked": "Comprobado el <time>{date}</time>",
   "Alternative.glance": "De un vistazo",
-  "Alternative.caption": "Financy y {name}, cara a cara",
+  "Alternative.caption": "Pursekin y {name}, cara a cara",
   "Alternative.better": "Cuándo te conviene otra herramienta",
   "Alternative.moving": "Cómo pasarte desde {name}",
-  "Alternative.next": "Prueba Financy",
+  "Alternative.next": "Prueba Pursekin",
   "Alternative.demo": "Probar la demo",
   "Alternative.selfHost": "Leer la guía para alojarlo tú",
   "Alternative.all": "Todas las comparativas",
   "AlternativeYnab.title": "Alternativa a YNAB con varias monedas",
   "AlternativeYnab.description":
-    "YNAB admite una sola moneda por plan de gastos. Financy lleva cuentas en cualquier moneda y suma las que tienen tipo de cambio.",
+    "YNAB admite una sola moneda por plan de gastos. Pursekin lleva cuentas en cualquier moneda y suma las que tienen tipo de cambio.",
   "AlternativeYnab.h1": "Una alternativa a YNAB con varias monedas",
   "AlternativeYnab.answer":
-    "Quédate en YNAB si presupuestas en una sola moneda y tu banco funciona con su importación directa. Elige Financy si el dinero de tu hogar está en varias monedas y quieres un único total.",
+    "Quédate en YNAB si presupuestas en una sola moneda y tu banco funciona con su importación directa. Elige Pursekin si el dinero de tu hogar está en varias monedas y quieres un único total.",
   "AlternativeYnab.rowCurrencies": "Varias monedas en un mismo presupuesto",
   "AlternativeYnab.rowCurrenciesNote": "YNAB: una moneda por plan de gastos.",
   "AlternativeYnab.rowTotal": "Un total convertido a una moneda principal",
@@ -716,38 +764,38 @@ export default {
     "YNAB: bancos seleccionados de Estados Unidos, Canadá, Reino Unido y la UE.",
   "AlternativeYnab.rowPrice": "Cuesta menos de $50 al año",
   "AlternativeYnab.rowPriceNote":
-    "Financy: gratis si lo alojas tú; la nube costará $40 al año y aún no está abierta. YNAB: $109 al año, más impuestos donde corresponda.",
+    "Pursekin: gratis si lo alojas tú; la nube costará $40 al año y aún no está abierta. YNAB: $109 al año, más impuestos donde corresponda.",
   "AlternativeYnab.sourceFaq": "FAQ de precios de YNAB",
   "AlternativeYnab.sourceCurrencies": "Ayuda de YNAB: varias monedas",
   "AlternativeYnab.sourceTogether": "YNAB Together",
   "AlternativeYnab.sourcePricing": "Precios de YNAB",
   "AlternativeYnab.method":
-    "Cada dato sobre YNAB sale de su propio sitio web, enlazado en su fila. Las filas de Financy recogen solo lo que ya funciona en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
+    "Cada dato sobre YNAB sale de su propio sitio web, enlazado en su fila. Las filas de Pursekin recogen solo lo que ya funciona en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
   "AlternativeYnab.fit":
-    "Financy no se sincroniza automáticamente con el banco, no tiene presupuesto por sobres y todavía no tiene una pantalla para importar extractos bancarios.",
+    "Pursekin no se sincroniza automáticamente con el banco, no tiene presupuesto por sobres y todavía no tiene una pantalla para importar extractos bancarios.",
   "AlternativeYnab.better":
-    "Si presupuestas en una sola moneda, quédate en <ynab>YNAB</ynab>. Para un presupuesto por sobres gratis que puedas alojar tú, mira <actual>Actual Budget</actual>. Si buscas una app de código abierto parecida a Financy, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
+    "Si presupuestas en una sola moneda, quédate en <ynab>YNAB</ynab>. Para un presupuesto por sobres gratis que puedas alojar tú, mira <actual>Actual Budget</actual>. Si buscas una app de código abierto parecida a Pursekin, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
   "AlternativeYnab.moving":
-    "La app de Financy todavía no tiene una pantalla para importar una exportación de YNAB, así que hoy no puedes traer tu historial desde la app. Si tu historial te importa, quédate en YNAB por ahora.",
+    "La app de Pursekin todavía no tiene una pantalla para importar una exportación de YNAB, así que hoy no puedes traer tu historial desde la app. Si tu historial te importa, quédate en YNAB por ahora.",
   "AlternativeYnab.currenciesQuestion": "¿YNAB admite varias monedas?",
   "AlternativeYnab.currenciesAnswer":
-    "En un mismo plan, no. La página de precios de YNAB dice que no se pueden usar varias monedas juntas en un único plan de gastos, y su ayuda recomienda un presupuesto distinto para cada moneda. Financy mantiene cada cuenta en su propia moneda, muestra un único total y nombra cualquier moneda para la que no tenga tipo de cambio.",
+    "En un mismo plan, no. La página de precios de YNAB dice que no se pueden usar varias monedas juntas en un único plan de gastos, y su ayuda recomienda un presupuesto distinto para cada moneda. Pursekin mantiene cada cuenta en su propia moneda, muestra un único total y nombra cualquier moneda para la que no tenga tipo de cambio.",
   "AlternativeYnab.householdQuestion":
-    "¿Puedo compartir Financy con mi hogar como con YNAB Together?",
+    "¿Puedo compartir Pursekin con mi hogar como con YNAB Together?",
   "AlternativeYnab.householdAnswer":
-    "Sí. En un hogar de Financy, cada persona entra con su propio acceso y su rol, y ve las mismas cuentas. YNAB Together tampoco necesita una contraseña compartida.",
-  "AlternativeYnab.dataQuestion": "¿Puedo llevar mis datos de YNAB a Financy?",
+    "Sí. En un hogar de Pursekin, cada persona entra con su propio acceso y su rol, y ve las mismas cuentas. YNAB Together tampoco necesita una contraseña compartida.",
+  "AlternativeYnab.dataQuestion": "¿Puedo llevar mis datos de YNAB a Pursekin?",
   "AlternativeYnab.dataAnswer":
-    "Desde la app, todavía no. Hoy la app de Financy no tiene una pantalla para importar una exportación de YNAB.",
+    "Desde la app, todavía no. Hoy la app de Pursekin no tiene una pantalla para importar una exportación de YNAB.",
   "AlternativeYnab.costQuestion": "¿Cuánto cuesta cada uno?",
   "AlternativeYnab.costAnswer":
-    "YNAB cuesta $109 al año, más impuestos donde corresponda. Financy es gratis si lo alojas tú, con licencia AGPL-3.0. Su nube costará $40 al año por hogar y aún no está abierta.",
+    "YNAB cuesta $109 al año, más impuestos donde corresponda. Pursekin es gratis si lo alojas tú, con licencia AGPL-3.0. Su nube costará $40 al año por hogar y aún no está abierta.",
   "AlternativeActual.title": "Alternativa a Actual Budget con varias monedas",
   "AlternativeActual.description":
-    "Actual Budget aún no admite varias monedas. Financy lleva cuentas en cualquier moneda y suma las que tienen tipo de cambio.",
+    "Actual Budget aún no admite varias monedas. Pursekin lleva cuentas en cualquier moneda y suma las que tienen tipo de cambio.",
   "AlternativeActual.h1": "Una alternativa a Actual Budget con varias monedas",
   "AlternativeActual.answer":
-    "Quédate en Actual Budget si quieres presupuesto por sobres, sincronización bancaria o una app que funcione sin servidor. Elige Financy si el dinero de tu hogar está en varias monedas y quieres un único total.",
+    "Quédate en Actual Budget si quieres presupuesto por sobres, sincronización bancaria o una app que funcione sin servidor. Elige Pursekin si el dinero de tu hogar está en varias monedas y quieres un único total.",
   "AlternativeActual.rowCurrencies": "Cuentas en varias monedas",
   "AlternativeActual.rowCurrenciesNote":
     "Actual Budget: su documentación dice que hay gente trabajando para que admita varias monedas.",
@@ -761,10 +809,10 @@ export default {
   "AlternativeActual.rowBankSyncNote":
     "Actual Budget: a través de proveedores que varían según la región.",
   "AlternativeActual.rowImport": "Importar extractos bancarios desde archivo",
-  "AlternativeActual.rowImportNote": "Financy: CSV, OFX, QIF, CAMT.053 y MT940.",
+  "AlternativeActual.rowImportNote": "Pursekin: CSV, OFX, QIF, CAMT.053 y MT940.",
   "AlternativeActual.rowNoServer": "Funciona sin servidor",
   "AlternativeActual.rowOpenSource": "Gratis y de código abierto",
-  "AlternativeActual.rowOpenSourceNote": "Financy: AGPL-3.0. Actual Budget: MIT.",
+  "AlternativeActual.rowOpenSourceNote": "Pursekin: AGPL-3.0. Actual Budget: MIT.",
   "AlternativeActual.sourceCurrencies": "Docs de Actual: varias monedas",
   "AlternativeActual.sourceMultiUser": "Docs de Actual: varios usuarios",
   "AlternativeActual.sourceSite": "Sitio web de Actual Budget",
@@ -773,32 +821,32 @@ export default {
   "AlternativeActual.sourceInstall": "Docs de Actual: instalación",
   "AlternativeActual.sourceReadme": "README de Actual Budget",
   "AlternativeActual.method":
-    "Cada dato sobre Actual Budget sale de su propio sitio web, su documentación o su repositorio, enlazado en su fila. Las filas de Financy recogen solo lo que ya funciona en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
+    "Cada dato sobre Actual Budget sale de su propio sitio web, su documentación o su repositorio, enlazado en su fila. Las filas de Pursekin recogen solo lo que ya funciona en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
   "AlternativeActual.fit":
-    "Financy no tiene presupuesto por sobres ni sincronización automática con el banco, todavía no tiene una pantalla para importar extractos bancarios y necesita un servidor.",
+    "Pursekin no tiene presupuesto por sobres ni sincronización automática con el banco, todavía no tiene una pantalla para importar extractos bancarios y necesita un servidor.",
   "AlternativeActual.better":
-    "Para un presupuesto por sobres en una sola moneda, quédate en <actual>Actual Budget</actual>. Si buscas una app de código abierto parecida a Financy, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
+    "Para un presupuesto por sobres en una sola moneda, quédate en <actual>Actual Budget</actual>. Si buscas una app de código abierto parecida a Pursekin, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
   "AlternativeActual.moving":
-    "La app de Financy todavía no tiene una pantalla para importar una exportación de Actual Budget, así que hoy no puedes traer tu historial desde la app. Si tu historial te importa, quédate en Actual Budget por ahora.",
+    "La app de Pursekin todavía no tiene una pantalla para importar una exportación de Actual Budget, así que hoy no puedes traer tu historial desde la app. Si tu historial te importa, quédate en Actual Budget por ahora.",
   "AlternativeActual.currenciesQuestion": "¿Actual Budget admite varias monedas?",
   "AlternativeActual.currenciesAnswer":
-    "Todavía no. Su documentación dice que no admite varias monedas, que hay gente trabajando en ello, y describe una solución alternativa experimental con plantillas de reglas. Financy mantiene cada cuenta en su propia moneda, muestra un único total y nombra cualquier moneda para la que no tenga tipo de cambio.",
+    "Todavía no. Su documentación dice que no admite varias monedas, que hay gente trabajando en ello, y describe una solución alternativa experimental con plantillas de reglas. Pursekin mantiene cada cuenta en su propia moneda, muestra un único total y nombra cualquier moneda para la que no tenga tipo de cambio.",
   "AlternativeActual.envelopesQuestion":
-    "¿Financy es un presupuesto por sobres como Actual Budget?",
+    "¿Pursekin es un presupuesto por sobres como Actual Budget?",
   "AlternativeActual.envelopesAnswer":
-    "No. Hoy la app de Financy no tiene presupuesto por sobres. Si quieres sobres, quédate en Actual Budget.",
-  "AlternativeActual.dataQuestion": "¿Puedo llevar mis datos de Actual Budget a Financy?",
+    "No. Hoy la app de Pursekin no tiene presupuesto por sobres. Si quieres sobres, quédate en Actual Budget.",
+  "AlternativeActual.dataQuestion": "¿Puedo llevar mis datos de Actual Budget a Pursekin?",
   "AlternativeActual.dataAnswer":
-    "Desde la app, todavía no. Hoy la app de Financy no tiene una pantalla para importar una exportación de Actual Budget.",
+    "Desde la app, todavía no. Hoy la app de Pursekin no tiene una pantalla para importar una exportación de Actual Budget.",
   "AlternativeActual.costQuestion": "¿Cuánto cuesta cada uno?",
   "AlternativeActual.costAnswer":
-    "Los dos son gratis si los alojas tú. Actual Budget tiene licencia MIT y Financy, AGPL-3.0. La nube de Financy costará $40 al año por hogar y aún no está abierta.",
+    "Los dos son gratis si los alojas tú. Actual Budget tiene licencia MIT y Pursekin, AGPL-3.0. La nube de Pursekin costará $40 al año por hogar y aún no está abierta.",
   "AlternativeFirefly.title": "Alternativa a Firefly III para parejas",
   "AlternativeFirefly.description":
-    "Firefly III da un solo acceso por administración. En Financy la pareja lleva un presupuesto común, cada uno con su acceso, en cualquier moneda.",
+    "Firefly III da un solo acceso por administración. En Pursekin la pareja lleva un presupuesto común, cada uno con su acceso, en cualquier moneda.",
   "AlternativeFirefly.h1": "Una alternativa a Firefly III para el presupuesto en pareja",
   "AlternativeFirefly.answer":
-    "Quédate en Firefly III si llevas tus cuentas solo o quieres contabilidad por partida doble. Elige Financy si tu pareja debe entrar con su propio acceso y tu dinero está en varias monedas.",
+    "Quédate en Firefly III si llevas tus cuentas solo o quieres contabilidad por partida doble. Elige Pursekin si tu pareja debe entrar con su propio acceso y tu dinero está en varias monedas.",
   "AlternativeFirefly.rowLogins":
     "Cada miembro de la pareja entra con su propio acceso y ve las mismas cuentas",
   "AlternativeFirefly.rowLoginsNote":
@@ -814,7 +862,7 @@ export default {
   "AlternativeFirefly.rowDoubleEntry": "Contabilidad por partida doble",
   "AlternativeFirefly.rowImport": "Importar extractos bancarios desde archivo",
   "AlternativeFirefly.rowImportNote":
-    "Financy: CSV, OFX, QIF, CAMT.053 y MT940, en la propia app. Firefly III: con su Data Importer, que va aparte.",
+    "Pursekin: CSV, OFX, QIF, CAMT.053 y MT940, en la propia app. Firefly III: con su Data Importer, que va aparte.",
   "AlternativeFirefly.rowSelfHost": "Gratis para alojarlo tú, con licencia AGPL-3.0",
   "AlternativeFirefly.sourceFaq": "FAQ de Firefly III",
   "AlternativeFirefly.sourceCurrencies": "Docs de Firefly III: monedas",
@@ -822,32 +870,32 @@ export default {
   "AlternativeFirefly.sourceReadme": "README de Firefly III",
   "AlternativeFirefly.sourceImporter": "Docs de Firefly III: importar datos",
   "AlternativeFirefly.method":
-    "Cada dato sobre Firefly III sale de su propia documentación o de su README, enlazado en su fila. Las filas de Financy recogen solo lo que ya funciona en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
+    "Cada dato sobre Firefly III sale de su propia documentación o de su README, enlazado en su fila. Las filas de Pursekin recogen solo lo que ya funciona en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
   "AlternativeFirefly.fit":
-    "Financy no es contabilidad por partida doble, no se sincroniza automáticamente con el banco y todavía no puede importar extractos bancarios.",
+    "Pursekin no es contabilidad por partida doble, no se sincroniza automáticamente con el banco y todavía no puede importar extractos bancarios.",
   "AlternativeFirefly.better":
-    "Para la partida doble, quédate en <firefly>Firefly III</firefly> o mira <gnucash>GnuCash</gnucash>, <beancount>Beancount</beancount> o <hledger>hledger</hledger>. Si buscas una app de código abierto parecida a Financy, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
+    "Para la partida doble, quédate en <firefly>Firefly III</firefly> o mira <gnucash>GnuCash</gnucash>, <beancount>Beancount</beancount> o <hledger>hledger</hledger>. Si buscas una app de código abierto parecida a Pursekin, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
   "AlternativeFirefly.moving":
-    "Financy todavía no puede importar una exportación de Firefly III, así que hoy no puedes pasar tu historial a la app. Si tu historial te importa, quédate en Firefly III por ahora.",
+    "Pursekin todavía no puede importar una exportación de Firefly III, así que hoy no puedes pasar tu historial a la app. Si tu historial te importa, quédate en Firefly III por ahora.",
   "AlternativeFirefly.loginQuestion":
     "¿Podemos usar Firefly III en pareja, cada uno con su propio acceso?",
   "AlternativeFirefly.loginAnswer":
-    "Hoy no. La FAQ de Firefly III dice que cada administración está ligada a un solo usuario, así que una pareja comparte un usuario y una contraseña; está previsto un modelo para compartir. En Financy cada uno entra con su propio acceso y su rol, y ambos ven las mismas cuentas.",
-  "AlternativeFirefly.doubleEntryQuestion": "¿Financy usa partida doble como Firefly III?",
+    "Hoy no. La FAQ de Firefly III dice que cada administración está ligada a un solo usuario, así que una pareja comparte un usuario y una contraseña; está previsto un modelo para compartir. En Pursekin cada uno entra con su propio acceso y su rol, y ambos ven las mismas cuentas.",
+  "AlternativeFirefly.doubleEntryQuestion": "¿Pursekin usa partida doble como Firefly III?",
   "AlternativeFirefly.doubleEntryAnswer":
-    "No. En Financy una cuenta guarda dinero, una categoría dice por qué se movió y una transferencia es un solo registro con dos lados. Para la partida doble, quédate en Firefly III o prueba GnuCash, Beancount o hledger.",
-  "AlternativeFirefly.dataQuestion": "¿Puedo llevar mis datos de Firefly III a Financy?",
+    "No. En Pursekin una cuenta guarda dinero, una categoría dice por qué se movió y una transferencia es un solo registro con dos lados. Para la partida doble, quédate en Firefly III o prueba GnuCash, Beancount o hledger.",
+  "AlternativeFirefly.dataQuestion": "¿Puedo llevar mis datos de Firefly III a Pursekin?",
   "AlternativeFirefly.dataAnswer":
-    "Todavía no. Hoy Financy no puede importar en la app una exportación de Firefly III.",
+    "Todavía no. Hoy Pursekin no puede importar en la app una exportación de Firefly III.",
   "AlternativeFirefly.costQuestion": "¿Cuánto cuesta cada uno?",
   "AlternativeFirefly.costAnswer":
-    "Los dos son gratis si los alojas tú, con licencia AGPL-3.0. Según la FAQ de Firefly III, su creador no ofrece una versión alojada. La nube de Financy será un plan de pago.",
+    "Los dos son gratis si los alojas tú, con licencia AGPL-3.0. Según la FAQ de Firefly III, su creador no ofrece una versión alojada. La nube de Pursekin será un plan de pago.",
   "AlternativeMonarch.title": "Alternativa a Monarch Money para Europa",
   "AlternativeMonarch.description":
-    "Monarch Money solo funciona en EE. UU. y Canadá, en dólares. Financy lleva cuentas en cualquier moneda y suma las que tienen tipo de cambio.",
+    "Monarch Money solo funciona en EE. UU. y Canadá, en dólares. Pursekin lleva cuentas en cualquier moneda y suma las que tienen tipo de cambio.",
   "AlternativeMonarch.h1": "Una alternativa a Monarch Money para Europa",
   "AlternativeMonarch.answer":
-    "Quédate en Monarch Money si vives en EE. UU. o Canadá, tienes tu dinero en dólares estadounidenses o canadienses y quieres sincronización automática con el banco y seguimiento de inversiones. Elige Financy si vives en Europa o en el Reino Unido, o si el dinero de tu hogar está en varias monedas y quieres un único total.",
+    "Quédate en Monarch Money si vives en EE. UU. o Canadá, tienes tu dinero en dólares estadounidenses o canadienses y quieres sincronización automática con el banco y seguimiento de inversiones. Elige Pursekin si vives en Europa o en el Reino Unido, o si el dinero de tu hogar está en varias monedas y quieres un único total.",
   "AlternativeMonarch.rowCurrencies": "Cuentas en varias monedas",
   "AlternativeMonarch.rowCurrenciesNote":
     "Monarch: muestra todos los importes con $ y recomienda solo cuentas en USD o CAD.",
@@ -856,17 +904,17 @@ export default {
     "Monarch no convierte ninguna moneda, así que con cuentas en distintas monedas los totales engañan.",
   "AlternativeMonarch.rowEurope": "Disponible en Europa y el Reino Unido",
   "AlternativeMonarch.rowEuropeNote":
-    "Monarch: solo EE. UU. y Canadá. Financy: alójalo donde quieras; la nube aún no está abierta.",
+    "Monarch: solo EE. UU. y Canadá. Pursekin: alójalo donde quieras; la nube aún no está abierta.",
   "AlternativeMonarch.rowLogins": "Cada persona del hogar entra con su propio acceso",
   "AlternativeMonarch.rowBankSync": "Sincronización automática con el banco",
   "AlternativeMonarch.rowBankSyncNote": "Monarch: a través de Plaid, Mastercard (Finicity) y MX.",
   "AlternativeMonarch.rowInvestments": "Carteras de inversión y su rentabilidad",
   "AlternativeMonarch.rowOpenSource": "Código abierto y gratis si lo alojas tú",
   "AlternativeMonarch.rowOpenSourceNote":
-    "Financy: AGPL-3.0. Las condiciones de Monarch prohíben intentar descubrir su código fuente.",
+    "Pursekin: AGPL-3.0. Las condiciones de Monarch prohíben intentar descubrir su código fuente.",
   "AlternativeMonarch.rowPrice": "Cuesta menos de $50 al año",
   "AlternativeMonarch.rowPriceNote":
-    "Financy: gratis si lo alojas tú; la nube costará $40 al año y aún no está abierta. Monarch: desde $99,99 al año.",
+    "Pursekin: gratis si lo alojas tú; la nube costará $40 al año y aún no está abierta. Monarch: desde $99,99 al año.",
   "AlternativeMonarch.sourceCurrencies": "Ayuda de Monarch: monedas",
   "AlternativeMonarch.sourceFaq": "FAQ de Monarch",
   "AlternativeMonarch.sourceHouseholds": "Ayuda de Monarch: hogares",
@@ -875,28 +923,28 @@ export default {
   "AlternativeMonarch.sourceTerms": "Condiciones de servicio de Monarch",
   "AlternativeMonarch.sourcePricing": "Precios de Monarch",
   "AlternativeMonarch.method":
-    "Cada dato sobre Monarch Money viene del centro de ayuda, la página de precios o las condiciones de Monarch, enlazados en su fila. Las filas de Financy solo indican lo que funciona hoy en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
+    "Cada dato sobre Monarch Money viene del centro de ayuda, la página de precios o las condiciones de Monarch, enlazados en su fila. Las filas de Pursekin solo indican lo que funciona hoy en la app. Revisamos cada fila cada tres meses y solo entonces cambiamos la fecha. ¿Ves algo desactualizado? Escribe a <mail>{email}</mail>.",
   "AlternativeMonarch.fit":
-    "Financy todavía no tiene sincronización automática con el banco, seguimiento de inversiones ni una pantalla para importar extractos bancarios.",
+    "Pursekin todavía no tiene sincronización automática con el banco, seguimiento de inversiones ni una pantalla para importar extractos bancarios.",
   "AlternativeMonarch.better":
-    "Si vives en EE. UU. o Canadá y quieres sincronización bancaria e inversiones en una sola app, quédate en <monarch>Monarch Money</monarch>. Si buscas una app de código abierto parecida a Financy, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
+    "Si vives en EE. UU. o Canadá y quieres sincronización bancaria e inversiones en una sola app, quédate en <monarch>Monarch Money</monarch>. Si buscas una app de código abierto parecida a Pursekin, la más cercana es <sure>Sure</sure>: también AGPL-3.0, y la alojas tú con Docker.",
   "AlternativeMonarch.moving":
-    "Financy todavía no puede importar una exportación de Monarch, así que hoy no puedes pasar tu historial a la app. Si tu historial te importa, quédate en Monarch por ahora.",
+    "Pursekin todavía no puede importar una exportación de Monarch, así que hoy no puedes pasar tu historial a la app. Si tu historial te importa, quédate en Monarch por ahora.",
   "AlternativeMonarch.currenciesQuestion": "¿Monarch Money admite varias monedas?",
   "AlternativeMonarch.currenciesAnswer":
-    "No. El centro de ayuda de Monarch dice que muestra todos los importes con el símbolo $, que no distingue monedas ni las convierte, que recomienda conectar solo cuentas en USD o CAD y que no tiene planes de añadir otras monedas. Financy mantiene cada cuenta en su propia moneda, muestra un único total e indica qué monedas no tienen tipo de cambio.",
+    "No. El centro de ayuda de Monarch dice que muestra todos los importes con el símbolo $, que no distingue monedas ni las convierte, que recomienda conectar solo cuentas en USD o CAD y que no tiene planes de añadir otras monedas. Pursekin mantiene cada cuenta en su propia moneda, muestra un único total e indica qué monedas no tienen tipo de cambio.",
   "AlternativeMonarch.europeQuestion": "¿Monarch Money está disponible en Europa o el Reino Unido?",
   "AlternativeMonarch.europeAnswer":
-    "No. La FAQ de Monarch dice que solo está disponible en EE. UU. y Canadá. Financy funciona donde lo alojes; su nube aún no está abierta.",
-  "AlternativeMonarch.dataQuestion": "¿Puedo llevar mis datos de Monarch a Financy?",
+    "No. La FAQ de Monarch dice que solo está disponible en EE. UU. y Canadá. Pursekin funciona donde lo alojes; su nube aún no está abierta.",
+  "AlternativeMonarch.dataQuestion": "¿Puedo llevar mis datos de Monarch a Pursekin?",
   "AlternativeMonarch.dataAnswer":
-    "Todavía no. Hoy Financy no puede importar una exportación de Monarch.",
+    "Todavía no. Hoy Pursekin no puede importar una exportación de Monarch.",
   "AlternativeMonarch.costQuestion": "¿Cuánto cuesta cada uno?",
   "AlternativeMonarch.costAnswer":
-    "El plan Core de Monarch cuesta $99,99 al año o $14,99 al mes, y el Plus $199,99 al año. Financy es gratis si lo alojas tú, con licencia AGPL-3.0. Su nube costará $40 al año por hogar y aún no está abierta.",
+    "El plan Core de Monarch cuesta $99,99 al año o $14,99 al mes, y el Plus $199,99 al año. Pursekin es gratis si lo alojas tú, con licencia AGPL-3.0. Su nube costará $40 al año por hogar y aún no está abierta.",
   "ErrorPage.status": "Ver qué funciona hoy",
   "HomeHero.notify": "Avísame",
-  "HomeHero.selfHost": "Aloja Financy tú mismo",
+  "HomeHero.selfHost": "Aloja Pursekin tú mismo",
   "HomeProof.languages": "idiomas en la app y en este sitio",
   "HomeStatus.selfHost": "Funciona en tu propio servidor con Docker Compose",
   "HomeStatus.building": "En construcción",
@@ -925,17 +973,17 @@ export default {
   "HomeWays.cloudTitle": "La nube",
   "HomeWays.cloudText":
     "Aún no está abierta. El mismo código, sin que tengas que mantener un servidor, en un plan de pago.",
-  "HomeFaq.useQuestion": "¿Puedo usar Financy hoy?",
+  "HomeFaq.useQuestion": "¿Puedo usar Pursekin hoy?",
   "HomeFaq.currencyQuestion": "¿Qué monedas admite?",
   "HomeFaq.currencyAnswer":
     "Cualquier combinación de monedas, además de Bitcoin y Ethereum en una cuenta cripto. Cada movimiento guarda su importe original junto al convertido, y los totales se muestran en la moneda principal del hogar. Las criptomonedas llegan con una transferencia desde otra cuenta que guarda ambos importes, lo que se pagó y lo que entró, y los totales las valoran al precio de hoy de CoinGecko, con su fecha.",
   "HomeFaq.ratesQuestion": "¿De dónde salen los tipos de cambio?",
   "HomeFaq.ratesAnswer":
     "Del Banco Central Europeo: los consultamos cada día hábil a través de Frankfurter, un servicio público y gratuito. Cada total convertido muestra la fecha de los tipos que usó. Una moneda sin tipo de cambio aparece nombrada y queda fuera del total; nunca se cuenta como 1. En construcción.",
-  "HomeFaq.bankQuestion": "¿Financy se conecta a mi banco?",
+  "HomeFaq.bankQuestion": "¿Pursekin se conecta a mi banco?",
   "HomeFaq.bankAnswer":
     "No. La importación de extractos bancarios está prevista para la primera versión.",
-  "HomeFaq.stopsQuestion": "¿Qué pasa si Financy deja de desarrollarse?",
+  "HomeFaq.stopsQuestion": "¿Qué pasa si Pursekin deja de desarrollarse?",
   "HomeFaq.stopsAnswer":
     "El código está en GitHub bajo AGPL‑3.0, así que cualquiera puede seguir ejecutándolo, y puedes exportar tus datos cuando quieras.",
   "SiteFooter.aboutHint": "(abre antonshubin.com)",
@@ -951,10 +999,10 @@ export default {
   "FeatureAccounts.nav": "Cuentas",
   "FeatureAccounts.title": "Cada cuenta en su propia moneda",
   "Features.description":
-    "Financy hoy: cuentas y movimientos en cualquier moneda, presupuestos mensuales, hogares con roles, sincronización, app sin conexión y nueve idiomas.",
-  "Features.title": "Funciones de Financy: cuentas, hogares, sincronización",
+    "Pursekin hoy: cuentas y movimientos en cualquier moneda, presupuestos mensuales, hogares con roles, sincronización, app sin conexión y nueve idiomas.",
+  "Features.title": "Funciones de Pursekin: cuentas, hogares, sincronización",
   "FeaturesHero.lead":
-    "Financy se está reconstruyendo desde cero. Lo que funciona hoy: cuentas en cualquier moneda, sus categorías, movimientos, transferencias entre cuentas y presupuestos mensuales, y la base que hay debajo: inicio de sesión, uso compartido con roles, cambios en tiempo real, una app sin conexión, exportación, nueve idiomas y tu propio servidor. Cada sección enlaza al código que la hace.",
+    "Pursekin se está reconstruyendo desde cero. Lo que funciona hoy: cuentas en cualquier moneda, sus categorías, movimientos, transferencias entre cuentas y presupuestos mensuales, y la base que hay debajo: inicio de sesión, uso compartido con roles, cambios en tiempo real, una app sin conexión, exportación, nueve idiomas y tu propio servidor. Cada sección enlaza al código que la hace.",
   "FeaturesHero.note":
     "El resumen del mes aún no está. <status>Mira en qué punto va la reconstrucción</status>.",
   "HomeFaq.useAnswer":
@@ -1004,7 +1052,7 @@ export default {
   "FeatureRecurring.nav": "Movimientos recurrentes",
   "FeatureRecurring.title": "Alquiler, sueldo y suscripciones que se anotan solos",
   "FeatureRecurring.lead":
-    "Añade un movimiento recurrente una sola vez: a diario, cada semana los días que elijas, cada mes o cada año, hasta una fecha o un número de veces. Financy anota cada movimiento en su fecha, convertido al cambio de ese día, y muestra los próximos 30 días para que puedas saltarte uno.",
+    "Añade un movimiento recurrente una sola vez: a diario, cada semana los días que elijas, cada mes o cada año, hasta una fecha o un número de veces. Pursekin anota cada movimiento en su fecha, convertido al cambio de ese día, y muestra los próximos 30 días para que puedas saltarte uno.",
   "FeatureRecurring.fact1":
     "Un movimiento mensual cae en un día del 1 al 28 o en el último día del mes, así no se salta ningún mes",
   "FeatureRecurring.fact2":
@@ -1029,7 +1077,7 @@ export default {
   "FeatureTransactions.nav": "Movimientos",
   "FeatureTransactions.title": "Cada gasto e ingreso, en la moneda en que pagaste",
   "FeatureTransactions.lead":
-    "Escribe un importe y pulsa Enter. La cuenta, la categoría y la fecha salen de tu último movimiento. Si pagas en otra moneda, Financy lo convierte al tipo de cambio de ese día, o escribes lo que cobró tu banco.",
+    "Escribe un importe y pulsa Enter. La cuenta, la categoría y la fecha salen de tu último movimiento. Si pagas en otra moneda, Pursekin lo convierte al tipo de cambio de ese día, o escribes lo que cobró tu banco.",
   "FeatureTransactions.fact1": "Se guardan los dos importes, y el convertido queda marcado",
   "FeatureTransactions.fact2":
     "La búsqueda y los filtros usan la copia del dispositivo, así que la lista funciona sin conexión",
@@ -1047,26 +1095,24 @@ export default {
   "FeatureTransfers.fact3":
     "Una transferencia añadida sin conexión espera en tu dispositivo y se envía cuando vuelves a tener conexión",
   "FeatureTransfers.fact4": "Una transferencia eliminada se puede restaurar durante 30 días",
-  "FeatureTransfers.notYetStatement":
-    "Transferencias propuestas a partir de un extracto bancario importado",
   "FeatureTransfers.notYetRepeating": "Transferencias que se repiten de forma programada",
   "FeatureTransfers.code": "Ver el código de las transferencias",
   "AudiencePage.demo": "Probar la demo",
   "AudiencePage.demoNote": "Datos de ejemplo, sin crear una cuenta de usuario.",
-  "AudiencePage.limits": "Lo que Financy no hace",
+  "AudiencePage.limits": "Lo que Pursekin no hace",
   "AudiencePage.also": "También para",
-  "AudiencePage.listTitle": "Financy para tu situación",
+  "AudiencePage.listTitle": "Pursekin para tu situación",
   "AudienceExpats.name": "Expatriados",
   "AudienceExpats.title": "Gastos en dos monedas si vives en el extranjero",
   "AudienceExpats.description":
-    "¿Ganas en una moneda y gastas en otra? Financy mantiene cada cuenta en su propia moneda y te muestra un único total en tu moneda principal.",
+    "¿Ganas en una moneda y gastas en otra? Pursekin mantiene cada cuenta en su propia moneda y te muestra un único total en tu moneda principal.",
   "AudienceExpats.h1": "Gastos en dos monedas si vives en el extranjero, con un solo total",
   "AudienceExpats.answer":
-    "Ganas en una moneda y gastas en otra, así que ningún saldo te dice por sí solo cómo vas. Financy mantiene cada cuenta en su propia moneda y las suma en la moneda principal de tu hogar.",
+    "Ganas en una moneda y gastas en otra, así que ningún saldo te dice por sí solo cómo vas. Pursekin mantiene cada cuenta en su propia moneda y las suma en la moneda principal de tu hogar.",
   "AudienceExpats.how1":
     "Añade una cuenta por cada sitio donde tengas dinero, como una cuenta de sueldo en euros y una cuenta local en baht tailandeses. Cada una conserva su moneda, y los totales se muestran en la moneda principal de tu hogar.",
   "AudienceExpats.how2":
-    "Cuando pagas en otra moneda, el movimiento guarda los dos importes. Escribe tú ambos y Financy conservará el tipo de cambio que tu banco aplicó de verdad. Un tipo posterior nunca lo reescribe, y una transferencia entre monedas registra los dos lados.",
+    "Cuando pagas en otra moneda, el movimiento guarda los dos importes. Escribe tú ambos y Pursekin conservará el tipo de cambio que tu banco aplicó de verdad. Un tipo posterior nunca lo reescribe, y una transferencia entre monedas registra los dos lados.",
   "AudienceExpats.how3":
     "Los totales convertidos usan un tipo de cambio diario publicado, así que pueden diferir un poco de lo que te cobró tu banco.",
   "AudienceExpats.blockTitle": "Qué monedas se convierten solas",
@@ -1077,26 +1123,26 @@ export default {
   "AudienceExpats.limit3": "Dar asesoramiento financiero o fiscal.",
   "AudienceExpats.q1": "¿Puedo registrar el tipo de cambio que me aplicó mi banco?",
   "AudienceExpats.a1":
-    "Sí. Escribe los dos importes en un movimiento en otra moneda y Financy conservará el tipo de cambio que tu banco aplicó de verdad.",
+    "Sí. Escribe los dos importes en un movimiento en otra moneda y Pursekin conservará el tipo de cambio que tu banco aplicó de verdad.",
   "AudienceExpats.q2": "¿Un nuevo tipo de cambio modifica mis movimientos anteriores?",
   "AudienceExpats.a2":
     "No. Un movimiento en otra moneda conserva los dos importes, y un tipo posterior nunca lo reescribe.",
-  "AudienceExpats.q3": "¿Financy convierte todas las monedas?",
+  "AudienceExpats.q3": "¿Pursekin convierte todas las monedas?",
   "AudienceExpats.a3":
     "No. Los tipos de cambio diarios del Banco Central Europeo cubren unas 30 monedas.",
-  "AudienceExpats.q4": "¿Puedo importar mis extractos bancarios a Financy?",
+  "AudienceExpats.q4": "¿Puedo importar mis extractos bancarios a Pursekin?",
   "AudienceExpats.a4":
     "Todavía no. Por ahora añades los movimientos tú, y los movimientos recurrentes cubren los habituales.",
   "AudienceExpats.alt":
-    "Pantalla de cuentas de Financy con cuentas de ejemplo, cada una en su propia moneda, bajo un único total.",
+    "Pantalla de cuentas de Pursekin con cuentas de ejemplo, cada una en su propia moneda, bajo un único total.",
   "AudienceExpats.caption": "Datos de ejemplo. Cada cuenta conserva su propia moneda.",
   "AudienceCouples.name": "Parejas",
   "AudienceCouples.title": "Finanzas en pareja: dinero común y separado",
   "AudienceCouples.description":
-    "¿Compartes parte del dinero y otra la mantienes separada? Usa un hogar de Financy en común y otro para tu dinero, con una sola cuenta de usuario.",
+    "¿Compartes parte del dinero y otra la mantienes separada? Usa un hogar de Pursekin en común y otro para tu dinero, con una sola cuenta de usuario.",
   "AudienceCouples.h1": "Finanzas en pareja: dinero común y separado en una sola app",
   "AudienceCouples.answer":
-    "Compartes parte de tu dinero con tu pareja y otra parte la mantienes separada. En Financy, eso son dos hogares: todos los miembros de un hogar ven todas sus cuentas y movimientos, así que el dinero separado va en un segundo hogar del que tu pareja no es miembro. Con una sola cuenta de usuario cambias de uno a otro.",
+    "Compartes parte de tu dinero con tu pareja y otra parte la mantienes separada. En Pursekin, eso son dos hogares: todos los miembros de un hogar ven todas sus cuentas y movimientos, así que el dinero separado va en un segundo hogar del que tu pareja no es miembro. Con una sola cuenta de usuario cambias de uno a otro.",
   "AudienceCouples.how1":
     "Crea un hogar para el dinero en común e invita a tu pareja con un enlace, con el rol de administrador, para que también pueda gestionarlo. Tu pareja y tú ven las mismas cuentas y presupuestos, y los cambios aparecen al momento en todos los dispositivos abiertos.",
   "AudienceCouples.how2":
@@ -1109,7 +1155,7 @@ export default {
   "AudienceCouples.yoursTerm": "Lo tuyo",
   "AudienceCouples.yoursDetail": "Un hogar solo de tu pareja.",
   "AudienceCouples.blockNote":
-    "En la nube de Financy, cada hogar tiene su propio plan, a {monthly} al mes o {yearly} al año. El registro en la nube todavía no está abierto. Alojarlo tú es gratis.",
+    "En la nube de Pursekin, cada hogar tiene su propio plan, a {monthly} al mes o {yearly} al año. El registro en la nube todavía no está abierto. Alojarlo tú es gratis.",
   "AudienceCouples.limit1": "Ocultar una cuenta dentro de un hogar compartido.",
   "AudienceCouples.limit2": "Repartir gastos o calcular quién debe a quién.",
   "AudienceCouples.limit3": "Conectarse a tu banco: los movimientos los añades tú.",
@@ -1119,26 +1165,26 @@ export default {
   "AudienceCouples.q2": "¿Un segundo hogar oculta mi dinero a mi pareja?",
   "AudienceCouples.a2":
     "No. Mantiene ese dinero fuera del hogar que compartes, pero no es un lugar seguro para nada que tu pareja no deba encontrar. Cualquiera que pueda abrir tu dispositivo con la sesión iniciada puede cambiar a él.",
-  "AudienceCouples.q3": "¿Un segundo hogar cuesta más en la nube de Financy?",
+  "AudienceCouples.q3": "¿Un segundo hogar cuesta más en la nube de Pursekin?",
   "AudienceCouples.a3":
     "Sí. Cada hogar tiene su propio plan, a {monthly} al mes o {yearly} al año. Invitar a tu pareja a un hogar no cuesta nada más.",
-  "AudienceCouples.q4": "¿Financy reparte los gastos entre mi pareja y yo?",
+  "AudienceCouples.q4": "¿Pursekin reparte los gastos entre mi pareja y yo?",
   "AudienceCouples.a4":
-    "No. Financy no reparte gastos. Muestra a todos los miembros de un hogar las mismas cuentas y movimientos.",
+    "No. Pursekin no reparte gastos. Muestra a todos los miembros de un hogar las mismas cuentas y movimientos.",
   "AudienceCouples.alt":
-    "Resumen de Financy del mes de un hogar compartido, con los ingresos, los gastos y lo que queda.",
+    "Resumen de Pursekin del mes de un hogar compartido, con los ingresos, los gastos y lo que queda.",
   "AudienceCouples.caption": "Datos de ejemplo. Tu pareja y tú ven el mismo mes.",
   "AudienceFamilies.name": "Familias",
   "AudienceFamilies.title": "App de presupuesto familiar autoalojada",
   "AudienceFamilies.description":
-    "¿El presupuesto familiar en tu propio servidor? Financy funciona con Docker Compose bajo AGPL‑3.0, con todas las funciones y sin límite de miembros.",
+    "¿El presupuesto familiar en tu propio servidor? Pursekin funciona con Docker Compose bajo AGPL‑3.0, con todas las funciones y sin límite de miembros.",
   "AudienceFamilies.h1": "Una app de presupuesto para toda la familia, en tu propio servidor",
   "AudienceFamilies.answer":
-    "Tu familia quiere un solo presupuesto, en un servidor que controlas tú. Financy funciona con Docker Compose, con todas las funciones y sin límite de miembros, y cada persona entra con su propia cuenta de usuario y su rol.",
+    "Tu familia quiere un solo presupuesto, en un servidor que controlas tú. Pursekin funciona con Docker Compose, con todas las funciones y sin límite de miembros, y cada persona entra con su propia cuenta de usuario y su rol.",
   "AudienceFamilies.how1":
-    "Una persona pone en marcha Financy en tu propio servidor con Docker Compose y se encarga de las copias de seguridad. El resto solo tiene que iniciar sesión.",
+    "Una persona pone en marcha Pursekin en tu propio servidor con Docker Compose y se encarga de las copias de seguridad. El resto solo tiene que iniciar sesión.",
   "AudienceFamilies.how2":
-    "Fija límites mensuales por categoría, agrupa categorías bajo una principal y añade movimientos recurrentes para los pagos habituales. Financy se instala desde el navegador y se abre sin conexión, y los movimientos añadidos sin conexión se envían al recuperarla. En la app, un hogar se llama grupo.",
+    "Fija límites mensuales por categoría, agrupa categorías bajo una principal y añade movimientos recurrentes para los pagos habituales. Pursekin se instala desde el navegador y se abre sin conexión, y los movimientos añadidos sin conexión se envían al recuperarla. En la app, un hogar se llama grupo.",
   "AudienceFamilies.blockTitle": "Quién puede hacer qué",
   "AudienceFamilies.editorTerm": "Editor",
   "AudienceFamilies.editorDetail": "Añade y cambia cuentas, movimientos y presupuestos.",
@@ -1149,40 +1195,40 @@ export default {
   "AudienceFamilies.limit1": "Ofrecer cuentas de usuario para niños o dinero de bolsillo.",
   "AudienceFamilies.limit2": "Ocultar cuentas a otros miembros.",
   "AudienceFamilies.limit3": "Conectarse a tu banco: los movimientos los añades tú.",
-  "AudienceFamilies.q1": "¿A Financy autoalojado le falta alguna función?",
+  "AudienceFamilies.q1": "¿A Pursekin autoalojado le falta alguna función?",
   "AudienceFamilies.a1":
     "No. Es el mismo código, con todas las funciones y sin límite de miembros.",
   "AudienceFamilies.q2":
     "¿Mis hijos pueden tener su propia cuenta de usuario o dinero de bolsillo?",
   "AudienceFamilies.a2":
-    "No. Financy no tiene cuentas de usuario para niños ni dinero de bolsillo. Quien se une es un miembro normal, e incluso el rol de lector muestra todas las cuentas y movimientos del hogar, así que tenlo en cuenta al decidir.",
+    "No. Pursekin no tiene cuentas de usuario para niños ni dinero de bolsillo. Quien se une es un miembro normal, e incluso el rol de lector muestra todas las cuentas y movimientos del hogar, así que tenlo en cuenta al decidir.",
   "AudienceFamilies.q3": "¿Pueden unirse más de seis personas a un hogar?",
   "AudienceFamilies.a3":
-    "Sí, en tu propio servidor, donde Financy no tiene límite de miembros. La nube de Financy permite hasta 6 miembros por hogar.",
-  "AudienceFamilies.q4": "¿Puedo pasar nuestro hogar de la nube de Financy a mi propio servidor?",
+    "Sí, en tu propio servidor, donde Pursekin no tiene límite de miembros. La nube de Pursekin permite hasta 6 miembros por hogar.",
+  "AudienceFamilies.q4": "¿Puedo pasar nuestro hogar de la nube de Pursekin a mi propio servidor?",
   "AudienceFamilies.a4":
     "Sí. El propietario del hogar lo exporta a un archivo, y tú importas ese archivo en tu servidor como un hogar nuevo.",
   "AudienceFamilies.alt":
-    "Pantalla de miembros de Financy con personas adultas de ejemplo, cada una con su rol.",
+    "Pantalla de miembros de Pursekin con personas adultas de ejemplo, cada una con su rol.",
   "AudienceFamilies.caption":
     "Datos de ejemplo. Cada persona tiene su propia cuenta de usuario y su rol.",
   "AudienceSmallBusiness.name": "Pequeñas empresas",
   "AudienceSmallBusiness.title": "Gastos de autónomos y pymes en varias monedas",
   "AudienceSmallBusiness.description":
-    "Controla gastos compartidos en varias monedas. Financy no es software de contabilidad: no tiene partida doble, facturas ni informes fiscales.",
+    "Controla gastos compartidos en varias monedas. Pursekin no es software de contabilidad: no tiene partida doble, facturas ni informes fiscales.",
   "AudienceSmallBusiness.h1": "Gastos de autónomos y pequeñas empresas en varias monedas",
   "AudienceSmallBusiness.answer":
-    "Trabajas por tu cuenta o llevas una pequeña empresa, y tus gastos pasan por varias monedas. Financy reúne esos gastos en un solo lugar, con un único total.",
+    "Trabajas por tu cuenta o llevas una pequeña empresa, y tus gastos pasan por varias monedas. Pursekin reúne esos gastos en un solo lugar, con un único total.",
   "AudienceSmallBusiness.notAccounting":
-    "Financy no es software de contabilidad: no tiene contabilidad por partida doble, facturas ni informes fiscales. Para eso, sigue usando la herramienta de quien lleva tu contabilidad.",
+    "Pursekin no es software de contabilidad: no tiene contabilidad por partida doble, facturas ni informes fiscales. Para eso, sigue usando la herramienta de quien lleva tu contabilidad.",
   "AudienceSmallBusiness.how1":
     "Todas las personas con las que trabajas comparten un grupo. Invítalas con un enlace y dale un rol a cada una.",
   "AudienceSmallBusiness.how2":
     "Cada cuenta conserva su propia moneda, y los totales se muestran en la moneda principal del grupo. Un pago en otra moneda guarda los dos importes, y si escribes ambos se conserva el tipo de cambio que el banco aplicó de verdad.",
   "AudienceSmallBusiness.how3":
     "Fija un límite mensual para cada categoría de gastos y añade movimientos recurrentes para los gastos fijos. El propietario del grupo puede exportarlo a un archivo en cualquier momento.",
-  "AudienceSmallBusiness.blockTitle": "Dónde encaja Financy",
-  "AudienceSmallBusiness.useTitle": "Usa Financy para",
+  "AudienceSmallBusiness.blockTitle": "Dónde encaja Pursekin",
+  "AudienceSmallBusiness.useTitle": "Usa Pursekin para",
   "AudienceSmallBusiness.use1": "Gastos compartidos en varias monedas",
   "AudienceSmallBusiness.use2": "Límites mensuales por categoría",
   "AudienceSmallBusiness.keepTitle": "Usa la herramienta de quien lleva tu contabilidad para",
@@ -1193,20 +1239,20 @@ export default {
   "AudienceSmallBusiness.limit2": "Enviar facturas.",
   "AudienceSmallBusiness.limit3": "Preparar informes fiscales.",
   "AudienceSmallBusiness.limit4": "Conectarse a tu banco: los movimientos los añades tú.",
-  "AudienceSmallBusiness.q1": "¿Financy puede sustituir a mi software de contabilidad?",
+  "AudienceSmallBusiness.q1": "¿Pursekin puede sustituir a mi software de contabilidad?",
   "AudienceSmallBusiness.a1":
-    "No. Financy no es software de contabilidad: no tiene contabilidad por partida doble, facturas ni informes fiscales. Para eso, sigue usando la herramienta de quien lleva tu contabilidad.",
+    "No. Pursekin no es software de contabilidad: no tiene contabilidad por partida doble, facturas ni informes fiscales. Para eso, sigue usando la herramienta de quien lleva tu contabilidad.",
   "AudienceSmallBusiness.q2":
     "¿Alguien con quien trabajo puede ver nuestros gastos sin cambiarlos?",
   "AudienceSmallBusiness.a2": "Sí. Dale el rol de lector, que solo permite consultar.",
   "AudienceSmallBusiness.q3": "¿Puedo separar el dinero del negocio del dinero personal?",
   "AudienceSmallBusiness.a3":
     "Sí. Pon cada uno en su propio grupo y cambia de uno a otro con una sola cuenta de usuario. Todos los miembros de un grupo ven todas sus cuentas y movimientos.",
-  "AudienceSmallBusiness.q4": "¿Financy se conecta a nuestro banco?",
+  "AudienceSmallBusiness.q4": "¿Pursekin se conecta a nuestro banco?",
   "AudienceSmallBusiness.a4":
-    "No. Financy no se sincroniza con el banco, así que los movimientos los añades tú. Los movimientos recurrentes cubren los habituales.",
+    "No. Pursekin no se sincroniza con el banco, así que los movimientos los añades tú. Los movimientos recurrentes cubren los habituales.",
   "AudienceSmallBusiness.alt":
-    "Pantalla de movimientos de Financy con gastos de ejemplo, incluido un pago en otra moneda con los dos importes.",
+    "Pantalla de movimientos de Pursekin con gastos de ejemplo, incluido un pago en otra moneda con los dos importes.",
   "AudienceSmallBusiness.caption":
     "Datos de ejemplo. Un pago en otra moneda guarda los dos importes.",
 } satisfies Catalog

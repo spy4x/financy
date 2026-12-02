@@ -92,7 +92,7 @@ export const RECURRING_RULE_EVENTS = {
   paused: `recurring_rule.paused`,
   /** The job cleared `pausedReason` without making an entry in the same change. */
   resumed: `recurring_rule.resumed`,
-  /** The job moved `madeThrough` forward without making an entry in the same change. */
+  /** The job moved `madeThrough` past an occurrence whose entry existed already. */
   advanced: `recurring_rule.advanced`,
 } as const
 
@@ -253,7 +253,7 @@ function refuse(
 }
 
 /**
- * Checks a repeat against the subset Financy makes entries for (the request schemas cap its
+ * Checks a repeat against the subset Pursekin makes entries for (the request schemas cap its
  * length at {@link RECURRING_RRULE_MAX_LENGTH} before it is parsed), and returns it as
  * `formatRrule` writes it, the one text stored for it. The subset never skips a period in silence:
  *
@@ -272,7 +272,7 @@ function refuse(
 export function parseRecurrence(text: string, startDate: string): string {
   const parsed = parseRrule(text)
   if (!parsed.success) {
-    refuse(`rrule`, `invalid`, `The repeat is not one Financy can make`)
+    refuse(`rrule`, `invalid`, `The repeat is not one Pursekin can make`)
   }
   const rule = parsed.output
   if (rule.count !== undefined || rule.until !== undefined) {
@@ -535,6 +535,25 @@ export function dueOccurrences(
     .map((value) => value.date)
     .filter((date) => !rule.skippedDates.includes(date))
   return { dates, through }
+}
+
+/**
+ * Whether `rule` has a count and no occurrence after `through`, skipped ones included: once made
+ * through `through`, nothing of it is ever due again until it is edited. `false` for a rule
+ * without a count, and whenever the series cannot be stepped, so a doubt never ends a rule.
+ */
+export function countUsedUp(
+  rule: Pick<RecurringRule, `rrule` | `startDate` | `count`>,
+  through: string,
+): boolean {
+  if (rule.count === null) return false
+  const parsed = parseRrule(rule.rrule)
+  if (!parsed.success) return false
+  const next = nextOccurrence({ ...parsed.output, count: rule.count }, {
+    start: { kind: IcalDateKind.Date, date: rule.startDate },
+    after: new Date(`${through}T00:00:00Z`),
+  })
+  return next.success && next.output === null
 }
 
 /**
@@ -869,7 +888,7 @@ const RECURRING_RULE_EXPORT_LABELS = {
 /**
  * Checks one rule of a file with the rules of a create ({@link parseRecurringRuleRequest}): the
  * memo's, an end date or a count but not both, an end on or after the start, and a repeat
- * Financy makes, stored as `formatRrule` writes it. Its skipped dates come back in order, each
+ * Pursekin makes, stored as `formatRrule` writes it. Its skipped dates come back in order, each
  * once. Throws `RecurringRuleError` or `TransactionError`, both `INVALID_REQUEST`.
  */
 export function parseRecurringRuleExportEntry(entry: unknown): RecurringRuleExportEntry {

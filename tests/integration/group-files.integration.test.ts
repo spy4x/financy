@@ -1488,10 +1488,12 @@ async function ruleContents(sql: postgres.Sql, groupId: string) {
   ]
 }
 
-Deno.test("an export imported by another person gives the same repeating entries under new ids, naming the copy's accounts and categories, made through the same day and paused as they were; a deleted one stays behind", async () => {
+Deno.test("an export imported by another person gives the same repeating entries under new ids, naming the copy's accounts and categories, made through the same day and paused as they were; a deleted one and another household's stay behind", async () => {
   await withSchema(async (sql) => {
     const source = await seed(sql)
     await seedRules(sql, source)
+    const neighbour = await seed(sql)
+    await seedRules(sql, neighbour)
     const file = await exportAs(sql, source.groupId, source.owner) as {
       aggregates: Record<string, Record<string, unknown>[]>
     }
@@ -1500,6 +1502,12 @@ Deno.test("an export imported by another person gives the same repeating entries
       "Bonus",
       "Switched",
     ])
+    const neighbourRules = await sql<{ id: string }[]>`
+      SELECT id FROM recurring_rules WHERE group_id = ${neighbour.groupId}
+    `
+    expect(neighbourRules).toHaveLength(4)
+    const exported = file.aggregates.recurringRules.map((rule) => rule.id)
+    for (const { id } of neighbourRules) expect(exported).not.toContain(id)
 
     const importer = await insertUser(sql)
     const result = await new PostgresGroupPorter(sql, PORTABLE_AGGREGATES).importGroup(
@@ -1785,7 +1793,7 @@ Deno.test("with the notes off, a group's export file holds its tags and no note,
     for await (const piece of (await porter.exportGroup(groupId, owner)).chunks) text += piece
     const file = JSON.parse(text)
     expect(file.group.name).toBe("Family")
-    // Financy's own aggregates stay, and so do the tags; only the notes leave.
+    // Pursekin's own aggregates stay, and so do the tags; only the notes leave.
     expect(Object.keys(file.aggregates)).toContain("accounts")
     expect(Object.keys(file.aggregates)).not.toContain("notes")
     expect(file.aggregates.tags.map((tag: { id: string }) => tag.id).sort()).toEqual(
@@ -1814,7 +1822,7 @@ Deno.test("with the notes off, an import skips a file's notes: it writes the gro
     const before = await counts(sql)
     const porter = notesOffPorter(sql)
 
-    // Financy's own parts and the tags are still listed and written; only the notes are skipped.
+    // Pursekin's own parts and the tags are still listed and written; only the notes are skipped.
     const kinds = (parts: { kind: string }[]) => parts.map(({ kind }) => kind)
     const checked = porter.check(file, NO_CAP)
     expect(checked.name).toBe("Family")

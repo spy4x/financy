@@ -22,7 +22,7 @@ export function createAdminCategoriesRoutes(
     .get(`/categories`, dependencies.limit, async (c) => c.json(await dependencies.read()))
 }
 
-/** The categories module: Financy's categories counted across every household. */
+/** The categories module: Pursekin's categories counted across every household. */
 export const categoriesAdminModule: AdminApiModule = {
   id: `categories`,
   routes: ({ sql, limit }) =>

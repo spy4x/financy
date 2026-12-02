@@ -1,6 +1,6 @@
 /**
  * The pages for people in one money situation (`/for/<slug>`): each opens with the visitor's
- * situation, shows one real screen, offers the demo and says plainly what Financy does not do.
+ * situation, shows one real screen, offers the demo and says plainly what Pursekin does not do.
  * Every word is a key of the `site` catalog (`i18n/site/`), so each page exists in every language
  * the site serves. They stay apart from `FEATURE_PAGES`, so `/features/expats` stays a 404.
  *
@@ -57,7 +57,7 @@ export interface AudienceTerm {
   detail: string
 }
 
-/** One side of "Where Financy fits": a heading and what belongs under it. */
+/** One side of "Where Pursekin fits": a heading and what belongs under it. */
 export interface AudienceColumn {
   title: string
   items: readonly string[]
@@ -95,7 +95,7 @@ export interface AudiencePage {
   disclaimer?: string
   how: readonly string[]
   block: AudienceBlock
-  /** "What Financy does not do": limits of the product, not planned work. */
+  /** "What Pursekin does not do": limits of the product, not planned work. */
   limits: readonly string[]
   questions: readonly FeatureQuestion[]
   /** The page's one screenshot. */

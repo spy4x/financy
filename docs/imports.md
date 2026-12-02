@@ -220,7 +220,7 @@ of `kind=notes` is refused, and a notes import made before the switch fails when
 
 ## The bank statement kind
 
-Financy's `bank-statement` kind (`libs/server/transactions/statement-import.ts`) turns a bank's
+Pursekin's `bank-statement` kind (`libs/server/transactions/statement-import.ts`) turns a bank's
 export into entries of one account, and into transfers where a row is the other side of an entry
 in another of the household's accounts. `@spy4x/bank-statements` reads the file: CSV in a built-in bank
 layout, OFX or QFX, QIF, CAMT.053 and MT940, at most 5 MiB and 5,000 entries. The format comes
@@ -274,15 +274,20 @@ from the bytes, never the file name.
 
 ## The app history kind
 
-Financy's `app-history` kind (`libs/server/transactions/history-import.ts`) brings a household's
+Pursekin's `app-history` kind (`libs/server/transactions/history-import.ts`) brings a household's
 history over from another finance app: Firefly III's transactions CSV, YNAB's register (the CSV, or
-the "Export budget" zip) and Actual Budget's "Export data" zip. `@spy4x/bank-statements` reads the
-file, at most 5 MiB and 20,000 rows. The app comes from the bytes, never the file name. There is no
+the "Export budget" zip), Actual Budget's "Export data" zip, and the CSV exports of the phone apps
+Wallet by BudgetBakers, Toshl, Spendee, Cashew and Zenmoney. `@spy4x/bank-statements` reads the
+file, at most 5 MiB and 20,000 rows. The app comes from the bytes, never the file name: a zip, or
+two header columns only that app's export has together. There is no
 screen for it yet; the API takes it like any kind.
 
 - **Upload options.** `currency`, optional: the currency of a YNAB or Actual export, which name
-  none. Left out, it is the household's base currency. Firefly III names each row's currency, and
-  that wins.
+  none. Left out, it is the household's base currency. Firefly III and the phone apps name each
+  row's currency, and that wins.
+- **Dates.** A phone app's short dates (`03/04/2024`) are read in the order the file's dates
+  tell; a file where no date has a part over 12 is refused, since the kind takes no date order
+  yet.
 - **Refused files.** A file of no app above, an export over the caps (including an Actual database
   that inflates past 32 MiB) and one with no entries are refused in words, quoting nothing from the
   file. A row the reader cannot read becomes a refused row naming its line; the rest stay.
@@ -322,14 +327,16 @@ An export leaves both new columns out; a move between households keeps them.
 A household's `payee_memory` table (`libs/server/transactions/payee-memory.ts`) holds, per payee,
 the category it chose last. The payee's key is `payeeKey` from `@spy4x/bank-statements` (lower
 case, spacing collapsed, card and reference numbers removed), cut to 200 characters. A payee with
-an empty key is never remembered or looked up.
+an empty key, or a key holding a control or invisible character (the row's own check sees only the
+payee's first 500 characters), is never remembered or looked up.
 
 - **Review.** Each row left to save gets the remembered category of its payee as its `category`
   suggestion, when that category is not archived and fits the row's sign. A person's own choice
   overrides it. All rows are looked up in one query, scoped to the household.
 - **Save.** Each saved row with a `category` choice, suggested or picked, remembers that category
   for its payee, the last row of a payee winning, as one batched upsert in the save's
-  transaction. A row that took the upload's default category remembers nothing. Cancel, a refused
+  transaction. A row that took the upload's default category remembers nothing, and neither does
+  a choice of an archived category: the entry is saved with it, as any entry may be. Cancel, a refused
   save and a preview write nothing.
 - **Undo** leaves the memory as it is.
 - **Elsewhere.** The memory goes into a household's export file (`payeeMemory`), moves with "move

@@ -1,4 +1,4 @@
-/** Financy's records in the search palette: what each row says, finds and opens. */
+/** Pursekin's records in the search palette: what each row says, finds and opens. */
 import { expect } from "@std/expect"
 import { describe, it } from "@std/testing/bdd"
 import { signal } from "@preact/signals"
@@ -258,22 +258,35 @@ describe(`accountRecords`, () => {
 
 describe(`valueRecords`, () => {
   it(`offers Update value on a live asset and Update balance on a live liability, opening the dialog`, () => {
-    const rows = valueRecords([
-      account(),
-      account({ id: `car`, name: `Car`, kind: AccountKind.ASSET }),
-      account({ id: `loan`, name: `Loan`, kind: AccountKind.LIABILITY }),
-      account({
-        id: `old`,
-        name: `Old car`,
-        kind: AccountKind.ASSET,
-        archivedAt: `2026-10-01T00:00:00Z`,
-      }),
-    ], TEXT)
+    const rows = valueRecords(
+      [
+        account(),
+        account({ id: `car`, name: `Car`, kind: AccountKind.ASSET }),
+        account({ id: `loan`, name: `Loan`, kind: AccountKind.LIABILITY }),
+        account({
+          id: `old`,
+          name: `Old car`,
+          kind: AccountKind.ASSET,
+          archivedAt: `2026-10-01T00:00:00Z`,
+        }),
+      ],
+      TEXT,
+      true,
+    )
 
     expect(rows.map(({ label, href }) => ({ label, href }))).toEqual([
       { label: `Update value of Car`, href: `/accounts/car?${ACCOUNT_VALUE_QUERY}` },
       { label: `Update balance of Loan`, href: `/accounts/loan?${ACCOUNT_VALUE_QUERY}` },
     ])
+  })
+
+  it(`dims the rows with the reason without a connection, and not with one`, () => {
+    const car = [account({ id: `car`, name: `Car`, kind: AccountKind.ASSET })]
+    const reasons = (online: boolean) =>
+      valueRecords(car, TEXT, online).map((row) => row.disabledReason)
+
+    expect(reasons(false)).toEqual([`Needs a connection`])
+    expect(reasons(true)).toEqual([undefined])
   })
 
   it(`lists the commands for an editor only`, () => {

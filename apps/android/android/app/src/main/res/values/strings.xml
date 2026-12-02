@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Financy</string>
-    <string name="title_activity_main">Financy</string>
+    <string name="app_name">Pursekin</string>
+    <string name="title_activity_main">Pursekin</string>
     <string name="package_name">com.pursekin.app</string>
     <string name="custom_url_scheme">com.pursekin.app</string>
 </resources>

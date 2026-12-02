@@ -1,6 +1,6 @@
-# Financy: the CEO plan
+# Pursekin: the CEO plan
 
-What a founder should do with Financy before release, at release and in the first three months
+What a founder should do with Pursekin before release, at release and in the first three months
 after, how to design the referral programme, and how to stand against each rival. Written
 2026-11-04. It builds on `../market/` (competitors, needs, positioning, bank sync) and does not
 repeat it. Channels and launch posts are another agent's file; they are only named here.
@@ -17,7 +17,7 @@ repeat it. Channels and launch posts are another agent's file; they are only nam
   and a useful reward with a small face value beats a large cash one. It costs about $8 of list
   revenue per paying household, about a tenth of its expected value. Build it after launch, once
   there are customers who have stayed.
-- **Against rivals, Financy wins one narrow fight:** a household sharing money in several
+- **Against rivals, Pursekin wins one narrow fight:** a household sharing money in several
   currencies, offline, self-hosted or in a cheap cloud. Of the five "cannot win" areas, two are
   permanent choices (double-entry, the lowest price), three are "not in the first version" (bank
   feeds, envelope budgeting, investments), each with a cost and a plan below.
@@ -44,7 +44,7 @@ repeat it. Channels and launch posts are another agent's file; they are only nam
   a reward raises the likelihood of referring, most of all to weak ties and for weaker brands.
   For strong ties and strong brands, giving at least part of the reward to the receiver works
   better. A secondary summary reports a lift of over 20 percentage points for the weak brand and
-  under 10 for the strong one; I could not check that figure in the paper. Financy at launch is
+  under 10 for the strong one; I could not check that figure in the paper. Pursekin at launch is
   a weak brand.
 - **A one-sided reward makes the friend suspicious; a two-sided one fixes it.** Verlegh, Ryu,
   Tuk and Feick (2013), four experiments and a survey: the receiver infers an ulterior motive
@@ -62,7 +62,7 @@ repeat it. Channels and launch posts are another agent's file; they are only nam
   primary source I could find. The lesson that holds: the reward was more of the product itself,
   given to both people.
 
-### The design for Financy
+### The design for Pursekin
 
 - **The reward.** The friend's household gets one free month (a month of credit, or 13 months on
   a yearly plan). The referrer's household gets one free month too. Both are more of the product:
@@ -78,7 +78,7 @@ repeat it. Channels and launch posts are another agent's file; they are only nam
 - **Fraud limits.** No reward for one's own second household, for a household on the same card
   (Stripe's card fingerprint), for free or comped households (family, founding testers), or for a
   payment later refunded or disputed. The share text says plainly that both get a month.
-- **The numbers** (assumptions marked; no Financy data exists yet). A monthly household at $4
+- **The numbers** (assumptions marked; no Pursekin data exists yet). A monthly household at $4
   pays about $0.42 to $0.48 in card fees (2.9% plus $0.30, more for cards from abroad). Assuming
   5% monthly churn, it stays about 20 months: about $71 net. A yearly household at $40 that renews
   at 60% is worth about $96 net. At the founding price, take three quarters of that. The two free
@@ -106,7 +106,7 @@ repeat it. Channels and launch posts are another agent's file; they are only nam
 - **Do:** (1) offer every founding household a 15-minute call to import their first statement;
   (2) publish the comparison pages and the public demo the day the launch posts go out (Show HN,
   r/selfhosted, expat and Russian-speaking communities, Product Hunt: the other agent's file);
-  (3) answer every message within a day from `hi@financy.dev`, as a person.
+  (3) answer every message within a day from `hi@pursekin.com`, as a person.
 - **Refuse:** lifetime deals, extending the founding price past 100, a timer, paid ads, and
   building for people who do not pay.
 
@@ -124,7 +124,7 @@ repeat it. Channels and launch posts are another agent's file; they are only nam
 
 ## 3. The first customers
 
-There are no old users: the old Financy had none in production. Family and the founding testers
+There are no old users: the old Pursekin had none in production. Family and the founding testers
 are free, so they are proof, not revenue.
 
 **The first 10 paying households** come from people who already know the owner: the Telegram
@@ -146,13 +146,13 @@ first good month.
 
 ## 4. Playing against rivals
 
-| Rival | Where Financy wins | Not competing at launch | The honest line |
+| Rival | Where Pursekin wins | Not competing at launch | The honest line |
 | --- | --- | --- | --- |
-| Sure | Offline use, honest rates (Sure has an open bug converting missing rates at 1.0), five-second entry, a Telegram bot | Bank sync, investments, a free hosted tier | "Sure if you want bank sync and investments; Financy if your household lives in several currencies and logs by hand." |
+| Sure | Offline use, honest rates (Sure has an open bug converting missing rates at 1.0), five-second entry, a Telegram bot | Bank sync, investments, a free hosted tier | "Sure if you want bank sync and investments; Pursekin if your household lives in several currencies and logs by hand." |
 | YNAB | Many currencies, a third of the price, self-hosting | US bank feeds, the envelope method | "YNAB if you want its method and your money is in one US currency." |
-| Actual | Many currencies (Actual has none yet; re-check its open PR before saying so), separate logins without an OpenID server | The envelope method, a large community | "Actual if you budget in one currency; Financy when you have several." |
-| Firefly III | Separate logins for a partner, offline, a cloud you do not have to run | Double-entry, rules depth, years of maturity | "Firefly III if you want an accounting tool; Financy if your partner must use it too." |
-| CoinKeeper | Self-hosting, open source, web and offline, nine languages | Russian bank sync, store apps | "CoinKeeper for Russian bank links; Financy if you live abroad and own your data." |
+| Actual | Many currencies (Actual has none yet; re-check its open PR before saying so), separate logins without an OpenID server | The envelope method, a large community | "Actual if you budget in one currency; Pursekin when you have several." |
+| Firefly III | Separate logins for a partner, offline, a cloud you do not have to run | Double-entry, rules depth, years of maturity | "Firefly III if you want an accounting tool; Pursekin if your partner must use it too." |
+| CoinKeeper | Self-hosting, open source, web and offline, nine languages | Russian bank sync, store apps | "CoinKeeper for Russian bank links; Pursekin if you live abroad and own your data." |
 | Monarch | Europe, many currencies, under half the price | US bank feeds, investments, polish | "Monarch if your banks are American." |
 | Spendee | Self-hosting, a web app that works offline, households of six | Store apps, bank sync | "Spendee for a phone-only app with bank links." |
 | Wallet (BudgetBakers) | Self-hosting, open source, one honest total across currencies | Bank sync, store apps, years of ratings | "Wallet if you want bank links in many countries." |
@@ -161,7 +161,7 @@ first good month.
 The five areas once called "cannot win":
 
 - **US bank feeds: not in the first version.** Cloud aggregators hide prices behind sales calls
-  and charge per connection, which a $4 plan cannot carry; Financy's expats are the people they
+  and charge per connection, which a $4 plan cannot carry; Pursekin's expats are the people they
   cover worst. Cheap path later: bring-your-own-key (Enable Banking in the EU, SimpleFIN at $15 a
   year paid by the user). Recommendation: EU first, bring-your-own-key, after launch; never US
   first.
@@ -196,14 +196,14 @@ The five areas once called "cannot win":
   literally true (data hosted in the EU) or reworded.
 - **Payments failing silently.** Live Stripe from day one means a webhook bug double-charges or
   locks a household. Mitigation: idempotent webhooks, a test with Stripe's test clock before
-  launch, and a daily check that Stripe and Financy agree on who is paying.
+  launch, and a daily check that Stripe and Pursekin agree on who is paying.
 
 ## Notes and defaults taken
 
 - "Kept while subscribed" (the founding price) is used here, as in `product.md` in this folder.
   The pricing page must say the same.
 - A two-sided free month is not a trial: the friend pays first, as decided.
-- The churn and renewal rates are assumptions, to be replaced by Financy's own data at month 3.
+- The churn and renewal rates are assumptions, to be replaced by Pursekin's own data at month 3.
 
 ## Sources
 

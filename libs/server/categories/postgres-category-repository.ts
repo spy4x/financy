@@ -160,11 +160,14 @@ export class PostgresCategoryRepository implements CategoryRepository {
       await assertWriterNow(transaction, input.groupId, actorId)
       const current = await repository.lockCurrent(input)
       // An entry's kind matched its category's when it was written (R12): the kind stays while any
-      // entry, live or in the trash, names the category. The household's lock keeps new ones out.
-      if (current.kind !== input.kind && await repository.hasEntries(input.groupId, input.id)) {
-        throw new CategoryError("KIND_LOCKED", "A category's kind is fixed once it has entries", {
-          kind: { code: "locked" },
-        })
+      // entry, live or in the trash, or any live repeating rule names the category. The
+      // household's lock keeps new ones out.
+      if (current.kind !== input.kind && await repository.inUse(input.groupId, input.id)) {
+        throw new CategoryError(
+          "KIND_LOCKED",
+          "A category's kind is fixed once entries or repeating entries use it",
+          { kind: { code: "locked" } },
+        )
       }
       const household = await repository.nodes(input.groupId)
       assertNoCategoryProblem(
@@ -220,7 +223,7 @@ export class PostgresCategoryRepository implements CategoryRepository {
   }
 
   /**
-   * Refuses a write that just brought categories into use in a household past its caps: Financy's
+   * Refuses a write that just brought categories into use in a household past its caps: Pursekin's
    * own and the plan's `allowance`. Every live category counts, so the room left is checked as if
    * the last one came alone: `live - 1` must be below the plan's cap.
    */
@@ -267,11 +270,17 @@ export class PostgresCategoryRepository implements CategoryRepository {
     return current
   }
 
-  /** Whether any entry of the household, live or in the trash, names the category. */
-  private async hasEntries(groupId: string, id: string): Promise<boolean> {
+  /**
+   * Whether any entry of the household, live or in the trash, or any live repeating rule names the
+   * category. A rule in the trash does not count: its restore checks the kind again.
+   */
+  private async inUse(groupId: string, id: string): Promise<boolean> {
     const [{ found }] = await this.sql<{ found: boolean }[]>`
       SELECT EXISTS (
         SELECT 1 FROM transactions WHERE group_id = ${groupId} AND category_id = ${id}
+      ) OR EXISTS (
+        SELECT 1 FROM recurring_rules
+        WHERE group_id = ${groupId} AND category_id = ${id} AND deleted_at IS NULL
       ) AS found
     `
     return found

@@ -24,7 +24,7 @@ import {
 } from "./handlers.ts"
 
 /**
- * Financy's own plan catalog over the budget commands: setting a limit, switching to envelopes and
+ * Pursekin's own plan catalog over the budget commands: setting a limit, switching to envelopes and
  * moving money are Household plan features, a household without it can still remove the limits it
  * set and switch back to monthly limits, and with billing off nothing is refused. A viewer is told
  * it cannot edit before it is told about the plan.
@@ -84,7 +84,7 @@ const move = () =>
     amount: 1000,
   })
 
-describe("budgets under Financy's plans", () => {
+describe("budgets under Pursekin's plans", () => {
   it("refuses a new limit in a household without the paid plan", async () => {
     const s = stack(FREE_PLAN_ID)
     await expect(s.commands.execute(set(50000))).rejects.toThrow(PlanError)

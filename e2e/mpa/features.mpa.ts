@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test"
 import { AxeBuilder } from "@axe-core/playwright"
 
-const REPOSITORY = `https://github.com/spy4x/financy`
+const REPOSITORY = `https://github.com/spy4x/pursekin`
 /** The repository root, where each code link's path must exist. */
 const ROOT = new URL(`../../`, import.meta.url)
 /** The sections of `/features`: what works today, then the questions. */
@@ -17,6 +17,7 @@ const SECTIONS = [
   `teams`,
   `live-sync`,
   `telegram-bot`,
+  `import`,
   `export`,
   `languages`,
   `deploy`,
@@ -37,7 +38,7 @@ test.describe(`without JavaScript`, () => {
   test(`the features page shows its heading and every in-page link lands on a section`, async ({ page }) => {
     await page.goto(`/features`)
     await expect(page.getByRole(`heading`, { level: 1 })).toHaveText(
-      `What Financy does today, and what comes next`,
+      `What Pursekin does today, and what comes next`,
     )
 
     const hrefs = await page.getByRole(`navigation`, { name: `On this page` }).getByRole(`link`)

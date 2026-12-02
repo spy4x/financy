@@ -1,8 +1,8 @@
-# Self-host Financy
+# Self-host Pursekin
 
-> Also on the website: [financy.dev/docs/self-host](https://financy.dev/docs/self-host).
+> Also on the website: [pursekin.com/docs/self-host](https://pursekin.com/docs/self-host).
 
-Run Financy for your household on a server you rent or own, from a fresh server to everyone signed
+Run Pursekin for your household on a server you rent or own, from a fresh server to everyone signed
 in. Self-hosting is free under the AGPL-3.0 licence; you pay only for the server.
 
 A fresh install took 15 minutes on a Hetzner cx23 server (2 shared CPUs, 4 GB), from ordering the
@@ -15,9 +15,9 @@ them.
 - Your own computer with [Deno](https://deno.com), rsync and git. The deploy runs from there and
   builds the images on the server.
 
-The examples use `deploy@192.0.2.10` for the server and `money.example.com` for Financy's address.
+The examples use `deploy@192.0.2.10` for the server and `money.example.com` for Pursekin's address.
 
-Seed, the starter Financy is built on, explains every step in more depth in
+Seed, the starter Pursekin is built on, explains every step in more depth in
 [Deploy to a server](../deploy.md). This guide is the short path for a household.
 
 ## 1. Prepare the server
@@ -42,12 +42,12 @@ it before you go on:
 dig +short money.example.com
 ```
 
-## 3. Get Financy
+## 3. Get Pursekin
 
 On your computer, clone the repository and check out the newest release:
 
 ```sh
-git clone https://github.com/spy4x/financy.git && cd financy
+git clone https://github.com/spy4x/pursekin.git && cd pursekin
 git tag --sort=-v:refname
 git switch --detach v0.1.0
 ```
@@ -67,12 +67,12 @@ Use the first tag the second command prints in place of `v0.1.0`.
    | Variable                | Value                                          |
    | ----------------------- | ---------------------------------------------- |
    | `ENV`                   | `prod`                                         |
-   | `PROJECT`               | `financy`                                      |
+   | `PROJECT`               | `pursekin`                                      |
    | `DOMAIN`                | `money.example.com`                            |
    | `ADMIN_DOMAIN`          | Empty, unless you want the admin panel.        |
    | `TRAEFIK_ACME_EMAIL`    | Your address, for certificate notices.         |
    | `SSH_TO_SERVER`         | `deploy@192.0.2.10`                            |
-   | `PATH_ON_SERVER`        | `financy`, a folder in the deploy user's home. |
+   | `PATH_ON_SERVER`        | `pursekin`, a folder in the deploy user's home. |
    | `PROXY_HTTPS_HOST_PORT` | `443`                                          |
    | `PROXY_HTTP_HOST_PORT`  | `80`                                           |
    | `COMPOSE_PROFILES`      | `files`                                        |
@@ -83,7 +83,7 @@ Use the first tag the second command prints in place of `v0.1.0`.
 3. Give every secret a value of its own, as the secrets table in
    [The env file](../deploy.md#the-env-file) says. The deploy refuses a secret left as in the
    example, and names it.
-4. Mail is required: Financy emails a code to everyone who signs up, signs in by emailed code or
+4. Mail is required: Pursekin emails a code to everyone who signs up, signs in by emailed code or
    resets a password. Without the five `SMTP_*` values that code never arrives, so nobody can make
    an account. The mail server must speak TLS: implicit TLS on port 465, or STARTTLS on any other
    port, with a certificate valid for `SMTP_HOST`.
@@ -95,7 +95,7 @@ What a household leaves out:
 - **Billing.** Leave `BILLING_PROVIDER` empty. Billing is then off and every household on your
   server has every feature, with no limits.
 - **The website.** Leave `mpa` out of `COMPOSE_PROFILES` and `MPA_DOMAIN` empty. The website is
-  financy.dev's marketing site; your household does not need it.
+  pursekin.com's marketing site; your household does not need it.
 - **The admin panel** is optional. To have it, add `admin` to `COMPOSE_PROFILES`, set
   `ADMIN_DOMAIN` to a second host with its own DNS record, and after the deploy make yourself its
   administrator as [Give operators access](../operator-access.md#the-first-operator) says.
@@ -107,10 +107,10 @@ and what a key adds.
 
 ## 5. Deploy
 
-1. Create Financy's folder on the server:
+1. Create Pursekin's folder on the server:
 
    ```sh
-   ssh deploy@192.0.2.10 mkdir -p financy
+   ssh deploy@192.0.2.10 mkdir -p pursekin
    ```
 
 2. Deploy from your computer, in the repository:
@@ -123,10 +123,10 @@ and what a key adds.
 
    ```sh
    ssh deploy@192.0.2.10
-   cd financy && deno task proxy:start
+   cd pursekin && deno task proxy:start
    ```
 
-4. Check that Financy answers. It must print `"status":"ok"` and `200`:
+4. Check that Pursekin answers. It must print `"status":"ok"` and `200`:
 
    ```sh
    curl -sS -w '\n%{http_code}\n' https://money.example.com/api/health
@@ -170,4 +170,4 @@ Your household's records live only on this server until you do: [Backups](backup
 ## Next
 
 - [Backups](backups.md)
-- [Upgrade Financy](upgrade.md)
+- [Upgrade Pursekin](upgrade.md)

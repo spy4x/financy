@@ -2357,6 +2357,7 @@ export default {
   "TelegramBot.expense": "مصروف",
   "TelegramBot.income": "دخل",
   "TelegramBot.askAmount": "كم المبلغ؟ بعملة {currency}، من {account}.",
+  "TelegramBot.askIncomeAmount": "كم المبلغ؟ بعملة {currency}، إلى {account}.",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · اليوم",
   "TelegramBot.noCategory": "بلا فئة",
   "TelegramBot.save": "حفظ",
@@ -2996,6 +2997,8 @@ export default {
   "GroupActivity.accountDefaultCleared":
     "<who>{who}</who> ألغى جعل الحساب «<value>{name}</value>» افتراضيًا",
   "GroupActivity.accountValueSet": "<who>{who}</who> حدّث قيمة «<value>{name}</value>»",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who> حدّث قيمة «<value>{name}</value>» من <value>{from}</value> إلى <value>{to}</value>",
   "GroupActivity.accountDefaultSet": "<who>{who}</who> جعل الحساب «<value>{name}</value>» افتراضيًا",
   "GroupActivity.accountDeleted": "<who>{who}</who> حذف الحساب «<value>{name}</value>»",
   "GroupActivity.accountRenamed":
@@ -3505,6 +3508,7 @@ export default {
   "TransactionEditor.transfer": "تحويل",
   "Transactions.transfers": "التحويلات",
   "Search.newTransfer": "تحويل جديد",
+  "Search.importStatement": "استيراد كشف حساب",
   "Transfers.new": "تحويل جديد",
   "Transfers.empty": "لا توجد تحويلات في هذه التواريخ",
   "Transfers.emptyHint": "التحويل ينقل المال بين حسابين من حساباتك، مثل سحب نقد من بطاقة.",
@@ -3579,7 +3583,7 @@ export default {
   "Recurring.loading": "جارٍ تحميل المعاملات المتكررة…",
   "Recurring.empty": "لا توجد معاملات متكررة بعد",
   "Recurring.emptyHint":
-    "الإيجار والراتب والاشتراكات: أضفها مرة واحدة، وسيضيف Financy المعاملة في كل موعد.",
+    "الإيجار والراتب والاشتراكات: أضفها مرة واحدة، وسيضيف Pursekin المعاملة في كل موعد.",
   "Recurring.readOnly": "يمكنك الاطلاع على المعاملات المتكررة، لكن المحررين وحدهم يمكنهم تغييرها.",
   "Recurring.upcoming": "الأيام الثلاثون القادمة",
   "Recurring.upcomingEmpty": "لا شيء مستحق خلال الأيام الثلاثين القادمة.",

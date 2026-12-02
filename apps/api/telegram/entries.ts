@@ -1,5 +1,5 @@
 /**
- * `/expense` and `/income` in the Telegram chat (spy4x/financy#103): the amount, then a summary
+ * `/expense` and `/income` in the Telegram chat (spy4x/pursekin#103): the amount, then a summary
  * with Save, Account, Category and Cancel; `/expense 12.50` saves at once with every default.
  *
  * The talk's state is one draft per person in Valkey, made when the command starts. Its id is the
@@ -98,8 +98,11 @@ export function entryText(language: Language) {
   return {
     kind: (kind: TransactionKind) =>
       kind === TransactionKind.EXPENSE ? t.t(`TelegramBot.expense`) : t.t(`TelegramBot.income`),
-    askAmount: (currency: string, account: string) =>
-      t.t(`TelegramBot.askAmount`, { currency, account: isolate(account) }),
+    /** Income goes into the account, an expense comes from it. */
+    askAmount: (kind: TransactionKind, currency: string, account: string) =>
+      kind === TransactionKind.INCOME
+        ? t.t(`TelegramBot.askIncomeAmount`, { currency, account: isolate(account) })
+        : t.t(`TelegramBot.askAmount`, { currency, account: isolate(account) }),
     summary: (values: { kind: string; amount: string; account: string; category: string }) =>
       t.t(`TelegramBot.summary`, values),
     noCategory: t.t(`TelegramBot.noCategory`),
@@ -250,7 +253,7 @@ export async function editPressed(
  * starting one makes the buttons of the one before stale.
  */
 export const talkKey = (ctx: TelegramContext, { userId }: TelegramAccount): string =>
-  `financy:telegram:entry:${ctx.from?.id}:${userId}`
+  `pursekin:telegram:entry:${ctx.from?.id}:${userId}`
 
 /** `/expense`, `/income`, their buttons and the conversation that reads a typed amount. */
 export function createEntryCommands({ queryBus, commandBus, store }: EntryDeps): TelegramProduct {
@@ -329,7 +332,7 @@ export function createEntryCommands({ queryBus, commandBus, store }: EntryDeps):
         }),
       ))
     await keep(ctx, account, draft)
-    const question = textOf(ctx).askAmount(into.currency, into.name)
+    const question = textOf(ctx).askAmount(draft.kind, into.currency, into.name)
     await ctx.reply(why ? `${why} ${question}` : question)
     await ctx.conversation.start(ENTRY_CONVERSATION)
   }
@@ -461,7 +464,8 @@ export function createEntryCommands({ queryBus, commandBus, store }: EntryDeps):
       const typed = ctx.text!.trim()
       const read = readAmount(typed, into.currency, draft.locale, words)
       if (`refusal` in read) {
-        return void await ctx.reply(`${read.refusal} ${words.askAmount(into.currency, into.name)}`)
+        const question = words.askAmount(draft.kind, into.currency, into.name)
+        return void await ctx.reply(`${read.refusal} ${question}`)
       }
       const next = { ...draft, amountText: typed, amount: read.amount }
       await keep(ctx, account, next)

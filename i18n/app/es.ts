@@ -2170,6 +2170,7 @@ export default {
   "TelegramBot.expense": "Gasto",
   "TelegramBot.income": "Ingreso",
   "TelegramBot.askAmount": "¿Cuánto? En {currency}, desde {account}.",
+  "TelegramBot.askIncomeAmount": "¿Cuánto? En {currency}, a {account}.",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · hoy",
   "TelegramBot.noCategory": "sin categoría",
   "TelegramBot.save": "Guardar",
@@ -2785,6 +2786,8 @@ export default {
   "GroupActivity.accountDefaultCleared":
     "<who>{who}</who> quitó «<value>{name}</value>» como cuenta predeterminada",
   "GroupActivity.accountValueSet": "<who>{who}</who> actualizó el valor de «<value>{name}</value>»",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who> actualizó el valor de «<value>{name}</value>» de <value>{from}</value> a <value>{to}</value>",
   "GroupActivity.accountDefaultSet":
     "<who>{who}</who> hizo de «<value>{name}</value>» la cuenta predeterminada",
   "GroupActivity.accountDeleted": "<who>{who}</who> eliminó la cuenta «<value>{name}</value>»",
@@ -3280,6 +3283,7 @@ export default {
   "TransactionEditor.transfer": "Transferencia",
   "Transactions.transfers": "Transferencias",
   "Search.newTransfer": "Nueva transferencia",
+  "Search.importStatement": "Importar extracto",
   "Transfers.new": "Nueva transferencia",
   "Transfers.empty": "No hay transferencias en estas fechas",
   "Transfers.emptyHint":
@@ -3359,7 +3363,7 @@ export default {
   "Recurring.loading": "Cargando movimientos recurrentes…",
   "Recurring.empty": "Aún no hay movimientos recurrentes",
   "Recurring.emptyHint":
-    "Alquiler, sueldo, suscripciones: añádelos una vez y Financy añadirá el movimiento en cada fecha.",
+    "Alquiler, sueldo, suscripciones: añádelos una vez y Pursekin añadirá el movimiento en cada fecha.",
   "Recurring.readOnly":
     "Puedes ver los movimientos recurrentes. Solo los editores pueden cambiarlos.",
   "Recurring.upcoming": "Próximos 30 días",

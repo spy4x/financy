@@ -25,7 +25,7 @@ import {
 } from "./handlers.ts"
 
 /**
- * Financy's own plan catalog over the entry commands: a household without the paid plan keeps
+ * Pursekin's own plan catalog over the entry commands: a household without the paid plan keeps
  * reading, editing and deleting its entries but adds none and brings none back, the Household
  * plan has no cap, and with billing off nothing is capped.
  */
@@ -80,7 +80,7 @@ function stack(plan: string, billingEnabled = true, transactions = repository())
 const createCommand = () =>
   new TransactionCreateCommand({ actor, groupId, id: uuidV7(), ...fields })
 
-describe("entries under Financy's plans", () => {
+describe("entries under Pursekin's plans", () => {
   it("refuses a new entry in a household without the paid plan", async () => {
     const s = stack(FREE_PLAN_ID)
     await expect(s.commands.execute(createCommand())).rejects.toThrow(PlanError)

@@ -1749,6 +1749,7 @@ export default {
   "TelegramBot.expense": "支出",
   "TelegramBot.income": "收入",
   "TelegramBot.askAmount": "多少？以 {currency} 计，从 {account} 支付。",
+  "TelegramBot.askIncomeAmount": "多少？以 {currency} 计，存入 {account}。",
   "TelegramBot.summary": "{kind}：{amount} · {account} · {category} · 今天",
   "TelegramBot.noCategory": "无分类",
   "TelegramBot.save": "保存",
@@ -2263,6 +2264,8 @@ export default {
   "GroupActivity.accountDefaultCleared":
     "<who>{who}</who>取消了账户“<value>{name}</value>”的默认设置",
   "GroupActivity.accountValueSet": "<who>{who}</who>更新了“<value>{name}</value>”的价值",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who>将“<value>{name}</value>”的价值从<value>{from}</value>更新为<value>{to}</value>",
   "GroupActivity.accountDefaultSet": "<who>{who}</who>将账户“<value>{name}</value>”设为默认",
   "GroupActivity.accountDeleted": "<who>{who}</who>删除了账户“<value>{name}</value>”",
   "GroupActivity.accountRenamed":
@@ -2673,6 +2676,7 @@ export default {
   "TransactionEditor.transfer": "转账",
   "Transactions.transfers": "转账",
   "Search.newTransfer": "新建转账",
+  "Search.importStatement": "导入对账单",
   "Transfers.new": "新建转账",
   "Transfers.empty": "这段日期内没有转账",
   "Transfers.emptyHint": "转账是在你的两个账户之间转移资金，比如用卡取现金。",
@@ -2744,7 +2748,7 @@ export default {
   "Recurring.new": "新建定期交易",
   "Recurring.loading": "正在加载定期交易…",
   "Recurring.empty": "还没有定期交易",
-  "Recurring.emptyHint": "房租、工资、订阅：添加一次，Financy 会在每个日期自动记一笔。",
+  "Recurring.emptyHint": "房租、工资、订阅：添加一次，Pursekin 会在每个日期自动记一笔。",
   "Recurring.readOnly": "你可以查看定期交易，但只有编辑者可以更改。",
   "Recurring.upcoming": "未来 30 天",
   "Recurring.upcomingEmpty": "未来 30 天内没有待记的交易。",

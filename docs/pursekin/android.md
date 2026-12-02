@@ -1,27 +1,27 @@
-# Financy's Android app
+# Pursekin's Android app
 
-The Android app in `apps/android` is Seed's Capacitor wrapper, branded as Financy. Building it,
+The Android app in `apps/android` is Seed's Capacitor wrapper, branded as Pursekin. Building it,
 testing it on a phone and publishing it on Google Play are in [docs/android.md](../android.md),
-which syncs from Seed; this page holds only what makes the app Financy's.
+which syncs from Seed; this page holds only what makes the app Pursekin's.
 
 | What                | Value                                                                          |
 | ------------------- | ------------------------------------------------------------------------------ |
 | App id              | `com.pursekin.app`                                                             |
-| Name under the icon | `Financy`                                                                      |
-| Address it opens    | `https://app.financy.dev`                                                      |
-| Icon background     | `#1853C6`, Financy's brand blue, in `res/values/ic_launcher_background.xml`    |
+| Name under the icon | `Pursekin`                                                                      |
+| Address it opens    | `https://app.pursekin.com`                                                      |
+| Icon background     | `#1853C6`, Pursekin's brand blue, in `res/values/ic_launcher_background.xml`    |
 | Splash background   | `#f3f4f6`, the SPA manifest's `background_color` (`apps/spa/vite.config.ts`)   |
 
 **Why the id is Pursekin's.** Google Play never lets an app change its id after the first upload,
-and Financy is to be renamed Pursekin. The app starts with the id of its final name, so the rename
-changes only the name and the address (spy4x/financy#112).
+and Pursekin is to be renamed Pursekin. The app starts with the id of its final name, so the rename
+changes only the name and the address (spy4x/pursekin#112).
 
 The `namespace` in `app/build.gradle` and the Java package of `MainActivity` stay Seed's
 `com.seedsaas.app`: they are internal names, and keeping them lets later Seed syncs apply cleanly.
 
 ## Icon and splash
 
-Every launcher icon and splash screen is made from Financy's logo, `apps/spa/public/favicon.svg`:
+Every launcher icon and splash screen is made from Pursekin's logo, `apps/spa/public/favicon.svg`:
 a blue rounded square with a white wallet. The adaptive icon (Android 8 and later,
 `mipmap-anydpi-v26/`) layers the white wallet alone, `ic_launcher_foreground.png`, over the colour
 `ic_launcher_background`. In that 108-unit layer the logo is drawn 72 units wide, so the wallet

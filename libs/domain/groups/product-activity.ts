@@ -1,6 +1,6 @@
 /**
- * Financy's own kinds of group activity: the household's main currency, its finance accounts and
- * its categories. Financy replaced Seed's empty slot and lists this file in `.seed/skip`, so taking
+ * Pursekin's own kinds of group activity: the household's main currency, its finance accounts and
+ * its categories. Pursekin replaced Seed's empty slot and lists this file in `.seed/skip`, so taking
  * Seed's later changes never conflicts here
  * ([Connect a feature to the app](../../../docs/aggregate-extras.md)).
  *
@@ -47,6 +47,36 @@ function accountKind(
     describe: (who, details) => {
       const name = quoted(details.name)
       return `${who} ${verb(name ? `the account ${name}` : `an account`)}`
+    },
+  }
+}
+
+/**
+ * A new value of an account: its sentence shows the old and the new amount when the event kept
+ * both with their currency and decimals.
+ */
+function valueSetKind(): ProductActivityKind {
+  const named = accountKind(
+    `account.value_set`,
+    `AdminAuditEvent.financeAccountValueSet`,
+    `GroupActivity.accountValueSet`,
+    (account) => `updated the value of ${account}`,
+  )
+  return {
+    ...named,
+    message: (details) => {
+      const { from, to, decimals } = details
+      const name = text(details.name)
+      const currency = text(details.currency)
+      if (
+        !name || !currency || typeof from !== "number" || typeof to !== "number" ||
+        typeof decimals !== "number"
+      ) return named.message(details)
+      const money = (amount: number) => ({ money: { amount, currency, decimals } })
+      return {
+        key: `GroupActivity.accountValueSetFromTo`,
+        values: { name, from: money(from), to: money(to) },
+      }
     },
   }
 }
@@ -167,12 +197,7 @@ export const PRODUCT_ACTIVITY_KINDS: readonly ProductActivityKind[] = [
     `GroupActivity.accountDefaultCleared`,
     (account) => `stopped using ${account} as the default`,
   ),
-  accountKind(
-    `account.value_set`,
-    `AdminAuditEvent.financeAccountValueSet`,
-    `GroupActivity.accountValueSet`,
-    (account) => `updated the value of ${account}`,
-  ),
+  valueSetKind(),
   accountKind(
     `account.deleted`,
     `AdminAuditEvent.financeAccountDeleted`,

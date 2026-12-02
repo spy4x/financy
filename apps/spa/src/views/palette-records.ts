@@ -1,5 +1,5 @@
 /**
- * Financy's records as the search palette finds them (`PaletteRecord` in `@ui/search-palette.tsx`):
+ * Pursekin's records as the search palette finds them (`PaletteRecord` in `@ui/search-palette.tsx`):
  * transactions, accounts, categories, budgets and tags, mapped from what the stores and the device
  * hold. The palette matches them on the device only; nothing here reads the network.
  *
@@ -110,12 +110,15 @@ export function accountRecords(
 /**
  * "Update value of …" for each live asset, "Update balance of …" for each live liability: a row
  * opening the account's page with its dialog open. Found by the account's name and its aliases, and
- * by the English label. Only for an editor, since a reader cannot change a value.
+ * by the English label. Only for an editor, since a reader cannot change a value. Without a
+ * connection the row is dimmed with the reason, since a value is saved on the server.
  */
 export function valueRecords(
   accounts: readonly AccountItem[],
   text: RecordText,
+  online: boolean,
 ): PaletteRecord[] {
+  const disabledReason = online ? undefined : text.t.t(`Search.needsConnection`)
   return accounts.flatMap((account) => {
     if (account.archivedAt !== null || !isValuedKind(account.kind)) return []
     const key = account.kind === AccountKind.LIABILITY
@@ -126,6 +129,7 @@ export function valueRecords(
       label: text.t.t(key, { name: account.name }),
       href: `${ACCOUNT_PATHS.account(account.id)}?${ACCOUNT_VALUE_QUERY}`,
       aliases: [account.name, englishText(key, { name: account.name }), ...account.aliases ?? []],
+      disabledReason,
     }]
   })
 }
@@ -196,6 +200,7 @@ export function recordSources(
   text: RecordText,
   tags: boolean,
   canWrite = false,
+  online = true,
 ): PaletteRecordSource[] {
   const t = text.t
   const transactions = computed(() =>
@@ -203,7 +208,7 @@ export function recordSources(
   )
   const accounts = computed(() => [
     ...accountRecords(data.accounts.value, text),
-    ...(canWrite ? valueRecords(data.accounts.value, text) : []),
+    ...(canWrite ? valueRecords(data.accounts.value, text, online) : []),
   ])
   const categories = computed(() => categoryRecords(data.categories.value, text))
   const budgets = computed(() => budgetRecords(data.budgets.value, data.categories.value, text))

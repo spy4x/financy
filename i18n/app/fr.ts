@@ -2225,6 +2225,7 @@ export default {
   "TelegramBot.expense": "Dépense",
   "TelegramBot.income": "Revenu",
   "TelegramBot.askAmount": "Combien ? En {currency}, depuis {account}.",
+  "TelegramBot.askIncomeAmount": "Combien ? En {currency}, sur {account}.",
   "TelegramBot.summary": "{kind} : {amount} · {account} · {category} · aujourd'hui",
   "TelegramBot.noCategory": "sans catégorie",
   "TelegramBot.save": "Enregistrer",
@@ -2852,6 +2853,8 @@ export default {
     "<who>{who}</who> n’utilise plus le compte « <value>{name}</value> » par défaut",
   "GroupActivity.accountValueSet":
     "<who>{who}</who> a mis à jour la valeur de « <value>{name}</value> »",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who> a mis à jour la valeur de « <value>{name}</value> » de <value>{from}</value> à <value>{to}</value>",
   "GroupActivity.accountDefaultSet":
     "<who>{who}</who> a fait du compte « <value>{name}</value> » le compte par défaut",
   "GroupActivity.accountDeleted": "<who>{who}</who> a supprimé le compte « <value>{name}</value> »",
@@ -3367,6 +3370,7 @@ export default {
   "TransactionEditor.transfer": "Virement",
   "Transactions.transfers": "Virements",
   "Search.newTransfer": "Nouveau virement",
+  "Search.importStatement": "Importer un relevé",
   "Transfers.new": "Nouveau virement",
   "Transfers.empty": "Aucun virement à ces dates",
   "Transfers.emptyHint":
@@ -3446,7 +3450,7 @@ export default {
   "Recurring.loading": "Chargement des opérations récurrentes…",
   "Recurring.empty": "Aucune opération récurrente pour l’instant",
   "Recurring.emptyHint":
-    "Loyer, salaire, abonnements : ajoutez-les une fois, et Financy ajoute l’opération à chaque date.",
+    "Loyer, salaire, abonnements : ajoutez-les une fois, et Pursekin ajoute l’opération à chaque date.",
   "Recurring.readOnly":
     "Vous pouvez consulter les opérations récurrentes. Seuls les éditeurs peuvent les modifier.",
   "Recurring.upcoming": "30 prochains jours",

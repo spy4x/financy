@@ -87,7 +87,7 @@ like every job.
 ## Add a product's commands
 
 A product edits one file, `apps/api/telegram/commands.ts`. Each command has a name, the description
-the command menu shows, and a handler that gets the linked person. Financy's commands are
+the command menu shows, and a handler that gets the linked person. Pursekin's commands are
 `/expense` and `/income` (`apps/api/telegram/entries.ts`, below), `/transfer`
 (`apps/api/telegram/transfers.ts`, below) and `/balance` and `/month`
 (`apps/api/telegram/reads.ts`, below); one of them looks like this:

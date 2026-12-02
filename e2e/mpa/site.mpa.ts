@@ -4,10 +4,10 @@ import { uuidV7 } from "@jsr/spy4x__platform/universal/uuid"
 // The public website is plain links and forms: a visitor needs no script to get through it.
 test.use({ javaScriptEnabled: false })
 
-test("a visitor without JavaScript reads what Financy is on the home page and subscribes there", async ({ page }) => {
+test("a visitor without JavaScript reads what Pursekin is on the home page and subscribes there", async ({ page }) => {
   await page.goto("/")
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Financy is a free, open-source (AGPL\u20113.0) finance tracker for a person or a family, in any mix of currencies: self-host it, or wait for the paid cloud.",
+    "Pursekin is a free, open-source (AGPL\u20113.0) finance tracker for a person or a family, in any mix of currencies: self-host it, or wait for the paid cloud.",
   )
 
   // The hero's "Get notified", the first of the two in the content.

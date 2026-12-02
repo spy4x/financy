@@ -104,11 +104,14 @@ from these steps.
    export const goneTransfers = (_groupId: string): ReadonlySet<string> => new Set()
    export const discardGoneTransfer = (_id: string) => Promise.resolve()
    export const offlineRecurring = <T>(online: T) => online
+   export const deviceCopyChanged: ReadonlySignal<unknown> = signal(null)
+   export const deviceEntries = (_groupId: string) => Promise.resolve({ transactions: [], tags: [] })
    ```
 
    The level 2 stores then read from the server and keep nothing, with no change to them or their
    tests. The `null` closes the benchmark page, which measures this layer. With no queue, no entry
-   or transfer is ever refused for a deleted account or category.
+   or transfer is ever refused for a deleted account or category. With no device copy, the search
+   palette finds entries and tags only in the lists the stores hold.
 5. In `apps/spa/src/app.tsx`:
    - `bootstrapSession(recallUser)` becomes `bootstrapSession()` and loses its `wipeSignedOut`
      step;
@@ -120,18 +123,25 @@ from these steps.
    call can go too.
 7. In `apps/spa/src/state/tags.ts`, delete the `currentLayer` and `offlineTags` imports, and export
    `createTagsStore(onlineTags)`.
-8. In `apps/spa/src/views/AppShell.tsx`:
+8. In `apps/spa/src/state/transactions.ts`, delete the `currentLayer` and `offlineTransactions`
+   imports, and pass `onlineTransactions` to `createTransactionsStore` as it is. In
+   `apps/spa/src/state/transfers.ts`, delete the `currentLayer` and `offlineTransfers` imports, and
+   pass `onlineTransfers` to `createTransfersStore` as it is.
+9. In `apps/spa/src/views/AppShell.tsx`:
    - delete the `currentLayer` import, and make the search's `deviceNotes` answer `[]`;
    - delete `useSignOut` and the `watchUnsentChanges`, `reviewConflicts` and `UnsentSignOut`
      imports, and pass `useSignOutNow()` as `onSignOut`.
-9. Delete `apps/spa/src/views/UnsentSignOut.tsx` and `apps/spa/src/views/UnsentSignOut.test.tsx`.
-10. In `apps/spa/src/views/NotesView.tsx`, `apps/spa/src/views/NoteEditorView.tsx` and
-    `apps/spa/src/views/TagsView.tsx`, delete the `OfflineStatus` import and element.
-11. Delete the specs `e2e/offline.e2e.ts`, `e2e/local-data.e2e.ts`, `e2e/search-offline.e2e.ts`,
+10. Delete `apps/spa/src/views/UnsentSignOut.tsx` and `apps/spa/src/views/UnsentSignOut.test.tsx`.
+11. In `apps/spa/src/views/NotesView.tsx`, `apps/spa/src/views/NoteEditorView.tsx` and
+    `apps/spa/src/views/TagsView.tsx`, delete the `OfflineStatus` import and element. In
+    `apps/spa/src/views/TransactionsView.tsx`, delete the `OfflineStatus` import and the `intro`
+    prop that renders it.
+12. Delete the specs `e2e/offline.e2e.ts`, `e2e/local-data.e2e.ts`, `e2e/search-offline.e2e.ts`,
     `e2e/tags-offline.e2e.ts` and `e2e/notes-restore-offline.e2e.ts`, and their names in
     `OFFLINE_SPECS` of `infra/scripts/e2e-local-plan.ts`. Delete `e2e/transactions-offline.e2e.ts`
-    too; it starts online, so `OFFLINE_SPECS` does not name it.
-12. Delete `tests/offline-removal.test.ts` and its group in `infra/scripts/test.ts`.
+    and `e2e/transfers-offline.e2e.ts` too; they start online, so `OFFLINE_SPECS` does not name
+    them.
+13. Delete `tests/offline-removal.test.ts` and its group in `infra/scripts/test.ts`.
 
 The app then reads and writes over the network only. The server's changes read (`group.changes`)
 stays and is not called; the notes store pages the REST list instead.

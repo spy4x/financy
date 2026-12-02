@@ -586,6 +586,7 @@ GroupActivity.accountRenamed	32b74ce2c31932a1
 GroupActivity.accountRestored	72dfffdeaecabd27
 GroupActivity.accountUnarchived	5f99f76277d12917
 GroupActivity.accountValueSet	3099974a7ba64737
+GroupActivity.accountValueSetFromTo	c284e6eb4397dc4d
 GroupActivity.categoryArchived	0e2c140c3851cf2f
 GroupActivity.categoryArchivedWithChildren	d22a11f8afea5ec2
 GroupActivity.categoryChanged	4bd261c2fc9e59b4
@@ -1881,7 +1882,7 @@ ProviderProof.passkeyAgain	da73824fb7be351c
 ProviderProof.providerAgain	4a8a249dfcda6e7b
 Recurring.cancel	19766ed6ccb2f4a3
 Recurring.empty	d8f67b6537f12b6e
-Recurring.emptyHint	6743f84556589d82
+Recurring.emptyHint	04cc6a21dd65420e
 Recurring.ended	7cdc804e6996997d
 Recurring.loading	507058f77886fcd4
 Recurring.new	bf85f0afaef20731
@@ -1969,6 +1970,7 @@ Search.error	d11d89ec7e75ceee
 Search.exportGroup	dbcd401a373f7c98
 Search.groups	39bbb719fa2b9d22
 Search.importNotes	f5544a89b22d3ea4
+Search.importStatement	f281049cb0c12a51
 Search.inGroup	5fbfbf61c9c598e5
 Search.installApp	ac5837f30e8de829
 Search.keep	125f55ebeeef85ad
@@ -2174,6 +2176,7 @@ Tags.title	1331275bc537b4c2
 TelegramBot.account	7e1b0d5641f2640c
 TelegramBot.already	59e8b1e6eb8f1687
 TelegramBot.askAmount	05079e936fa44d7a
+TelegramBot.askIncomeAmount	fdd8ca37d4ba76ba
 TelegramBot.back	76900f1bfd16c8d4
 TelegramBot.cancel	19766ed6ccb2f4a3
 TelegramBot.cancelled	aa061bcb5f838ae7

@@ -865,7 +865,7 @@ function lane(sql: postgres.Sql, jobs: ReturnType<typeof recordingJobs>, index: 
     true,
     null,
     jobs,
-    // `files` to `catalogPages`: ten slots, one more than Seed's because Financy adds `rates`.
+    // `files` to `catalogPages`: ten slots, one more than Seed's because Pursekin adds `rates`.
     ...[undefined, undefined, undefined, undefined, undefined] as const,
     ...[undefined, undefined, undefined, undefined, undefined] as const,
     // `notes`.

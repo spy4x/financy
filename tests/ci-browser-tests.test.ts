@@ -312,11 +312,11 @@ Deno.test("the smoke set's stack uses a Valkey service of its own, since browser
 
 Deno.test("a pull request that changes the website, a published guide, the lockfile or ci-browser.yml runs Lighthouse", async () => {
   const ci = await browserWorkflow()
-  // docs/financy/self-host.md is Financy's published self-host guide.
+  // docs/pursekin/self-host.md is Pursekin's published self-host guide.
   const files = [
     `apps/mpa/routes/index.tsx`,
     `docs/billing.md`,
-    `docs/financy/self-host.md`,
+    `docs/pursekin/self-host.md`,
     `deno.lock`,
     BROWSER,
   ]
@@ -367,7 +367,7 @@ Deno.test("a pull request that changes only source builds no image, a push to ma
     `libs/server/db/x.ts`,
     `i18n/de.json`,
     `docs/billing.md`,
-    `docs/financy/self-host.md`,
+    `docs/pursekin/self-host.md`,
     `media/demo/demo.webm`,
     `apps/api/+main.ts`,
     `infra/compose/x.yml`,
@@ -749,7 +749,7 @@ Deno.test("a release waits for both CI workflows, and a deploy on a push for ci 
   const dependsOn = async (path: string) => list((await workflow(path)).depends_on)
   expect(await dependsOn(`.woodpecker/release.yml`)).toEqual([`ci`, `ci-browser`])
   expect(await dependsOn(`.woodpecker/deploy.yml.example`)).toEqual([`ci`])
-  // Financy's live deploy on every push to main.
+  // Pursekin's live deploy on every push to main.
   expect(await dependsOn(`.woodpecker/deploy.yml`)).toEqual([`ci`])
 })
 

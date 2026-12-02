@@ -10,6 +10,7 @@ import {
   FIREFLY_IBAN,
   FIREFLY_ROWS,
   fireflyCsv,
+  PHONE_APP_EXPORTS,
   ynabCsv,
   ynabZip,
 } from "./history-fixtures.ts"
@@ -61,9 +62,9 @@ Deno.test("history format: a zip, Firefly III's header and YNAB's header are tol
   expect(detectHistoryFormat(encode(`Date,Amount\n2024-01-01,1\n`))).toBe(`unknown`)
 })
 
-Deno.test("history read: a file of no app Financy reads is refused, quoting nothing from it", async () => {
+Deno.test("history read: a file of no app Pursekin reads is refused, quoting nothing from it", async () => {
   const error = await refusalOf(encode(`Secret,Columns\n1,2\n`))
-  expect(error).toContain(`not an export Financy reads`)
+  expect(error).toContain(`not an export Pursekin reads`)
   expect(error).not.toContain(`Secret`)
 })
 
@@ -100,6 +101,61 @@ Deno.test("history read: YNAB and Actual Budget amounts are read in four decimal
     [`transfer`, `100.0000`, ``, ``],
   ])
 })
+
+for (const { app, format, csv, required } of PHONE_APP_EXPORTS) {
+  Deno.test(`history format: ${app}'s export is told by its header`, () => {
+    expect(detectHistoryFormat(csv())).toBe(format)
+  })
+
+  Deno.test(`history check: ${app}'s export becomes its entries, categories and one transfer, in its own currency`, async () => {
+    const values = await valuesOf(csv(), `JPY`)
+    expect(values.map((value) => ({
+      kind: value.kind,
+      date: value.date,
+      amount: value.amount,
+      currency: value.currency,
+      account: value.account.name,
+      to: value.to?.name ?? null,
+      category: value.category,
+    }))).toEqual([
+      {
+        kind: `entry`,
+        date: `2024-03-15`,
+        amount: -1234,
+        currency: `EUR`,
+        account: `Checking`,
+        to: null,
+        category: `Food`,
+      },
+      {
+        kind: `entry`,
+        date: `2024-03-16`,
+        amount: 250000,
+        currency: `EUR`,
+        account: `Checking`,
+        to: null,
+        category: `Salary`,
+      },
+      {
+        kind: `transfer`,
+        date: `2024-03-17`,
+        amount: 10000,
+        currency: `EUR`,
+        account: `Checking`,
+        to: `Savings`,
+        category: null,
+      },
+    ])
+  })
+
+  Deno.test(`history read: ${app}'s export without its ${required} column is refused, naming the app`, async () => {
+    const file = csv(required)
+    expect(detectHistoryFormat(file)).toBe(format)
+    const error = await refusalOf(file)
+    expect(error).toContain(`The file is not a ${app} export Pursekin can read.`)
+    expect(error).toContain(`Use the export of Firefly III, YNAB, Actual Budget`)
+  })
+}
 
 Deno.test("history check: a placeholder amount is read again in the upload's currency", async () => {
   const values = await valuesOf(ynabCsv(), `USD`)
@@ -229,7 +285,7 @@ Deno.test("history read: an Actual Budget database that inflates past 32 MiB is 
   const bomb = zipSync({ "db.sqlite": new Uint8Array(ACTUAL_DATABASE_MAX_BYTES + 1) })
   expect(bomb.length).toBeLessThan(APP_HISTORY_IMPORT_KIND.maxBytes)
   const error = await refusalOf(bomb)
-  expect(error).toContain(`larger than Financy reads`)
+  expect(error).toContain(`larger than Pursekin reads`)
 })
 
 Deno.test("history read: two Actual Budget reads at once run one after the other", async () => {
@@ -318,7 +374,14 @@ Deno.test("history read: every app's export is read under the lock, and only its
     return value
   }) as typeof historyReads.runExclusive
   try {
-    for (const file of [fireflyCsv(FIREFLY_ROWS), ynabCsv(), ynabZip(), actualZip()]) {
+    const files = [
+      fireflyCsv(FIREFLY_ROWS),
+      ynabCsv(),
+      ynabZip(),
+      actualZip(),
+      ...PHONE_APP_EXPORTS.map(({ csv }) => csv()),
+    ]
+    for (const file of files) {
       left.length = 0
       const read = await historyImportKind.read(file)
       expect(read.ok && read.value.rows.length).toBeGreaterThan(0)

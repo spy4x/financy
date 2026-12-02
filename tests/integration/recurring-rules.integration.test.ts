@@ -196,6 +196,31 @@ Deno.test(`repeating rules against Postgres`, async (t) => {
     })
 
     await t.step(
+      `locks a category's kind while a live rule names it, and frees it once the rule is deleted`,
+      async () => {
+        const h = await household()
+        const rule = await h.rule()
+        const rent = {
+          groupId: h.groupId,
+          id: h.rent,
+          name: `Rent`,
+          kind: CategoryKind.INCOME,
+          icon: `house` as CategoryIcon,
+          color: `#c2410c`,
+          parentId: null,
+          expectedVersion: 1,
+        }
+
+        expect(await codeOf(categories.update(rent, h.owner))).toBe(`KIND_LOCKED`)
+        await rules.delete({ groupId: h.groupId, id: rule.id, expectedVersion: 1 }, h.owner)
+
+        expect((await categories.update(rent, h.owner)).kind).toBe(CategoryKind.INCOME)
+        const restore = rules.restore({ groupId: h.groupId, id: rule.id, allowance: null }, h.owner)
+        expect(await codeOf(restore)).toBe(`CATEGORY_KIND_MISMATCH`)
+      },
+    )
+
+    await t.step(
       `keeps rules inside their household: a foreign account, category or rule is not found, and the table refuses a cross link (R17)`,
       async () => {
         const mine = await household()

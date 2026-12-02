@@ -27,6 +27,7 @@ import {
 import { writeAuditEvent } from "@server/groups/audit.ts"
 import type { AuditDetails, GroupRole } from "@domain/groups"
 import { assertRoomFor } from "@domain/billing"
+import { amountDecimals } from "@domain/money"
 import { accountBalance } from "./account-balance.ts"
 
 /** A row as postgres.js reads it: the two BIGINT columns come as decimal text. */
@@ -121,7 +122,7 @@ export class PostgresAccountRepository implements AccountRepository {
   }
 
   /**
-   * Refuses a write that just added a live account to a household past its caps: Financy's own
+   * Refuses a write that just added a live account to a household past its caps: Pursekin's own
    * (`ACCOUNT_MAX_PER_GROUP`) and the plan's `allowance`. It runs after the write, under the lock
    * on the household that every other account write takes.
    */
@@ -341,6 +342,7 @@ export class PostgresAccountRepository implements AccountRepository {
       await repository.audit(transaction, ACCOUNT_EVENTS.valueSet, input, actorId, {
         name: current.name,
         currency: current.currency,
+        decimals: amountDecimals(current.currency),
         from: balance,
         to: input.value,
         on: current.today,

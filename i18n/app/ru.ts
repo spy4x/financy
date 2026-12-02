@@ -2261,6 +2261,7 @@ export default {
   "TelegramBot.expense": "Расход",
   "TelegramBot.income": "Доход",
   "TelegramBot.askAmount": "Сколько? В {currency}, со счёта {account}.",
+  "TelegramBot.askIncomeAmount": "Сколько? В {currency}, на счёт {account}.",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · сегодня",
   "TelegramBot.noCategory": "без категории",
   "TelegramBot.save": "Сохранить",
@@ -2879,6 +2880,8 @@ export default {
   "GroupActivity.accountDefaultCleared":
     "<who>{who}</who> сделал(а) счёт «<value>{name}</value>» не основным",
   "GroupActivity.accountValueSet": "<who>{who}</who> обновил(а) стоимость «<value>{name}</value>»",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who> обновил(а) стоимость «<value>{name}</value>» с <value>{from}</value> до <value>{to}</value>",
   "GroupActivity.accountDefaultSet":
     "<who>{who}</who> сделал(а) счёт «<value>{name}</value>» основным",
   "GroupActivity.accountDeleted": "<who>{who}</who> удалил(а) счёт «<value>{name}</value>»",
@@ -3389,6 +3392,7 @@ export default {
   "TransactionEditor.transfer": "Перевод",
   "Transactions.transfers": "Переводы",
   "Search.newTransfer": "Новый перевод",
+  "Search.importStatement": "Импорт выписки",
   "Transfers.new": "Новый перевод",
   "Transfers.empty": "Нет переводов за эти даты",
   "Transfers.emptyHint":
@@ -3468,7 +3472,7 @@ export default {
   "Recurring.loading": "Загружаем регулярные операции…",
   "Recurring.empty": "Регулярных операций пока нет",
   "Recurring.emptyHint":
-    "Аренда, зарплата, подписки: добавьте их один раз, и Financy сам будет добавлять операцию в каждую дату.",
+    "Аренда, зарплата, подписки: добавьте их один раз, и Pursekin сам будет добавлять операцию в каждую дату.",
   "Recurring.readOnly": "Вы можете смотреть регулярные операции. Менять их могут только редакторы.",
   "Recurring.upcoming": "Ближайшие 30 дней",
   "Recurring.upcomingEmpty": "В ближайшие 30 дней ничего не запланировано.",

@@ -11,7 +11,7 @@ import { type ActivityRow, GroupActivityPanel } from "./group-activity-panel.tsx
 import { auditEventLabel, eventOptions } from "./admin-audit-screen.tsx"
 import { ADMIN_ENGLISH } from "./i18n-testing.ts"
 
-/** Financy's own activity kinds, with the real catalogs and the real `PRODUCT_ACTIVITY_KINDS`. */
+/** Pursekin's own activity kinds, with the real catalogs and the real `PRODUCT_ACTIVITY_KINDS`. */
 
 function sentence(kind: string, details: ActivityRow["details"] = {}): string {
   const event: ActivityRow = {
@@ -32,7 +32,7 @@ function sentence(kind: string, details: ActivityRow["details"] = {}): string {
   return match?.[0] ?? text
 }
 
-describe("Financy's activity in the group activity panel", () => {
+describe("Pursekin's activity in the group activity panel", () => {
   it("names who changed the main currency, from what and to what", () => {
     expect(sentence(HOUSEHOLD_EVENTS.mainCurrencyChanged, { from: `EUR`, to: `USD` })).toBe(
       `Ada changed the main currency from EUR to USD`,
@@ -53,6 +53,21 @@ describe("Financy's activity in the group activity panel", () => {
     expect(sentence(`account.deleted`)).toBe(`Ada changed an account`)
   })
 
+  it("shows an account's old and new value as money, a coin's with its own decimals", () => {
+    const car = { name: `Car`, currency: `EUR`, decimals: 2, from: 600_000, to: 430_000 }
+    expect(sentence(`account.value_set`, car)).toBe(
+      `Ada updated the value of “Car” from €6,000.00 to €4,300.00`,
+    )
+    const coins = { name: `Coins`, currency: `BTC`, decimals: 8, from: 0, to: 50_000_000 }
+    expect(sentence(`account.value_set`, coins).replaceAll(`\u00a0`, ` `)).toMatch(
+      /from .*0\.00000000.* to .*0\.50000000/,
+    )
+  })
+
+  it("names the account alone when a value event kept no amounts", () => {
+    expect(sentence(`account.value_set`, { name: `Car` })).toBe(`Ada updated the value of “Car”`)
+  })
+
   it("counts the subcategories an archived category took along", () => {
     expect(sentence(`category.archived`, { name: `Food`, children: 2 })).toBe(
       `Ada archived the category “Food” with 2 subcategories`,
@@ -60,7 +75,7 @@ describe("Financy's activity in the group activity panel", () => {
   })
 })
 
-describe("Financy's activity in the admin audit log", () => {
+describe("Pursekin's activity in the admin audit log", () => {
   const event = activityAuditEvent(HOUSEHOLD_EVENTS.mainCurrencyChanged)
 
   it("titles a main-currency change and an account event with their own labels", () => {

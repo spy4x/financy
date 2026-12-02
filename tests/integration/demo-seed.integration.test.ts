@@ -34,6 +34,7 @@ import {
   fakePeople,
   fakeRates,
   fakeWorkspace,
+  STATEMENT_ENTRIES,
   VIDEO_PERSON_INDEX,
 } from "../../apps/worker/demo/fake-data.ts"
 import {
@@ -788,6 +789,27 @@ Deno.test("a visitor who signs up to the demo gets sample groups once and opens 
     expect(sampleFiles.length).toBeGreaterThan(0)
     expect(attached.length).toBe(sampleFiles.length)
     expect([...files.stored.keys()].sort()).toEqual(attached.map((row) => row.objectKey).sort())
+    // One saved statement import in the visitor's name, on their own group, its file gone and
+    // each of its entries linked to it with a bank reference.
+    const statements = await sql<
+      { status: number; file: boolean; rowCount: number; savedCount: number; records: number }[]
+    >`
+      SELECT i.status, i.file IS NOT NULL AS file, i.row_count, i.saved_count,
+        (SELECT COUNT(*)::int FROM import_records r
+          JOIN transactions t ON t.id = r.record_id
+          WHERE r.import_id = i.id AND t.import_batch_id = i.id
+            AND t.bank_reference IS NOT NULL AND t.created_by_user_id = ${userId}) AS records
+      FROM imports i JOIN groups g ON g.id = i.group_id AND g.owner_user_id = ${userId}
+      WHERE i.kind = 'bank-statement' AND i.user_id = ${userId}
+    `
+    expect(statements).toHaveLength(1)
+    const [statement] = statements
+    expect(statement.status).toBe(ImportStatus.COMMITTED)
+    expect(statement.file).toBe(false)
+    expect(statement.records).toBeGreaterThan(0)
+    expect(statement.records).toBeLessThanOrEqual(STATEMENT_ENTRIES)
+    expect(statement.rowCount).toBe(statement.records)
+    expect(statement.savedCount).toBe(statement.records)
 
     // A retried job and a second sign-in add nothing.
     const before = await count(sql)
@@ -938,7 +960,7 @@ Deno.test("the wipe empties every table but the kept ones, keeps the blog, its o
   await withSnapshot("seeded", async (sql) => {
     await sql`INSERT INTO backup_status (target, succeeded_at) VALUES ('database', now())`
     const [{ before }] = await sql<{ before: number }[]>`SELECT max(id) AS before FROM users`
-    // Posts loaded from files: Financy keeps none, so the Lighthouse run's fixture post.
+    // Posts loaded from files: Pursekin keeps none, so the Lighthouse run's fixture post.
     const seedPosts = await readSeedPosts(
       denoFileSystem,
       fromFileUrl(new URL(`../../apps/mpa/lighthouse/posts/`, import.meta.url)),
@@ -1594,7 +1616,7 @@ async function notesRows(sql: postgres.Sql) {
       (SELECT COUNT(*)::int FROM tags) AS tags,
       (SELECT COUNT(*)::int FROM note_tags) AS note_tags,
       (SELECT COUNT(*)::int FROM note_attachments) AS attachments,
-      (SELECT COUNT(*)::int FROM imports) AS imports,
+      (SELECT COUNT(*)::int FROM imports WHERE kind = 'notes') AS imports,
       (SELECT COUNT(*)::int FROM audit_events
         WHERE event_kind LIKE 'note.%' OR event_kind LIKE 'tag.%')
         AS audits
@@ -1618,7 +1640,7 @@ Deno.test("with notes off, the demo seed writes every person and group but no no
     // Every starter-data request is closed, so the job writes no welcome note later.
     expect(await sql`SELECT 1 FROM starter_data_requests WHERE done_at IS NULL`).toHaveLength(0)
     // The imported group's import counts nothing it does not hold.
-    // Financy's accounts and categories still move with the notes off.
+    // Pursekin's accounts and categories still move with the notes off.
     const [imported] = await sql<{ groupId: string; details: Record<string, number> }[]>`
       SELECT group_id, details FROM audit_events WHERE event_kind = 'group.imported'
     `

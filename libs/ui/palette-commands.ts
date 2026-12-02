@@ -16,6 +16,7 @@ import type { Translator } from "@spy4x/platform/universal/i18n"
 import { canExportGroup, canMutateNotes, type GroupRole } from "@domain/groups"
 import type { ThemePreference } from "@domain/identity"
 import { NOTE_IMPORT_KIND } from "@domain/notes"
+import { BANK_STATEMENT_IMPORT_KIND } from "@domain/transactions"
 import {
   ACCOUNT_PATHS,
   BUDGET_PATHS,
@@ -357,11 +358,11 @@ export function shortcutKeys(keys: string | undefined): Pick<PaletteOption, "kbd
  * Every command the person can take now, under their headings in the order the palette lists
  * them: This page, Go to, Create, Settings, Account. Go to comes before Create, so a typo that
  * fits both ("notse") finds the page first. A command the person cannot take is left out
- * (New note, New transaction, New transfer, New account and New category without a group they may
- * write to, Export group unless they own the current group, Activity while the rail hides it,
- * "Install app" while the browser offers no install, Notes, New note, Import notes and API tokens
- * with the notes off, Download my data and Change profile picture with files off);
- * one that needs the server ({@link SERVER_ONLY}: Import notes, New group, Export group, Keep your
+ * (New note, New transaction, Import statement, New transfer, New account and New category without
+ * a group they may write to, Export group unless they own the current group, Activity while the
+ * rail hides it, "Install app" while the browser offers no install, Notes, New note, Import notes
+ * and API tokens with the notes off, Download my data and Change profile picture with files off);
+ * one that needs the server ({@link SERVER_ONLY}: Import statement, Import notes, New group, Export group, Keep your
  * account, Download my data, Change profile picture, Delete my account, Turn off two-factor
  * sign-in, Sign out of all other devices) stays listed offline, dimmed, with why it cannot run. Each is found by its label, by its
  * English label in every language, and by the words a person would try, in English and Russian.
@@ -516,6 +517,27 @@ export function paletteCommands(
           `подкатегория`,
         ],
       })]
+      : []),
+    // The month's bank statement, after the everyday commands an empty palette shows first.
+    ...(inGroup
+      ? [command(
+        "import-statement",
+        `Search.importStatement`,
+        heading.create,
+        page(IMPORT_PATHS.new(BANK_STATEMENT_IMPORT_KIND.id)),
+        {
+          detail: inGroup,
+          aliases: [
+            `import bank`,
+            `upload statement`,
+            `bank statement`,
+            `ofx`,
+            `выписка`,
+            `импорт выписки`,
+            `загрузить выписку`,
+          ],
+        },
+      )]
       : []),
     ...(inGroup
       ? [command("new-tag", `Search.newTag`, heading.create, page(TAG_PATHS.new), {
@@ -874,6 +896,7 @@ export function quickCreateRows(context: PaletteContext, query: string): Palette
  */
 const SERVER_ONLY = new Set(
   [
+    `import-statement`,
     `import-notes`,
     `new-group`,
     `export-group`,

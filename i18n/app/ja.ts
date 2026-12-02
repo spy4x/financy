@@ -1907,6 +1907,7 @@ export default {
   "TelegramBot.expense": "支出",
   "TelegramBot.income": "収入",
   "TelegramBot.askAmount": "金額は？ {currency}、{account} から。",
+  "TelegramBot.askIncomeAmount": "金額は？ {currency}、{account} に入金。",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · 今日",
   "TelegramBot.noCategory": "カテゴリなし",
   "TelegramBot.save": "保存",
@@ -2462,6 +2463,8 @@ export default {
     "<who>{who}</who>が口座「<value>{name}</value>」をメインから外しました",
   "GroupActivity.accountValueSet":
     "<who>{who}</who>が「<value>{name}</value>」の評価額を更新しました",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who>が「<value>{name}</value>」の評価額を<value>{from}</value>から<value>{to}</value>に更新しました",
   "GroupActivity.accountDefaultSet":
     "<who>{who}</who>が口座「<value>{name}</value>」をメインにしました",
   "GroupActivity.accountDeleted": "<who>{who}</who>が口座「<value>{name}</value>」を削除しました",
@@ -2904,6 +2907,7 @@ export default {
   "TransactionEditor.transfer": "振替",
   "Transactions.transfers": "振替",
   "Search.newTransfer": "新しい振替",
+  "Search.importStatement": "明細をインポート",
   "Transfers.new": "新しい振替",
   "Transfers.empty": "この期間の振替はありません",
   "Transfers.emptyHint":
@@ -2980,7 +2984,7 @@ export default {
   "Recurring.loading": "定期取引を読み込んでいます…",
   "Recurring.empty": "定期取引はまだありません",
   "Recurring.emptyHint":
-    "家賃、給料、サブスク：一度登録すれば、Financyが毎回の日付に取引を追加します。",
+    "家賃、給料、サブスク：一度登録すれば、Pursekinが毎回の日付に取引を追加します。",
   "Recurring.readOnly": "定期取引は見られますが、変更できるのは編集者だけです。",
   "Recurring.upcoming": "今後30日間",
   "Recurring.upcomingEmpty": "今後30日間の予定はありません。",

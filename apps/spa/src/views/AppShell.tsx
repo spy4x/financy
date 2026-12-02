@@ -318,10 +318,12 @@ export function AppShell(
   const canWriteCurrent = current ? canMutateNotes(current.role) : false
   const today = todayInTz(groupTimeZone(current ?? {}))
   // Made again only when the words, the region format, the day or the notes switch change, so the
-  // sources keep their mapped records between renders. Only an editor gets "Update value of …".
+  // sources keep their mapped records between renders, or when the connection comes or goes. Only
+  // an editor gets "Update value of …".
+  const online = wsStatus === "open"
   const records = useMemo(
-    () => recordSources(paletteData, { t, locale, today }, notes, canWriteCurrent),
-    [t, locale, today, notes, canWriteCurrent],
+    () => recordSources(paletteData, { t, locale, today }, notes, canWriteCurrent, online),
+    [t, locale, today, notes, canWriteCurrent, online],
   )
   const open = (choice: SearchChoice) =>
     runChoice(choice, {
@@ -379,7 +381,7 @@ export function AppShell(
     searchNotes,
     groups,
     currentGroup: current ? paletteGroup(current) : null,
-    online: wsStatus === "open",
+    online,
     pageCommands: pageCommands(t, {
       overview: Boolean(overviewPageActions.value),
       benchmark: Boolean(benchmarkPageActions.value),

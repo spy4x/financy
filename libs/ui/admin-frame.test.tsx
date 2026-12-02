@@ -346,7 +346,6 @@ describe("AdminFrame", () => {
     )
     const brand = find("header [data-e2e=admin-mark]").closest("a")!
     expect(brand.getAttribute("href")).toBe("/")
-    expect(brand.textContent).toBe("FinancyAdmin")
     expect(brand.querySelector("[data-e2e=brand-mark] [aria-hidden=true] svg")).not.toBeNull()
     expect(brand.textContent).toBe(`${PRODUCT_NAME}Admin`)
     expect(find("[data-e2e=admin-mark] span").className).not.toMatch(/accent|primary/)

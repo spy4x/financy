@@ -24,7 +24,7 @@ than two clients that differ only cosmetically.
 
 Two existing projects informed this, and both were read rather than recalled.
 
-**Financy** puts CRUD on the socket: its WebSocket service dispatches nineteen
+**Pursekin** puts CRUD on the socket: its WebSocket service dispatches nineteen
 CQRS commands and streams entity lists. The transport therefore carries
 validation, authorization and error mapping, and the application does not work
 when the socket is down. Its client also sends a hardcoded `0` as the sync

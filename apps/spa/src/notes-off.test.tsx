@@ -351,7 +351,7 @@ describe("the first steps with the notes off", () => {
     expect(guest.map((step) => step.id)).toEqual([`keep`, `account`])
     expect(hrefs.filter((href) => NOTES_ADDRESS.test(href))).toEqual([])
     expect(targets.filter((target) => target.includes(`"${NOTE_PATHS.list}"`))).toEqual([])
-    // Financy's tour has no notes stop even with the notes on; its note step does lead there.
+    // Pursekin's tour has no notes stop even with the notes on; its note step does lead there.
     const on = onboardingSteps(ENGLISH, NONE, `g`).map((step) => step.action?.href ?? ``)
     expect(on.some((href) => NOTES_ADDRESS.test(href))).toBe(true)
   })

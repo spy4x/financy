@@ -1,32 +1,32 @@
-# Back up Financy
+# Back up Pursekin
 
-> Also on the website: [financy.dev/docs/backups](https://financy.dev/docs/backups).
+> Also on the website: [pursekin.com/docs/backups](https://pursekin.com/docs/backups).
 
-Turn on the daily backup of a self-hosted Financy, check that it runs, and rehearse a restore once,
+Turn on the daily backup of a self-hosted Pursekin, check that it runs, and rehearse a restore once,
 before you need one.
 
-**You need** a server set up as [Self-host Financy](self-host.md) says, and a bucket at an
+**You need** a server set up as [Self-host Pursekin](self-host.md) says, and a bucket at an
 S3-compatible storage provider that is not that server.
 
-Seed, the starter Financy is built on, explains the backup in depth in [Backups](../backups.md) and
+Seed, the starter Pursekin is built on, explains the backup in depth in [Backups](../backups.md) and
 the restore in [Restore from a backup](../restore.md).
 
 ## What is saved
 
 Every 24 hours, a `backup` container saves the database (every household's records), the web push
 keys and the file store into an encrypted [restic](https://restic.net) repository in your bucket.
-Your env file is not saved: keep your own copy, as [Self-host Financy](self-host.md) says.
+Your env file is not saved: keep your own copy, as [Self-host Pursekin](self-host.md) says.
 
 ## Turn it on
 
-1. Create a bucket for Financy's backups, and a key that may read, write and delete in that bucket
+1. Create a bucket for Pursekin's backups, and a key that may read, write and delete in that bucket
    only. Turn on the bucket's versioning or object lock if the provider has it, so whoever takes the
    server cannot delete the backups too.
 2. In `infra/envs/.env.prod`, add `backup` to `COMPOSE_PROFILES` (`files,backup`) and set:
 
    | Variable                              | Value                                                  |
    | ------------------------------------- | ------------------------------------------------------ |
-   | `BACKUP_RESTIC_REPOSITORY`            | `s3:https://s3.example.com/financy-backups`, your own. |
+   | `BACKUP_RESTIC_REPOSITORY`            | `s3:https://s3.example.com/pursekin-backups`, your own. |
    | `BACKUP_RESTIC_PASSWORD`              | A long random one: `openssl rand -hex 32`.             |
    | `S3_BUCKET_BACKUPS_ACCESS_KEY_ID`     | The bucket key's id.                                   |
    | `S3_BUCKET_BACKUPS_SECRET_ACCESS_KEY` | The bucket key's secret.                               |
@@ -40,7 +40,7 @@ Your env file is not saved: keep your own copy, as [Self-host Financy](self-host
 
 ## Check that it ran
 
-On the server, in Financy's folder:
+On the server, in Pursekin's folder:
 
 1. List the backups. The container makes the first one when it starts, right after the deploy. It
    holds the database and the web push keys; the file store joins from the first run after the
@@ -77,4 +77,4 @@ users".
 
 ## Next
 
-- [Upgrade Financy](upgrade.md)
+- [Upgrade Pursekin](upgrade.md)

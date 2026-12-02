@@ -2094,6 +2094,7 @@ export default {
   "TelegramBot.expense": "Ausgabe",
   "TelegramBot.income": "Einnahme",
   "TelegramBot.askAmount": "Wie viel? In {currency}, von {account}.",
+  "TelegramBot.askIncomeAmount": "Wie viel? In {currency}, auf {account}.",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · heute",
   "TelegramBot.noCategory": "keine Kategorie",
   "TelegramBot.save": "Speichern",
@@ -2697,6 +2698,8 @@ export default {
     "<who>{who}</who> hat „<value>{name}</value>“ als Standardkonto entfernt",
   "GroupActivity.accountValueSet":
     "<who>{who}</who> hat den Wert von „<value>{name}</value>“ aktualisiert",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who> hat den Wert von „<value>{name}</value>“ von <value>{from}</value> auf <value>{to}</value> aktualisiert",
   "GroupActivity.accountDefaultSet":
     "<who>{who}</who> hat „<value>{name}</value>“ zum Standardkonto gemacht",
   "GroupActivity.accountDeleted": "<who>{who}</who> hat das Konto „<value>{name}</value>“ gelöscht",
@@ -3174,6 +3177,7 @@ export default {
   "TransactionEditor.transfer": "Umbuchung",
   "Transactions.transfers": "Umbuchungen",
   "Search.newTransfer": "Neue Umbuchung",
+  "Search.importStatement": "Kontoauszug importieren",
   "Transfers.new": "Neue Umbuchung",
   "Transfers.empty": "Keine Umbuchungen in diesem Zeitraum",
   "Transfers.emptyHint":
@@ -3253,7 +3257,7 @@ export default {
   "Recurring.loading": "Wiederkehrende Buchungen werden geladen …",
   "Recurring.empty": "Noch keine wiederkehrenden Buchungen",
   "Recurring.emptyHint":
-    "Miete, Gehalt, Abos: einmal anlegen, und Financy bucht an jedem Termin automatisch.",
+    "Miete, Gehalt, Abos: einmal anlegen, und Pursekin bucht an jedem Termin automatisch.",
   "Recurring.readOnly":
     "Du kannst wiederkehrende Buchungen ansehen. Nur Bearbeiter können sie ändern.",
   "Recurring.upcoming": "Nächste 30 Tage",

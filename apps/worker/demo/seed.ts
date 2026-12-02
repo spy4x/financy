@@ -18,16 +18,25 @@ import { PostgresRateRepository } from "@server/money/postgres-rate-repository.t
 import { NOTES_ON, type NotesSetup } from "@server/notes/setup.ts"
 import { ImportStatus } from "@domain/imports"
 import { parseRecurrence } from "@domain/recurring"
+import { BANK_STATEMENT_IMPORT_KIND, TransactionKind } from "@domain/transactions"
+import { currencyDecimals, moneyDecimalString } from "@spy4x/platform/universal/money"
+import {
+  COLUMNS as STATEMENT_COLUMNS,
+  MAPPING as STATEMENT_MAPPING,
+} from "@server/transactions/statement-import.ts"
 import { sampleFile } from "./sample-files.ts"
 import { createSignIn } from "../../api/services/sign-in.ts"
 import {
   type FakeCategory,
   fakeDemoData,
+  type FakeEntry,
   type FakeGroup,
   type FakeMember,
   fakePeople,
   fakeRates,
   fakeWorkspace,
+  HOUR,
+  STATEMENT_ACCOUNT,
   withStandIns,
 } from "./fake-data.ts"
 import {
@@ -288,6 +297,91 @@ async function seedImport(
   `
 }
 
+/** An entry the seed wrote that came from the statement import, with its date. */
+interface StatementRow {
+  id: string
+  entry: FakeEntry
+  date: string
+}
+
+/** The default categories of the sample statement import: its account has only expenses. */
+const STATEMENT_DEFAULTS = { expense: `Eating out`, income: `Salary` } as const
+
+/** Where the sample statement import's rows go, and who uploaded it. */
+interface StatementImportTarget {
+  groupId: string
+  userId: number
+  accountId: string
+  currency: string
+  expenseCategoryId: string
+  incomeCategoryId: string
+  fileName: string
+}
+
+/**
+ * One saved bank statement import, as the flow leaves it (docs/imports.md, "The bank statement
+ * kind"): its file gone, its header and rows as the read stored them, and its batch the entries
+ * of `rows`, each stamped with the import and a bank reference, written by the uploader the
+ * moment the import was saved, an hour after the newest of them, read a minute after the upload.
+ */
+async function seedStatementImport(
+  sql: postgres.Sql,
+  rows: readonly StatementRow[],
+  at: At,
+  target: StatementImportTarget,
+): Promise<void> {
+  const id = uuidV7()
+  const savedAt = at(Math.max(0, Math.min(...rows.map(({ entry }) => entry.ago)) - HOUR))
+  const uploadedAt = new Date(savedAt.getTime() - 60_000)
+  const decimals = currencyDecimals(target.currency)
+  const read = rows.map(({ entry, date }, index) => {
+    const signed = entry.kind === TransactionKind.EXPENSE ? -entry.amount : entry.amount
+    const reference = `${date.replaceAll(`-`, ``)}${String(index + 1).padStart(4, `0`)}`
+    return {
+      id: rows[index].id,
+      reference,
+      cells: [
+        date,
+        moneyDecimalString(signed, decimals),
+        target.currency,
+        ``,
+        entry.memo,
+        reference,
+      ],
+    }
+  })
+  const fileSize = new TextEncoder().encode(
+    [STATEMENT_COLUMNS, ...read.map(({ cells }) => cells)].map((row) => row.join(`,`)).join(`\n`),
+  ).length
+  const { accountId, currency, expenseCategoryId, incomeCategoryId } = target
+  await sql`
+    INSERT INTO imports (
+      id, group_id, user_id, kind, status, file_name, file_size, columns, sample, mapping, options,
+      row_count, saved_count, error_count, skipped_count, created_at, read_at, commit_requested_at,
+      committed_at
+    ) VALUES (
+      ${id}, ${target.groupId}, ${target.userId}, ${BANK_STATEMENT_IMPORT_KIND.id},
+      ${ImportStatus.COMMITTED}, ${target.fileName}, ${fileSize}, ${
+    sql.json([...STATEMENT_COLUMNS])
+  },
+      ${sql.json(read.map(({ cells }) => cells))}, ${sql.json({ ...STATEMENT_MAPPING })},
+      ${sql.json({ accountId, currency, expenseCategoryId, incomeCategoryId })},
+      ${rows.length}, ${rows.length}, 0, 0, ${uploadedAt}, ${uploadedAt}, ${savedAt}, ${savedAt}
+    )
+  `
+  for (const row of read) {
+    await sql`
+      UPDATE transactions SET import_batch_id = ${id}, bank_reference = ${row.reference},
+        created_by_user_id = ${target.userId}, updated_by_user_id = ${target.userId},
+        created_at = ${savedAt}, updated_at = ${savedAt}
+      WHERE id = ${row.id}
+    `
+  }
+  await sql`
+    INSERT INTO import_records ${sql(read.map((row) => ({ importId: id, recordId: row.id })))}
+  `
+}
+
 /**
  * Groups, their members, tags, accounts, categories, entries, transfers, budgets, repeating entries, notes, promotions and
  * pending invitations, each at its time; with `notes` off, no tags, notes, attachments or notes import, and an imported
@@ -457,10 +551,14 @@ async function seedGroups(
       for (const child of category.children ?? []) await write(child, parentId)
     }
     // Each entry in its account's own currency, dated the day it was written in the group's zone.
+    const fromStatement: StatementRow[] = []
     for (const entry of content.entries) {
       const id = uuidV7()
       const when = at(entry.ago)
       const { kind, amount, memo } = entry
+      if (entry.fromStatement) {
+        fromStatement.push({ id, entry, date: isoDateInTz(when, group.timeZone) })
+      }
       // The demo seeds its households directly: no plan applies to what it writes.
       await db.transaction.create(
         {
@@ -478,6 +576,18 @@ async function seedGroups(
         writer(entry.author),
       )
       await sql`UPDATE transactions SET created_at = ${when}, updated_at = ${when} WHERE id = ${id}`
+    }
+    if (fromStatement.length > 0) {
+      const account = content.accounts[STATEMENT_ACCOUNT]
+      await seedStatementImport(sql, fromStatement, at, {
+        groupId,
+        userId: ownerId,
+        accountId: accountIds[STATEMENT_ACCOUNT],
+        currency: account.currency,
+        expenseCategoryId: categoryIds.get(STATEMENT_DEFAULTS.expense)!,
+        incomeCategoryId: categoryIds.get(STATEMENT_DEFAULTS.income)!,
+        fileName: `${account.name.toLowerCase().replaceAll(` `, `-`)}-statement.csv`,
+      })
     }
     // Both sides as the bank stated them: the demo's rates cover only its last days.
     for (const transfer of content.transfers) {
