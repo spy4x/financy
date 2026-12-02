@@ -152,7 +152,7 @@ for (const { app, format, csv, required } of PHONE_APP_EXPORTS) {
     const file = csv(required)
     expect(detectHistoryFormat(file)).toBe(format)
     const error = await refusalOf(file)
-    expect(error).toContain(`The file is not a ${app} export Financy can read.`)
+    expect(error).toContain(`The file is not a ${app} export Pursekin can read.`)
     expect(error).toContain(`Use the export of Firefly III, YNAB, Actual Budget`)
   })
 }
