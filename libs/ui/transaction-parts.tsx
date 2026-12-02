@@ -27,6 +27,8 @@ export interface TransactionRow {
   categoryName: string
   /** "You", the member's name, or `undefined` while the members are not read. */
   author?: string
+  /** The household's tags the entry carries; left out, none. */
+  tagIds?: readonly string[]
   /** Not on the server yet: it waits in this device's queue. */
   queued: boolean
   /**
@@ -122,6 +124,8 @@ export interface TransactionFilters {
   accountId: string | null
   categoryId: string | null
   kind: ListKind | null
+  /** One of the household's tags: only the entries that carry it show. */
+  tagId: string | null
   /** `YYYY-MM-DD` or `""`, inclusive. */
   from: string
   to: string
@@ -132,6 +136,7 @@ export const NO_FILTERS: TransactionFilters = {
   accountId: null,
   categoryId: null,
   kind: null,
+  tagId: null,
   from: "",
   to: "",
 }
@@ -139,14 +144,14 @@ export const NO_FILTERS: TransactionFilters = {
 /** Whether any filter other than the search is set. */
 export function hasFilters(filters: TransactionFilters): boolean {
   return filters.accountId !== null || filters.categoryId !== null || filters.kind !== null ||
-    filters.from !== "" || filters.to !== ""
+    filters.tagId !== null || filters.from !== "" || filters.to !== ""
 }
 
 /**
  * The rows the filters keep, in their order. The search looks in memos, ignoring case; a
  * category keeps its subcategories' entries too; the dates are inclusive. A transfer has no
- * category and is neither an expense nor an income, so a category filter, Expense and Income all
- * leave it out; the account filter keeps it when either side is that account.
+ * category, no tags and is neither an expense nor an income, so a category or tag filter, Expense
+ * and Income all leave it out; the account filter keeps it when either side is that account.
  */
 export function filterTransactions<Row extends ListRow>(
   rows: readonly Row[],
@@ -155,7 +160,7 @@ export function filterTransactions<Row extends ListRow>(
   const words = filters.q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
   return rows.filter((row) => {
     if (isTransfer(row)) {
-      if (filters.categoryId !== null) return false
+      if (filters.categoryId !== null || filters.tagId !== null) return false
       if (filters.kind !== null && filters.kind !== TRANSFERS_KIND) return false
       if (
         filters.accountId !== null && row.fromAccountId !== filters.accountId &&
@@ -168,6 +173,7 @@ export function filterTransactions<Row extends ListRow>(
         row.categoryParentId !== filters.categoryId
       ) return false
       if (filters.kind !== null && row.kind !== filters.kind) return false
+      if (filters.tagId !== null && !row.tagIds?.includes(filters.tagId)) return false
     }
     if (filters.from !== "" && row.date < filters.from) return false
     if (filters.to !== "" && row.date > filters.to) return false

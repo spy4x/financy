@@ -20,6 +20,11 @@ export interface TransactionPayload {
   memo: string
   date: string
   /**
+   * The whole set of the entry's tags. Missing on a write queued before entries had tags: the
+   * create then carries none and the update keeps the entry's own.
+   */
+  tagIds?: string[]
+  /**
    * The account's currency when the write was queued. It stays on the device: the row a queued
    * entry shows as needs it to tell a converted entry from one in the account's own currency.
    */

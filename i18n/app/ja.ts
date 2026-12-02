@@ -1335,6 +1335,10 @@ export default {
   "OfflineStatus.tag": "タグ「{name}」",
   "OfflineStatus.tagGone": "このタグはもうこのグループにありません。",
   "OfflineStatus.tagNoName": "名前のないタグ",
+  "OfflineStatus.tagTakenOffEntries": {
+    "other":
+      "オフラインで作成したタグを保存できなかったため、取引{count}件からそのタグを外しました。取引はタグなしで保存されています。",
+  },
   "OfflineStatus.tagTakenOff": {
     "other":
       "オフラインで作成したタグを保存できなかったため、メモ{count}件からそのタグを外しました。メモはタグなしで保存されています。",
@@ -2758,6 +2762,8 @@ export default {
   "Transactions.allAccounts": "すべての口座",
   "Transactions.category": "カテゴリ",
   "Transactions.allCategories": "すべてのカテゴリ",
+  "Transactions.tag": "タグ",
+  "Transactions.allTags": "すべてのタグ",
   "Transactions.kind": "種類",
   "Transactions.anyKind": "すべての種類",
   "Transactions.expenses": "支出",
@@ -2826,6 +2832,7 @@ export default {
   "TransactionEditor.date": "日付",
   "TransactionEditor.memo": "摘要（任意）",
   "TransactionEditor.memoLabel": "摘要",
+  "TransactionEditor.tags": "タグ",
   "TransactionEditor.memoCount": "{count} / {max}文字",
   "TransactionEditor.enterHint": "<key>{key}</key> で取引を追加",
   "TransactionEditor.cancel": "キャンセル",

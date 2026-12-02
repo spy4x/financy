@@ -60,6 +60,8 @@ const transactionRow = type({
   converted: "boolean",
   memo: "string",
   date: "string",
+  // Optional, so a copy kept before entries had tags still reads.
+  "tagIds?": "string[]",
   deletedAt: "string | null",
 })
 const transferRow = type({
@@ -238,7 +240,18 @@ export function deviceCopy({ copy, fetch, lock }: DeviceCopyOptions): DeviceCopy
     transactions: {
       async readTransactions(groupId) {
         known.add(groupId)
-        return (await copy.read("transactions", groupId)).sort(byDate)
+        const [transactions, tags] = await Promise.all([
+          copy.read("transactions", groupId),
+          copy.read("tags", groupId),
+        ])
+        // A deleted tag leaves every entry that named it and changes nothing else, as with notes.
+        const held = new Set(tags.map((tag) => tag.id))
+        return transactions
+          .map((entry) => ({
+            ...entry,
+            tagIds: (entry.tagIds ?? []).filter((id) => held.has(id)),
+          }))
+          .sort(byDate)
       },
       putTransaction: (transaction) => put("transactions", transaction),
       removeTransaction: (transactionId) => removeEverywhere("transactions", transactionId),

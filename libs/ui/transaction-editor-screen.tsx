@@ -41,6 +41,7 @@ import { type Navigate, ScreenForm, TRANSACTION_PATHS } from "./progressive.tsx"
 import { useAppText } from "./i18n.ts"
 import { type Message, messageText } from "./message.ts"
 import { PlanRefusalNotice } from "./plan-refusal.tsx"
+import { NoteTags, TagChips, type TagRow } from "./tag-parts.tsx"
 
 /** What the editor's fields show: what the person typed, or the entry as saved. */
 export interface TransactionEditorValue {
@@ -54,6 +55,8 @@ export interface TransactionEditorValue {
   categoryId: string | null
   date: string
   memo: string
+  /** The household's tags the entry carries. */
+  tagIds: string[]
 }
 
 /** The editor's errors, per field and for the form. */
@@ -85,6 +88,11 @@ export interface TransactionEditorScreenProps {
   errors: TransactionEditorErrors
   accounts: readonly TransactionAccount[]
   categories: readonly TransactionCategory[]
+  /**
+   * The household's tags, offered as a picker under the memo, and listed on a viewer's page. Left
+   * out or empty, there is none.
+   */
+  tags?: readonly TagRow[]
   saving: boolean
   /** The fields differ from the saved entry; an existing entry shows Save only then. */
   dirty: boolean
@@ -220,6 +228,7 @@ function Editor(props: Shown): JSX.Element {
   const chosenCategory = props.categories.find((category) => category.id === value.categoryId)
   const refund = value.kind === TransactionKind.INCOME &&
     chosenCategory?.kind === CategoryKind.EXPENSE
+  const tags = props.tags ?? []
 
   // The amount takes focus when the page opens, so the quick entry is: type, Enter. An entry
   // opened to fix its account or category focuses that field instead.
@@ -537,6 +546,16 @@ function Editor(props: Shown): JSX.Element {
                 onInput={(e) => change({ memo: e.currentTarget.value })}
               />
             </Field>
+            {tags.length > 0 && (
+              <TagChips
+                tags={tags}
+                value={value.tagIds.filter((id) => tags.some((tag) => tag.id === id))}
+                onChange={(tagIds) => change({ tagIds })}
+                label={t.t(`TransactionEditor.tags`)}
+                showLabel
+                dataE2E="transaction-tags-picker"
+              />
+            )}
           </div>
           {errors.plan
             ? <PlanRefusalNotice groupId={group.id} refusal={errors.plan} navigate={navigate} />
@@ -627,6 +646,12 @@ function ReadOnly(props: Shown): JSX.Element {
           string,
           ComponentChildren,
         ][]
+        : []),
+      ...((props.tags ?? []).some((tag) => value.tagIds.includes(tag.id))
+        ? [[
+          t.t(`TransactionEditor.tags`),
+          <NoteTags key="tags" tagIds={value.tagIds} tags={props.tags ?? []} />,
+        ]] as [string, ComponentChildren][]
         : []),
     ]
     : []
