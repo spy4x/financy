@@ -1958,6 +1958,9 @@ CREATE TABLE recurring_rules (
     created_at TIMESTAMPTZ(3) DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at TIMESTAMPTZ(3) DEFAULT CURRENT_TIMESTAMP NOT NULL,
     deleted_at TIMESTAMPTZ(3),
+    -- The version at which the job made a counted rule through its last occurrence
+    -- (2027_01_05_0001_recurring_rules_ended.sql); the job skips the rule while it is current.
+    ended_version INT4,
     CONSTRAINT recurring_rules_account_fkey FOREIGN KEY (group_id, account_id)
         REFERENCES accounts (group_id, id) DEFERRABLE INITIALLY IMMEDIATE,
     CONSTRAINT recurring_rules_category_fkey FOREIGN KEY (group_id, category_id)

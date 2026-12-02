@@ -1488,10 +1488,12 @@ async function ruleContents(sql: postgres.Sql, groupId: string) {
   ]
 }
 
-Deno.test("an export imported by another person gives the same repeating entries under new ids, naming the copy's accounts and categories, made through the same day and paused as they were; a deleted one stays behind", async () => {
+Deno.test("an export imported by another person gives the same repeating entries under new ids, naming the copy's accounts and categories, made through the same day and paused as they were; a deleted one and another household's stay behind", async () => {
   await withSchema(async (sql) => {
     const source = await seed(sql)
     await seedRules(sql, source)
+    const neighbour = await seed(sql)
+    await seedRules(sql, neighbour)
     const file = await exportAs(sql, source.groupId, source.owner) as {
       aggregates: Record<string, Record<string, unknown>[]>
     }
@@ -1500,6 +1502,12 @@ Deno.test("an export imported by another person gives the same repeating entries
       "Bonus",
       "Switched",
     ])
+    const neighbourRules = await sql<{ id: string }[]>`
+      SELECT id FROM recurring_rules WHERE group_id = ${neighbour.groupId}
+    `
+    expect(neighbourRules).toHaveLength(4)
+    const exported = file.aggregates.recurringRules.map((rule) => rule.id)
+    for (const { id } of neighbourRules) expect(exported).not.toContain(id)
 
     const importer = await insertUser(sql)
     const result = await new PostgresGroupPorter(sql, PORTABLE_AGGREGATES).importGroup(

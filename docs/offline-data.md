@@ -112,7 +112,9 @@ Transfers come the same way: live ones in `upserts.transfers`, a deleted one as 
 
 Repeating rules come the same way: live ones in `upserts.recurring_rules`, a deleted one as a
 tombstone of kind `recurring_rules`. The job that makes their entries records a change of the rule
-whenever it moves the rule's `madeThrough` or `pausedReason`, so a device reads those again. The
+whenever it moves the rule's `madeThrough` to an entry it made or found made, or changes its
+`pausedReason`, so a device reads those again. A day with no entry moves `madeThrough` on the
+server only: a device lists a rule's dates from today on, so it shows the same. The
 SPA keeps them next to the transfers, oldest first, as the server lists them. Rules are level 2:
 their writes go to the server only, and the rule a write answers with is put in the copy
 (`offline/recurring-rules.ts`).
