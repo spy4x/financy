@@ -386,6 +386,46 @@ describe("the notes and tags a device keeps in IndexedDB", () => {
     expect((await notesOf(7)).map((n) => [n.id, n.tagIds])).toEqual([["a", ["t"]], ["b", ["t"]]])
     expect((await tagsOf(7)).map((t) => [t.id, t.noteCount])).toEqual([["t", 2]])
   })
+
+  it("keeps each transaction's tags, drops a deleted tag from them, and reads an older row as untagged", async () => {
+    const { copyOf } = browser()
+    const entry = (id: string, more: Record<string, unknown> = {}) => ({
+      id,
+      groupId,
+      accountId: "a-1",
+      categoryId: "c-1",
+      kind: 1,
+      accountAmount: -450,
+      amount: -450,
+      currency: "EUR",
+      converted: false,
+      memo: "",
+      date: "2026-11-12",
+      ...stamps,
+      createdAt: `2026-11-12T0${id.length}:00:00.000Z`,
+      deletedAt: null,
+      ...more,
+    })
+    const page = (after: number, through: number, rows: object, gone: unknown[] = []) => ({
+      ...(changes(after, through) as object),
+      upserts: { notes: [], tags: [], transactions: [], ...rows },
+      tombstones: gone,
+    })
+    const copy = copyOf(7, [
+      page(0, 2, {
+        tags: [tag("t"), tag("u")],
+        transactions: [entry("a", { tagIds: ["t", "u"] }), entry("bb")],
+      }),
+      page(2, 3, {}, [{ kind: "tags", id: "u" }]),
+    ])
+
+    await copy.pull(groupId)
+    expect((await copy.transactions.readTransactions(groupId)).map((row) => [row.id, row.tagIds]))
+      .toEqual([["bb", []], ["a", ["t", "u"]]])
+    await copy.pull(groupId)
+    expect((await copy.transactions.readTransactions(groupId)).map((row) => [row.id, row.tagIds]))
+      .toEqual([["bb", []], ["a", ["t"]]])
+  })
 })
 
 describe("an answer that arrives after the sign-out", () => {

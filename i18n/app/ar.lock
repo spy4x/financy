@@ -1495,6 +1495,7 @@ OfflineStatus.tag	9de1a03a26cd6047
 OfflineStatus.tagGone	ec1577590a664c38
 OfflineStatus.tagNoName	57b19efaf42d56b7
 OfflineStatus.tagTakenOff	2f1869fabed2a30f
+OfflineStatus.tagTakenOffEntries	259cc2015ec5ed12
 OfflineStatus.theirs	83c3a8628e432740
 OfflineStatus.theirsUnknown	d0738dbc43f136f6
 OfflineStatus.transaction	d4724b5b255e8c65
@@ -2244,6 +2245,7 @@ TransactionEditor.refundHint	fd2dcb6af995994c
 TransactionEditor.repeat	79f71ce80d27397e
 TransactionEditor.save	a08199286cb58324
 TransactionEditor.saving	23e39291d6135814
+TransactionEditor.tags	1331275bc537b4c2
 TransactionEditor.title	eec26ddd9a408449
 TransactionEditor.transfer	dde8bef78cbb7206
 TransactionMessages.accountGone	095d7225ef5cd5ae
@@ -2301,6 +2303,7 @@ Transactions.add	6502c00a9fc67276
 Transactions.addAccount	ee7ee5830f091690
 Transactions.allAccounts	f4f6813aa30ffccc
 Transactions.allCategories	9d5097a837102a17
+Transactions.allTags	7c39c16dce7332ed
 Transactions.amountIn	e359a0c71f6f6a58
 Transactions.amountInCategory	d546a6ecabd33ed3
 Transactions.anyKind	ddd0c2108e40c8b8
@@ -2347,6 +2350,7 @@ Transactions.search	e3b3ee7c0aaafa67
 Transactions.searchEmpty	3adf0474788d2768
 Transactions.searchEmptyHint	2cf460d50ed262fb
 Transactions.showDeleted	66c26fe84abf1f96
+Transactions.tag	1503916a2ab2b0fd
 Transactions.title	3e5136fd4b11c0dd
 Transactions.to	485348889fedcc4b
 Transactions.transfers	c417cb88e3fdd02c

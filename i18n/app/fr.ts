@@ -1589,6 +1589,14 @@ export default {
   "OfflineStatus.tag": "Étiquette {name}",
   "OfflineStatus.tagGone": "L’étiquette ne fait plus partie de ce groupe.",
   "OfflineStatus.tagNoName": "Étiquette sans nom",
+  "OfflineStatus.tagTakenOffEntries": {
+    "one":
+      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opération. L’opération est enregistrée sans elle.",
+    "many":
+      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opérations. Les opérations sont enregistrées sans elle.",
+    "other":
+      "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} opérations. Les opérations sont enregistrées sans elle.",
+  },
   "OfflineStatus.tagTakenOff": {
     "one":
       "Une étiquette créée hors ligne n’a pas pu être enregistrée : nous l’avons donc retirée de {count} note. La note est enregistrée sans elle.",
@@ -3209,6 +3217,8 @@ export default {
   "Transactions.allAccounts": "Tous les comptes",
   "Transactions.category": "Catégorie",
   "Transactions.allCategories": "Toutes les catégories",
+  "Transactions.tag": "Étiquette",
+  "Transactions.allTags": "Toutes les étiquettes",
   "Transactions.kind": "Type",
   "Transactions.anyKind": "Tous les types",
   "Transactions.expenses": "Dépenses",
@@ -3283,6 +3293,7 @@ export default {
   "TransactionEditor.date": "Date",
   "TransactionEditor.memo": "Libellé (facultatif)",
   "TransactionEditor.memoLabel": "Libellé",
+  "TransactionEditor.tags": "Étiquettes",
   "TransactionEditor.memoCount": "{count} caractères sur {max}",
   "TransactionEditor.enterHint": "<key>{key}</key> ajoute l’opération",
   "TransactionEditor.cancel": "Annuler",

@@ -1626,6 +1626,16 @@ export default {
   "OfflineStatus.tag": "Метка {name}",
   "OfflineStatus.tagGone": "Этой метки больше нет в группе.",
   "OfflineStatus.tagNoName": "Метка без названия",
+  "OfflineStatus.tagTakenOffEntries": {
+    "one":
+      "Метку, созданную без сети, не удалось сохранить, поэтому мы сняли её с {count} операции. Операция сохранена без неё.",
+    "few":
+      "Метку, созданную без сети, не удалось сохранить, поэтому мы сняли её с {count} операций. Операции сохранены без неё.",
+    "many":
+      "Метку, созданную без сети, не удалось сохранить, поэтому мы сняли её с {count} операций. Операции сохранены без неё.",
+    "other":
+      "Метку, созданную без сети, не удалось сохранить, поэтому мы сняли её с {count} операции. Операции сохранены без неё.",
+  },
   "OfflineStatus.tagTakenOff": {
     "one":
       "Метку, созданную без сети, не удалось сохранить, поэтому мы сняли её с {count} заметки. Заметка сохранена без неё.",
@@ -3238,6 +3248,8 @@ export default {
   "Transactions.allAccounts": "Все счета",
   "Transactions.category": "Категория",
   "Transactions.allCategories": "Все категории",
+  "Transactions.tag": "Метка",
+  "Transactions.allTags": "Все метки",
   "Transactions.kind": "Тип",
   "Transactions.anyKind": "Все типы",
   "Transactions.expenses": "Расходы",
@@ -3309,6 +3321,7 @@ export default {
   "TransactionEditor.date": "Дата",
   "TransactionEditor.memo": "Комментарий (необязательно)",
   "TransactionEditor.memoLabel": "Комментарий",
+  "TransactionEditor.tags": "Метки",
   "TransactionEditor.memoCount": "{count} из {max} символов",
   "TransactionEditor.enterHint": "<key>{key}</key> добавляет операцию",
   "TransactionEditor.cancel": "Отмена",

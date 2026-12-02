@@ -1545,6 +1545,14 @@ export default {
   "OfflineStatus.tag": "Etiqueta {name}",
   "OfflineStatus.tagGone": "La etiqueta ya no está en este grupo.",
   "OfflineStatus.tagNoName": "Etiqueta sin nombre",
+  "OfflineStatus.tagTakenOffEntries": {
+    "one":
+      "No se pudo guardar una etiqueta que creaste sin conexión, así que la quitamos de {count} movimiento. El movimiento se guardó sin ella.",
+    "many":
+      "No se pudo guardar una etiqueta que creaste sin conexión, así que la quitamos de {count} movimientos. Los movimientos se guardaron sin ella.",
+    "other":
+      "No se pudo guardar una etiqueta que creaste sin conexión, así que la quitamos de {count} movimientos. Los movimientos se guardaron sin ella.",
+  },
   "OfflineStatus.tagTakenOff": {
     "one":
       "No se pudo guardar una etiqueta que creaste sin conexión, así que la quitamos de {count} nota. La nota se guardó sin ella.",
@@ -3129,6 +3137,8 @@ export default {
   "Transactions.allAccounts": "Todas las cuentas",
   "Transactions.category": "Categoría",
   "Transactions.allCategories": "Todas las categorías",
+  "Transactions.tag": "Etiqueta",
+  "Transactions.allTags": "Todas las etiquetas",
   "Transactions.kind": "Tipo",
   "Transactions.anyKind": "Todos los tipos",
   "Transactions.expenses": "Gastos",
@@ -3201,6 +3211,7 @@ export default {
   "TransactionEditor.date": "Fecha",
   "TransactionEditor.memo": "Concepto (opcional)",
   "TransactionEditor.memoLabel": "Concepto",
+  "TransactionEditor.tags": "Etiquetas",
   "TransactionEditor.memoCount": "{count} de {max} caracteres",
   "TransactionEditor.enterHint": "<key>{key}</key> añade el movimiento",
   "TransactionEditor.cancel": "Cancelar",

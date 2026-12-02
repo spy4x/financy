@@ -15,6 +15,7 @@ import { groupsStore } from "../state/groups.ts"
 import { membersStore } from "../state/members.ts"
 import { selectionStore } from "../state/selection.ts"
 import { sessionState } from "../state/session.ts"
+import { tagsStore } from "../state/tags.ts"
 import { toasts } from "../state/toasts.ts"
 import { prefillEntry, transactionsStore } from "../state/transactions.ts"
 import { prefillTransfer, transferFromEntry, transfersStore } from "../state/transfers.ts"
@@ -53,6 +54,7 @@ export function TransactionEditorView(
     void store.open(groupId)
     void accountsStore.open(groupId)
     void categoriesStore.open(groupId)
+    void tagsStore.open(groupId)
     void membersStore.open(groupId)
   }, [groupId])
   const membership = groupId
@@ -116,6 +118,7 @@ export function TransactionEditorView(
           categoryId: entry?.categoryId ?? null,
           date: entry?.date ?? "",
           memo: entry?.memo ?? "",
+          tagIds: entry?.tagIds ?? [],
         }}
         onChange={(next) => store.change(next)}
         errors={{
@@ -124,6 +127,7 @@ export function TransactionEditorView(
         }}
         accounts={accounts}
         categories={categories}
+        tags={tagsStore.groupId.value === groupId ? tagsStore.tags.value : []}
         saving={store.saving.value}
         dirty={store.unsaved.value}
         onSave={async () => {
