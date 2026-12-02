@@ -33,6 +33,7 @@ import {
   actualZip,
   FIREFLY_ROWS,
   fireflyCsv,
+  PHONE_APP_EXPORTS,
   ynabZip,
 } from "@server/transactions/history-fixtures.ts"
 import { historyImportKind, NEW_RECORD } from "@server/transactions/history-import.ts"
@@ -193,6 +194,8 @@ for (
     [`YNAB`, ynabZip(), `USD`, 3 + 2 + 2],
     // Two rows; new: Checking, Savings and Rent.
     [`Actual Budget`, actualZip(), `USD`, 2 + 2 + 1],
+    // Each three rows; new: Checking and Savings (Food and Salary are starter categories).
+    ...PHONE_APP_EXPORTS.map(({ app, csv }) => [app, csv(), `EUR`, 3 + 2] as const),
   ] as const
 ) {
   Deno.test(`history imports: an export of ${app} saves its rows with the records it needs, and undo removes them all`, async () => {

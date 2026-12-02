@@ -283,11 +283,12 @@ describe(`the frames and the preferences`, () => {
     expect(page).toContain(`تسجيل الخروج`)
     expect(page).toContain(`التنسيقات`)
     expect(page).not.toContain(`Abmelden`)
-    // The day is written into the sentence in Arabic, and the option reads as one label.
+    // The day is written into the sentence in Arabic, and the option reads as one label. The
+    // translator wraps the day in direction isolates (U+2068 … U+2069), so it reads right in RTL.
     const firstDay = document.querySelector<HTMLSelectElement>(
       `[data-e2e="preferences-first-day"]`,
     )!
-    expect(firstDay.options[0].textContent).toBe(`حسب التنسيق (الاثنين)`)
+    expect(firstDay.options[0].textContent).toBe(`حسب التنسيق (\u2068الاثنين\u2069)`)
     expect(firstDay.options[7].textContent).toBe(`الأحد`)
   })
 })
