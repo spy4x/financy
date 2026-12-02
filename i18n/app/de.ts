@@ -1517,6 +1517,8 @@ export default {
   "Preferences.clockFromFormat": "Wie im Format ({clock})",
   "Preferences.clock12": "12 Stunden",
   "Preferences.clock24": "24 Stunden",
+  "Preferences.firstDay": "Erster Wochentag",
+  "Preferences.firstDayFromFormat": "Wie im Format ({day})",
   "Preferences.deviceZone": "Dieses Gerät nutzt die Zeit von {city} ({offset}).",
   "Preferences.useZone": "Zeit von {city} verwenden",
   "Preferences.keepZone": "Zeit von {city} beibehalten",
@@ -1538,6 +1540,8 @@ export default {
   "SeatPriceConfirm.hintYear":
     "Jedes neue Mitglied kostet {price} mehr im Jahr – mit einem weiteren Mitglied steigt der Preis der Gruppe also von {now} auf {next}. Die Differenz für den Rest dieses Zeitraums steht auf der nächsten Rechnung.",
   "SeatPriceConfirm.accept": "Ich akzeptiere den höheren Preis für jede Person, die beitritt",
+  "SeatPriceConfirm.notInApp":
+    "Neue Mitglieder erhöhen die Abrechnung dieser Gruppe, deshalb kannst du sie in dieser App nicht einladen.",
   "ProfileAccount.name": "Name",
   "ProfileAccount.notSet": "Nicht festgelegt",
   "ProfileAccount.editName": "Bearbeiten<hidden>: Name</hidden>",
@@ -1626,6 +1630,8 @@ export default {
     "Dieses Gerät konnte nicht hinzugefügt werden. Erlaube Benachrichtigungen für diese Website in deinem Browser und versuche es dann noch einmal.",
   "ProfileScreen.pushRemoveFailed":
     "Dieses Gerät konnte nicht entfernt werden. Prüfe deine Verbindung und versuche es noch einmal.",
+  "ProfileScreen.pushUnavailable":
+    "Dieses Gerät kann gerade nicht hinzugefügt werden. Versuche es später noch einmal.",
   "ProfileScreen.account": "Benutzerkonto",
   "ProfileScreen.accountText":
     "Dein Bild, dein Name, deine E-Mail-Adresse und eine Kopie deiner Daten.",
@@ -1797,7 +1803,8 @@ export default {
   "SignInCodeScreen.confirmDescription":
     "Wir schicken einen Code an <email>{email}</email>. Gib ihn im nächsten Schritt ein, um zu bestätigen, dass du es bist.",
   "CodeStep.sent": "Wir haben einen Code an <email>{email}</email> geschickt.",
-  "CodeStep.invalid": "Der Code hat 8 Zeichen. Schau nach, ob eins fehlt.",
+  "CodeStep.invalid":
+    "Ein Code hat 8 Zeichen: Buchstaben, Ziffern, - oder _. Prüfe ihn und versuche es noch einmal.",
   "SignInCodeScreen.guest":
     "Du nutzt die App als Gast. Wenn du dich anmeldest, speichern wir alles, was du hier erstellt hast, unter dieser E-Mail-Adresse. Gibt es dafür schon ein Benutzerkonto, fragen wir dich vorher.",
   "CodeStep.deadTitle": "Dieser Code funktioniert nicht mehr",
@@ -2014,6 +2021,7 @@ export default {
   "TagParts.deleteNone": "Keine Notiz hat diesen Tag.",
   "TagParts.deleteUnknown":
     "Er wird von allen Notizen entfernt, die ihn haben. Die Notizen bleiben.",
+  "TagParts.deletePlain": "Er wird überall entfernt, wo er verwendet wird.",
   "TagParts.deleteCount": {
     "one": "Er wird von {count} Notiz entfernt. Die Notiz bleibt.",
     "other": "Er wird von {count} Notizen entfernt. Die Notizen bleiben.",
@@ -2027,6 +2035,7 @@ export default {
   "Tags.loading": "Tags werden geladen …",
   "Tags.empty": "Noch keine Tags",
   "Tags.emptyHint": "Versieh Notizen mit Tags, damit du sie später leicht wiederfindest.",
+  "Tags.emptyHintPlain": "Leg Tags an, damit du später alles leicht wiederfindest.",
   "Tags.edit": "{name} bearbeiten",
   "Tags.showNotes": {
     "one": "Die Notiz mit dem Tag {name} anzeigen",
@@ -3128,6 +3137,7 @@ export default {
   "TransactionEditor.transfer": "Umbuchung",
   "Transactions.transfers": "Umbuchungen",
   "Search.newTransfer": "Neue Umbuchung",
+  "Search.importStatement": "Kontoauszug importieren",
   "Transfers.new": "Neue Umbuchung",
   "Transfers.empty": "Keine Umbuchungen in diesem Zeitraum",
   "Transfers.emptyHint":
@@ -3207,7 +3217,7 @@ export default {
   "Recurring.loading": "Wiederkehrende Buchungen werden geladen …",
   "Recurring.empty": "Noch keine wiederkehrenden Buchungen",
   "Recurring.emptyHint":
-    "Miete, Gehalt, Abos: einmal anlegen, und Financy bucht an jedem Termin automatisch.",
+    "Miete, Gehalt, Abos: einmal anlegen, und Pursekin bucht an jedem Termin automatisch.",
   "Recurring.readOnly":
     "Du kannst wiederkehrende Buchungen ansehen. Nur Bearbeiter können sie ändern.",
   "Recurring.upcoming": "Nächste 30 Tage",

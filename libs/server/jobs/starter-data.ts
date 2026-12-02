@@ -68,7 +68,7 @@ export interface StarterDataPlan {
 
 /**
  * Writes `plan.sampleData`, if any, creates the welcome note in the person's first group and
- * writes Financy's starter categories there, then sets `done_at`. With the notes off it does the
+ * writes Pursekin's starter categories there, then sets `done_at`. With the notes off it does the
  * same without the note. The note's id is the request's id, so a job that runs twice (a forced
  * retry, a crash between the note and the marker) adds one note: the second insert finds the first
  * and does nothing. Once `done_at` is set the job does not look at the notes again, so a note the
@@ -85,7 +85,7 @@ export function starterDataJob(sql: postgres.Sql, plan: StarterDataPlan = {}): J
     `
     if (!request || request.doneAt) return
     await plan.sampleData?.(request.userId)
-    // Financy writes its starter categories into this group, so it is looked up with the notes
+    // Pursekin writes its starter categories into this group, so it is looked up with the notes
     // off too; only the welcome note depends on the switch.
     const [group] = await sql<{ id: string }[]>`
       SELECT groups.id
@@ -156,7 +156,7 @@ export async function starterCategoryId(requestId: string, index: number): Promi
  * Writes the starter categories into the household, named in the person's language (the saved
  * one, else the sign-up page's, as a mail to them would be written), with the
  * person as their creator. They are the app's own set, not the person's additions, so no plan cap
- * applies (`allowance: null`); Financy's own cap still does. A category the household refuses
+ * applies (`allowance: null`); Pursekin's own cap still does. A category the household refuses
  * (the group is gone, the person was removed, a name or an id already taken) is skipped, and its
  * children with it.
  */

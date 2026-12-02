@@ -1,7 +1,7 @@
 /**
  * Records the website's three silent feature loops from the real SPA: live sync between two people,
  * an entry added with no connection, and the keyboard shortcuts. They are recorded in the light
- * theme only, the one most of Financy's households use (`loops.ts` beside the routes names them).
+ * theme only, the one most of Pursekin's households use (`loops.ts` beside the routes names them).
  *
  * `deno task loops` in `apps/mpa`; README.md beside this file says what it needs. It signs up the
  * same four people as `capture.ts`, builds the same household, fetches the day's exchange rates,
@@ -164,7 +164,7 @@ async function openWindow(
     timezoneId: `Europe/London`,
   })
   contexts.push(context)
-  // Financy runs without Seed's notes example (`SPA_NOTES=false`), but the development server
+  // Pursekin runs without Seed's notes example (`SPA_NOTES=false`), but the development server
   // answers with the committed `apps/spa/public/config.json`, which keeps it on.
   await context.route(
     `${APP}/config.json*`,

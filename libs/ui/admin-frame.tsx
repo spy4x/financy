@@ -25,6 +25,9 @@ import { useAdminText, useAppText } from "./i18n.ts"
 import { Rich } from "@spy4x/preact-ui/i18n"
 import { pageTitle, PRODUCT_NAME } from "./brand.ts"
 
+/** Milliseconds a list the server searches waits after the last keystroke before it asks. */
+export const ADMIN_SEARCH_DELAY = 300
+
 /**
  * The pages of the admin app (`apps/admin`) that its screens link to. It runs on a host of
  * its own. Its routes and its links name these, never a string of their own; a module's own page
@@ -177,9 +180,9 @@ export function AdminShell(
 }
 
 /**
- * The browser tab's title for an admin page: `Users · Admin · Financy`, named after the entry whose
+ * The browser tab's title for an admin page: `Users · Admin · Pursekin`, named after the entry whose
  * page it is or is under, so the tab itself says it is the operator area. A page under no entry
- * reads `Admin · Financy`. `tag` is "Admin" in the operator's language.
+ * reads `Admin · Pursekin`. `tag` is "Admin" in the operator's language.
  */
 export function adminPageTitle(
   navItems: readonly Pick<AdminNavItem, "href" | "name">[],

@@ -52,6 +52,7 @@ apps/worker   Drains outbox_events and announces group changes (pg_notify); swee
               as `worker`, from the API's image.
 apps/android  Capacitor 8 wrapper that opens the hosted SPA (docs/android.md). Its own
               package.json and lockfile, outside the Deno workspace; not in compose.
+apps/ios      The same wrapper for iOS (docs/ios.md), built on macOS with Xcode only.
 
 libs/platform  what the SPA and the admin app share: i18n.ts (the interface language and its
                catalogs) and shortcuts.ts (keyboard shortcuts). Every other primitive comes
@@ -127,7 +128,7 @@ Documentation drifts here, so check status before believing anything.
 | `docs/stack.md`                                     | Current. What is actually running and deployed                                                                                       |
 | `docs/principles.md`                                | Current, general                                                                                                                     |
 | `docs/woodpecker-ci-setup.md`                       | Current. The one list of CI's steps                                                                                                  |
-| `docs/financy-extraction-inventory.md`              | Working list. Delete rows as they land, delete the file when drained                                                                 |
+| `docs/pursekin-extraction-inventory.md`              | Working list. Delete rows as they land, delete the file when drained                                                                 |
 
 A new ADR supersedes rather than rewrites: ADR 001 keeps its text and carries a
 pointer. Do not edit accepted decisions in place.

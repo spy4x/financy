@@ -56,19 +56,19 @@ export type OgImageKey =
 export const OG_IMAGES: Record<OgImageKey, { headline: string; line: string }> = {
   home: {
     headline: `A finance tracker for every currency you use.`,
-    line: `Financy · free to self-host · AGPL-3.0 · being rebuilt`,
+    line: `Pursekin · free to self-host · AGPL-3.0 · being rebuilt`,
   },
   features: {
-    headline: `What Financy does today, and what it does not yet.`,
+    headline: `What Pursekin does today, and what it does not yet.`,
     line: `Households · live updates · offline · nine languages`,
   },
   pricing: {
     headline: `$4 a month for your whole household.`,
-    line: `Financy · or self-host free · AGPL-3.0`,
+    line: `Pursekin · or self-host free · AGPL-3.0`,
   },
   subscribe: {
-    headline: `What shipped in Financy, briefly.`,
-    line: `A short email when Financy has news`,
+    headline: `What shipped in Pursekin, briefly.`,
+    line: `A short email when Pursekin has news`,
   },
 }
 
@@ -129,7 +129,7 @@ export function softwareId(origin: string): string {
 }
 
 /**
- * What Financy costs, as JSON-LD offers: self-hosting at no cost, then each paid plan of the catalog
+ * What Pursekin costs, as JSON-LD offers: self-hosting at no cost, then each paid plan of the catalog
  * (`PAID_PLANS`) once per period it is sold for, its price in the currency's main unit, before tax.
  */
 function softwareOffers(): unknown[] {
@@ -164,7 +164,7 @@ function softwareOffers(): unknown[] {
 }
 
 /**
- * Financy as one JSON-LD entity: free software and its source code under one id. Every page that
+ * Pursekin as one JSON-LD entity: free software and its source code under one id. Every page that
  * describes the product draws this node, so all copies agree; `extra` adds what only that page
  * shows, such as the feature list or the description in the page's language.
  */
@@ -304,7 +304,7 @@ export interface SiteFrameProps {
 
 /**
  * The header's links, in display order, by catalog key. The Blog link joins them once a post is
- * live. Pricing is left out until it describes Financy's own plan.
+ * live. Pricing is left out until it describes Pursekin's own plan.
  */
 export const NAV_LINKS = [
   { label: `SiteNav.features`, href: `/features` },
@@ -315,7 +315,7 @@ export const NAV_LINKS = [
 
 /**
  * The public demo's `/try`, which starts a guest account in sample data: on the demo's own host
- * when `DEMO_ORIGIN` sets one (demo.financy.dev), else on the app. Its links carry
+ * when `DEMO_ORIGIN` sets one (demo.pursekin.com), else on the app. Its links carry
  * `rel="nofollow"`, since opening it makes an account.
  */
 export function demoHref(
@@ -424,7 +424,7 @@ export function SiteFrame(
             <p class="text-sm text-muted">{t.t(`SiteFooter.pitch`)}</p>
           </div>
         }
-        groups={footerGroups(t, href, blog, state.notes, state.contactLinks ?? [])}
+        groups={footerGroups(t, href, path, blog, state.notes, state.contactLinks ?? [])}
         aside={state.newsletter && footerNewsletter ? <FooterNewsletter /> : undefined}
         bottom={
           <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -604,6 +604,7 @@ export function sectionLinks(
 function footerGroups(
   t: Translator<string>,
   href: (path: string) => string,
+  path: string,
   blog: boolean,
   notes: boolean,
   contactLinks: readonly PublicContactLink[],
@@ -611,6 +612,9 @@ function footerGroups(
   const contact: SiteFooterGroup[] = contactLinks.length > 0
     ? [{ title: t.t(`SiteFooter.contact`), links: contactFooterLinks(contactLinks) }]
     : []
+  // On the home page, its sections are bare fragments: the renderer marks every root-relative link
+  // to the current path as the current page, `#fragment` or not.
+  const homeSection = (id: string) => path === `/` ? `#${id}` : href(`/#${id}`)
   return [
     {
       title: t.t(`SiteFooter.product`),
@@ -633,7 +637,7 @@ function footerGroups(
         { label: t.t(`SiteFooter.docs`), href: href(DOCS_PATH) },
         ...(notes ? [{ label: t.t(`SiteFooter.apiDocs`), href: href(API_DOCS_PATH) }] : []),
         { label: t.t(`SiteFooter.changelog`), href: href(CHANGELOG_PATH) },
-        { label: t.t(`SiteFooter.status`), href: href(`/#status`) },
+        { label: t.t(`SiteFooter.status`), href: homeSection(`status`) },
       ],
     },
     {
@@ -694,7 +698,12 @@ export function NewsletterForm({ id }: { id: string }): JSX.Element {
         required
         data-e2e={`${id}-subscribe-email`}
       />
-      <Button type="submit" variant="secondary" data-e2e={`${id}-subscribe-submit`}>
+      <Button
+        type="submit"
+        variant="secondary"
+        class="shrink-0 whitespace-nowrap"
+        data-e2e={`${id}-subscribe-submit`}
+      >
         {t.t(`NewsletterForm.submit`)}
       </Button>
     </form>

@@ -1366,6 +1366,8 @@ export default {
   "Preferences.clockFromFormat": "表示形式に合わせる（{clock}）",
   "Preferences.clock12": "12時間制",
   "Preferences.clock24": "24時間制",
+  "Preferences.firstDay": "週の始まり",
+  "Preferences.firstDayFromFormat": "表示形式に合わせる（{day}）",
   "Preferences.deviceZone": "このデバイスは{city}時間（{offset}）に設定されています。",
   "Preferences.useZone": "{city}時間を使う",
   "Preferences.keepZone": "{city}時間のままにする",
@@ -1387,6 +1389,8 @@ export default {
   "SeatPriceConfirm.hintYear":
     "メンバーが1人増えるごとに年額{price}が加算されるため、あと1人加わるとグループの料金は{now}から{next}になります。今の期間の残りの差額は、次回の請求書で請求されます。",
   "SeatPriceConfirm.accept": "参加者が増えるごとに料金が上がることに同意します",
+  "SeatPriceConfirm.notInApp":
+    "このグループはメンバーが増えるごとに請求額が上がるため、このアプリからは招待できません。",
   "ProfileAccount.name": "名前",
   "ProfileAccount.notSet": "未設定",
   "ProfileAccount.editName": "<hidden>名前を</hidden>編集",
@@ -1476,6 +1480,8 @@ export default {
     "このデバイスを追加できませんでした。ブラウザでこのサイトの通知を許可してから、もう一度お試しください。",
   "ProfileScreen.pushRemoveFailed":
     "このデバイスを削除できませんでした。接続を確認して、もう一度お試しください。",
+  "ProfileScreen.pushUnavailable":
+    "現在このデバイスを追加できません。しばらくしてから、もう一度お試しください。",
   "ProfileScreen.account": "アカウント",
   "ProfileScreen.accountText": "写真、名前、メールアドレス、データのコピー。",
   "ProfileScreen.security": "ログインとセキュリティ",
@@ -1632,7 +1638,8 @@ export default {
   "SignInCodeScreen.confirmDescription":
     "<email>{email}</email>にコードをお送りします。次の画面でそのコードを入力して、本人確認を完了してください。",
   "CodeStep.sent": "<email>{email}</email>にコードを送信しました。",
-  "CodeStep.invalid": "コードは8文字です。抜けている文字がないか確認してください。",
+  "CodeStep.invalid":
+    "コードは英字、数字、-、_ からなる8文字です。確認して、もう一度お試しください。",
   "SignInCodeScreen.guest":
     "ゲストとしてアプリを使っています。ログインすると、ここで作ったものはこのメールアドレスで保存されます。このメールアドレスのアカウントがすでにある場合は、先にお尋ねします。",
   "CodeStep.deadTitle": "このコードはもう使えません",
@@ -1834,6 +1841,7 @@ export default {
   "TagParts.deleteNone": "このタグが付いたメモはありません。",
   "TagParts.deleteUnknown":
     "このタグが付いたすべてのメモからタグが外れます。メモはそのまま残ります。",
+  "TagParts.deletePlain": "このタグが付いているすべての項目からタグが外れます。",
   "TagParts.deleteCount": {
     "other": "メモ{count}件からタグが外れます。メモはそのまま残ります。",
   },
@@ -1846,6 +1854,7 @@ export default {
   "Tags.loading": "タグを読み込んでいます…",
   "Tags.empty": "まだタグがありません",
   "Tags.emptyHint": "メモにタグを付けておくと、あとで見つけやすくなります。",
+  "Tags.emptyHintPlain": "タグを作っておくと、あとで見つけやすくなります。",
   "Tags.edit": "{name}を編集",
   "Tags.showNotes": {
     "other": "タグ「{name}」が付いたメモ{count}件を表示",
@@ -2861,6 +2870,7 @@ export default {
   "TransactionEditor.transfer": "振替",
   "Transactions.transfers": "振替",
   "Search.newTransfer": "新しい振替",
+  "Search.importStatement": "明細をインポート",
   "Transfers.new": "新しい振替",
   "Transfers.empty": "この期間の振替はありません",
   "Transfers.emptyHint":
@@ -2937,7 +2947,7 @@ export default {
   "Recurring.loading": "定期取引を読み込んでいます…",
   "Recurring.empty": "定期取引はまだありません",
   "Recurring.emptyHint":
-    "家賃、給料、サブスク：一度登録すれば、Financyが毎回の日付に取引を追加します。",
+    "家賃、給料、サブスク：一度登録すれば、Pursekinが毎回の日付に取引を追加します。",
   "Recurring.readOnly": "定期取引は見られますが、変更できるのは編集者だけです。",
   "Recurring.upcoming": "今後30日間",
   "Recurring.upcomingEmpty": "今後30日間の予定はありません。",

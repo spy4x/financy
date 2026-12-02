@@ -135,7 +135,7 @@ function Operator(
     allModules,
     moduleIds,
   ])
-  // The tab says "Users · Admin · Financy", so an operator never mistakes it for the product's.
+  // The tab says "Users · Admin · Pursekin", so an operator never mistakes it for the product's.
   const t = useT()
   const tag = t.t(`AdminFrame.tag`)
   // The modules name their rail entries by catalog key; the rail, the tab title and the shortcuts
@@ -220,6 +220,7 @@ function Operator(
         personTabs: adminPersonTabs(allModules.filter((module) => !module.optional)),
         moduleIds: moduleList,
         format: () => own.format.value,
+        opened: paletteRecent.open,
       },
     [user?.id, allModules],
   )
@@ -297,6 +298,8 @@ function Operator(
     page,
     onSelect: pick,
     recent: paletteRecent,
+    // A signal: a page that loads after this render redraws the palette with its record.
+    opened: paletteRecent.opened.value,
   }
   return (
     <FormatContext.Provider value={own.format.value}>

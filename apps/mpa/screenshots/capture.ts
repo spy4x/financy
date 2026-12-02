@@ -86,7 +86,7 @@ export const OG_CARDS: OgCard[] = [
     file: "home",
     eyebrow: "Finance tracker",
     title: "A finance tracker for every currency you use.",
-    sub: "Financy · free to self-host · AGPL-3.0 · being rebuilt",
+    sub: "Pursekin · free to self-host · AGPL-3.0 · being rebuilt",
     shot: "shots/for-expats-dark-780.webp",
     // Starts at the total and ends after the London account, so no row's words are cut.
     top: 170,
@@ -94,7 +94,7 @@ export const OG_CARDS: OgCard[] = [
   {
     file: "features",
     eyebrow: "Features",
-    title: "What Financy does today, and what it does not yet.",
+    title: "What Pursekin does today, and what it does not yet.",
     sub: "Households · live updates · offline · nine languages",
     shot: "shots/feature-budgets-dark-780.webp",
     // Starts at the month and ends after the last budget, so no row is cut.
@@ -104,14 +104,14 @@ export const OG_CARDS: OgCard[] = [
     file: "pricing",
     eyebrow: "Pricing",
     title: "$4 a month for your whole household.",
-    sub: "Financy · or self-host free · AGPL-3.0",
+    sub: "Pursekin · or self-host free · AGPL-3.0",
     shot: "",
   },
   {
     file: "subscribe",
     eyebrow: "Newsletter",
-    title: "What shipped in Financy, briefly.",
-    sub: "A short email when Financy has news",
+    title: "What shipped in Pursekin, briefly.",
+    sub: "A short email when Pursekin has news",
     shot: "",
   },
 ]
@@ -725,14 +725,14 @@ const SCREENS: Screen[] = [
       // The development stack has no bot: these are the two answers a running one gives.
       await page.route(`**/api/telegram`, (route) =>
         route.fulfill({
-          json: { enabled: true, botUsername: `financy_sample_bot`, linkedAt: null },
+          json: { enabled: true, botUsername: `pursekin_sample_bot`, linkedAt: null },
         }))
       await page.route(`**/api/telegram/code`, (route) =>
         route.fulfill({
           json: {
             code: `SAMPLE-CODE`,
             expiresAt: new Date(seeded.now.valueOf() + 10 * 60_000).toISOString(),
-            url: `https://t.me/financy_sample_bot?start=SAMPLE-CODE`,
+            url: `https://t.me/pursekin_sample_bot?start=SAMPLE-CODE`,
           },
         }))
       await gotoApp(page, "/profile/notifications", page.locator(`[data-e2e=telegram-link]`))

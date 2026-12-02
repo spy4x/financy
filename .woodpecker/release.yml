@@ -45,7 +45,7 @@ variables:
   # `-api-bun`, `-spa`, `-mpa`, `-mpa-node`, `-mpa-bun`.
   # Seed's own site: see docs/start-a-product.md
   - &image_env
-    IMAGE_PREFIX: antonshubin/financy
+    IMAGE_PREFIX: antonshubin/pursekin
   # The kaniko executor from woodpeckerci/plugin-kaniko, run as plain commands. No secret.
   - &kaniko
     image: woodpeckerci/plugin-kaniko:2.3.3@sha256:d6ecc0f37561503eeacd8f2189068c5a13c531f5629cf2ce2de0ac144824c9f4

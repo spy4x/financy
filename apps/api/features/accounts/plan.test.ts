@@ -26,10 +26,10 @@ import {
 } from "./handlers.ts"
 
 /**
- * Financy's own plan catalog over the accounts commands: a household without the paid plan keeps
+ * Pursekin's own plan catalog over the accounts commands: a household without the paid plan keeps
  * reading, editing and deleting its accounts but adds none, the Household plan adds with no cap,
  * and with billing off nothing is capped. Seed's gate tests run on a test catalog, so this file is
- * the one that checks Financy's real `PLANS`.
+ * the one that checks Pursekin's real `PLANS`.
  */
 
 const OWNER = 1
@@ -71,7 +71,7 @@ function stack(
 
 const createCommand = () => new AccountCreateCommand({ actor, groupId, id: uuidV7(), ...fields })
 
-describe("accounts under Financy's plans", () => {
+describe("accounts under Pursekin's plans", () => {
   it("refuses a new account in a household without the paid plan", async () => {
     const s = stack(FREE_PLAN_ID)
     await expect(s.commands.execute(createCommand())).rejects.toThrow(PlanError)

@@ -1760,6 +1760,8 @@ export default {
   "Preferences.clockFromFormat": "حسب التنسيق ({clock})",
   "Preferences.clock12": "12 ساعة",
   "Preferences.clock24": "24 ساعة",
+  "Preferences.firstDay": "أول يوم في الأسبوع",
+  "Preferences.firstDayFromFormat": "حسب التنسيق ({day})",
   "Preferences.deviceZone": "هذا الجهاز على توقيت {city} ({offset}).",
   "Preferences.useZone": "استخدام توقيت {city}",
   "Preferences.keepZone": "الإبقاء على توقيت {city}",
@@ -1779,6 +1781,8 @@ export default {
   "SeatPriceConfirm.hintYear":
     "كل عضو جديد يضيف {price} سنويًا، فعضو واحد إضافي يرفع تكلفة المجموعة من {now} إلى {next}. يُضاف الفرق عن بقية هذه الفترة إلى الفاتورة التالية.",
   "SeatPriceConfirm.accept": "أوافق على السعر الأعلى مع كل شخص ينضم",
+  "SeatPriceConfirm.notInApp":
+    "يزيد كل عضو جديد في هذه المجموعة من فاتورتها، لذا لا يمكنك دعوة أعضاء جدد من هذا التطبيق.",
   "ProfileAccount.name": "الاسم",
   "ProfileAccount.notSet": "غير محدد",
   "ProfileAccount.editName": "تعديل<hidden> الاسم</hidden>",
@@ -1849,6 +1853,7 @@ export default {
   "ProfileScreen.pushFailed":
     "تعذّرت إضافة هذا الجهاز. اسمح بإشعارات هذا الموقع في متصفحك، ثم حاول مجددًا.",
   "ProfileScreen.pushRemoveFailed": "تعذّرت إزالة هذا الجهاز. تحقّق من اتصالك وحاول مجددًا.",
+  "ProfileScreen.pushUnavailable": "تتعذّر إضافة هذا الجهاز الآن. حاول مجددًا لاحقًا.",
   "ProfileScreen.account": "حساب المستخدم",
   "ProfileScreen.accountText": "صورتك واسمك وبريدك الإلكتروني ونسخة من بياناتك.",
   "ProfileScreen.security": "تسجيل الدخول والأمان",
@@ -2028,7 +2033,8 @@ export default {
   "SignInCodeScreen.confirmDescription":
     "سنرسل رمزًا إلى <email>{email}</email>. اكتبه في الخطوة التالية لتأكيد هويتك.",
   "CodeStep.sent": "أرسلنا رمزًا إلى <email>{email}</email>.",
-  "CodeStep.invalid": "يتكوّن الرمز من 8 أحرف. تحقّق من أنه لا ينقصه حرف.",
+  "CodeStep.invalid":
+    "يتكوّن الرمز من 8 خانات: حروف لاتينية أو أرقام أو - أو _. تحقّق منه وحاول مرة أخرى.",
   "SignInCodeScreen.guest":
     "أنت تستخدم التطبيق كضيف. عند تسجيل الدخول نحفظ ما أنشأته هنا في حساب مستخدم بهذا البريد. وإن كان لهذا البريد حساب بالفعل، فسنسألك أولًا.",
   "CodeStep.deadTitle": "هذا الرمز لم يعد صالحًا",
@@ -2251,6 +2257,7 @@ export default {
   },
   "TagParts.deleteNone": "لا توجد ملاحظات عليها هذا الوسم.",
   "TagParts.deleteUnknown": "سيُزال من كل ملاحظة عليها هذا الوسم، وتبقى الملاحظات.",
+  "TagParts.deletePlain": "سيُزال من كل ما عليه هذا الوسم.",
   "TagParts.deleteCount": {
     "zero": "لا توجد ملاحظات عليها هذا الوسم.",
     "one": "سيُزال من ملاحظة واحدة، وتبقى الملاحظة.",
@@ -2268,6 +2275,7 @@ export default {
   "Tags.loading": "جارٍ تحميل الوسوم…",
   "Tags.empty": "لا وسوم بعد",
   "Tags.emptyHint": "ضع وسومًا على الملاحظات ليسهل العثور عليها لاحقًا.",
+  "Tags.emptyHintPlain": "أنشئ وسومًا ليسهل العثور على ما تريد لاحقًا.",
   "Tags.edit": "تعديل {name}",
   "Tags.showNotes": {
     "zero": "لا ملاحظات عليها الوسم {name}",
@@ -3465,6 +3473,7 @@ export default {
   "TransactionEditor.transfer": "تحويل",
   "Transactions.transfers": "التحويلات",
   "Search.newTransfer": "تحويل جديد",
+  "Search.importStatement": "استيراد كشف حساب",
   "Transfers.new": "تحويل جديد",
   "Transfers.empty": "لا توجد تحويلات في هذه التواريخ",
   "Transfers.emptyHint": "التحويل ينقل المال بين حسابين من حساباتك، مثل سحب نقد من بطاقة.",
@@ -3539,7 +3548,7 @@ export default {
   "Recurring.loading": "جارٍ تحميل المعاملات المتكررة…",
   "Recurring.empty": "لا توجد معاملات متكررة بعد",
   "Recurring.emptyHint":
-    "الإيجار والراتب والاشتراكات: أضفها مرة واحدة، وسيضيف Financy المعاملة في كل موعد.",
+    "الإيجار والراتب والاشتراكات: أضفها مرة واحدة، وسيضيف Pursekin المعاملة في كل موعد.",
   "Recurring.readOnly": "يمكنك الاطلاع على المعاملات المتكررة، لكن المحررين وحدهم يمكنهم تغييرها.",
   "Recurring.upcoming": "الأيام الثلاثون القادمة",
   "Recurring.upcomingEmpty": "لا شيء مستحق خلال الأيام الثلاثين القادمة.",

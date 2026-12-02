@@ -1,6 +1,6 @@
 /**
- * Financy's own kinds of group activity: the household's main currency, its finance accounts and
- * its categories. Financy replaced Seed's empty slot and lists this file in `.seed/skip`, so taking
+ * Pursekin's own kinds of group activity: the household's main currency, its finance accounts and
+ * its categories. Pursekin replaced Seed's empty slot and lists this file in `.seed/skip`, so taking
  * Seed's later changes never conflicts here
  * ([Connect a feature to the app](../../../docs/aggregate-extras.md)).
  *

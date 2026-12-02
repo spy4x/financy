@@ -16,7 +16,7 @@ import type { MovableAggregate, MoveAllContext } from "@server/groups/movable.ts
  * in one statement, so the foreign key on `(group_id, parent_id)` sees them arrive together.
  *
  * The target's rules are checked after the move, under the lock on the target that a
- * `category.create` there waits for: no two siblings may share a name (D3), and its caps, Financy's
+ * `category.create` there waits for: no two siblings may share a name (D3), and its caps, Pursekin's
  * own and its plan's `maxCategories`, count its live categories. A move that breaks one is refused
  * whole, and the caller's transaction takes everything back.
  */

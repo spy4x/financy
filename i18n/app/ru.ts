@@ -1663,6 +1663,8 @@ export default {
   "Preferences.clockFromFormat": "Как в формате ({clock})",
   "Preferences.clock12": "12-часовой",
   "Preferences.clock24": "24-часовой",
+  "Preferences.firstDay": "Первый день недели",
+  "Preferences.firstDayFromFormat": "Как в формате ({day})",
   "Preferences.deviceZone": "Часовой пояс этого устройства: {city} ({offset}).",
   "Preferences.useZone": "Выбрать {city}",
   "Preferences.keepZone": "Оставить {city}",
@@ -1684,6 +1686,8 @@ export default {
   "SeatPriceConfirm.hintYear":
     "Каждый новый участник добавляет {price} в год: с ещё одним участником стоимость группы вырастет с {now} до {next}. Разница за остаток текущего периода войдёт в следующий счёт.",
   "SeatPriceConfirm.accept": "Принимаю повышение цены за каждого нового участника",
+  "SeatPriceConfirm.notInApp":
+    "Каждый новый участник увеличивает счёт этой группы, поэтому пригласить участников в этом приложении нельзя.",
   "ProfileAccount.name": "Имя",
   "ProfileAccount.notSet": "Не указано",
   "ProfileAccount.editName": "Изменить<hidden> имя</hidden>",
@@ -1767,6 +1771,7 @@ export default {
     "Не удалось добавить это устройство. Разрешите уведомления для этого сайта в браузере и попробуйте ещё раз.",
   "ProfileScreen.pushRemoveFailed":
     "Не удалось убрать это устройство. Проверьте подключение к интернету и попробуйте ещё раз.",
+  "ProfileScreen.pushUnavailable": "Сейчас не удаётся добавить это устройство. Попробуйте позже.",
   "ProfileScreen.account": "Аккаунт",
   "ProfileScreen.accountText": "Фото, имя, почта и копия ваших данных.",
   "ProfileScreen.security": "Вход и безопасность",
@@ -1942,7 +1947,8 @@ export default {
   "SignInCodeScreen.confirmDescription":
     "Мы пришлём код на <email>{email}</email>. Введите его на следующем шаге, чтобы подтвердить, что это вы.",
   "CodeStep.sent": "Мы отправили код на <email>{email}</email>.",
-  "CodeStep.invalid": "Код состоит из 8 символов. Проверьте, не пропущен ли какой-нибудь.",
+  "CodeStep.invalid":
+    "Код состоит из 8 символов: латинских букв, цифр, - или _. Проверьте его и попробуйте ещё раз.",
   "SignInCodeScreen.guest":
     "Вы пользуетесь приложением как гость. После входа всё, что вы здесь создали, сохранится под этой почтой. Если на неё уже есть аккаунт, мы сначала спросим вас.",
   "CodeStep.deadTitle": "Этот код больше не работает",
@@ -2169,6 +2175,7 @@ export default {
   "TagParts.deleteNone": "Эта метка не стоит ни на одной заметке.",
   "TagParts.deleteUnknown":
     "Метка пропадёт со всех заметок, где она стоит. Сами заметки останутся.",
+  "TagParts.deletePlain": "Метка пропадёт отовсюду, где она стоит.",
   "TagParts.deleteCount": {
     "one": "Метка пропадёт с {count} заметки. Сама заметка останется.",
     "few": "Метка пропадёт с {count} заметок. Сами заметки останутся.",
@@ -2184,6 +2191,7 @@ export default {
   "Tags.loading": "Загружаем метки…",
   "Tags.empty": "Меток пока нет",
   "Tags.emptyHint": "Отмечайте заметки метками, чтобы потом быстро их находить.",
+  "Tags.emptyHintPlain": "Создавайте метки, чтобы потом быстро всё находить.",
   "Tags.edit": "Изменить метку {name}",
   "Tags.showNotes": {
     "one": "Показать {count} заметку с меткой {name}",
@@ -3346,6 +3354,7 @@ export default {
   "TransactionEditor.transfer": "Перевод",
   "Transactions.transfers": "Переводы",
   "Search.newTransfer": "Новый перевод",
+  "Search.importStatement": "Импорт выписки",
   "Transfers.new": "Новый перевод",
   "Transfers.empty": "Нет переводов за эти даты",
   "Transfers.emptyHint":
@@ -3425,7 +3434,7 @@ export default {
   "Recurring.loading": "Загружаем регулярные операции…",
   "Recurring.empty": "Регулярных операций пока нет",
   "Recurring.emptyHint":
-    "Аренда, зарплата, подписки: добавьте их один раз, и Financy сам будет добавлять операцию в каждую дату.",
+    "Аренда, зарплата, подписки: добавьте их один раз, и Pursekin сам будет добавлять операцию в каждую дату.",
   "Recurring.readOnly": "Вы можете смотреть регулярные операции. Менять их могут только редакторы.",
   "Recurring.upcoming": "Ближайшие 30 дней",
   "Recurring.upcomingEmpty": "В ближайшие 30 дней ничего не запланировано.",

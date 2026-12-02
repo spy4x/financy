@@ -142,7 +142,7 @@ function Block({ block }: { block: AudienceBlock }): JSX.Element {
 
 /**
  * The page in its fixed order: trail, heading, answer, the demo, the date, the screenshot, then How
- * it works, the page's own block, What Financy does not do, Questions and the demo again. From
+ * it works, the page's own block, What Pursekin does not do, Questions and the demo again. From
  * 1280 px "On this page" stands beside the body, as on a feature page.
  */
 function AudienceBody({ page, demo }: { page: AudiencePage; demo: string }): JSX.Element {

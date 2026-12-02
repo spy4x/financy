@@ -1785,7 +1785,7 @@ Deno.test("with the notes off, a group's export file holds its tags and no note,
     for await (const piece of (await porter.exportGroup(groupId, owner)).chunks) text += piece
     const file = JSON.parse(text)
     expect(file.group.name).toBe("Family")
-    // Financy's own aggregates stay, and so do the tags; only the notes leave.
+    // Pursekin's own aggregates stay, and so do the tags; only the notes leave.
     expect(Object.keys(file.aggregates)).toContain("accounts")
     expect(Object.keys(file.aggregates)).not.toContain("notes")
     expect(file.aggregates.tags.map((tag: { id: string }) => tag.id).sort()).toEqual(
@@ -1814,7 +1814,7 @@ Deno.test("with the notes off, an import skips a file's notes: it writes the gro
     const before = await counts(sql)
     const porter = notesOffPorter(sql)
 
-    // Financy's own parts and the tags are still listed and written; only the notes are skipped.
+    // Pursekin's own parts and the tags are still listed and written; only the notes are skipped.
     const kinds = (parts: { kind: string }[]) => parts.map(({ kind }) => kind)
     const checked = porter.check(file, NO_CAP)
     expect(checked.name).toBe("Family")

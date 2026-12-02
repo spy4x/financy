@@ -4,11 +4,12 @@
  * product that renames itself here passes them unchanged. It has no imports, so the Vite config and
  * Playwright load it.
  */
-export const PRODUCT_NAME = `Financy`
+export const PRODUCT_NAME = `Pursekin`
 
 /**
- * A browser tab's title: the given parts, then the product's name, joined by ` · ` (`Notes · Seed`,
- * `Users · Admin · Seed`). An empty part is left out, so a page with no name reads `Seed`.
+ * A browser tab's title: the given parts, then the product's name, joined by ` · `
+ * (`Notes · <product>`, `Users · Admin · <product>`). An empty part is left out, so a page with no
+ * name reads the product's name alone.
  */
 export function pageTitle(...parts: (string | null | undefined)[]): string {
   return [...parts, PRODUCT_NAME].filter(Boolean).join(` · `)

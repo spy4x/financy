@@ -584,7 +584,7 @@ describe("the subscription pages while subscriptions are off", () => {
       expect(response.status).toBe(503)
       const page = await response.text()
       expect(page).toContain("The newsletter is off")
-      expect(page).toMatch(/<h1\b[^>]*>The Financy newsletter<\/h1>/)
+      expect(page).toMatch(/<h1\b[^>]*>The Pursekin newsletter<\/h1>/)
       expect(page.match(/<a [^>]*data-e2e="newsletter-off-releases"[^>]*>/)?.[0]).toContain(
         `href="${REPOSITORY_URL}/releases"`,
       )

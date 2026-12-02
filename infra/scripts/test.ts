@@ -35,7 +35,7 @@ const TIMING_SENSITIVE = [
 
 /**
  * libs/ui's interaction tests load happy-dom, whose WebSocket package reads the two WS_* variables;
- * the blog's tests read its post-file folder, which Financy keeps empty.
+ * the blog's tests read its post-file folder, which Pursekin keeps empty.
  */
 const APP_FLAGS = [
   `--allow-env=WS_NO_BUFFER_UTIL,WS_NO_UTF_8_VALIDATE`,
@@ -139,6 +139,12 @@ export const GROUPS: TestGroup[] = [
     ],
   },
   {
+    flags: [
+      `--allow-read=apps/android/capacitor.config.json,apps/ios/capacitor.config.json,apps/ios/ios/App/App/Info.plist`,
+    ],
+    paths: [`tests/ios-app.test.ts`],
+  },
+  {
     flags: [`--allow-read=libs/server/db/migrations`],
     paths: [`tests/migration-names.test.ts`],
   },
@@ -149,11 +155,12 @@ export const GROUPS: TestGroup[] = [
   // infra/scripts is left out of the other tools (deno.jsonc "exclude"); its tests run here.
   {
     flags: [
-      `--allow-read=infra/envs,infra/compose/compose.shared.yml,deno.jsonc,tests`,
+      `--allow-read=infra/envs,infra/compose/compose.shared.yml,deno.jsonc,tests,infra/scripts/init.ts`,
       `--allow-write=tests`,
       `--allow-run=git`,
     ],
     paths: [`infra/scripts`],
+    ignore: [`infra/scripts/video-cut-flow.test.ts`],
   },
   {
     flags: [`--allow-read`, `--allow-write`, `--allow-env`, `--allow-run=deno`],
@@ -185,9 +192,9 @@ export const GROUPS: TestGroup[] = [
   },
   {
     flags: [
-      `--allow-read=.woodpecker/ci.yml,.woodpecker/ci-browser.yml,.woodpecker/wip.yml,.woodpecker/release.yml,.woodpecker/deploy.yml.example,.woodpecker/deploy.yml,e2e,docs/browser-tests.md,docs/woodpecker-ci-setup.md`,
+      `--allow-read=.woodpecker/ci.yml,.woodpecker/ci-browser.yml,.woodpecker/wip.yml,.woodpecker/release.yml,.woodpecker/deploy.yml.example,.woodpecker/deploy.yml,e2e,docs/browser-tests.md,docs/woodpecker-ci-setup.md,deno.jsonc`,
     ],
-    // ci-notes-off is Financy's: it holds the notes-off spec in the pull-request check.
+    // ci-notes-off is Pursekin's: it holds the notes-off spec in the pull-request check.
     paths: [`tests/ci-browser-tests.test.ts`, `tests/ci-notes-off.test.ts`],
   },
   // Reads every file git tracks (docs/ids.md), which `git ls-files` lists.
@@ -196,6 +203,7 @@ export const GROUPS: TestGroup[] = [
     paths: [`tests/no-uuid-v4.test.ts`],
   },
   { flags: [`--allow-read=apps,libs,e2e`], paths: [`tests/no-issue-numbers-in-comments.test.ts`] },
+  { flags: [`--allow-read=e2e`], paths: [`tests/e2e-run-scripts.test.ts`] },
   {
     flags: [`--allow-read=.`, `--allow-env`, `--allow-sys`],
     paths: [`tests/playwright-retries.test.ts`],
@@ -248,8 +256,11 @@ export function groupOf(path: string): TestGroup | undefined {
   )
 }
 
-/** Test files that tasks of their own run: `test:integration` and `test:files`. */
-const ELSEWHERE = [`tests/integration`, `tests/files`]
+/**
+ * Test files that tasks of their own run: `test:integration`, `test:files`, and `video:test`, which
+ * needs ffmpeg (CI step `video`).
+ */
+const ELSEWHERE = [`tests/integration`, `tests/files`, `infra/scripts/video-cut-flow.test.ts`]
 
 /** The files among `files` that no group tests and no other task runs. */
 export function ungrouped(files: string[]): string[] {
@@ -271,9 +282,9 @@ export const RUN_ALL = [
   `libs/server/blog/seed-posts`,
   `e2e/fixtures`,
   `apps/mpa/testdata`,
-  // Financy: the blog and demo integration tests load the Lighthouse fixture posts.
+  // Pursekin: the blog and demo integration tests load the Lighthouse fixture posts.
   `apps/mpa/lighthouse/posts`,
-  // Financy: the bank statement import tests read their synthetic statements.
+  // Pursekin: the bank statement import tests read their synthetic statements.
   `tests/integration/statements`,
   `infra/scripts/test.ts`,
   `infra/scripts/test-integration.ts`,
@@ -338,19 +349,31 @@ const PULL_REQUEST_EVENTS = [`pull_request`, `pull_request_metadata`]
  * history, which Woodpecker's one-commit clone lacks, and it also counts the target's newer
  * changes: a test whose imports reach neither runs the same code the target already passed.
  * A git failure throws, so the run fails instead of quietly running every test.
- * `env` and `run` stand in for the process's in tests.
+ * `env` and `run` stand in for the process's in tests. The target is fetched into `refs` only:
+ * `--refmap=` stops git from also updating `refs/remotes/origin/<target>` through the remote's
+ * configured rule, and FETCH_HEAD is left alone. A caller that runs beside another in the same
+ * checkout (the `integration` and `check` CI steps) passes refs of its own, so the two never
+ * write one ref.
  */
 export async function relatedFlags(
   env = (name: string) => Deno.env.get(name),
   run = git,
+  refs = `refs/remotes/origin`,
 ): Promise<{ flags: string[]; note?: string }> {
   const event = env(`CI_PIPELINE_EVENT`) ?? ``
   const target = PULL_REQUEST_EVENTS.includes(event) && env(`CI_COMMIT_TARGET_BRANCH`)
   if (!target) return { flags: [] }
-  const ref = `refs/remotes/origin/${target}`
+  const ref = `${refs}/${target}`
   let changes: Change[]
   try {
-    await run([`fetch`, `--no-tags`, `origin`, `+refs/heads/${target}:${ref}`])
+    await run([
+      `fetch`,
+      `--no-tags`,
+      `--no-write-fetch-head`,
+      `--refmap=`,
+      `origin`,
+      `+refs/heads/${target}:${ref}`,
+    ])
     changes = changesOf(await run([`diff`, `--name-status`, `--no-renames`, `-z`, ref, `HEAD`]))
   } catch (error) {
     throw new Error(`cannot find the files this pull request changed: ${(error as Error).message}`)
@@ -458,6 +481,14 @@ export function failuresOf(output: string): string {
 }
 
 /**
+ * The locale every test run gets, whatever the machine's, so a test that formats through the
+ * default locale sees the same result everywhere. CI's image sets no locale: `Intl` formats as
+ * `en-US` there already, and this only turns its `navigator.language` from `en-US-u-va-posix`
+ * into `en-US`. The image lacks this locale, so a shell a test starts may warn about it on stderr.
+ */
+export const LOCALE_ENV = { LANG: `en_US.UTF-8`, LC_ALL: `en_US.UTF-8` }
+
+/**
  * Runs `deno <args>` and returns whether it passed, and its stdout and then its stderr. A run still
  * going after two minutes is named once, so a hung test shows where it hangs.
  */
@@ -466,7 +497,8 @@ async function capture(args: string[]): Promise<{ success: boolean; output: stri
     () => console.log(`Still running after 2 min: deno ${args.join(` `)}`),
     120_000,
   )
-  const { success, stdout, stderr } = await new Deno.Command(`deno`, { args }).output()
+  const { success, stdout, stderr } = await new Deno.Command(`deno`, { args, env: LOCALE_ENV })
+    .output()
   clearTimeout(slow)
   const decoder = new TextDecoder()
   return { success, output: decoder.decode(stdout) + decoder.decode(stderr) }
@@ -505,8 +537,10 @@ async function runPaths(paths: string[], extra: string[]): Promise<number> {
   }
   let code = 0
   for (const [group, groupPaths] of runs) {
-    const { success } = await new Deno.Command(`deno`, { args: testArgs(group, groupPaths, extra) })
-      .spawn().status
+    const { success } = await new Deno.Command(`deno`, {
+      args: testArgs(group, groupPaths, extra),
+      env: LOCALE_ENV,
+    }).spawn().status
     if (!success) code = 1
   }
   return code

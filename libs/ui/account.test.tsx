@@ -42,6 +42,7 @@ import {
 } from "./progressive.tsx"
 import { SHORTCUT_GROUPS, type ShortcutRow } from "./shortcuts.tsx"
 import { TwoFactorProof } from "./two-factor.ts"
+import { SellingContext } from "./selling.ts"
 
 const window = new Window({ url: "http://app.localhost/" })
 const own = {
@@ -304,7 +305,7 @@ describe("AppFrame", () => {
     )
 
     expect(document.querySelector("header")).toBe(null)
-    expect(document.body.textContent).not.toContain("Financy")
+    expect(document.body.textContent).not.toContain("Pursekin")
     expect(find("[data-e2e=rail-shell-top] [data-e2e=group-picker]")).not.toBe(null)
     expect(find('[data-e2e=rail-shell-bottom] a[href="/notifications"]')).not.toBe(null)
     expect(find(ACCOUNT)).not.toBe(null)
@@ -693,11 +694,11 @@ describe("AppFrame", () => {
         .toBe(0)
     })
 
-    it("shows the keys of Repeating entries, Tags and Notes on their menu items, and none on the account header, which has no room", async () => {
+    it("shows the profile's keys on the account header and those of Repeating entries, Tags and Notes on their menu items", async () => {
       await mount(frame(true))
-      expect(hint("[data-e2e=account-menu-header]")).toBe(null)
+      expect(hint("[data-e2e=account-menu-header]")).toBe("G then P")
       expect(menuHints()).toEqual([
-        HEADER,
+        `${HEADER}: G then P`,
         "Repeating entries: G then R",
         "Tags: G then T",
         "Notes: G then N",
@@ -730,14 +731,19 @@ describe("AppFrame", () => {
       ])
     })
 
-    it("shows the keys of Repeating entries alone in the menu with the notes off", async () => {
-      const rows = editorRows.filter((row) => row.keys !== "g n" && row.keys !== "g t")
+    it("shows the keys of Repeating entries and Tags in the menu with the notes off", async () => {
+      const rows = editorRows.filter((row) => row.keys !== "g n")
       await mount(frame(true, rows, false))
-      expect(menuHints()).toEqual([HEADER, "Repeating entries: G then R", "Sign out"])
+      expect(menuHints()).toEqual([
+        `${HEADER}: G then P`,
+        "Repeating entries: G then R",
+        "Tags: G then T",
+        "Sign out",
+      ])
     })
   })
 
-  it("offers no Notes destination and no Tags entry, in the rail, the phone bar or the menu, when the notes are off", async () => {
+  it("offers no Notes destination in the rail, the phone bar or the menu when the notes are off, and keeps the menu's Tags", async () => {
     const links = () =>
       [...document.querySelectorAll("a[href]")].map((link) => link.getAttribute("href")!)
     await mount(<AppFrame user={ada} onSignOut={() => {}}>page</AppFrame>)
@@ -745,15 +751,11 @@ describe("AppFrame", () => {
     await rerender(<AppFrame user={ada} onSignOut={() => {}} notes={false}>page</AppFrame>)
     const off = links()
 
-    expect(on.filter((href) => href === "/notes" || href === "/tags").length).toBeGreaterThan(1)
-    expect(off.filter((href) => /^\/(notes|tags)(\/|$)/.test(href))).toEqual([])
+    expect(on.filter((href) => href === "/notes").length).toBeGreaterThan(0)
+    expect(off.filter((href) => /^\/notes(\/|$)/.test(href))).toEqual([])
     expect(off).toContain("/overview")
     expect(off).toContain("/categories")
-    expect(menuItems(ACCOUNT)).toEqual([
-      HEADER,
-      "Repeating entries",
-      "Sign out",
-    ])
+    expect(menuItems(ACCOUNT)).toEqual([HEADER, "Repeating entries", "Tags", "Sign out"])
   })
 
   it("names a person with no name by their e-mail address, written once", async () => {
@@ -991,7 +993,7 @@ describe("PublicFrame", () => {
     await mount(<PublicFrame canSignOut={false} onSignOut={() => {}}>page</PublicFrame>)
 
     const mark = find('a[href="/"] [data-e2e=brand-mark]')
-    expect(mark.textContent).toBe("Financy")
+    expect(mark.textContent).toBe("Pursekin")
     expect(mark.querySelector("[aria-hidden=true] svg")).not.toBeNull()
   })
 })
@@ -1810,6 +1812,30 @@ describe("deleting the account from the profile", () => {
 
     expect(await click("[data-e2e=account-delete-blocker-g-1]")).toBe(true)
     expect(navigate.calls).toEqual([[GROUP_PATHS.members("g-1")]])
+  })
+
+  it("names a group its plan holds without a link where the screens may not sell, and keeps what it needs", async () => {
+    const blockers = [
+      { groupId: "g-1", name: "Family", reason: AccountDeletionBlockReason.Members, endsAt: null },
+      {
+        groupId: "g-2",
+        name: "Shop",
+        reason: AccountDeletionBlockReason.Subscription,
+        endsAt: null,
+      },
+    ]
+    await mount(
+      <SellingContext.Provider value={false}>{withDeletion({ blockers })}</SellingContext.Provider>,
+    )
+    await openDeletion()
+
+    const items = [...document.querySelectorAll("[data-e2e=account-delete-blockers] li")]
+    expect(items.map((item) => item.querySelector("a")?.getAttribute("href") ?? null)).toEqual([
+      GROUP_PATHS.members("g-1"),
+      null,
+    ])
+    expect(items[1].textContent).toBe("ShopIt still has a paid plan. Cancel the plan first.")
+    expect(document.querySelector(`a[href="${GROUP_PATHS.billing("g-2")}"]`)).toBeNull()
   })
 
   it("asks for the password alone while two-factor is off, and for the code as well once it is on", async () => {

@@ -1,9 +1,9 @@
 # Translating
 
-Every word Financy's screens show lives in a catalog: `i18n/<namespace>/<language>.ts`, with
+Every word Pursekin's screens show lives in a catalog: `i18n/<namespace>/<language>.ts`, with
 `en.ts` as the source. Each catalog is a TypeScript module, `export default { … } satisfies
 Catalog`, with its keys and messages in double quotes. The components of preact-components bring
-their own catalogs; this folder holds only Financy's words.
+their own catalogs; this folder holds only Pursekin's words.
 
 | Namespace | What it holds                                                   | Loaded by      |
 | --------- | --------------------------------------------------------------- | -------------- |
@@ -133,7 +133,7 @@ sentence needs another grammatical form of it.
 | sign-in method          | способ входа              | método de inicio de sesión  | Anmeldemethode           | forma de entrar                   | طريقة تسجيل الدخول        | 登录方式        | ログイン方法                    | méthode de connexion      |
 | trash                   | корзина                   | papelera                    | Papierkorb               | lixeira                           | سلة المهملات              | 回收站          | ゴミ箱                          | corbeille                 |
 
-"Account" means two things in Financy: the account a person signs in to, and a money account (cash,
+"Account" means two things in Pursekin: the account a person signs in to, and a money account (cash,
 a card, savings). Where one word would serve both, as in de, es, fr, pt-BR and ar, the sign-in sense
 always takes the longer term, so "Delete my account" can never be read as deleting a money account.
 A compound that already says whose account it is (de Gastkonto, es cuenta de invitado) stays as it
@@ -157,16 +157,22 @@ Short, plain and friendly, as a person would say it, in the voice the components
 A button says what it does, as a verb. An error says what happened and what to do next. Use the
 quotes of the language: „…“ in German, «…» in Spanish, Russian and Arabic, “…” in Brazilian
 Portuguese and Simplified Chinese, «…» with non-breaking spaces inside in French, 「…」 in Japanese.
-French puts a non-breaking space before `: ; ! ?`. Chinese and Japanese use full-width punctuation
-(，。：！？) and no space between words; a Latin word or a `{placeholder}` inside the sentence takes
-no added space either, except where the language's apps commonly put one.
+French puts a non-breaking space before `: ; ! ?`. An editor or an agent's edit tool often saves a
+typed non-breaking space as a plain one, so add it with GNU sed on the line you changed:
+`sed -i '<line>s/ \([:;!?]\)/\xc2\xa0\1/g' i18n/<namespace>/fr.ts`. Then run
+`deno task test i18n/i18n.test.ts`: it names every French key that still has a plain space there.
+
+Chinese and Japanese use full-width punctuation (，。：！？) and no space between words; a Latin
+word or a `{placeholder}` inside the sentence takes no added space either, except where the
+language's apps commonly put one.
 
 The operator area (`admin`) speaks of the person whose account it shows in the third person.
 
 ## Terms kept in English
 
-- The product's name (Financy), brand names, and file formats.
-- Key names on the keyboard: Enter, Tab, Esc, Shift, Ctrl, Alt, Command.
+- The product's name (Pursekin), brand names, and file formats.
+- Key names on the keyboard: Enter, Tab, Esc, Shift, Ctrl, Alt, Command. German writes Ctrl as
+  "Strg", as German keyboards print it.
 - Offsets such as `GMT+2`.
 
 ## Length

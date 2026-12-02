@@ -1,5 +1,5 @@
 /**
- * Financy's records as the search palette finds them (`PaletteRecord` in `@ui/search-palette.tsx`):
+ * Pursekin's records as the search palette finds them (`PaletteRecord` in `@ui/search-palette.tsx`):
  * transactions, accounts, categories, budgets and tags, mapped from what the stores and the device
  * hold. The palette matches them on the device only; nothing here reads the network.
  *

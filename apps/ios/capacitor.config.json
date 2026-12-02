@@ -1,0 +1,13 @@
+{
+  "appId": "com.pursekin.app",
+  "appName": "Pursekin",
+  "webDir": "www",
+  "server": {
+    "url": "https://app.pursekin.com",
+    "errorPath": "index.html"
+  },
+  "ios": {
+    "limitsNavigationsToAppBoundDomains": true,
+    "appendUserAgent": "SeedApp-iOS"
+  }
+}

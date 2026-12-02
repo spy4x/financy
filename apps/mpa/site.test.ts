@@ -99,6 +99,16 @@ function siteWith(newsletter: () => boolean, siteConfig: MpaConfig = config) {
     .handler()
 }
 const handler = siteWith(() => true)
+/**
+ * The home page in another language (`/de`, `/fr`). `siteWith` has no `/:lang` route, since one
+ * would answer every unknown address with the home page.
+ */
+const languageHome = new App<State>()
+  .use(pageMiddleware(config, neverCalled, () => true))
+  .appWrapper(view(AppWrapper))
+  .layout("*", view(Layout))
+  .route("/:lang", { component: view(Home) })
+  .handler()
 /** The same website while the API takes no subscriptions. */
 const withoutNewsletter = siteWith(() => false)
 /** The same website of a product that turns the notes example off (`NOTES=false`). */
@@ -194,13 +204,13 @@ function heroActions(html: string): [string, string | undefined, string][] {
 }
 
 describe("the public website", () => {
-  it("answers the home page with what Financy is as its heading, self-hosting first, then Get notified, and its head tags", async () => {
+  it("answers the home page with what Pursekin is as its heading, self-hosting first, then Get notified, and its head tags", async () => {
     const { status, html } = await page("/")
     const main = element(html, "main")!
 
     expect(status).toBe(200)
     expect(headingOne(html)).toBe(
-      "Financy is a free, open-source (AGPL\u20113.0) finance tracker for a person or a family, in any mix of currencies: self-host it, or wait for the paid cloud.",
+      "Pursekin is a free, open-source (AGPL\u20113.0) finance tracker for a person or a family, in any mix of currencies: self-host it, or wait for the paid cloud.",
     )
     expect(heroActions(html)).toEqual([
       ["home-self-host", "/docs/self-host", "primary"],
@@ -208,14 +218,14 @@ describe("the public website", () => {
     ])
     expect(hrefOf(linkNamed(main, "Read the self-hosting guide"))).toBe("/docs/self-host")
     expect(linkNamed(main, "Follow the build on GitHub")).toBeUndefined()
-    expect(html).toContain(`<title>Financy: self-hosted multi-currency finance tracker</title>`)
+    expect(html).toContain(`<title>Pursekin: self-hosted multi-currency finance tracker</title>`)
     expect(html).toContain(`<link rel="canonical" href="${site}/"`)
     expect(metaContent(html, "og:url")).toBe(`${site}/`)
     expect(metaContent(html, "description")).toBe(machineText(HOME_HEAD.description))
     expect(html.match(/<title>/g)).toHaveLength(1)
   })
 
-  it("opens the home page with the sentence that says what Financy is, in every language", async () => {
+  it("opens the home page with the sentence that says what Pursekin is, in every language", async () => {
     for (const language of SITE_LANGUAGES) {
       const path = localePath(language, "/")
       const { status, html } = await page(path)
@@ -223,7 +233,7 @@ describe("the public website", () => {
 
       expect(status, path).toBe(200)
       expect(heading, path).toBe(siteTranslator(language).t(`HomeHero.title`))
-      expect(heading, path).toContain("Financy")
+      expect(heading, path).toContain("Pursekin")
       expect(heading, path).toContain("AGPL\u20113.0")
     }
   })
@@ -264,13 +274,13 @@ describe("the public website", () => {
     }
   })
 
-  it("names a page after its own title, then the site, when the title does not name Financy", async () => {
+  it("names a page after its own title, then the site, when the title does not name Pursekin", async () => {
     const { html } = await page("/features/no-such-feature")
 
-    expect(html).toContain(`<title>This feature page isn't here · Financy</title>`)
+    expect(html).toContain(`<title>This feature page isn't here · Pursekin</title>`)
   })
 
-  it("keeps every title within 60 characters and naming Financy once, and every description within 155", async () => {
+  it("keeps every title within 60 characters and naming Pursekin once, and every description within 155", async () => {
     // The changelog still describes Seed: #90 rewrites it.
     for (
       const { path } of SITE_PAGES.filter(({ path }) => path !== "/changelog")
@@ -280,7 +290,7 @@ describe("the public website", () => {
       const description = metaContent(html, "description")!
 
       expect(title.length, `${path}: ${title}`).toBeLessThanOrEqual(60)
-      expect(title.match(/Financy/g), `${path}: ${title}`).toHaveLength(1)
+      expect(title.match(/Pursekin/g), `${path}: ${title}`).toHaveLength(1)
       expect(description.length, `${path}: ${description}`).toBeLessThanOrEqual(155)
     }
   })
@@ -370,7 +380,7 @@ describe("the public website", () => {
       expect(metaContent(html, "og:image:width")).toBe("1200")
       expect(metaContent(html, "og:image:height")).toBe("630")
       expect(metaContent(html, "og:image:alt")).toBe(ogImageAlt(key))
-      expect(metaContent(html, "og:site_name")).toBe("Financy")
+      expect(metaContent(html, "og:site_name")).toBe("Pursekin")
     })
   }
 
@@ -383,7 +393,7 @@ describe("the public website", () => {
     const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
 
     expect(html).toContain(
-      `<title>Financy pricing: cloud ${monthly} a month, self-hosting free</title>`,
+      `<title>Pursekin pricing: cloud ${monthly} a month, self-hosting free</title>`,
     )
     expect(headingOne(html)).toBe(`${monthly} a month for your whole household`)
     expect(text).toContain(`Or ${yearly} a year, for up to ${members} people,`)
@@ -436,6 +446,22 @@ describe("the public website", () => {
     expect(linkNamed(footer, "Hire me")).toBeUndefined()
   })
 
+  it("never announces a footer link to a part of the home page as the current page", async () => {
+    const sections = [
+      [`/`, handler, `#`],
+      [`/fr`, languageHome, `#`],
+      [`/fr/features`, handler, `/fr#`],
+    ] as const
+    for (const [path, app, prefix] of sections) {
+      const { html } = await page(path, app)
+      if (prefix === `#`) expect(html, path).toContain(`id="status"`)
+      const footer = element(html, `footer`)!
+      const anchors = [...footer.matchAll(/<a\b[^>]*href="[^"]*#[^"]*"[^>]*>/g)].map((m) => m[0])
+      expect(anchors.map(hrefOf), path).toEqual([`${prefix}status`])
+      for (const anchor of anchors) expect(anchor, path).not.toContain(`aria-current="page"`)
+    }
+  })
+
   it("links a Not built yet item that has an open issue to that issue, by its number", () => {
     // No item on /features has an issue today, so the list is drawn with one of its own.
     const tracked = { label: `Right-to-left`, issue: `${REPOSITORY_URL}/issues/215` }
@@ -448,7 +474,7 @@ describe("the public website", () => {
     expect(links).toEqual([{ href: tracked.issue, number: `215` }])
   })
 
-  it("says on /features that Financy is translated, and names every language (#276)", async () => {
+  it("says on /features that Pursekin is translated, and names every language (#276)", async () => {
     const { html } = await page("/features")
 
     expect(html).toContain(`In nine languages`)
@@ -593,7 +619,7 @@ describe("the public website", () => {
     for (const question of questions) expect(html).toContain(`>${question}<`)
   })
 
-  it("describes Financy as one product, with one id that the pages about it point at", async () => {
+  it("describes Pursekin as one product, with one id that the pages about it point at", async () => {
     const home = graphIds(jsonLdGraph((await page("/")).html))
 
     for (const { path } of SITE_PAGES) {
@@ -616,7 +642,7 @@ describe("the public website", () => {
     }
   })
 
-  it("gives Financy the AGPL-3.0 licence in its structured data on every page that describes it", async () => {
+  it("gives Pursekin the AGPL-3.0 licence in its structured data on every page that describes it", async () => {
     for (const path of ["/", "/features", "/pricing"]) {
       const software = jsonLdGraph((await page(path)).html)
         .find((entity) => isType(entity, "SoftwareApplication"))
@@ -651,7 +677,7 @@ describe("the public website", () => {
       expect((crumbs!.itemListElement as unknown[])[0], path).toEqual({
         "@type": "ListItem",
         position: 1,
-        name: "Financy",
+        name: "Pursekin",
         item: `${site}/`,
       })
     }
@@ -668,7 +694,7 @@ describe("the public website", () => {
       })
       const crumbs = graph.find((entity) => entity["@type"] === "BreadcrumbList")
       expect(crumbs?.itemListElement, path).toEqual([
-        { "@type": "ListItem", position: 1, name: "Financy", item: `${site}/` },
+        { "@type": "ListItem", position: 1, name: "Pursekin", item: `${site}/` },
         { "@type": "ListItem", position: 2, name, item: `${site}${path}` },
       ])
     }
@@ -745,16 +771,16 @@ describe("the public website", () => {
     )
   })
 
-  it("leads /docs with the self-hosting guide, then lists every published guide and the API reference in Financy's two sections", async () => {
+  it("leads /docs with the self-hosting guide, then lists every published guide and the API reference in Pursekin's two sections", async () => {
     const { status, html } = await page("/docs")
 
     expect(status).toBe(200)
-    expect(headingOne(html)).toBe("Financy docs")
+    expect(headingOne(html)).toBe("Pursekin docs")
     const groups = [...html.matchAll(/<h2 id="docs-[^"]*"[^>]*>([\s\S]*?)<\/h2>/g)]
       .map((m) => linkText(m[1]))
-    expect(groups).toEqual(["New to Financy?", "Self-hosting", "Reference"])
+    expect(groups).toEqual(["New to Pursekin?", "Self-hosting", "Reference"])
     const first = /<section[^>]*data-e2e="docs-first"[\s\S]*?<\/section>/.exec(html)![0]
-    expect(hrefOf(linkNamed(first, "Self-host Financy"))).toBe("/docs/self-host")
+    expect(hrefOf(linkNamed(first, "Self-host Pursekin"))).toBe("/docs/self-host")
     expect(html.indexOf(`href="/docs/self-host"`)).toBeLessThan(
       html.indexOf(`href="/docs/upgrade"`),
     )
@@ -789,10 +815,10 @@ describe("the public website", () => {
     const { status, html } = await page("/docs/self-host")
 
     expect(status).toBe(200)
-    expect(headingOne(html)).toBe("Self-host Financy")
+    expect(headingOne(html)).toBe("Self-host Pursekin")
     expect(html).toContain(`<link rel="canonical" href="${site}/docs/self-host"`)
     const article = jsonLdGraph(html).find((entity) => isType(entity, "TechArticle"))
-    expect(article?.headline).toBe("Self-host Financy")
+    expect(article?.headline).toBe("Self-host Pursekin")
     expect(html).toContain(`href="/docs/backups"`)
     expect(html).toContain(`href="${REPOSITORY_URL}/blob/main/docs/deploy.md#the-server"`)
     expect(html).not.toContain(`href="backups.md`)
@@ -1036,7 +1062,7 @@ describe("the public website", () => {
     })
   })
 
-  it("names on the privacy page the controller, every company that handles data and every kind of record Financy stores (#86)", async () => {
+  it("names on the privacy page the controller, every company that handles data and every kind of record Pursekin stores (#86)", async () => {
     const { html } = await page("/privacy", withAnalytics)
 
     expect(html).toContain(`NeatSoft PTE LTD in Singapore`)
@@ -1094,7 +1120,7 @@ describe("the public website", () => {
       const fact of [
         `until its import is saved or fails. Then the file is deleted.`,
         `by the nightly cleanup once it is a day old, so within two days of the upload`,
-        `its first 20 rows as Financy read them`,
+        `its first 20 rows as Pursekin read them`,
         `It is deleted with its household, or with the member who uploaded it.`,
         `the bank's own reference for that payment and which import it came from`,
         `The payee memory: for each payee`,
@@ -1146,11 +1172,11 @@ describe("the public website", () => {
     const { html } = await page("/privacy")
 
     expect(html).toContain(
-      `The app&#39;s search looks through that copy on your device: what you type into it is never sent to Financy or anyone else.`,
+      `The app&#39;s search looks through that copy on your device: what you type into it is never sent to Pursekin or anyone else.`,
     )
   })
 
-  it("states on the terms page the price in US dollars, the renewal, the 30-day money-back guarantee and that Financy gives no financial advice (#86)", async () => {
+  it("states on the terms page the price in US dollars, the renewal, the 30-day money-back guarantee and that Pursekin gives no financial advice (#86)", async () => {
     const { html } = await page("/terms")
 
     expect(html).toContain(`$4 a month or $40 a year, in US dollars, per household of up to 6`)
@@ -1173,27 +1199,27 @@ describe("the public website", () => {
     expect(html).toContain(`the EU has not recognised Singapore`)
     expect(html).toContain(`a contact that EU residents and regulators can write to`)
     expect(html).toContain(`>the GitHub issue about it</a> or write to`)
-    expect(html).toContain(`Financy has none yet. It will name one once 10 households in the EU`)
+    expect(html).toContain(`Pursekin has none yet. It will name one once 10 households in the EU`)
     expect(html).toContain(`The server&#39;s own disk is not encrypted`)
     expect(html).not.toMatch(/encrypted[^.]*(on (the server&#39;s )?disk|at rest)/)
     expect(html).toContain(
-      `Your data is encrypted on its way to Financy and in backups. It is not end-to-end encrypted.`,
+      `Your data is encrypted on its way to Pursekin and in backups. It is not end-to-end encrypted.`,
     )
-    expect(html).toContain(`Financy&#39;s cloud uses DeepSeek, a company in China.`)
+    expect(html).toContain(`Pursekin&#39;s cloud uses DeepSeek, a company in China.`)
     expect(html).toContain(`<strong>DeepSeek</strong> (China)`)
     expect(html).toContain(`own API key for another AI provider, with the API address`)
-    expect(html).toContain(`href="mailto:privacy@financy.dev"`)
+    expect(html).toContain(`href="mailto:privacy@pursekin.com"`)
   })
 
   it("states on the terms page the renewal refund windows, Singapore law and the contact address (#86)", async () => {
     const { html } = await page("/terms")
 
-    expect(html).toContain(`If you have not used Financy since the renewal, ask within 14 days`)
-    expect(html).toContain(`which means you opened the app or wrote to the Financy bot`)
+    expect(html).toContain(`If you have not used Pursekin since the renewal, ask within 14 days`)
+    expect(html).toContain(`which means you opened the app or wrote to the Pursekin bot`)
     expect(html).toContain(`ask within 5 days of the charge and I still refund it in full.`)
     expect(html).toContain(`<h2 id="law">Law and courts</h2>`)
     expect(html).toContain(`follow the law of Singapore`)
-    expect(html).toContain(`href="mailto:hi@financy.dev"`)
+    expect(html).toContain(`href="mailto:hi@pursekin.com"`)
   })
 
   it("keeps Seed's site, Seed's demo and any trial offer off both legal pages (#86)", async () => {
@@ -1269,7 +1295,7 @@ describe("the public website", () => {
 
     expect(response.headers.get("content-type")).toBe("text/plain; charset=utf-8")
     expect(text).toMatch(
-      /^# Financy\n\n> Financy is a free, open-source \(AGPL-3\.0\) finance tracker for a person or a family/,
+      /^# Pursekin\n\n> Pursekin is a free, open-source \(AGPL-3\.0\) finance tracker for a person or a family/,
     )
     for (const { path, title, description } of SITE_PAGES) {
       expect(text, path).toContain(`- [${title}](${site}${path}): ${machineText(description)}\n`)
@@ -1326,7 +1352,7 @@ describe("the public website", () => {
     expect(html).toMatch(/<input [^>]*id="home-email"/)
   })
 
-  it("names the source code's licence in llms.txt as AGPL-3.0, Financy's own", async () => {
+  it("names the source code's licence in llms.txt as AGPL-3.0, Pursekin's own", async () => {
     const text = await (await handler(new Request(`${site}/llms.txt`), info)).text()
 
     expect(text).toContain(

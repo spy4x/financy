@@ -15,7 +15,7 @@ import { canManageBilling, canRead, GroupRole } from "@domain/groups"
 export const FREE_PLAN_ID = "free"
 
 /**
- * The paid plan, Financy's Household plan. Its provider prices come from the environment:
+ * The paid plan, Pursekin's Household plan. Its provider prices come from the environment:
  * `STRIPE_PRICE_PRO` bills it monthly, and `STRIPE_PRICE_PRO_YEARLY` yearly when the plan has a
  * {@link Plan.yearlyAmount}. The id stays `pro`, as Seed's code and its development provider name
  * it (`docs/billing-plans.md`, "Replace the catalog in a product"); only the name changes.
@@ -31,7 +31,7 @@ export type FeatureKey =
   /** Give a member another role after they joined. */
   | "memberRoles"
   /**
-   * Financy's monthly category limits: setting an amount needs it; removing a limit and reading
+   * Pursekin's monthly category limits: setting an amount needs it; removing a limit and reading
    * budgets never do, so a household that stopped paying keeps its books in order.
    */
   | "budgets"
@@ -45,16 +45,16 @@ export type FeatureKey =
  * - `maxAttachments`: files attached to the group's notes, deleted notes' files included until the
  *   notes are purged.
  * - `storageBytes`: bytes of those files.
- * - `maxAccounts`: Financy's money accounts in the household that are not deleted, archived ones
- *   included. Financy sells it at 0 or with no cap: a household without a paid plan adds no
+ * - `maxAccounts`: Pursekin's money accounts in the household that are not deleted, archived ones
+ *   included. Pursekin sells it at 0 or with no cap: a household without a paid plan adds no
  *   account, and keeps reading, editing and exporting the ones it has.
- * - `maxCategories`: Financy's categories in the household that are in use; archived ones are not
+ * - `maxCategories`: Pursekin's categories in the household that are in use; archived ones are not
  *   counted, so archiving one frees its slot. Sold at 0 or with no cap, like `maxAccounts`.
- * - `maxTransactions`: Financy's income and expense entries and its transfers in the household
+ * - `maxTransactions`: Pursekin's income and expense entries and its transfers in the household
  *   that are not deleted, counted together. Sold at 0 or with no cap, like `maxAccounts`: without
  *   a paid plan a household adds no entry or transfer, and keeps reading, editing, deleting and
  *   exporting the ones it has.
- * - `maxRecurringRules`: Financy's repeating entries (their rules) in the household that are not
+ * - `maxRecurringRules`: Pursekin's repeating entries (their rules) in the household that are not
  *   deleted. Sold at 0 or with no cap, like `maxAccounts`.
  */
 export type LimitKey =
@@ -149,7 +149,7 @@ export interface Plan {
 /**
  * Every plan, free first. The paid ones are the ones a checkout may name.
  *
- * Financy sells one plan, Household, and is paid from sign-up (`docs/financy/product.md`, "Price"):
+ * Pursekin sells one plan, Household, and is paid from sign-up (`docs/pursekin/product.md`, "Price"):
  * the free plan allows nothing, so a new owner is sent to checkout and a household whose
  * subscription ended can read, edit and export what it has but add nothing.
  */
@@ -927,8 +927,12 @@ export type BillingApplyOutcome =
   /** Stored, but it names no group of this app, or is not about a subscription. */
   | "ignored"
   /**
-   * Its subscription bills a price no plan maps to: nothing changed or stored, and the webhook logs
-   * it so the operator adds the price to the settings and resends it (`docs/billing.md`).
+   * A trialing, active or past-due subscription on a price no plan maps to. Its status applies like
+   * any other, but the subscription the group holds keeps its plan and any other one gets none, so
+   * a group without a live subscription stores it on the free plan and a second checkout is
+   * refused. The event id is not stored, so a resend applies once the operator adds the price; the
+   * webhook logs it. A canceled, incomplete or paused event on such a price is `applied` instead
+   * (`docs/billing.md`).
    */
   | "unknown_price"
 

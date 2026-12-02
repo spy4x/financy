@@ -162,7 +162,7 @@ function commandList(): { dt: Element; dd: Element | null }[] {
   }))
 }
 
-/** A product's own command, such as Financy's, with words in English and Russian. */
+/** A product's own command, such as Pursekin's, with words in English and Russian. */
 const PRODUCT_COMMAND: PaletteCommandRow = {
   label: `Record payment`,
   aliases: [`Record payment`, `pay`, `add expense`, `оплата`, `pay`],
@@ -243,7 +243,7 @@ describe("the Keyboard shortcuts dialog's palette commands", () => {
     const spa = paletteCommands(
       paletteContext(RU, `ru`, {
         groups: [],
-        // Export too, so Financy's Export group is among the commands checked.
+        // Export too, so Pursekin's Export group is among the commands checked.
         currentGroup: {
           id: `0190a000-0000-7000-8000-000000000001`,
           name: `Home`,
@@ -269,14 +269,14 @@ describe("the Keyboard shortcuts dialog's palette commands", () => {
     // Guards against a vacuous pass: the label and the detail of New note are English words.
     expect(spa.find((command) => command.id === `action-new-note`)?.englishWords)
       .toEqual([`New note`, `In Home`])
-    // Financy's own commands are checked too, each with its English label and detail.
-    const financy = {
+    // Pursekin's own commands are checked too, each with its English label and detail.
+    const pursekin = {
       "new-transaction": `New transaction`,
       "new-transfer": `New transfer`,
       "new-account": `New account`,
       "new-category": `New category`,
     }
-    for (const [id, label] of Object.entries(financy)) {
+    for (const [id, label] of Object.entries(pursekin)) {
       expect(spa.find((command) => command.id === `action-${id}`)?.englishWords, id)
         .toEqual([label, `In Home`])
     }
@@ -315,7 +315,7 @@ describe("the Keyboard shortcuts dialog's palette commands", () => {
     expect(rows[users].dd?.textContent).toBe(`G then U`)
   })
 
-  it("lists Financy's New and Export commands with their English and Russian words", async () => {
+  it("lists Pursekin's New and Export commands with their English and Russian words", async () => {
     // The owner of the current household sees every one of them, Export included.
     const commands = paletteCommands(
       paletteContext(ENGLISH, `en`, {

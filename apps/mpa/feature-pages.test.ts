@@ -137,7 +137,7 @@ describe("the feature pages", () => {
       expect(onThisPage(html), page.slug).toContain(`limits`)
       expect(limits.match(/<li/g)?.length, page.slug).toBe(notYet.length)
       const links = [
-        ...limits.matchAll(/href="(https:\/\/github\.com\/spy4x\/(?:financy|seed)\/issues\/\d+)"/g),
+        ...limits.matchAll(/href="(https:\/\/github\.com\/spy4x\/(?:pursekin|seed)\/issues\/\d+)"/g),
       ].map((match) => match[1])
       expect(links, page.slug).toEqual(notYet.flatMap(({ issue }) => issue ? [issue] : []))
     }
@@ -175,7 +175,7 @@ describe("the feature pages", () => {
     for (const language of SITE_LANGUAGES) {
       for (const page of KEYED_PAGES.map((keys) => featurePageIn(siteTranslator(language), keys))) {
         const label = `${language} ${page.slug}`
-        expect(`${page.title} · Financy`.length, `${label}: ${page.title}`).toBeLessThan(60)
+        expect(`${page.title} · Pursekin`.length, `${label}: ${page.title}`).toBeLessThan(60)
         expect(page.description.length, `${label}: ${page.description}`).toBeLessThan(155)
       }
     }
@@ -203,7 +203,7 @@ describe("the feature pages", () => {
     ).toEqual([`what`, `how`, `limits`, `questions`])
   })
 
-  it("answers /features/admin with a 404 in every language, as Financy has no admin page", async () => {
+  it("answers /features/admin with a 404 in every language, as Pursekin has no admin page", async () => {
     for (const path of [`/features/admin`, `/de/features/admin`]) {
       expect((await get(path)).status, path).toBe(404)
     }
@@ -283,7 +283,7 @@ describe("the feature pages", () => {
     expect(html).toMatch(/<meta name="robots" content="noindex/)
   })
 
-  it("describes each page as about Financy, with its trail and its visible questions", async () => {
+  it("describes each page as about Pursekin, with its trail and its visible questions", async () => {
     for (const page of FEATURE_PAGES) {
       const graph = jsonLdGraph((await get(`/features/${page.slug}`)).html)
       const types = graph.map((entity) => entity["@type"])
@@ -296,12 +296,12 @@ describe("the feature pages", () => {
         [entity["@type"]].flat().includes(`SoftwareApplication`)
       )!
       expect(webPage.about, page.slug).toEqual({ "@id": software["@id"] })
-      expect(software.name, page.slug).toBe(`Financy`)
+      expect(software.name, page.slug).toBe(`Pursekin`)
       const trail = graph.find((entity) => entity["@type"] === `BreadcrumbList`) as {
         itemListElement: { name: string }[]
       }
       expect(trail.itemListElement.map(({ name }) => name), page.slug).toEqual(
-        [`Financy`, `Features`, page.name],
+        [`Pursekin`, `Features`, page.name],
       )
       const faq = graph.find((entity) => entity["@type"] === `FAQPage`) as {
         mainEntity: { name: string }[]

@@ -1,5 +1,5 @@
 /**
- * Financy's bank statement import kind (`docs/imports.md`, "The bank statement kind"): a member
+ * Pursekin's bank statement import kind (`docs/imports.md`, "The bank statement kind"): a member
  * uploads a statement for one of the household's accounts, the read job parses it with
  * `@spy4x/bank-statements` and checks its balances, the check marks the rows saved before, and
  * the save writes the rest as one batch that one undo removes: entries, and a transfer for each row
@@ -407,7 +407,7 @@ function readStatementFile(bytes: Uint8Array): Result<{ statement: ParsedStateme
     profile = matchProfile(sample, builtInProfiles).find((match) => match.score === 1)?.profile
     if (!profile) {
       return err(
-        `This CSV file's columns match no bank layout Financy knows yet. ` +
+        `This CSV file's columns match no bank layout Pursekin knows yet. ` +
           `Export the statement as OFX, QIF, CAMT.053 or MT940 if the bank offers one.`,
       )
     }
@@ -440,11 +440,11 @@ function statementProblem(error: StatementError, format: StatementFormat): strin
       return `The statement holds more than ${BANK_STATEMENT_IMPORT_KIND.maxRows} entries ` +
         `or is too deeply nested. Split it into smaller files.`
     case `forbidden`:
-      return `The file declares XML entities, which Financy does not read.`
+      return `The file declares XML entities, which Pursekin does not read.`
     case `malformed`:
       return `The file is not a valid ${FORMAT_NAMES[format]} statement.`
     case `unsupported`:
-      return `Financy cannot read this ${FORMAT_NAMES[format]} statement: it may hold several ` +
+      return `Pursekin cannot read this ${FORMAT_NAMES[format]} statement: it may hold several ` +
         `accounts or investments. Export one bank account at a time.`
   }
 }

@@ -13,11 +13,15 @@ import { CategoryKind } from "@domain/categories"
 import { GroupRole } from "@domain/groups"
 import type { ImportRowReview } from "@domain/imports"
 import { TRANSACTION_RESTORE_DAYS } from "@domain/transactions"
-import { type ImportChoiceProps, importKindView, type ImportOptions } from "./import-kinds.ts"
+import {
+  type ImportChoiceProps,
+  importKindView,
+  type ImportOptions,
+  withLinkedOptions,
+} from "./import-kinds.ts"
 import {
   type StatementAccount,
   type StatementImportData,
-  statementImportHref,
   statementImportView,
 } from "./statement-import.tsx"
 import type { TransactionCategory } from "./transaction-parts.tsx"
@@ -146,23 +150,26 @@ async function change(selector: string, value: string): Promise<void> {
 
 describe("the bank statement import kind", () => {
   it("is the kind the import pages draw for bank-statement, editors and up only", () => {
-    const view = importKindView(`bank-statement`, true)!
+    const view = importKindView(`bank-statement`, { notes: false })!
     expect(view.limits.id).toBe(`bank-statement`)
     expect(view.restoreDays).toBe(TRANSACTION_RESTORE_DAYS)
     expect(view.canCreate(GroupRole.VIEWER)).toBe(false)
     expect(view.canCreate(GroupRole.EDITOR)).toBe(true)
   })
 
-  it("links the picker with the account chosen", () => {
-    expect(statementImportHref(`a b`)).toBe(`/imports/new?kind=bank-statement&account=a%20b`)
+  it("shows the removed entries in the deleted transactions after an undo", () => {
+    const view = importKindView(`bank-statement`, { notes: false })!
+    expect(view.removed).toEqual({ href: `/transactions?deleted=1` })
   })
 
-  it("starts on the linked account, else the default one, else the only one", () => {
-    const linked = data({
-      accountId: `card`,
-      accounts: [account(`main`, { isDefault: true }), account(`card`)],
-    })
-    expect(statementImportView(linked).options!.initial.accountId).toBe(`card`)
+  it("starts on the account the link names, else the default one, else the only one", () => {
+    const linked = withLinkedOptions(
+      statementImportView(
+        data({ accounts: [account(`main`, { isDefault: true }), account(`card`)] }),
+      ),
+      new URLSearchParams(`kind=bank-statement&accountId=card`),
+    )
+    expect(linked.options!.initial.accountId).toBe(`card`)
     const fallback = data({ accounts: [account(`main`), account(`card`, { isDefault: true })] })
     expect(statementImportView(fallback).options!.initial.accountId).toBe(`card`)
     expect(statementImportView(data({ accounts: [account(`main`)] })).options!.initial.accountId)
@@ -170,14 +177,13 @@ describe("the bank statement import kind", () => {
     expect(statementImportView(data()).options!.initial.accountId).toBe(``)
   })
 
-  it("never starts on a crypto or archived account, even when the link names it", () => {
+  it("never starts on a crypto or archived account by itself", () => {
     const accounts = [
       account(`coin`, { kind: AccountKind.CRYPTO, isDefault: true }),
       account(`closed`, { archived: true }),
       account(`main`),
     ]
-    expect(statementImportView(data({ accounts, accountId: `closed` })).options!.initial.accountId)
-      .toBe(`main`)
+    expect(statementImportView(data({ accounts })).options!.initial.accountId).toBe(`main`)
   })
 
   it("is ready only once the account and both categories are chosen", () => {

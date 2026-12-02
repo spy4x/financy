@@ -152,7 +152,8 @@ Every pair below is optional: the values shown are Compose's defaults.
 | `CADVISOR_CPU_LIMIT`, `CADVISOR_MEM_LIMIT`                   | `1`, `512m`   |
 
 `GRAFANA_PASS` is Grafana's `admin` password, read on its first start only
-([Admin consoles](operator-access.md#admin-consoles)).
+([Admin consoles](operator-access.md#admin-consoles)). A deploy refuses `admin` as its value too,
+since that is Grafana's built-in password.
 
 ## The app
 
@@ -268,11 +269,11 @@ routes answer 404. Register `https://<DOMAIN>/api/auth/google/callback`, or `/gi
 
 | Variable                     | What it does                                                                                                                      | Guide                                            |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `RATES_FRANKFURTER_URL`      | A self-hosted Frankfurter. Empty: `https://api.frankfurter.dev`. The ECB's rates need no key.                                     | [Exchange rates](financy/exchange-rates.md)      |
-| `RATES_FALLBACK_KEY`         | The exchangerate-api.com key of the paid fallback, worker only. Empty turns the fallback off.                                     | [Exchange rates](financy/exchange-rates.md)      |
-| `RATES_FALLBACK_MONTHLY_CAP` | Required with the key: the most fallback calls in one calendar month, `0` to `1000000`. The worker refuses to start without it; `GET /api/admin/rates` returns the calls against it.   | [Exchange rates](financy/exchange-rates.md)      |
-| `RATES_COINGECKO_KEY` | The CoinGecko key that prices the listed coins once a day, worker only. Empty turns coin prices off and deletes the stored ones at the next run. | [Exchange rates](financy/exchange-rates.md) |
-| `RATES_COINGECKO_PLAN` | The key's CoinGecko plan: `demo` (empty) or `pro`. | [Exchange rates](financy/exchange-rates.md) |
+| `RATES_FRANKFURTER_URL`      | A self-hosted Frankfurter. Empty: `https://api.frankfurter.dev`. The ECB's rates need no key.                                     | [Exchange rates](pursekin/exchange-rates.md)      |
+| `RATES_FALLBACK_KEY`         | The exchangerate-api.com key of the paid fallback, worker only. Empty turns the fallback off.                                     | [Exchange rates](pursekin/exchange-rates.md)      |
+| `RATES_FALLBACK_MONTHLY_CAP` | Required with the key: the most fallback calls in one calendar month, `0` to `1000000`. The worker refuses to start without it; `GET /api/admin/rates` returns the calls against it.   | [Exchange rates](pursekin/exchange-rates.md)      |
+| `RATES_COINGECKO_KEY` | The CoinGecko key that prices the listed coins once a day, worker only. Empty turns coin prices off and deletes the stored ones at the next run. | [Exchange rates](pursekin/exchange-rates.md) |
+| `RATES_COINGECKO_PLAN` | The key's CoinGecko plan: `demo` (empty) or `pro`. | [Exchange rates](pursekin/exchange-rates.md) |
 
 ## AI
 

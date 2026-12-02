@@ -40,7 +40,7 @@ export interface Tier extends Omit<FeatureTierProps, "children"> {
 }
 
 /**
- * What works in Financy today, one tier, each claim checked against the code on 2026-11-16, the
+ * What works in Pursekin today, one tier, each claim checked against the code on 2026-11-16, the
  * currencies, households, live sync and self-hosting sections on 2026-11-18, and the transfers,
  * budgets and Telegram bot sections on 2026-11-19, and the statement import section on
  * 2026-12-01; the "where in the code" link of each section
@@ -319,7 +319,7 @@ export interface FeaturePage {
   /** The page's last crumb and its card's title under "Other features". */
   name: string
   /**
-   * The `<title>`, under 60 characters with " · Financy" after it: what the feature does for a
+   * The `<title>`, under 60 characters with " · Pursekin" after it: what the feature does for a
    * household, in the words people search with.
    */
   title: string

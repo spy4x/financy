@@ -170,8 +170,8 @@ test.describe("keyboard shortcuts", () => {
     }
   })
 
-  test("the shortcuts dialog lists Financy's New transaction with its English and Russian words", async ({ page, request }) => {
-    const email = address("financy-commands")
+  test("the shortcuts dialog lists Pursekin's New transaction with its English and Russian words", async ({ page, request }) => {
+    const email = address("pursekin-commands")
     try {
       await signUp(request, email)
       await signIn(page, email, password)

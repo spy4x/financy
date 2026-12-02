@@ -11,7 +11,7 @@ import { type ActivityRow, GroupActivityPanel } from "./group-activity-panel.tsx
 import { auditEventLabel, eventOptions } from "./admin-audit-screen.tsx"
 import { ADMIN_ENGLISH } from "./i18n-testing.ts"
 
-/** Financy's own activity kinds, with the real catalogs and the real `PRODUCT_ACTIVITY_KINDS`. */
+/** Pursekin's own activity kinds, with the real catalogs and the real `PRODUCT_ACTIVITY_KINDS`. */
 
 function sentence(kind: string, details: ActivityRow["details"] = {}): string {
   const event: ActivityRow = {
@@ -32,7 +32,7 @@ function sentence(kind: string, details: ActivityRow["details"] = {}): string {
   return match?.[0] ?? text
 }
 
-describe("Financy's activity in the group activity panel", () => {
+describe("Pursekin's activity in the group activity panel", () => {
   it("names who changed the main currency, from what and to what", () => {
     expect(sentence(HOUSEHOLD_EVENTS.mainCurrencyChanged, { from: `EUR`, to: `USD` })).toBe(
       `Ada changed the main currency from EUR to USD`,
@@ -60,7 +60,7 @@ describe("Financy's activity in the group activity panel", () => {
   })
 })
 
-describe("Financy's activity in the admin audit log", () => {
+describe("Pursekin's activity in the admin audit log", () => {
   const event = activityAuditEvent(HOUSEHOLD_EVENTS.mainCurrencyChanged)
 
   it("titles a main-currency change and an account event with their own labels", () => {

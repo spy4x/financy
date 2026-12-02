@@ -15,7 +15,7 @@ The catalog is `PLANS` in `libs/domain/billing/+lib.ts`:
 | `free`  | Free      | 0                           | none         | none  | none                                          |
 | `pro`   | Household | $4.00 per household a month | $40.00       | none  | `STRIPE_PRICE_PRO`, `STRIPE_PRICE_PRO_YEARLY` |
 
-Financy is paid from sign-up: the free plan allows nothing, so a new owner is sent to checkout, and
+Pursekin is paid from sign-up: the free plan allows nothing, so a new owner is sent to checkout, and
 a household whose subscription ended can read, edit and export what it has but add nothing.
 Household refunds the first payment within 30 days (`refundDays`).
 
@@ -24,10 +24,12 @@ A plan with a `yearlyAmount` is sold a year at a time too
 
 A group is on a paid plan while its subscription is trialing or active. It also keeps the plan for
 a grace period after a failed payment ([failed payments](billing-lifecycle.md#failed-payments)).
-A canceled, incomplete or paused subscription puts the group back on Free. An event for a price
-not in the catalog changes nothing: the group keeps the plan it had, even when the event cancels
-the subscription ([unknown prices](billing.md#sell-a-yearly-price)). So before you replace a plan's
-Stripe price, keep the old price in the settings until no subscription bills it.
+A canceled, incomplete or paused subscription puts the group back on Free, whatever price it bills.
+A subscription on a price not in the catalog never gets a paid plan
+([unknown prices](billing.md#sell-a-yearly-price)). A group that already has the plan keeps it, and
+its failed and recovered payments count as on any other price. When you replace a plan's Stripe
+price, keep the old one in the settings while subscriptions still bill it, so their events apply in
+full.
 
 ## Add a plan
 
@@ -74,7 +76,7 @@ the development provider maps its prices to `pro`. To rename the paid plan, chan
 
 ## Per-member pricing
 
-Financy's Household plan is not billed per member (`perSeat: false`): one price covers up to six
+Pursekin's Household plan is not billed per member (`perSeat: false`): one price covers up to six
 members, so checkout asks for one seat and nothing below runs. The rest of this section is how
 Seed bills a plan that sets `perSeat`.
 

@@ -960,7 +960,7 @@ Deno.test("the wipe empties every table but the kept ones, keeps the blog, its o
   await withSnapshot("seeded", async (sql) => {
     await sql`INSERT INTO backup_status (target, succeeded_at) VALUES ('database', now())`
     const [{ before }] = await sql<{ before: number }[]>`SELECT max(id) AS before FROM users`
-    // Posts loaded from files: Financy keeps none, so the Lighthouse run's fixture post.
+    // Posts loaded from files: Pursekin keeps none, so the Lighthouse run's fixture post.
     const seedPosts = await readSeedPosts(
       denoFileSystem,
       fromFileUrl(new URL(`../../apps/mpa/lighthouse/posts/`, import.meta.url)),
@@ -978,6 +978,19 @@ Deno.test("the wipe empties every table but the kept ones, keeps the blog, its o
         id, post_id, slug, title, description, body_md, language, saved_by_id, saved_by_name
       )
       SELECT ${uuidV7()}, id, slug, title, description, body_md, language, ${before}, 'Maya Chen'
+      FROM blog_posts ORDER BY id LIMIT 1
+    `
+    // A post's draft video and a Short upload in progress (#1130): the website's, not demo data.
+    await sql`
+      INSERT INTO post_videos (id, post_id, kind, file_key, content_type, size)
+      SELECT ${uuidV7()}, id, 1, 'blog/videos/' || id || '/v.mp4', 'video/mp4', 1000
+      FROM blog_posts ORDER BY id LIMIT 1
+    `
+    await sql`
+      INSERT INTO post_video_uploads
+        (post_id, kind, upload_id, object_key, content_type, size, part_size, token_id)
+      SELECT id, 2, 'upload-1', 'blog/videos/' || id || '/s.mp4', 'video/mp4', 1000, 8388608,
+        ${uuidV7()}
       FROM blog_posts ORDER BY id LIMIT 1
     `
     await seedSampleContactLinks(sql)
@@ -1627,7 +1640,7 @@ Deno.test("with notes off, the demo seed writes every person and group but no no
     // Every starter-data request is closed, so the job writes no welcome note later.
     expect(await sql`SELECT 1 FROM starter_data_requests WHERE done_at IS NULL`).toHaveLength(0)
     // The imported group's import counts nothing it does not hold.
-    // Financy's accounts and categories still move with the notes off.
+    // Pursekin's accounts and categories still move with the notes off.
     const [imported] = await sql<{ groupId: string; details: Record<string, number> }[]>`
       SELECT group_id, details FROM audit_events WHERE event_kind = 'group.imported'
     `
