@@ -55,8 +55,11 @@ export interface AdminModuleContext {
    * deployed. Read on its own, so it holds while the newsletter is off.
    */
   siteUrl: string | null
-  /** The exchange rates module's setting: the paid fallback's monthly cap, `null` while it is off. */
-  rates: { fallbackCap: number | null }
+  /**
+   * The exchange rates module's settings: the paid fallback's monthly cap, `null` while it is off,
+   * and whether coin prices are on. Neither key reaches the API.
+   */
+  rates: { fallbackCap: number | null; coinPrices: boolean }
   /**
    * When the LinkedIn sign-in expires (`LINKEDIN_TOKEN_EXPIRES_AT`, `readLinkedinExpiry`), or
    * `null` when unset. Only the date: the token never reaches the API. Left out, it is `null`.

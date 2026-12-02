@@ -417,11 +417,12 @@ export interface AdminRatesSnapshot {
   days: { date: string; rows: { source: string; currencies: number; fetchedAt: string }[] }[]
   /**
    * CoinGecko's coin prices: each stored price with its day and fetch time (ISO 8601), the listed
-   * coins an account holds that have no price, and the calls this month against the monthly cap.
+   * coins an account holds that have no price, and the calls this month against the monthly cap,
+   * or `null` while coin prices are off (no CoinGecko key is set).
    */
   coins: {
     prices: { coin: string; price: string; date: string; fetchedAt: string }[]
     unpriced: string[]
-    calls: { used: number; cap: number; resetsOn: string }
+    calls: { used: number; cap: number; resetsOn: string } | null
   }
 }

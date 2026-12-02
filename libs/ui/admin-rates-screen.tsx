@@ -46,6 +46,11 @@ function sourceName(t: Translator<string>, source: string): string {
   })
 }
 
+/** Currency or coin codes joined as a list in the page's language: `BTC, ETH, and SOL`. */
+function codes(t: Translator<string>, list: string[]): string {
+  return new Intl.ListFormat(t.language, { type: `conjunction` }).format(list)
+}
+
 /** The page's dates, all in UTC as the daily job counts them, in the person's region format. */
 interface RateDates {
   /** `Nov 6, 4:02 PM UTC`: a fetch time. */
@@ -193,7 +198,7 @@ function RatesBody(
               <Notice tone="warning">
                 <span class="flex flex-col gap-1">
                   <span class="font-medium tabular-nums" translate={false}>
-                    {missing.currencies.join(`, `)}
+                    {codes(t, missing.currencies)}
                   </span>
                   <span>{t.t(`AdminRates.missingText`, { date: dates.long(missing.date) })}</span>
                 </span>
@@ -250,6 +255,11 @@ function CoinPrices({ coins }: { coins: AdminRatesSnapshot["coins"] }): JSX.Elem
   const { prices, unpriced, calls } = coins
   return (
     <FactCard title={t.t(`AdminRates.coinsTitle`)} dataE2E="admin-rates-coins">
+      {calls === null && (
+        <Notice tone="info" title={t.t(`AdminRates.coinsOffTitle`)}>
+          {t.t(`AdminRates.coinsOffText`)}
+        </Notice>
+      )}
       {prices.length > 0 && (
         <FactList
           class="-my-3"
@@ -276,29 +286,33 @@ function CoinPrices({ coins }: { coins: AdminRatesSnapshot["coins"] }): JSX.Elem
         ? (
           <Notice tone="warning">
             <span class="flex flex-col gap-1" data-e2e="admin-rates-coins-unpriced">
-              <span class="font-medium" translate={false}>{unpriced.join(`, `)}</span>
+              <span class="font-medium" translate={false}>{codes(t, unpriced)}</span>
               <span>{t.t(`AdminRates.coinsUnpriced`)}</span>
             </span>
           </Notice>
         )
         : prices.length === 0 && <p class="text-sm text-muted">{t.t(`AdminRates.coinsNone`)}</p>}
-      <UsageMeter
-        used={calls.used}
-        limit={calls.cap}
-        label={t.t(`AdminRates.coinCalls`)}
-        format={(amount) => new Intl.NumberFormat(t.language).format(amount)}
-      />
-      {calls.used >= calls.cap
-        ? (
-          <Notice tone="warning">
-            {t.t(`AdminRates.coinsCapped`, { date: dates.long(calls.resetsOn) })}
-          </Notice>
-        )
-        : (
-          <p class="text-xs text-muted">
-            {t.t(`AdminRates.coinCallsHint`, { date: dates.long(calls.resetsOn) })}
-          </p>
-        )}
+      {calls !== null && (
+        <>
+          <UsageMeter
+            used={calls.used}
+            limit={calls.cap}
+            label={t.t(`AdminRates.coinCalls`)}
+            format={(amount) => new Intl.NumberFormat(t.language).format(amount)}
+          />
+          {calls.used >= calls.cap
+            ? (
+              <Notice tone="warning">
+                {t.t(`AdminRates.coinsCapped`, { date: dates.long(calls.resetsOn) })}
+              </Notice>
+            )
+            : (
+              <p class="text-xs text-muted">
+                {t.t(`AdminRates.coinCallsHint`, { date: dates.long(calls.resetsOn) })}
+              </p>
+            )}
+        </>
+      )}
       <p class="text-xs text-muted">{t.t(`AdminRates.coinsCredit`)}</p>
     </FactCard>
   )

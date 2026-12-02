@@ -121,7 +121,7 @@ import { createPostgresSubscriberStore } from "@spy4x/server/subscribers/postgre
 import { createErrorReporter } from "@spy4x/platform"
 import { processEnv } from "@spy4x/platform/server/process"
 import { readTelegramSetup, telegramOffNote } from "@server/telegram/setup.ts"
-import { readAdminFallbackCap } from "@server/money/admin-rates.ts"
+import { readAdminCoinPrices, readAdminFallbackCap } from "@server/money/admin-rates.ts"
 import { createTelegramRoute, createTelegramWebhookRoute } from "./routes/telegram.ts"
 import { createTelegramAccounts, createTelegramRuntime } from "./services/telegram.ts"
 import { createTelegramProduct } from "./telegram/commands.ts"
@@ -354,7 +354,10 @@ app.route(
       notes: config.notes,
       files: serverFiles,
       websiteStats,
-      rates: { fallbackCap: readAdminFallbackCap(processEnv) },
+      rates: {
+        fallbackCap: readAdminFallbackCap(processEnv),
+        coinPrices: readAdminCoinPrices(processEnv),
+      },
     }).concat(
       createAdminBlogUploadTokensRoute({
         limit: rateLimits.normal,
