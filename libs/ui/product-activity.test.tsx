@@ -54,11 +54,11 @@ describe("Pursekin's activity in the group activity panel", () => {
   })
 
   it("shows an account's old and new value as money, a coin's with its own decimals", () => {
-    const car = { name: `Car`, currency: `EUR`, decimals: 2, from: 600_000, to: 430_000 }
+    const car = { name: `Car`, currency: `EUR`, decimals: 2, from: `600000`, to: `430000` }
     expect(sentence(`account.value_set`, car)).toBe(
       `Ada updated the value of “Car” from €6,000.00 to €4,300.00`,
     )
-    const coins = { name: `Coins`, currency: `BTC`, decimals: 8, from: 0, to: 50_000_000 }
+    const coins = { name: `Coins`, currency: `BTC`, decimals: 8, from: `0`, to: `50000000` }
     expect(sentence(`account.value_set`, coins).replaceAll(`\u00a0`, ` `)).toMatch(
       /from .*0\.00000000.* to .*0\.50000000/,
     )

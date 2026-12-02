@@ -22,6 +22,8 @@ import {
 import { TransactionKind } from "@domain/transactions"
 import { createIdempotencyMiddleware, PostgresIdempotencyStore } from "@spy4x/server/idempotency"
 import { COINS } from "@domain/money"
+import type { AuditDetails } from "@domain/groups"
+import { numericDetails } from "@server/groups/admin-groups.ts"
 import { PostgresGroupRepository } from "@server/groups/postgres-group-repository.ts"
 import { PostgresAccountRepository } from "@server/accounts/postgres-account-repository.ts"
 import { PostgresGroupPorter } from "@server/groups/postgres-group-porter.ts"
@@ -432,13 +434,15 @@ Deno.test("accounts against Postgres", async (t) => {
           FROM accounts WHERE id = ${account.id}
         `
         expect(row).toEqual({ startingBalance: "14500", valueSetOn: today, version: 2 })
-        const audit = await sql<{ details: object }[]>`
+        const audit = await sql<{ details: AuditDetails }[]>`
           SELECT details FROM audit_events
           WHERE entity_id = ${account.id} AND event_kind = 'account.value_set'
         `
         expect(audit.map((event) => event.details)).toEqual([
-          { name: "Flat", currency: "USD", decimals: 2, from: 7_500, to: 12_000, on: today },
+          { name: "Flat", currency: "USD", decimals: 2, from: "7500", to: "12000", on: today },
         ])
+        // An operator never sees an amount: only the numbers of an event reach the admin panel.
+        expect(numericDetails(audit[0].details)).toEqual({ decimals: 2 })
       },
     )
 

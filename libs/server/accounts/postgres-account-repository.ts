@@ -343,8 +343,10 @@ export class PostgresAccountRepository implements AccountRepository {
         name: current.name,
         currency: current.currency,
         decimals: amountDecimals(current.currency),
-        from: balance,
-        to: input.value,
+        // As text: the admin API passes on every number of an event, and an operator never sees
+        // an amount.
+        from: String(balance),
+        to: String(input.value),
         on: current.today,
       })
       const account = await repository.stamp(

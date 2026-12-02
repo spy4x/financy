@@ -51,6 +51,12 @@ function accountKind(
   }
 }
 
+/** An amount an event keeps as text, in its currency's smallest unit. */
+function smallestUnits(value: unknown): number | undefined {
+  const digits = text(value)
+  return digits && /^-?\d+$/.test(digits) ? Number(digits) : undefined
+}
+
 /**
  * A new value of an account: its sentence shows the old and the new amount when the event kept
  * both with their currency and decimals.
@@ -65,11 +71,13 @@ function valueSetKind(): ProductActivityKind {
   return {
     ...named,
     message: (details) => {
-      const { from, to, decimals } = details
+      const { decimals } = details
+      const from = smallestUnits(details.from)
+      const to = smallestUnits(details.to)
       const name = text(details.name)
       const currency = text(details.currency)
       if (
-        !name || !currency || typeof from !== "number" || typeof to !== "number" ||
+        !name || !currency || from === undefined || to === undefined ||
         typeof decimals !== "number"
       ) return named.message(details)
       const money = (amount: number) => ({ money: { amount, currency, decimals } })
