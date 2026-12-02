@@ -2271,6 +2271,7 @@ export default {
   "TelegramBot.expense": "Расход",
   "TelegramBot.income": "Доход",
   "TelegramBot.askAmount": "Сколько? В {currency}, со счёта {account}.",
+  "TelegramBot.askIncomeAmount": "Сколько? В {currency}, на счёт {account}.",
   "TelegramBot.summary": "{kind}: {amount} · {account} · {category} · сегодня",
   "TelegramBot.noCategory": "без категории",
   "TelegramBot.save": "Сохранить",

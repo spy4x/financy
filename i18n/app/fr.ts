@@ -2233,6 +2233,7 @@ export default {
   "TelegramBot.expense": "Dépense",
   "TelegramBot.income": "Revenu",
   "TelegramBot.askAmount": "Combien ? En {currency}, depuis {account}.",
+  "TelegramBot.askIncomeAmount": "Combien ? En {currency}, sur {account}.",
   "TelegramBot.summary": "{kind} : {amount} · {account} · {category} · aujourd'hui",
   "TelegramBot.noCategory": "sans catégorie",
   "TelegramBot.save": "Enregistrer",

@@ -194,8 +194,8 @@ export const statementImportKind = importKind<StatementValue>({
       parsed.expenseCategoryId,
       parsed.incomeCategoryId,
     ])
-    const expense = kinds.get(parsed.expenseCategoryId)
-    const income = kinds.get(parsed.incomeCategoryId)
+    const expense = kinds.get(parsed.expenseCategoryId)?.kind
+    const income = kinds.get(parsed.incomeCategoryId)?.kind
     if (expense === undefined || income === undefined) {
       throw new ImportError(`ITEM_NOT_FOUND`, `Category not found`)
     }
@@ -261,11 +261,15 @@ export const statementImportKind = importKind<StatementValue>({
       const kind = value.amount < 0 ? TransactionKind.EXPENSE : TransactionKind.INCOME
       const category = kinds.get(categoryIds[index])
       if (category === undefined) throw new ImportError(`ITEM_NOT_FOUND`, `Category not found`)
-      if (!categoryFitsKind(kind, category)) {
+      if (!categoryFitsKind(kind, category.kind)) {
         throw new ImportError(`INVALID_REQUEST`, `An expense needs an expense category`)
       }
       const key = memoryKey(value.payee)
-      if (context.choices[index]?.category && key !== ``) remembered.set(key, categoryIds[index])
+      // An archived category is saved on the entry but never remembered: the review would never
+      // suggest it, and it would replace the payee's live choice.
+      if (context.choices[index]?.category && key !== `` && !category.archived) {
+        remembered.set(key, categoryIds[index])
+      }
       const id = uuidV7()
       ids.push(id)
       return [{
@@ -487,18 +491,22 @@ export function isCalendarDate(text: string): boolean {
   }
 }
 
-/** The kind of each category of `ids` in the household; archived ones count, as for any entry. */
+/**
+ * The kind of each category of `ids` in the household, and whether it is archived. Archived ones
+ * count, as for any entry; payee memory never learns one.
+ */
 async function categoryKinds(
   tx: postgres.TransactionSql,
   groupId: string,
   ids: readonly string[],
-): Promise<Map<string, CategoryKind>> {
+): Promise<Map<string, { kind: CategoryKind; archived: boolean }>> {
   const valid = ids.filter((id) => UUID_PATTERN.test(id))
   if (valid.length === 0) return new Map()
-  const rows = await tx<{ id: string; kind: CategoryKind }[]>`
-    SELECT id, kind FROM categories WHERE group_id = ${groupId} AND id IN ${tx(valid)}
+  const rows = await tx<{ id: string; kind: CategoryKind; archived: boolean }[]>`
+    SELECT id, kind, archived_at IS NOT NULL AS archived
+    FROM categories WHERE group_id = ${groupId} AND id IN ${tx(valid)}
   `
-  return new Map(rows.map((row) => [row.id, row.kind]))
+  return new Map(rows.map((row) => [row.id, { kind: row.kind, archived: row.archived }]))
 }
 
 /**

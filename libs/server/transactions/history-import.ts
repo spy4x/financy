@@ -1,7 +1,8 @@
 /**
  * Pursekin's app history import kind (`docs/imports.md`, "The app history kind"): a member uploads
  * the export of another money app (Firefly III's transactions CSV, YNAB's export or its register
- * CSV, Actual Budget's export zip), the read job parses it with `@spy4x/bank-statements` into one
+ * CSV, Actual Budget's export zip, or the CSV export of Wallet by BudgetBakers, Toshl, Spendee,
+ * Cashew or Zenmoney), the read job parses it with `@spy4x/bank-statements` into one
  * row per entry or transfer, the check marks the rows saved before and says which accounts and
  * categories a save creates, and the save writes the entries, the transfers and the accounts and
  * categories they need as one batch that one undo removes.
@@ -30,12 +31,18 @@ import {
 } from "@domain/transactions"
 import { StatementError } from "@spy4x/bank-statements"
 import {
+  type AppExportOptions,
   type HistoryAccount,
   type HistoryAccountKind,
   parseActualBudget,
+  parseBudgetBakersWallet,
+  parseCashew,
   type ParsedHistory,
   parseFireflyIii,
+  parseSpendee,
+  parseToshl,
   parseYnab,
+  parseZenmoney,
 } from "@spy4x/bank-statements/app-exports"
 import { AsyncMutex } from "@spy4x/platform/universal/concurrency"
 import { decodeTextFile } from "@spy4x/platform/universal/csv"
@@ -470,11 +477,25 @@ export const historyImportKind = importKind<HistoryValue>({
 })
 
 /** Which app wrote an export, read from its bytes; never from its name. */
-export type HistoryFormat = `firefly-iii` | `ynab` | `zip` | `unknown`
+export type HistoryFormat =
+  | `firefly-iii`
+  | `ynab`
+  | `zip`
+  | `zenmoney`
+  | `toshl`
+  | `spendee`
+  | `cashew`
+  | `budgetbakers-wallet`
+  | `unknown`
 
 /**
- * The format of `bytes`: a zip (YNAB's export or Actual Budget's), or a CSV whose header has
- * Firefly III's `source_name` and `destination_name`, or YNAB's `Outflow` and `Inflow`.
+ * The format of `bytes`: a zip (YNAB's export or Actual Budget's), or a CSV told by two columns of
+ * its header that the app's reader requires and no other app's header has together: Firefly III's
+ * `source_name` and `destination_name`, YNAB's `Outflow` and `Inflow`, Zenmoney's
+ * `outcomeAccountName` and `incomeAccountName`, Toshl's `Expense amount` and `Income amount` (or
+ * `Expense` and `Income`), Spendee's `Wallet` and `Category name`, Cashew's `Title` and
+ * `Category name`, and Wallet by BudgetBakers' `account` and `transfer`. A header with those two
+ * but without another column its reader needs is still that app's, so its refusal names the app.
  */
 export function detectHistoryFormat(bytes: Uint8Array): HistoryFormat {
   if (bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) {
@@ -488,7 +509,26 @@ export function detectHistoryFormat(bytes: Uint8Array): HistoryFormat {
   )
   if (header.has(`source_name`) && header.has(`destination_name`)) return `firefly-iii`
   if (header.has(`outflow`) && header.has(`inflow`)) return `ynab`
+  if (header.has(`outcomeaccountname`) && header.has(`incomeaccountname`)) return `zenmoney`
+  if (
+    (header.has(`expense amount`) && header.has(`income amount`)) ||
+    (header.has(`expense`) && header.has(`income`))
+  ) return `toshl`
+  if (header.has(`wallet`) && header.has(`category name`)) return `spendee`
+  if (header.has(`title`) && header.has(`category name`)) return `cashew`
+  if (header.has(`account`) && header.has(`transfer`)) return `budgetbakers-wallet`
   return `unknown`
+}
+
+/** The readers of the phone apps' CSV exports, which name each row's currency. */
+const APP_CSV_READERS: Partial<
+  Record<HistoryFormat, (text: string, options: AppExportOptions) => ParsedHistory>
+> = {
+  zenmoney: parseZenmoney,
+  toshl: parseToshl,
+  spendee: parseSpendee,
+  cashew: parseCashew,
+  "budgetbakers-wallet": parseBudgetBakersWallet,
 }
 
 /** What a reader got, and how its amounts are written. */
@@ -504,7 +544,9 @@ export interface ReadHistory {
 }
 
 /** The formats the kind reads, for a refusal. */
-const FORMATS = `Use Firefly III's transactions export, YNAB's export or Actual Budget's export.`
+const FORMATS =
+  `Use the export of Firefly III, YNAB, Actual Budget, Wallet by BudgetBakers, Toshl, ` +
+  `Spendee, Cashew or Zenmoney.`
 
 /**
  * Reads an export: its app by content, then its reader with the kind's limits. Every refusal is in
@@ -520,7 +562,14 @@ async function readHistoryFile(bytes: Uint8Array): Promise<Result<ReadHistory, s
   if (format === `unknown`) return err(`The file is not an export Pursekin reads. ${FORMATS}`)
   let read: ReadHistory
   try {
-    if (format === `firefly-iii`) {
+    const appCsv = APP_CSV_READERS[format]
+    if (appCsv) {
+      read = {
+        history: appCsv(decodeTextFile(bytes).text, limits),
+        placeholder: false,
+        whole: null,
+      }
+    } else if (format === `firefly-iii`) {
       read = {
         history: parseFireflyIii(decodeTextFile(bytes).text, limits),
         placeholder: false,
@@ -566,6 +615,11 @@ const FORMAT_NAMES: Record<HistoryFormat, string> = {
   "firefly-iii": `a Firefly III export`,
   ynab: `a YNAB export`,
   zip: `a YNAB or Actual Budget export`,
+  zenmoney: `a Zenmoney export`,
+  toshl: `a Toshl export`,
+  spendee: `a Spendee export`,
+  cashew: `a Cashew export`,
+  "budgetbakers-wallet": `a Wallet by BudgetBakers export`,
   unknown: `an export`,
 }
 

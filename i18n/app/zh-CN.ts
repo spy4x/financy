@@ -1753,6 +1753,7 @@ export default {
   "TelegramBot.expense": "支出",
   "TelegramBot.income": "收入",
   "TelegramBot.askAmount": "多少？以 {currency} 计，从 {account} 支付。",
+  "TelegramBot.askIncomeAmount": "多少？以 {currency} 计，存入 {account}。",
   "TelegramBot.summary": "{kind}：{amount} · {account} · {category} · 今天",
   "TelegramBot.noCategory": "无分类",
   "TelegramBot.save": "保存",
