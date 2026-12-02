@@ -1,7 +1,7 @@
 # Pursekin → Template extraction inventory
 
 - Status: draft, for triage
-- Compiled: 2026-08-19 from the Pursekin repository at commit `f3a7f5e`
+- Compiled: 2026-08-19 from the Pursekin repository (called Financy until 2026-12-01) at commit `f3a7f5e`
 - Purpose: list what is worth lifting out of Pursekin into this template, and what is not,
   so extraction is a series of small reviewed PRs instead of a copy-paste sweep.
 
