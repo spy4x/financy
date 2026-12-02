@@ -7,14 +7,19 @@ import {
   type AccountRepository,
   type AccountRestoreInput,
   type AccountSetDefaultInput,
+  type AccountSetValueInput,
   type AccountUpdateInput,
   AccountVersionConflictError,
   type AccountWriteResult,
   assertAccountRoom,
+  isValuedKind,
   type ListedAccount,
+  revaluedStartingBalance,
 } from "@domain/accounts"
 
 const AT = new Date("2026-11-02T10:00:00.000Z")
+/** The household's day a value is set on, here always the day of {@link AT}. */
+const TODAY = "2026-11-02"
 
 /**
  * Accounts in memory, with the Postgres repository's rules: an id is looked up inside its group, a
@@ -67,6 +72,7 @@ export class MemoryAccountRepository implements AccountRepository {
       aliases: input.aliases ?? [],
       archivedAt: null,
       isDefault: false,
+      valueSetOn: isValuedKind(input.kind) ? TODAY : null,
       version: 1,
       changeSequence: String(this.#sequence++),
       createdByUserId: actorId,
@@ -114,6 +120,17 @@ export class MemoryAccountRepository implements AccountRepository {
     return Promise.resolve(
       this.#save({ ...this.#bump(account, actorId), isDefault: input.isDefault }),
     )
+  }
+
+  /** Sets the value as Postgres does; with no entries here, the balance is the starting balance. */
+  setValue(input: AccountSetValueInput, actorId: number): Promise<ListedAccount> {
+    const account = this.#current(input.groupId, input.id, input.expectedVersion)
+    const startingBalance = revaluedStartingBalance(listed(account), input.value)
+    return Promise.resolve(listed(this.#save({
+      ...this.#bump(account, actorId),
+      startingBalance,
+      valueSetOn: TODAY,
+    })))
   }
 
   delete(input: AccountDeleteInput, actorId: number): Promise<Account> {

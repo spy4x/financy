@@ -93,6 +93,13 @@ function totalLines(total: AccountWidgetResult[`total`], words: Words): string[]
     lines.push(
       figure(t.t(`AccountsTotal.title`), about ? t.t(`AccountsTotal.about`, { amount }) : amount),
     )
+    // Only when something is owed: with no debts, assets equal the total and say nothing new.
+    if (total.assets !== null && total.debts !== null && total.debts > 0) {
+      lines.push(t.t(`AccountsTotal.split`, {
+        assets: money(total.assets, total.currency),
+        debts: money(total.debts, total.currency),
+      }))
+    }
     if (total.rateDate !== null) {
       lines.push(t.t(`AccountsTotal.rates`, { date: date(total.rateDate) }))
     }

@@ -87,6 +87,20 @@ function harness(overrides: Partial<AccountsDependencies> = {}) {
       live = [...live, back]
       return Promise.resolve(saved(back))
     },
+    setValue(input) {
+      calls.push({ name: "setValue", input })
+      const account = live.find((one) => one.id === input.id)!
+      const moved = account.startingBalance + input.value - (account.balance ?? 0)
+      const next = {
+        ...account,
+        startingBalance: moved,
+        balance: input.value,
+        version: input.version + 1,
+        valueSetOn: "2026-11-06",
+      }
+      live = live.map((one) => one.id === input.id ? next : one)
+      return Promise.resolve({ account: next })
+    },
     newId: () => "new-1",
     ...overrides,
   })
@@ -357,5 +371,39 @@ describe("accounts store", () => {
     await first
 
     expect(store.accounts.value.map((account) => account.id)).toEqual(["new"])
+  })
+
+  it("updates a value at the version seen, shows the new balance and moves the open form's starting balance", async () => {
+    const { store, calls } = harness()
+    await store.open(groupId)
+    store.startEdit("a")
+    store.change({ ...store.form.value!, name: "Wallet" })
+
+    const changed = await store.setValue("a", 1200)
+
+    expect(calls.at(-1)).toEqual({
+      name: "setValue",
+      input: { groupId, id: "a", version: 1, value: 1200 },
+    })
+    expect(changed?.balance).toBe(1200)
+    expect(store.byId.value.get("a")?.balance).toBe(1200)
+    // 500 + (1200 − 700): a later Save of the edited name sends the server's starting balance.
+    expect(store.form.value?.startingBalance).toBe(1000)
+    expect(store.form.value?.version).toBe(2)
+    expect(store.form.value?.name).toBe("Wallet")
+  })
+
+  it("shows the conflict and reads the list again when the account changed meanwhile", async () => {
+    let reads = 0
+    const { store } = harness({
+      fetchList: () => (reads++, Promise.resolve([item("a", { balance: 900, version: 3 })])),
+      setValue: () => Promise.reject(refused("VERSION_CONFLICT")),
+    })
+    await store.open(groupId)
+
+    expect(await store.setValue("a", 1200)).toBeNull()
+    expect(store.valueError.value).toBe(`AccountValue.conflict`)
+    expect(reads).toBe(2)
+    expect(store.pendingId.value).toBeNull()
   })
 })

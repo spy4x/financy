@@ -2659,7 +2659,42 @@ export default {
     "Tous les comptes sont archivés. Affichez les comptes archivés pour les voir.",
   "Accounts.archive": "Archiver",
   "Accounts.archivedBadge": "Archivé",
-  "AccountsTotal.title": "Total",
+  "AccountsTotal.title": "Patrimoine net",
+  "AccountsTotal.assets": "Actifs",
+  "AccountsTotal.debts": "Dettes",
+  "AccountsTotal.split": "Actifs {assets} · Dettes {debts}",
+  "Accounts.valueAsOf": "Valeur au {date}",
+  "Accounts.balanceAsOf": "Solde au {date}",
+  "Accounts.updateValue": "Mettre à jour la valeur…",
+  "Accounts.updateBalance": "Mettre à jour le solde…",
+  "AccountEditor.valueSummary": "Valeur {amount} · au {date}",
+  "AccountEditor.balanceSummary": "Solde {amount} · au {date}",
+  "AccountEditor.valueNow": "Valeur actuelle",
+  "AccountEditor.balanceNow": "Solde actuel",
+  "AccountEditor.assetHint":
+    "Ce qu’il vaut aujourd’hui. Vous pouvez mettre à jour la valeur à tout moment.",
+  "AccountValue.titleAsset": "Mettre à jour la valeur",
+  "AccountValue.titleLiability": "Mettre à jour le solde",
+  "AccountValue.assetHint":
+    "Ce qu’il vaut aujourd’hui. Seul le solde change : aucun revenu ni aucune dépense n’est enregistré.",
+  "AccountValue.liabilityHint":
+    "Ce que vous devez est un montant négatif, par exemple −1 200. Seul le solde change : aucun revenu ni aucune dépense n’est enregistré.",
+  "AccountValue.change": "Variation : {change} par rapport à {from}",
+  "AccountValue.saving": "Mise à jour…",
+  "AccountValue.doneTitle": "Valeur mise à jour",
+  "AccountValue.doneTitleLiability": "Solde mis à jour",
+  "AccountValue.done": "Valeur de {name} mise à jour.",
+  "AccountValue.doneLiability": "Solde de {name} mis à jour.",
+  "AccountValue.conflict":
+    "Quelqu’un a modifié ce compte entre-temps. Vérifiez la valeur et réessayez.",
+  "AccountValue.archived":
+    "Ce compte a été archivé entre-temps, sa valeur ne peut donc pas changer.",
+  "AccountValue.failed": "La valeur n’a pas pu être enregistrée. Réessayez.",
+  "AccountValue.notValued": "Seuls les actifs et les passifs ont une valeur à mettre à jour.",
+  "AccountValue.tooLarge": "Cette valeur est trop élevée pour ce compte.",
+  "Search.updateValue": "Mettre à jour la valeur de {name}",
+  "Search.updateBalance": "Mettre à jour le solde de {name}",
+  "Shortcuts.updateValue": "Mettre à jour la valeur ou le solde",
   "AccountsTotal.about": "environ {amount}",
   "AccountsTotal.rates": "Aux taux de change du {date}",
   "AccountsTotal.coins":
@@ -2784,7 +2819,7 @@ export default {
   "Accounts.edit": "Modifier le compte",
   "Accounts.empty": "Ajoutez votre premier compte",
   "Accounts.emptyHint":
-    "Un compte, c’est là où se trouve l’argent : un portefeuille, un compte bancaire, une carte. Chacun a sa propre devise.",
+    "Un compte, c’est là où se trouve l’argent, ou quelque chose que vous possédez ou devez : un portefeuille, un compte bancaire, une voiture, un prêt. Chacun a sa propre devise.",
   "Accounts.emptyViewer": "Aucun compte pour l’instant",
   "Accounts.hideArchived": "Masquer les comptes archivés",
   "Accounts.loading": "Chargement des comptes…",
@@ -2824,6 +2859,10 @@ export default {
   "GroupActivity.accountCreated": "<who>{who}</who> a ajouté le compte « <value>{name}</value> »",
   "GroupActivity.accountDefaultCleared":
     "<who>{who}</who> n’utilise plus le compte « <value>{name}</value> » par défaut",
+  "GroupActivity.accountValueSet":
+    "<who>{who}</who> a mis à jour la valeur de « <value>{name}</value> »",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who> a mis à jour la valeur de « <value>{name}</value> » de <value>{from}</value> à <value>{to}</value>",
   "GroupActivity.accountDefaultSet":
     "<who>{who}</who> a fait du compte « <value>{name}</value> » le compte par défaut",
   "GroupActivity.accountDeleted": "<who>{who}</who> a supprimé le compte « <value>{name}</value> »",

@@ -11,14 +11,18 @@ import {
   AccountError,
   accountExportProblems,
   AccountKind,
+  accountSetValuePayloadSchema,
   accountUpdatePayloadSchema,
   assertAccountRoom,
   assertCanReadAccounts,
   assertCanWriteAccounts,
   assertKindFitsCurrency,
   householdTotal,
+  isValuedKind,
   parseAccountExportEntry,
   parseAccountRequest,
+  revaluedStartingBalance,
+  startingBalanceFor,
 } from "./+lib.ts"
 
 const groupId = "019a5b0e-1af5-7f04-8ae4-b1ee5d111002"
@@ -337,6 +341,8 @@ describe("the household total in its base currency", () => {
       coinPriceDate: null,
       leftOut: [],
       tooLarge: false,
+      assets: 6_250 + 11_431 + 309,
+      debts: 0,
     })
   })
 
@@ -388,6 +394,8 @@ describe("the household total in its base currency", () => {
       coinPriceDate: null,
       leftOut: [{ currency: "AMD", accounts: 1 }, { currency: "GEL", accounts: 2 }],
       tooLarge: false,
+      assets: 5_000,
+      debts: 0,
     })
   })
 
@@ -416,6 +424,8 @@ describe("the household total in its base currency", () => {
       coinPriceDate: null,
       leftOut: [],
       tooLarge: false,
+      assets: 12_345,
+      debts: 45,
     })
   })
 
@@ -474,6 +484,8 @@ describe("the household total with coins at today's price", () => {
       coinPriceDate: "2026-11-06",
       leftOut: [],
       tooLarge: false,
+      assets: 3_000_025,
+      debts: 0,
     })
   })
 
@@ -535,6 +547,121 @@ describe("the household total with coins at today's price", () => {
       coinPriceDate: "2026-11-04",
       leftOut: [],
       tooLarge: false,
+      assets: 3_000_025 + 400_000 + 10_000,
+      debts: 0,
     })
+  })
+})
+
+describe("the household total's assets and debts", () => {
+  const rates = new Map([
+    ["JPY", {
+      base: "EUR",
+      quote: "JPY",
+      rate: "160",
+      date: "2026-11-06",
+      source: "frankfurter:ECB",
+    }],
+  ])
+
+  it("splits converted balances by sign, debts as a positive number, and the two make the total", () => {
+    const total = householdTotal(
+      [
+        { currency: "EUR", balance: 100_000 },
+        // ¥16,000 / 160 = €100 owed.
+        { currency: "JPY", balance: -16_000 },
+        { currency: "EUR", balance: -2_500 },
+        { currency: "EUR", balance: 0 },
+      ],
+      "EUR",
+      rates,
+    )
+
+    expect(total).toMatchObject({ amount: 87_500, assets: 100_000, debts: 12_500 })
+    expect(total.assets! - total.debts!).toBe(total.amount)
+  })
+
+  it("leaves the split out with the amount: no number, or a part past the safe bound", () => {
+    expect(householdTotal([{ currency: "GEL", balance: 1 }], "EUR", new Map())).toMatchObject({
+      assets: null,
+      debts: null,
+    })
+    const tooMuch = householdTotal(
+      [
+        { currency: "EUR", balance: Number.MAX_SAFE_INTEGER },
+        { currency: "EUR", balance: 1 },
+        { currency: "EUR", balance: -2 },
+      ],
+      "EUR",
+      rates,
+    )
+    expect(tooMuch).toMatchObject({ assets: null, debts: null })
+  })
+})
+
+describe("setting an asset's or a liability's value", () => {
+  const flat = {
+    kind: AccountKind.ASSET,
+    archivedAt: null,
+    startingBalance: 10_000,
+    balance: 7_500,
+  }
+
+  it("moves the starting balance by the difference, so today's balance becomes the value", () => {
+    expect(revaluedStartingBalance(flat, 12_000)).toBe(14_500)
+    expect(revaluedStartingBalance(flat, 7_500)).toBe(10_000)
+    expect(revaluedStartingBalance({ ...flat, kind: AccountKind.LIABILITY }, -3_000))
+      .toBe(-500)
+  })
+
+  it("counts in the currency's own smallest unit: yen with none, dinars with three", () => {
+    // ¥120,000 has no decimals, so 120000; 1.250 BHD is 1250 fils.
+    expect(revaluedStartingBalance({ ...flat, startingBalance: 0, balance: 0 }, 120_000))
+      .toBe(120_000)
+    expect(revaluedStartingBalance({ ...flat, startingBalance: 500, balance: 1_000 }, 1_250))
+      .toBe(750)
+  })
+
+  it("is exact at the safe-integer bound and refuses a result past it", () => {
+    const edge = { ...flat, startingBalance: Number.MAX_SAFE_INTEGER, balance: 1 }
+    expect(revaluedStartingBalance(edge, 1)).toBe(Number.MAX_SAFE_INTEGER)
+    expect(codeOf(() => revaluedStartingBalance(edge, 2))).toEqual({
+      code: "INVALID_REQUEST",
+      fields: { value: { code: "tooLarge", values: { rule: Number.MAX_SAFE_INTEGER } } },
+    })
+    expect(startingBalanceFor({ startingBalance: -Number.MAX_SAFE_INTEGER, balance: 0 }, -1))
+      .toBeNull()
+  })
+
+  it("refuses an archived account and every kind but an asset and a liability", () => {
+    expect(codeOf(() => revaluedStartingBalance({ ...flat, archivedAt: new Date() }, 1)).code)
+      .toBe("ACCOUNT_ARCHIVED")
+    for (
+      const kind of [
+        AccountKind.CASH,
+        AccountKind.BANK,
+        AccountKind.CARD,
+        AccountKind.SAVINGS,
+        AccountKind.CRYPTO,
+      ]
+    ) {
+      expect(isValuedKind(kind)).toBe(false)
+      expect(codeOf(() => revaluedStartingBalance({ ...flat, kind }, 1)).code)
+        .toBe("ACCOUNT_NOT_VALUED")
+    }
+  })
+
+  it("takes a value as a payload: an integer within the bound, the version, and nothing else", () => {
+    const payload = { groupId, id, version: 3, value: -4_200 }
+    expect(parseAccountRequest(accountSetValuePayloadSchema, payload)).toEqual(payload)
+    expect(
+      codeOf(() => parseAccountRequest(accountSetValuePayloadSchema, { ...payload, value: 1.5 }))
+        .code,
+    )
+      .toBe("INVALID_REQUEST")
+    expect(
+      codeOf(() => parseAccountRequest(accountSetValuePayloadSchema, { ...payload, kind: 5 })).code,
+    )
+      .toBe("INVALID_REQUEST")
   })
 })

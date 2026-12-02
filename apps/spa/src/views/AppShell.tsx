@@ -72,6 +72,7 @@ import { benchmarkOpen, benchmarkPageActions, demoMode } from "../state/demo.ts"
 import { guestRefusal } from "../state/guest-refusal.ts"
 import { GuestRefusalDialog } from "@ui/guest-profile.tsx"
 import { overviewPageActions } from "./OverviewView.tsx"
+import { accountPageActions } from "./AccountEditorView.tsx"
 import { themeStore } from "../state/theme.ts"
 import { install } from "../install.ts"
 import { noteEditorPageActions } from "./NoteEditorView.tsx"
@@ -303,6 +304,7 @@ export function AppShell(
     openNewTransaction: current && canMutateNotes(current.role) ? newTransaction : null,
     activityGroupId,
     overviewPage: overviewPageActions.value,
+    accountPage: accountPageActions.value,
     benchmarkPage: benchmarkPageActions.value !== null,
     notes,
   })
@@ -313,12 +315,15 @@ export function AppShell(
     if (location.startsWith(`${NOTE_PATHS.list}/`)) navigate(NOTE_PATHS.list)
   }
   useEffect(() => paletteData.watch(), [])
+  const canWriteCurrent = current ? canMutateNotes(current.role) : false
   const today = todayInTz(groupTimeZone(current ?? {}))
   // Made again only when the words, the region format, the day or the notes switch change, so the
-  // sources keep their mapped records between renders.
+  // sources keep their mapped records between renders, or when the connection comes or goes. Only
+  // an editor gets "Update value of …".
+  const online = wsStatus === "open"
   const records = useMemo(
-    () => recordSources(paletteData, { t, locale, today }, notes),
-    [t, locale, today, notes],
+    () => recordSources(paletteData, { t, locale, today }, notes, canWriteCurrent, online),
+    [t, locale, today, notes, canWriteCurrent, online],
   )
   const open = (choice: SearchChoice) =>
     runChoice(choice, {
@@ -376,7 +381,7 @@ export function AppShell(
     searchNotes,
     groups,
     currentGroup: current ? paletteGroup(current) : null,
-    online: wsStatus === "open",
+    online,
     pageCommands: pageCommands(t, {
       overview: Boolean(overviewPageActions.value),
       benchmark: Boolean(benchmarkPageActions.value),

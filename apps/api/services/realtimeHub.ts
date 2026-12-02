@@ -116,6 +116,7 @@ export const operations: Operations<Actor> = operationRateLimits.limit({
     update: (command) => commandBus.execute(command),
     archive: (command) => commandBus.execute(command),
     setDefault: (command) => commandBus.execute(command),
+    setValue: (command) => commandBus.execute(command),
     delete: (command) => commandBus.execute(command),
     restore: (command) => commandBus.execute(command),
     list: (query) => queryBus.execute(query),

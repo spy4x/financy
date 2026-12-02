@@ -53,6 +53,21 @@ describe("Pursekin's activity in the group activity panel", () => {
     expect(sentence(`account.deleted`)).toBe(`Ada changed an account`)
   })
 
+  it("shows an account's old and new value as money, a coin's with its own decimals", () => {
+    const car = { name: `Car`, currency: `EUR`, decimals: 2, from: `600000`, to: `430000` }
+    expect(sentence(`account.value_set`, car)).toBe(
+      `Ada updated the value of “Car” from €6,000.00 to €4,300.00`,
+    )
+    const coins = { name: `Coins`, currency: `BTC`, decimals: 8, from: `0`, to: `50000000` }
+    expect(sentence(`account.value_set`, coins).replaceAll(`\u00a0`, ` `)).toMatch(
+      /from .*0\.00000000.* to .*0\.50000000/,
+    )
+  })
+
+  it("names the account alone when a value event kept no amounts", () => {
+    expect(sentence(`account.value_set`, { name: `Car` })).toBe(`Ada updated the value of “Car”`)
+  })
+
   it("counts the subcategories an archived category took along", () => {
     expect(sentence(`category.archived`, { name: `Food`, children: 2 })).toBe(
       `Ada archived the category “Food” with 2 subcategories`,

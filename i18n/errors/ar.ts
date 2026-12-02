@@ -272,6 +272,7 @@ export default {
   "Reason.ACCOUNT_ARCHIVED": "لا يمكن أن يكون الحساب المؤرشف افتراضيًا. ألغِ أرشفته أولًا.",
   "Reason.ACCOUNT_LIMIT_REACHED": "لا يمكن لهذه الأسرة إضافة حسابات أخرى. أرشف حسابًا أو احذفه أولًا.",
   "Reason.ACCOUNT_NOT_FOUND": "هذا الحساب لم يعد موجودًا.",
+  "Reason.ACCOUNT_NOT_VALUED": "يمكن تحديث القيمة للأصول أو الديون فقط. أضف قيدًا لتغيير هذا الرصيد.",
   "Reason.CATEGORY_LIMIT_REACHED": "لا يمكن لهذه الأسرة إضافة فئات أخرى. أرشف فئة أولًا.",
   "Reason.CATEGORY_NAME_TAKEN": "توجد فئة أخرى بجانبها بهذا الاسم بالفعل.",
   "Reason.CATEGORY_PARENT_ARCHIVED": "فئتها الأم مؤرشفة. ألغِ أرشفة الفئة الأم أولًا.",

@@ -17,12 +17,14 @@ import type { PaletteData } from "../state/palette-data.ts"
 import type { TagItem } from "../state/tags.ts"
 import type { TransactionItem } from "../state/transactions.ts"
 import {
+  ACCOUNT_VALUE_QUERY,
   accountRecords,
   budgetRecords,
   categoryRecords,
   recordSources,
   tagRecords,
   transactionRecords,
+  valueRecords,
 } from "./palette-records.ts"
 
 const GROUP = `0190a000-0000-7000-8000-000000000001`
@@ -252,6 +254,57 @@ describe(`accountRecords`, () => {
 
     const own = rows.map((row) => row.aliases?.filter((alias) => !alias.includes(row.label)))
     expect(own).toEqual([[`Card`, `Наличка`], [], []])
+  })
+})
+
+describe(`valueRecords`, () => {
+  it(`offers Update value on a live asset and Update balance on a live liability, opening the dialog`, () => {
+    const rows = valueRecords(
+      [
+        account(),
+        account({ id: `car`, name: `Car`, kind: AccountKind.ASSET }),
+        account({ id: `loan`, name: `Loan`, kind: AccountKind.LIABILITY }),
+        account({
+          id: `old`,
+          name: `Old car`,
+          kind: AccountKind.ASSET,
+          archivedAt: `2026-10-01T00:00:00Z`,
+        }),
+      ],
+      TEXT,
+      true,
+    )
+
+    expect(rows.map(({ label, href }) => ({ label, href }))).toEqual([
+      { label: `Update value of Car`, href: `/accounts/car?${ACCOUNT_VALUE_QUERY}` },
+      { label: `Update balance of Loan`, href: `/accounts/loan?${ACCOUNT_VALUE_QUERY}` },
+    ])
+  })
+
+  it(`dims the rows with the reason without a connection, and not with one`, () => {
+    const car = [account({ id: `car`, name: `Car`, kind: AccountKind.ASSET })]
+    const reasons = (online: boolean) =>
+      valueRecords(car, TEXT, online).map((row) => row.disabledReason)
+
+    expect(reasons(false)).toEqual([`Needs a connection`])
+    expect(reasons(true)).toEqual([undefined])
+  })
+
+  it(`lists the commands for an editor only`, () => {
+    const lists: PaletteData = {
+      transactions: signal<readonly TransactionItem[]>([]),
+      accounts: signal<readonly AccountItem[]>([
+        account({ id: `car`, name: `Car`, kind: AccountKind.ASSET }),
+      ]),
+      categories: signal<readonly CategoryItem[]>([]),
+      budgets: signal<BudgetMonth | null>(null),
+      tags: signal<readonly TagItem[]>([]),
+    }
+    const labels = (canWrite: boolean) =>
+      recordSources(lists, TEXT, false, canWrite)[1].records().map((row) => row.label)
+
+    expect(labels(true)).toEqual([`Car`, `Update value of Car`])
+    expect(labels(false)).toEqual([`Car`])
   })
 })
 

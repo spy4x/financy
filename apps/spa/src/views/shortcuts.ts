@@ -28,6 +28,11 @@ export interface SpaShortcutPorts {
   /** The overview's own keys while it is open; `null` or left out on every other page. */
   overviewPage?: { openRange(): void; openCustomise(): void } | null
   /**
+   * The account page's `u` while an editor has a live asset or liability open; `null` or left out
+   * on every other page, where `u` does nothing.
+   */
+  accountPage?: { openValue(): void } | null
+  /**
    * Whether the benchmark page is open; left out, it is not. Its Run and Copy buttons bind `r` and
    * `c` themselves (`BenchmarkScreen`), so these rows are listed only.
    */
@@ -107,6 +112,14 @@ export function spaShortcutRows(ports: SpaShortcutPorts): ShortcutRow[] {
           run: ports.overviewPage.openCustomise,
         },
       ]
+      : []),
+    ...(ports.accountPage
+      ? [{
+        keys: "u",
+        description: `Shortcuts.updateValue`,
+        group: page,
+        run: ports.accountPage.openValue,
+      }]
       : []),
     ...(ports.benchmarkPage
       ? [

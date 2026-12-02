@@ -9,12 +9,15 @@ import {
   type AccountRepository,
   type AccountRestoreInput,
   type AccountSetDefaultInput,
+  type AccountSetValueInput,
   type AccountUpdateInput,
   AccountVersionConflictError,
   type AccountWriteResult,
   assertAccountRoom,
   assertCanWriteAccounts,
+  isValuedKind,
   type ListedAccount,
+  revaluedStartingBalance,
 } from "@domain/accounts"
 import {
   GroupNotActiveError,
@@ -24,6 +27,7 @@ import {
 import { writeAuditEvent } from "@server/groups/audit.ts"
 import type { AuditDetails, GroupRole } from "@domain/groups"
 import { assertRoomFor } from "@domain/billing"
+import { amountDecimals } from "@domain/money"
 import { accountBalance } from "./account-balance.ts"
 
 /** A row as postgres.js reads it: the two BIGINT columns come as decimal text. */
@@ -145,11 +149,14 @@ export class PostgresAccountRepository implements AccountRepository {
         await transaction<{ id: string }[]>`
           INSERT INTO accounts (
             id, group_id, name, kind, currency, starting_balance, aliases, change_sequence,
-            created_by_user_id, updated_by_user_id
+            created_by_user_id, updated_by_user_id, value_set_on
           ) VALUES (
             ${input.id}, ${input.groupId}, ${input.name}, ${input.kind}, ${input.currency},
             ${input.startingBalance}, ${transaction.array(input.aliases ?? [])}::text[], 1,
-            ${actorId}, ${actorId}
+            ${actorId}, ${actorId},
+            ${
+          // An asset's or a liability's starting balance is what it is worth on the day it is added.
+          isValuedKind(input.kind) ? householdToday(transaction, input.groupId) : null}
           )
           ON CONFLICT (id) DO NOTHING
           RETURNING id
@@ -289,6 +296,66 @@ export class PostgresAccountRepository implements AccountRepository {
       )[0]
       await repository.audit(transaction, kind, input, actorId, { name: current.name })
       return toAccount(row)
+    })
+  }
+
+  async setValue(input: AccountSetValueInput, actorId: number): Promise<ListedAccount> {
+    return await this.sql.begin(async (transaction: postgres.TransactionSql) => {
+      const repository = new PostgresAccountRepository(transaction)
+      await assertWriterNow(transaction, input.groupId, actorId)
+      // Locked, so the balance read here is the one the new starting balance is counted from: an
+      // entry of another member waits behind the household's lock until this write is done.
+      const current = (
+        await transaction<
+          (Pick<Account, "version" | "archivedAt" | "kind" | "name" | "currency"> & {
+            startingBalance: string
+            balance: string
+            today: string
+          })[]
+        >`
+          SELECT version, archived_at, kind, name, currency,
+            starting_balance::text AS starting_balance, ${accountBalance(transaction)} AS balance,
+            ${householdToday(transaction, input.groupId)}::text AS today
+          FROM accounts
+          WHERE id = ${input.id} AND group_id = ${input.groupId} AND deleted_at IS NULL
+          FOR UPDATE
+        `
+      )[0]
+      if (!current) throw new AccountError("ACCOUNT_NOT_FOUND", "Account not found")
+      if (current.version !== input.expectedVersion) {
+        throw new AccountVersionConflictError(current.version)
+      }
+      const balance = amountOf(current.balance)
+      const startingBalance = revaluedStartingBalance(
+        { ...current, startingBalance: amountOf(current.startingBalance), balance },
+        input.value,
+      )
+      await transaction`
+        UPDATE accounts
+        SET starting_balance = ${startingBalance},
+            value_set_on = ${current.today}::date,
+            version = version + 1,
+            updated_by_user_id = ${actorId},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = ${input.id} AND group_id = ${input.groupId}
+      `
+      await repository.audit(transaction, ACCOUNT_EVENTS.valueSet, input, actorId, {
+        name: current.name,
+        currency: current.currency,
+        decimals: amountDecimals(current.currency),
+        // As text: the admin API passes on every number of an event, and an operator never sees
+        // an amount.
+        from: String(balance),
+        to: String(input.value),
+        on: current.today,
+      })
+      const account = await repository.stamp(
+        transaction,
+        input,
+        actorId,
+        ACCOUNT_EVENTS.valueSet,
+      )
+      return { ...account, balance: input.value }
     })
   }
 
@@ -454,6 +521,7 @@ export class PostgresAccountRepository implements AccountRepository {
       accounts.aliases,
       accounts.archived_at,
       accounts.is_default,
+      accounts.value_set_on::text AS value_set_on,
       accounts.version,
       accounts.change_sequence::text AS change_sequence,
       accounts.created_by_user_id,
@@ -488,6 +556,7 @@ function toAccount(row: AccountRow): Account {
     aliases: row.aliases,
     archivedAt: row.archivedAt,
     isDefault: row.isDefault,
+    valueSetOn: row.valueSetOn,
     version: row.version,
     changeSequence: row.changeSequence,
     createdByUserId: row.createdByUserId,
@@ -500,6 +569,14 @@ function toAccount(row: AccountRow): Account {
 
 function toListedAccount(row: ListedAccountRow): ListedAccount {
   return { ...toAccount(row), balance: amountOf(row.balance) }
+}
+
+/** Today in the household's time zone, as a `date` expression: the day a value is set on. */
+function householdToday(sql: postgres.Sql, groupId: string) {
+  return sql`(
+    SELECT (CURRENT_TIMESTAMP AT TIME ZONE groups.time_zone)::date FROM groups
+    WHERE groups.id = ${groupId}
+  )`
 }
 
 /** The new aliases of an update, or the stored ones when the command carried none. */

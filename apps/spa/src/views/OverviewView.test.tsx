@@ -95,6 +95,8 @@ const BALANCES: AccountWidgetResult = {
     coinPriceDate: null,
     leftOut: [],
     tooLarge: false,
+    assets: 1500,
+    debts: 0,
   },
 }
 

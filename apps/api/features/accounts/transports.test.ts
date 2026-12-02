@@ -16,6 +16,7 @@ import {
   AccountListQuery,
   AccountRestoreCommand,
   AccountSetDefaultCommand,
+  AccountSetValueCommand,
   AccountTotalQuery,
   AccountUpdateCommand,
   AccountWidgetQuery,
@@ -45,6 +46,7 @@ import {
   createAccountListHandler,
   createAccountRestoreHandler,
   createAccountSetDefaultHandler,
+  createAccountSetValueHandler,
   createAccountTotalHandler,
   createAccountUpdateHandler,
   createAccountWidgetHandler,
@@ -99,6 +101,7 @@ function stack() {
   commands.register(AccountUpdateCommand, createAccountUpdateHandler(dependencies))
   commands.register(AccountArchiveCommand, createAccountArchiveHandler(dependencies))
   commands.register(AccountSetDefaultCommand, createAccountSetDefaultHandler(dependencies))
+  commands.register(AccountSetValueCommand, createAccountSetValueHandler(dependencies))
   commands.register(AccountDeleteCommand, createAccountDeleteHandler(dependencies))
   commands.register(AccountRestoreCommand, createAccountRestoreHandler(dependencies))
   const queries = new QueryBus()
@@ -131,6 +134,7 @@ function stack() {
     update: (command) => commands.execute(command),
     archive: (command) => commands.execute(command),
     setDefault: (command) => commands.execute(command),
+    setValue: (command) => commands.execute(command),
     delete: (command) => commands.execute(command),
     restore: (command) => commands.execute(command),
     list: (query) => queries.execute(query),
@@ -241,6 +245,7 @@ function writes(id = accountId, group = groupId): [string, Record<string, unknow
     ["account.update", { ...create, groupId: group, id, name: "Renamed", version: 1 }],
     ["account.archive", { groupId: group, id, archived: true, version: 1 }],
     ["account.setDefault", { groupId: group, id, isDefault: true, version: 1 }],
+    ["account.setValue", { groupId: group, id, value: 5000, version: 1 }],
     ["account.delete", { groupId: group, id, version: 1 }],
     ["account.restore", { groupId: group, id }],
   ]
@@ -345,6 +350,8 @@ for (const [via, open] of TRANSPORTS) {
             coinPriceDate: null,
             leftOut: [],
             tooLarge: false,
+            assets: 987 + 500 + 1_000,
+            debts: 0,
           },
         },
       })
@@ -372,6 +379,8 @@ for (const [via, open] of TRANSPORTS) {
             coinPriceDate: "2026-11-05",
             leftOut: [{ currency: "ETH", accounts: 1 }],
             tooLarge: false,
+            assets: 3_000_000,
+            debts: 0,
           },
         },
       })
@@ -610,6 +619,39 @@ for (const [via, open] of TRANSPORTS) {
       })
       await as.command("account.delete", { groupId, id: accountId, version: current + 1 })
       expect(defaults()).toEqual([])
+      as.shutdown()
+    })
+
+    it("lets an editor set an asset's value, and refuses a bank account and a stale version", async () => {
+      const s = stack()
+      await s.accounts.create({ ...input, kind: AccountKind.ASSET }, OWNER)
+      await s.accounts.create({ ...input, id: secondAccountId, name: "Bank" }, OWNER)
+      const as = open(s, EDITOR)
+
+      expect(
+        await as.command("account.setValue", { groupId, id: accountId, value: 9_000, version: 1 }),
+      ).toMatchObject({
+        kind: "server.result",
+        payload: {
+          account: { balance: 9_000, startingBalance: 9_000, valueSetOn: "2026-11-02", version: 2 },
+        },
+      })
+      expect(
+        await as.command("account.setValue", { groupId, id: accountId, value: 1, version: 1 }),
+      ).toMatchObject({ kind: "server.error", code: "conflict", details: { currentVersion: 2 } })
+      expect(
+        await as.command("account.setValue", {
+          groupId,
+          id: secondAccountId,
+          value: 1,
+          version: 1,
+        }),
+      ).toMatchObject({
+        kind: "server.error",
+        code: "conflict",
+        details: { code: "ACCOUNT_NOT_VALUED" },
+      })
+      expect(s.accounts.accounts.get(secondAccountId)?.version).toBe(1)
       as.shutdown()
     })
 

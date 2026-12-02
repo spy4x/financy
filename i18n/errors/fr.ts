@@ -266,6 +266,8 @@ export default {
   "Reason.ACCOUNT_LIMIT_REACHED":
     "Ce foyer ne peut plus avoir de nouveaux comptes. Archivez ou supprimez-en un d’abord.",
   "Reason.ACCOUNT_NOT_FOUND": "Ce compte n’existe plus.",
+  "Reason.ACCOUNT_NOT_VALUED":
+    "Seul un bien ou une dette a une valeur à mettre à jour. Ajoutez une opération pour changer ce solde.",
   "Reason.CATEGORY_LIMIT_REACHED":
     "Ce foyer ne peut plus avoir de nouvelles catégories. Archivez-en une d’abord.",
   "Reason.CATEGORY_NAME_TAKEN": "Une autre catégorie à côté porte déjà ce nom.",

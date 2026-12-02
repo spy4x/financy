@@ -137,6 +137,24 @@ describe("SPA keyboard shortcuts", () => {
     expect(keys).not.toContain("c")
   })
 
+  it("opens Update value with u on an account page that offers it, and binds no u elsewhere", () => {
+    let opened = 0
+    const page = spaShortcutRows({
+      navigate: () => {},
+      openShortcuts: () => {},
+      openNewNote: () => {},
+      openNewTransaction: null,
+      activityGroupId: null,
+      accountPage: { openValue: () => void opened++ },
+    }).filter((row) => row.group === SHORTCUT_GROUPS.page)
+    expect(page.map((row) => [row.keys, row.description])).toEqual([
+      ["u", `Shortcuts.updateValue`],
+    ])
+    page[0].run!()
+    expect(opened).toBe(1)
+    expect(rows(null).list.map((row) => row.keys)).not.toContain("u")
+  })
+
   it("lists search's keys, Undo's and the New note dialog's without binding them here", () => {
     const listed = rows(null).list.filter((row) => !row.run).map((row) => row.keys)
     expect(listed).toEqual(["mod+k", "/", "mod+z", "esc", "enter", "mod+enter"])

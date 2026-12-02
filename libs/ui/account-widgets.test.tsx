@@ -72,6 +72,8 @@ const EXACT: HouseholdTotal = {
   coinPriceDate: null,
   leftOut: [],
   tooLarge: false,
+  assets: 150_000,
+  debts: 0,
 }
 
 /** The card body for `data`, drawn and read as a person reads it. */

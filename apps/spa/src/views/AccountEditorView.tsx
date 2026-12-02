@@ -1,10 +1,12 @@
-import { useEffect } from "preact/hooks"
-import { useLocation } from "wouter-preact"
+import { useEffect, useState } from "preact/hooks"
+import { useLocation, useSearchParams } from "wouter-preact"
+import { signal } from "@preact/signals"
 import { createOnlineStatus } from "@spy4x/preact-signals/online"
 import { UnsavedGuard } from "@spy4x/preact-ui/unsaved-guard"
 import { isolate } from "@spy4x/preact-ui/bdi"
 import { canMutateNotes } from "@domain/groups"
-import { AccountKind } from "@domain/accounts"
+import { AccountKind, isValuedKind } from "@domain/accounts"
+import { hasFinePointer, singleKeys } from "@platform/shortcuts.ts"
 import { AccountEditorScreen } from "@ui/account-editor-screen.tsx"
 import { ACCOUNT_PATHS } from "@ui/progressive.tsx"
 import { useAppText } from "@ui/i18n.ts"
@@ -15,8 +17,16 @@ import { toasts } from "../state/toasts.ts"
 import { isSpaPath } from "./spa-paths.ts"
 import { accountActions } from "./account-actions.ts"
 import { accountRow } from "./AccountsView.tsx"
+import { AccountValueView } from "./AccountValueView.tsx"
+import { ACCOUNT_VALUE_QUERY } from "./palette-records.ts"
 
 const network = createOnlineStatus()
+
+/**
+ * The account page's own key, `u` for "Update value", while an editor has a live asset or
+ * liability open; `null` on every other page.
+ */
+export const accountPageActions = signal<{ openValue(): void } | null>(null)
 
 /**
  * Wires the account editor to the accounts store: `/accounts/new` (no `accountId`) creates an
@@ -52,6 +62,27 @@ export function AccountEditorView({ accountId = null }: { accountId?: string | n
   const listLoading = store.loading.value || store.groupId.value !== groupId
   const groupLoading = !membership && (groupsStore.loading.value || groupId === null)
   const actions = canWrite ? accountActions(t, store, toasts) : undefined
+  const [valueOpen, setValueOpen] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const canValue = canWrite && account !== undefined && isValuedKind(account.kind) &&
+    account.archivedAt === null
+  // The palette's "Update value of …" opens this page with `?value`: the dialog opens once, and
+  // the query goes, so Back or a reload does not open it again.
+  const asked = params.has(ACCOUNT_VALUE_QUERY)
+  useEffect(() => {
+    if (!asked || !account) return
+    if (canValue) setValueOpen(true)
+    setParams((previous) => {
+      const next = new URLSearchParams(previous)
+      next.delete(ACCOUNT_VALUE_QUERY)
+      return next
+    }, { replace: true })
+  }, [asked, account === undefined, canValue])
+  useEffect(() => {
+    if (!canValue) return
+    accountPageActions.value = { openValue: () => setValueOpen(true) }
+    return () => accountPageActions.value = null
+  }, [canValue])
   return (
     <>
       <AccountEditorScreen
@@ -105,8 +136,16 @@ export function AccountEditorView({ accountId = null }: { accountId?: string | n
           }
           : undefined}
         offline={!network.online.value}
+        onUpdateValue={canValue ? () => setValueOpen(true) : undefined}
+        valueKey={singleKeys.on.value && hasFinePointer()}
         navigate={navigate}
       />
+      {canValue && account && (
+        <AccountValueView
+          accountId={valueOpen ? account.id : null}
+          onClose={() => setValueOpen(false)}
+        />
+      )}
       <UnsavedGuard
         when={canWrite && store.unsaved.value}
         owns={(url) => isSpaPath(url.pathname)}

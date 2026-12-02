@@ -109,6 +109,12 @@ function Body(
             value={NUMBER.format(overview.byCurrency.length)}
             tone="neutral"
           />
+          <Kpi
+            label={t.t(`AdminAccounts.valueUpdates`)}
+            value={NUMBER.format(overview.valueUpdates)}
+            sub={t.t(`AdminAccounts.valueUpdatesHint`)}
+            tone="neutral"
+          />
         </KpiGrid>
       </section>
       <div class="grid gap-4 lg:grid-cols-2">

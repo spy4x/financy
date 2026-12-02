@@ -36,6 +36,9 @@ Deno.test("product activity: an account's changes read as sentences that name th
     "Ada made the account “Cash” the default",
   )
   expect(say("account.default_cleared")).toBe("Ada stopped using an account as the default")
+  expect(say("account.value_set", { name: "Flat", from: 1, to: 2 })).toBe(
+    "Ada updated the value of the account “Flat”",
+  )
   expect(say("account.deleted", { name: "Cash" })).toBe("Ada deleted the account “Cash”")
   expect(say("account.restored", { name: "Cash" })).toBe("Ada restored the account “Cash”")
 })

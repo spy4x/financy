@@ -54,7 +54,8 @@ export const accountPortable = portable<AccountExportEntry, AccountSpreadsheetRo
       (Omit<AccountExportEntry, "startingBalance"> & { startingBalance: string })[]
     >`
       SELECT id, name, kind, currency, starting_balance::text AS starting_balance, aliases,
-        archived_at IS NOT NULL AS archived, is_default, created_at, updated_at
+        archived_at IS NOT NULL AS archived, is_default, value_set_on::text AS value_set_on,
+        created_at, updated_at
       FROM accounts WHERE group_id = ${groupId} AND deleted_at IS NULL
       ORDER BY lower(name), id
     `
@@ -111,6 +112,7 @@ export const accountPortable = portable<AccountExportEntry, AccountSpreadsheetRo
         aliases: sql.array(account.aliases ?? []),
         archived_at: account.archived ? account.updatedAt : null,
         is_default: account.isDefault,
+        value_set_on: account.valueSetOn ?? null,
         change_sequence: context.changeSequence,
         created_by_user_id: context.actorId,
         updated_by_user_id: context.actorId,

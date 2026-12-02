@@ -86,6 +86,8 @@ Deno.test("crypto total: a household in euros values 0.5 BTC at the stored price
       coinPriceDate: "2026-11-05",
       leftOut: [],
       tooLarge: false,
+      assets: 3_000_025 + 10_000,
+      debts: 0,
     })
   })
 })
@@ -111,6 +113,8 @@ Deno.test("crypto total: a household in dollars crosses the coin's euro price wi
       coinPriceDate: "2026-11-05",
       leftOut: [],
       tooLarge: false,
+      assets: 3_750_031 + 10_000,
+      debts: 0,
     })
   })
 })
@@ -126,6 +130,8 @@ Deno.test("crypto total: a coin with no stored price is left out and named, neve
       coinPriceDate: null,
       leftOut: [{ currency: "BTC", accounts: 1 }],
       tooLarge: false,
+      assets: 10_000,
+      debts: 0,
     })
   })
 })

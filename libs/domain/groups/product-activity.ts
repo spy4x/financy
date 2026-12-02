@@ -51,6 +51,44 @@ function accountKind(
   }
 }
 
+/** An amount an event keeps as text, in its currency's smallest unit. */
+function smallestUnits(value: unknown): number | undefined {
+  const digits = text(value)
+  return digits && /^-?\d+$/.test(digits) ? Number(digits) : undefined
+}
+
+/**
+ * A new value of an account: its sentence shows the old and the new amount when the event kept
+ * both with their currency and decimals.
+ */
+function valueSetKind(): ProductActivityKind {
+  const named = accountKind(
+    `account.value_set`,
+    `AdminAuditEvent.financeAccountValueSet`,
+    `GroupActivity.accountValueSet`,
+    (account) => `updated the value of ${account}`,
+  )
+  return {
+    ...named,
+    message: (details) => {
+      const { decimals } = details
+      const from = smallestUnits(details.from)
+      const to = smallestUnits(details.to)
+      const name = text(details.name)
+      const currency = text(details.currency)
+      if (
+        !name || !currency || from === undefined || to === undefined ||
+        typeof decimals !== "number"
+      ) return named.message(details)
+      const money = (amount: number) => ({ money: { amount, currency, decimals } })
+      return {
+        key: `GroupActivity.accountValueSetFromTo`,
+        values: { name, from: money(from), to: money(to) },
+      }
+    },
+  }
+}
+
 /**
  * A category event that may carry the subcategories it took along: its kind, admin label, the
  * sentences alone and with `{count}` subcategories, and its verb.
@@ -167,6 +205,7 @@ export const PRODUCT_ACTIVITY_KINDS: readonly ProductActivityKind[] = [
     `GroupActivity.accountDefaultCleared`,
     (account) => `stopped using ${account} as the default`,
   ),
+  valueSetKind(),
   accountKind(
     `account.deleted`,
     `AdminAuditEvent.financeAccountDeleted`,

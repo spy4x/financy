@@ -11,6 +11,7 @@ import { formatMoney } from "@spy4x/platform/universal/money-core"
 import { isolate } from "@spy4x/preact-ui/bdi"
 import { relativeDayLabel } from "@spy4x/time/locale"
 import type { BudgetMonth } from "@domain/budgets"
+import { AccountKind, isValuedKind } from "@domain/accounts"
 import { amountDecimals } from "@domain/money"
 import {
   ACCOUNT_PATHS,
@@ -26,6 +27,9 @@ import type { CategoryItem } from "../state/categories.ts"
 import type { PaletteData } from "../state/palette-data.ts"
 import type { TagItem } from "../state/tags.ts"
 import type { TransactionItem } from "../state/transactions.ts"
+
+/** The query that opens "Update value" on an account's page (`AccountEditorView`). */
+export const ACCOUNT_VALUE_QUERY = `value`
 
 /** What the rows' text is written with: the language, the region format and the household's day. */
 export interface RecordText {
@@ -104,6 +108,33 @@ export function accountRecords(
 }
 
 /**
+ * "Update value of …" for each live asset, "Update balance of …" for each live liability: a row
+ * opening the account's page with its dialog open. Found by the account's name and its aliases, and
+ * by the English label. Only for an editor, since a reader cannot change a value. Without a
+ * connection the row is dimmed with the reason, since a value is saved on the server.
+ */
+export function valueRecords(
+  accounts: readonly AccountItem[],
+  text: RecordText,
+  online: boolean,
+): PaletteRecord[] {
+  const disabledReason = online ? undefined : text.t.t(`Search.needsConnection`)
+  return accounts.flatMap((account) => {
+    if (account.archivedAt !== null || !isValuedKind(account.kind)) return []
+    const key = account.kind === AccountKind.LIABILITY
+      ? `Search.updateBalance`
+      : `Search.updateValue`
+    return [{
+      id: `value-${account.id}`,
+      label: text.t.t(key, { name: account.name }),
+      href: `${ACCOUNT_PATHS.account(account.id)}?${ACCOUNT_VALUE_QUERY}`,
+      aliases: [account.name, englishText(key, { name: account.name }), ...account.aliases ?? []],
+      disabledReason,
+    }]
+  })
+}
+
+/**
  * Each category as a row opening its page: a subcategory names its parent under it, and an
  * archived one says so. Its aliases let search find it by the person's own words for it.
  */
@@ -168,12 +199,17 @@ export function recordSources(
   data: PaletteData,
   text: RecordText,
   tags: boolean,
+  canWrite = false,
+  online = true,
 ): PaletteRecordSource[] {
   const t = text.t
   const transactions = computed(() =>
     transactionRecords(data.transactions.value, data.accounts.value, data.categories.value, text)
   )
-  const accounts = computed(() => accountRecords(data.accounts.value, text))
+  const accounts = computed(() => [
+    ...accountRecords(data.accounts.value, text),
+    ...(canWrite ? valueRecords(data.accounts.value, text, online) : []),
+  ])
   const categories = computed(() => categoryRecords(data.categories.value, text))
   const budgets = computed(() => budgetRecords(data.budgets.value, data.categories.value, text))
   const sources: PaletteRecordSource[] = [

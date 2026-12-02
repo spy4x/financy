@@ -2516,7 +2516,42 @@ export default {
     "Alle Konten sind archiviert. Blende die archivierten ein, um sie zu sehen.",
   "Accounts.archive": "Archivieren",
   "Accounts.archivedBadge": "Archiviert",
-  "AccountsTotal.title": "Gesamt",
+  "AccountsTotal.title": "Nettovermögen",
+  "AccountsTotal.assets": "Vermögen",
+  "AccountsTotal.debts": "Schulden",
+  "AccountsTotal.split": "Vermögen {assets} · Schulden {debts}",
+  "Accounts.valueAsOf": "Wert vom {date}",
+  "Accounts.balanceAsOf": "Saldo vom {date}",
+  "Accounts.updateValue": "Wert aktualisieren…",
+  "Accounts.updateBalance": "Saldo aktualisieren…",
+  "AccountEditor.valueSummary": "Wert {amount} · Stand {date}",
+  "AccountEditor.balanceSummary": "Saldo {amount} · Stand {date}",
+  "AccountEditor.valueNow": "Aktueller Wert",
+  "AccountEditor.balanceNow": "Aktueller Saldo",
+  "AccountEditor.assetHint": "Was es heute wert ist. Du kannst den Wert jederzeit aktualisieren.",
+  "AccountValue.titleAsset": "Wert aktualisieren",
+  "AccountValue.titleLiability": "Saldo aktualisieren",
+  "AccountValue.assetHint":
+    "Was es heute wert ist. Nur der Saldo ändert sich: Es wird keine Einnahme und keine Ausgabe erfasst.",
+  "AccountValue.liabilityHint":
+    "Gib Schulden negativ ein, etwa −1200. Nur der Saldo ändert sich: Es wird keine Einnahme und keine Ausgabe erfasst.",
+  "AccountValue.change": "Änderung: {change} gegenüber {from}",
+  "AccountValue.saving": "Wird aktualisiert…",
+  "AccountValue.doneTitle": "Wert aktualisiert",
+  "AccountValue.doneTitleLiability": "Saldo aktualisiert",
+  "AccountValue.done": "Wert von {name} aktualisiert.",
+  "AccountValue.doneLiability": "Saldo von {name} aktualisiert.",
+  "AccountValue.conflict":
+    "Jemand hat dieses Konto inzwischen geändert. Prüfe den Wert und versuche es erneut.",
+  "AccountValue.archived":
+    "Dieses Konto wurde inzwischen archiviert, daher kann sich sein Wert nicht ändern.",
+  "AccountValue.failed": "Der Wert konnte nicht gespeichert werden. Versuche es erneut.",
+  "AccountValue.notValued":
+    "Nur Vermögenswerte und Verbindlichkeiten haben einen Wert zum Aktualisieren.",
+  "AccountValue.tooLarge": "Dieser Wert ist für dieses Konto zu groß.",
+  "Search.updateValue": "Wert von {name} aktualisieren",
+  "Search.updateBalance": "Saldo von {name} aktualisieren",
+  "Shortcuts.updateValue": "Wert oder Saldo aktualisieren",
   "AccountsTotal.about": "rund {amount}",
   "AccountsTotal.rates": "Zu den Wechselkursen vom {date}",
   "AccountsTotal.coins":
@@ -2626,7 +2661,7 @@ export default {
   "Accounts.edit": "Konto bearbeiten",
   "Accounts.empty": "Füge dein erstes Konto hinzu",
   "Accounts.emptyHint":
-    "Ein Konto ist der Ort, an dem Geld liegt: ein Portemonnaie, ein Bankkonto, eine Karte. Jedes hat seine eigene Währung.",
+    "Ein Konto ist der Ort, an dem Geld liegt, oder etwas, das du besitzt oder schuldest: ein Portemonnaie, ein Bankkonto, ein Auto, ein Kredit. Jedes hat seine eigene Währung.",
   "Accounts.emptyViewer": "Noch keine Konten",
   "Accounts.hideArchived": "Archivierte Konten ausblenden",
   "Accounts.loading": "Konten werden geladen…",
@@ -2667,6 +2702,10 @@ export default {
     "<who>{who}</who> hat das Konto „<value>{name}</value>“ hinzugefügt",
   "GroupActivity.accountDefaultCleared":
     "<who>{who}</who> hat „<value>{name}</value>“ als Standardkonto entfernt",
+  "GroupActivity.accountValueSet":
+    "<who>{who}</who> hat den Wert von „<value>{name}</value>“ aktualisiert",
+  "GroupActivity.accountValueSetFromTo":
+    "<who>{who}</who> hat den Wert von „<value>{name}</value>“ von <value>{from}</value> auf <value>{to}</value> aktualisiert",
   "GroupActivity.accountDefaultSet":
     "<who>{who}</who> hat „<value>{name}</value>“ zum Standardkonto gemacht",
   "GroupActivity.accountDeleted": "<who>{who}</who> hat das Konto „<value>{name}</value>“ gelöscht",

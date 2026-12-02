@@ -217,6 +217,7 @@ export default {
   "Reason.ACCOUNT_ARCHIVED": "已归档的账户不能设为默认。请先取消归档。",
   "Reason.ACCOUNT_LIMIT_REACHED": "这个家庭不能再添加账户了。请先归档或删除一个。",
   "Reason.ACCOUNT_NOT_FOUND": "这个账户已不存在。",
+  "Reason.ACCOUNT_NOT_VALUED": "只有资产或负债才有可更新的价值。要改变这个余额，请添加一笔记录。",
   "Reason.CATEGORY_LIMIT_REACHED": "这个家庭不能再添加分类了。请先归档一个。",
   "Reason.CATEGORY_NAME_TAKEN": "旁边已有同名的分类。",
   "Reason.CATEGORY_PARENT_ARCHIVED": "它的上级分类已归档。请先取消归档上级分类。",

@@ -9,6 +9,7 @@ import {
   type AccountRepository,
   AccountRestoreCommand,
   AccountSetDefaultCommand,
+  AccountSetValueCommand,
   AccountTotalQuery,
   AccountUpdateCommand,
   type AccountWidgetQuery,
@@ -132,6 +133,29 @@ export function createAccountSetDefaultHandler(
         groupId: data.groupId,
         id: data.id,
         isDefault: data.isDefault,
+        expectedVersion: data.version,
+        requestId: data.requestId,
+      },
+      data.actor.userId,
+    )
+    return { account }
+  }
+}
+
+/**
+ * `account.setValue`: an editor or above sets what an asset or a liability is worth now. A reader
+ * is refused here, before the repository checks the role again inside the write.
+ */
+export function createAccountSetValueHandler(
+  { accounts, groups }: AccountHandlerDependencies,
+): CommandHandler<AccountSetValueCommand> {
+  return async ({ data }) => {
+    assertCanWriteAccounts(await groups.roleOf(data.groupId, data.actor.userId))
+    const account = await accounts.setValue(
+      {
+        groupId: data.groupId,
+        id: data.id,
+        value: data.value,
         expectedVersion: data.version,
         requestId: data.requestId,
       },

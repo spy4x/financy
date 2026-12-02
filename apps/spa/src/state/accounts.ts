@@ -28,6 +28,11 @@ export interface AccountItem {
   balance?: number
   archivedAt: string | null
   isDefault: boolean
+  /**
+   * The household's day an asset's or a liability's value was last set. Missing from a device copy
+   * written before values had dates, so read it as `account.valueSetOn ?? null`.
+   */
+  valueSetOn?: string | null
   version: number
   changeSequence: string
   createdAt: string
@@ -51,6 +56,8 @@ export interface AccountsDependencies {
   update(input: Versioned & AccountFields): Promise<{ account: AccountItem }>
   archive(input: Versioned & { archived: boolean }): Promise<{ account: AccountItem }>
   setDefault(input: Versioned & { isDefault: boolean }): Promise<{ account: AccountItem }>
+  /** Sets an asset's or a liability's balance to `value`; the answer carries the new balance. */
+  setValue(input: Versioned & { value: number }): Promise<{ account: AccountItem }>
   delete(input: Versioned): Promise<{ account: AccountItem }>
   restore(input: { groupId: string; id: string }): Promise<{ account: AccountItem }>
   newId(): string
@@ -75,6 +82,15 @@ export const ACCOUNT_MESSAGES = {
   save: `AccountMessages.save`,
   change: `AccountMessages.change`,
 } as const
+
+/** What "Update value" says when the server refuses it, by the refusal's code. */
+const VALUE_MESSAGES: Record<string, Message> = {
+  VERSION_CONFLICT: `AccountValue.conflict`,
+  ACCOUNT_ARCHIVED: `AccountValue.archived`,
+  ACCOUNT_NOT_VALUED: `AccountValue.notValued`,
+  ACCOUNT_NOT_FOUND: ACCOUNT_MESSAGES.gone,
+  INVALID_REQUEST: `AccountValue.tooLarge`,
+}
 
 const LIMIT: Message = { key: `AccountMessages.limit`, values: { max: ACCOUNT_MAX_PER_GROUP } }
 
@@ -167,6 +183,8 @@ export function createAccountsStore(
   const saving = signal(false)
   /** The account whose archive, default, delete or restore is in flight. */
   const pendingId = signal<string | null>(null)
+  /** The refusal of the last "Update value", shown in its dialog; `null` when there is none. */
+  const valueError = signal<Message | null>(null)
   const byId = computed(() => new Map(accounts.value.map((account) => [account.id, account])))
   const unsaved = computed(() => {
     const current = form.value
@@ -398,6 +416,56 @@ export function createAccountsStore(
     return afterChange(changed)
   }
 
+  /**
+   * Sets an asset's or a liability's balance to `value` at the version the person saw, which also
+   * moves its starting balance on the server. Resolves the account as changed, with its new balance,
+   * or `null` with {@link valueError} set. A refusal that means the list is stale (a conflict, an
+   * archive or a delete meanwhile) reads the list again. Undo is the same call with the old value.
+   */
+  async function setValue(id: string, value: number): Promise<AccountItem | null> {
+    const forGroup = groupId.value
+    const account = byId.value.get(id)
+    if (!forGroup || !account || pendingId.value) return null
+    pendingId.value = id
+    valueError.value = null
+    try {
+      const { account: changed } = await dependencies.setValue({
+        groupId: forGroup,
+        id,
+        version: account.version,
+        value,
+      })
+      const kept = keep(changed, changed.balance ?? value)
+      // The editor's hidden starting balance follows the server's, so a later Save of an edited
+      // name does not send the old one back.
+      const open = form.value
+      if (open?.id === id) {
+        const startingBalance = kept.startingBalance
+        form.value = unsaved.value
+          ? {
+            ...open,
+            version: kept.version,
+            startingBalance,
+            base: { ...open.base, startingBalance },
+          }
+          : toForm(kept)
+      }
+      return kept
+    } catch (cause) {
+      const code = accountCode(cause)
+      valueError.value = (code && VALUE_MESSAGES[code]) ||
+        describeError(cause, `AccountValue.failed`)
+      if (
+        code === "VERSION_CONFLICT" || code === "ACCOUNT_NOT_FOUND" || code === "ACCOUNT_ARCHIVED"
+      ) {
+        await refresh()
+      }
+      return null
+    } finally {
+      pendingId.value = null
+    }
+  }
+
   function afterChange(changed: AccountItem): AccountItem {
     const kept = keep(changed)
     if (form.value?.id === kept.id && !unsaved.value) form.value = toForm(kept)
@@ -469,6 +537,7 @@ export function createAccountsStore(
     formErrors,
     saving,
     pendingId,
+    valueError,
     unsaved,
     open,
     refresh,
@@ -481,6 +550,7 @@ export function createAccountsStore(
     save,
     archive,
     setDefault,
+    setValue,
     remove,
     restore,
     reset,
@@ -507,6 +577,7 @@ export const onlineAccounts: AccountsDependencies = {
   update: (input) => callCommand("account.update", input),
   archive: (input) => callCommand("account.archive", input),
   setDefault: (input) => callCommand("account.setDefault", input),
+  setValue: (input) => callCommand("account.setValue", input),
   delete: (input) => callCommand("account.delete", input),
   restore: (input) => callCommand("account.restore", input),
   newId: () => uuidV7(),

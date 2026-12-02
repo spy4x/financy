@@ -47,8 +47,38 @@ export function AccountsTotal({ total }: AccountsTotalProps): JSX.Element {
 }
 
 /**
- * The amount, the rate and coin price dates, and what was left out, in the region format. The
- * overview's balances card draws it too, so the two never word the total differently.
+ * What the household owns and what it owes, as two labelled figures under the net worth. Drawn only
+ * with a debt: with none, "Debts 0" is noise and the assets equal the figure above. The rate line
+ * under it qualifies all three numbers, so neither figure says "about". Each amount is one text
+ * node, so a screen reader says "Assets, €27,082.76".
+ */
+function Split(
+  { assets, debts, currency }: { assets: number; debts: number; currency: string },
+): JSX.Element {
+  const t = useAppText()
+  const { locale } = useFormat()
+  const parts = [
+    { label: t.t(`AccountsTotal.assets`), amount: assets, key: `assets` },
+    { label: t.t(`AccountsTotal.debts`), amount: debts, key: `debts` },
+  ]
+  return (
+    <dl class="my-1 flex flex-wrap gap-x-8 gap-y-2" data-e2e="accounts-total-split">
+      {parts.map((part) => (
+        <div key={part.key} class="flex flex-col">
+          <dt class="text-sm text-muted">{part.label}</dt>
+          <dd class="text-lg font-medium tabular-nums" data-e2e={`accounts-total-${part.key}`}>
+            {isolate(formatMoney(part.amount, currency, locale))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/**
+ * The amount, what the household owns and owes when it owes anything, the rate and coin price
+ * dates, and what was left out, in the region format. The overview's balances card draws it too, so
+ * the two never word the total differently.
  */
 export function TotalText({ total }: { total: HouseholdTotal }): JSX.Element {
   const t = useAppText()
@@ -67,6 +97,9 @@ export function TotalText({ total }: { total: HouseholdTotal }): JSX.Element {
         >
           {approximate ? t.t(`AccountsTotal.about`, { amount }) : amount}
         </p>
+      )}
+      {amount !== null && total.assets !== null && total.debts !== null && total.debts > 0 && (
+        <Split assets={total.assets} debts={total.debts} currency={total.currency} />
       )}
       {amount !== null && total.rateDate !== null && (
         <p class="text-sm text-muted" data-e2e="accounts-total-rates">

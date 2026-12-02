@@ -39,6 +39,10 @@ const ERROR_DEFINITIONS: Record<AccountFeatureErrorCode, ErrorDefinition> = {
   },
   ACCOUNT_LIMIT_REACHED: { status: 409, message: "The household cannot hold more accounts" },
   ACCOUNT_NOT_FOUND: { status: 404, message: "Account not found" },
+  ACCOUNT_NOT_VALUED: {
+    status: 409,
+    message: "Only an asset or a liability has a value to update",
+  },
   AUTH_REQUIRED: { status: 401, message: "Authentication required" },
   CURRENCY_KIND_MISMATCH: {
     status: 400,

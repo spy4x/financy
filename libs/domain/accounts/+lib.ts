@@ -92,7 +92,56 @@ export const ACCOUNT_EVENTS = {
   defaultCleared: "account.default_cleared",
   deleted: "account.deleted",
   restored: "account.restored",
+  valueSet: "account.value_set",
 } as const
+
+/**
+ * Whether a kind of account has a value a person sets by hand ("Update value"): an asset and a
+ * liability. A bank's or a card's balance comes from its entries and a coin's from its price, so
+ * revaluing them would hide missing entries.
+ */
+export function isValuedKind(kind: AccountKind): boolean {
+  return kind === AccountKind.ASSET || kind === AccountKind.LIABILITY
+}
+
+/**
+ * The starting balance that makes today's `balance` equal `value`: the starting balance moved by
+ * their difference. Counted in `BigInt`, so the sum is exact; `null` when the result is past
+ * {@link ACCOUNT_AMOUNT_MAX} either way.
+ */
+export function startingBalanceFor(
+  { startingBalance, balance }: { startingBalance: number; balance: number },
+  value: number,
+): number | null {
+  const next = BigInt(startingBalance) + BigInt(value) - BigInt(balance)
+  const max = BigInt(ACCOUNT_AMOUNT_MAX)
+  return next > max || next < -max ? null : Number(next)
+}
+
+/**
+ * The starting balance `account.setValue` writes, after its refusals: `ACCOUNT_ARCHIVED` for an
+ * archived account, `ACCOUNT_NOT_VALUED` for a kind {@link isValuedKind} refuses, and
+ * `INVALID_REQUEST` on `value` when the result is past {@link ACCOUNT_AMOUNT_MAX}. Both
+ * repositories call it on the account they locked.
+ */
+export function revaluedStartingBalance(
+  account: { kind: AccountKind; archivedAt: unknown; startingBalance: number; balance: number },
+  value: number,
+): number {
+  if (account.archivedAt !== null) {
+    throw new AccountError("ACCOUNT_ARCHIVED", "An archived account's value cannot change")
+  }
+  if (!isValuedKind(account.kind)) {
+    throw new AccountError("ACCOUNT_NOT_VALUED", "Only an asset or a liability has a value to set")
+  }
+  const next = startingBalanceFor(account, value)
+  if (next === null) {
+    throw new AccountError("INVALID_REQUEST", "The value is too large for this account", {
+      value: { code: "tooLarge", values: { rule: ACCOUNT_AMOUNT_MAX } },
+    })
+  }
+  return next
+}
 
 export type AccountErrorCode =
   | "ACCOUNT_ARCHIVED"
@@ -100,6 +149,7 @@ export type AccountErrorCode =
   | "ACCOUNT_HAS_RECURRING_RULES"
   | "ACCOUNT_LIMIT_REACHED"
   | "ACCOUNT_NOT_FOUND"
+  | "ACCOUNT_NOT_VALUED"
   | "CURRENCY_KIND_MISMATCH"
   | "CURRENCY_LOCKED"
   | "GROUP_NOT_FOUND"
@@ -178,6 +228,12 @@ export interface Account {
   archivedAt: Date | null
   /** The household's account for quick entry; at most one live account has it. */
   isDefault: boolean
+  /**
+   * The day, `YYYY-MM-DD` in the household's time zone, an asset's or a liability's value was last
+   * set: on create, and by `account.setValue`. `null` on other kinds, and on an account whose value
+   * was never set since the column was added.
+   */
+  valueSetOn: string | null
   /** Starts at 1 and grows by one with every change; a change or delete must name it. */
   version: number
   /** The group's change sequence this account was last written at, as a decimal string (BIGINT). */
@@ -243,6 +299,17 @@ export const accountSetDefaultPayloadSchema = type({
   ...accountIdField,
   ...versionField,
   isDefault: "boolean",
+  "+": "reject",
+})
+/**
+ * The `account.setValue` payload: what an asset or a liability is worth now, in its currency's
+ * smallest unit, and the version the person saw.
+ */
+export const accountSetValuePayloadSchema = type({
+  ...groupIdField,
+  ...accountIdField,
+  ...versionField,
+  value: amountField,
   "+": "reject",
 })
 /** The `account.delete` payload: the version the person saw when deleting. */
@@ -428,6 +495,22 @@ export class AccountSetDefaultCommand
   constructor(public data: AccountSetDefaultPayload) {}
 }
 
+export interface AccountSetValuePayload extends AccountCommandBase {
+  version: number
+  value: number
+}
+
+/**
+ * Sets what an asset or a liability is worth today: its starting balance moves so that today's
+ * balance is `value`, and its value date becomes today. No entry is written, so no income, expense,
+ * budget or category sees it. Answers the account with its new balance.
+ */
+export class AccountSetValueCommand
+  implements Command<AccountSetValuePayload, { account: ListedAccount }> {
+  __resultType?: { account: ListedAccount }
+  constructor(public data: AccountSetValuePayload) {}
+}
+
 export interface AccountDeletePayload extends AccountCommandBase {
   version: number
 }
@@ -501,6 +584,14 @@ export interface HouseholdTotal {
   /** The currencies and coins with no rate or price, by code, each with its account count. */
   leftOut: LeftOutCurrency[]
   tooLarge: boolean
+  /**
+   * What the household owns: the converted balances above zero, summed. `debts` is what it owes,
+   * the converted balances below zero as a positive sum, so `assets - debts === amount`. Split by
+   * each balance's sign, never by kind: an overdrawn bank account is a debt, an overpaid loan an
+   * asset. Both are `null` when `amount` is, and when either sum is past the safe range.
+   */
+  assets: number | null
+  debts: number | null
 }
 
 export interface AccountTotalPayload {
@@ -594,8 +685,12 @@ export function householdTotal(
   }
   const sum = sumMoney(converted, currency)
   if (!sum.ok) tooLarge = true
+  const amount = tooLarge || !sum.ok || converted.length === 0 ? null : sum.value
+  const owned = sumMoney(converted.filter((money) => money.amount > 0), currency)
+  const owed = sumMoney(converted.filter((money) => money.amount < 0), currency)
+  const split = amount !== null && owned.ok && owed.ok
   return {
-    amount: tooLarge || !sum.ok || converted.length === 0 ? null : sum.value,
+    amount,
     currency,
     rateDate,
     coinPriceDate,
@@ -604,6 +699,9 @@ export function householdTotal(
       accounts: count,
     })),
     tooLarge,
+    assets: split ? owned.value : null,
+    // `0 - 0` is `-0` in JavaScript: a household with no debt owes 0, never "−0".
+    debts: split ? (owed.value === 0 ? 0 : -owed.value) : null,
   }
 }
 // #endregion Household total
@@ -701,6 +799,11 @@ export interface AccountSetDefaultInput extends AccountInputBase {
   isDefault: boolean
 }
 
+export interface AccountSetValueInput extends AccountInputBase {
+  expectedVersion: number
+  value: number
+}
+
 export interface AccountDeleteInput extends AccountInputBase {
   expectedVersion: number
 }
@@ -736,6 +839,15 @@ export interface AccountRepository {
    * {@link AccountVersionConflictError}.
    */
   setDefault(input: AccountSetDefaultInput, actorId: number): Promise<Account>
+  /**
+   * Moves the starting balance so that today's balance, in the household's time zone, is `value`,
+   * and stamps today as the value date, in one transaction that locks the account. A value equal
+   * to the balance still writes: it confirms the estimate and moves the date. Throws
+   * `ACCOUNT_NOT_FOUND`, {@link AccountVersionConflictError}, `ACCOUNT_ARCHIVED`,
+   * `ACCOUNT_NOT_VALUED` for a kind other than an asset or a liability, or `INVALID_REQUEST` on
+   * `value` when the starting balance it needs is past {@link ACCOUNT_AMOUNT_MAX}.
+   */
+  setValue(input: AccountSetValueInput, actorId: number): Promise<ListedAccount>
   /** Throws `ACCOUNT_NOT_FOUND` or {@link AccountVersionConflictError}. */
   delete(input: AccountDeleteInput, actorId: number): Promise<Account>
   /**
@@ -756,6 +868,8 @@ export const accountExportEntrySchema = type({
   ...accountFields,
   archived: "boolean",
   isDefault: "boolean",
+  // Optional: a file written before value dates existed has none, and imports with none.
+  "valueSetOn?": type(/^\d{4}-\d{2}-\d{2}$/).or("null"),
   createdAt: "string.date.iso.parse",
   updatedAt: "string.date.iso.parse",
   "+": "reject",
@@ -773,6 +887,7 @@ const ACCOUNT_EXPORT_LABELS = {
   "aliases[]": "alias",
   archived: "archived flag",
   isDefault: "default flag",
+  valueSetOn: "value date",
   createdAt: "creation date",
   updatedAt: "last change date",
 }
@@ -850,6 +965,8 @@ export interface AdminAccountsOverview {
   withAliases: number
   /** Households with at least one live account. */
   households: number
+  /** Times anyone used "Update value" in the last 30 days, from the audit log: a count only. */
+  valueUpdates: number
   /** One row per kind in use, in {@link ACCOUNT_KINDS} order. */
   byKind: { kind: AccountKind; accounts: number }[]
   /** One row per currency code in use, most accounts first. */

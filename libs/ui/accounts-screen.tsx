@@ -3,12 +3,19 @@ import { Badge } from "@spy4x/preact-ui/badge"
 import { Button } from "@spy4x/preact-ui/button"
 import { Dropdown, DropdownItem } from "@spy4x/preact-ui/dropdown"
 import { ErrorState } from "@spy4x/preact-ui/error-state"
+import { useFormat } from "@spy4x/preact-ui/format"
 import { Link } from "@spy4x/preact-ui/link"
 import { Stack } from "@spy4x/preact-ui/layout"
 import { MoneyDisplay } from "@spy4x/preact-ui/money-display"
 import { PageAction, PageHeader } from "@spy4x/preact-ui/page-header"
 import { IconEllipsisVertical, IconPlus } from "@spy4x/preact-icons"
-import { ACCOUNT_KINDS, ACCOUNT_RESTORE_DAYS, type HouseholdTotal } from "@domain/accounts"
+import {
+  ACCOUNT_KINDS,
+  ACCOUNT_RESTORE_DAYS,
+  AccountKind,
+  type HouseholdTotal,
+  isValuedKind,
+} from "@domain/accounts"
 import { amountDecimals } from "@domain/money"
 import {
   ListCard,
@@ -17,7 +24,7 @@ import {
   NoGroup,
   type NotesGroup,
 } from "./notes-screen.tsx"
-import { type AccountRow, KindIcon, kindName } from "./account-parts.tsx"
+import { type AccountRow, KindIcon, kindName, valueDateLine } from "./account-parts.tsx"
 import { AccountsTotal } from "./accounts-total.tsx"
 import { ACCOUNT_PATHS, type Navigate } from "./progressive.tsx"
 import { useAppText } from "./i18n.ts"
@@ -34,6 +41,8 @@ export interface AccountActions {
   /** Deletes at once; the view offers Undo in a toast. */
   onDelete(id: string): Promise<void>
   onRestore(id: string): Promise<void>
+  /** Opens "Update value" for an asset or a liability. */
+  onUpdateValue?(id: string): void
 }
 
 export interface AccountsScreenProps {
@@ -59,6 +68,8 @@ export interface AccountsScreenProps {
   /** The account whose change is in flight: its menu is disabled meanwhile. */
   pendingId?: string | null
   actions?: AccountActions
+  /** The device has no network: "Update value…" is disabled, since a value is saved online only. */
+  offline?: boolean
   navigate?: Navigate
 }
 
@@ -202,6 +213,18 @@ function Live(props: Listed): JSX.Element {
                       >
                         {t.t(`Accounts.edit`)}
                       </DropdownItem>
+                      {!account.archived && isValuedKind(account.kind) &&
+                        props.actions!.onUpdateValue && (
+                        <DropdownItem
+                          onClick={() => props.actions!.onUpdateValue!(account.id)}
+                          disabled={props.offline || props.pendingId === account.id}
+                          dataE2E="account-update-value"
+                        >
+                          {account.kind === AccountKind.LIABILITY
+                            ? t.t(`Accounts.updateBalance`)
+                            : t.t(`Accounts.updateValue`)}
+                        </DropdownItem>
+                      )}
                       {!account.archived && (
                         <DropdownItem
                           onClick={() =>
@@ -215,7 +238,8 @@ function Live(props: Listed): JSX.Element {
                         </DropdownItem>
                       )}
                       <DropdownItem
-                        onClick={() => void props.actions!.onArchive(account.id, !account.archived)}
+                        onClick={() =>
+                          void props.actions!.onArchive(account.id, !account.archived)}
                         disabled={props.pendingId === account.id}
                         dataE2E="account-archive"
                       >
@@ -289,6 +313,7 @@ function Row(
   // An archived account reads as set aside by its badge and a muted name, never by fading the row:
   // the muted token keeps the text at the house contrast, which opacity would drop below 4.5:1.
   const muted = account.archived ? "text-muted" : ""
+  const valueDate = valueDateLine(t, useFormat(), account)
   return (
     <li
       class="flex min-h-14 items-center gap-3 px-4 py-3 sm:px-6"
@@ -300,25 +325,34 @@ function Row(
           currency, so a badge never squeezes the name down to its first word on a phone. */
       }
       <div class="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-        {canWrite
-          ? (
-            <Link
-              href={ACCOUNT_PATHS.account(account.id)}
-              navigate={navigate}
-              class={`min-w-0 line-clamp-2 break-words rounded-sm font-medium focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus ${muted}`}
-              data-e2e="account-name"
-            >
-              <bdi>{account.name}</bdi>
-            </Link>
-          )
-          : (
-            <span
-              class={`min-w-0 line-clamp-2 break-words font-medium ${muted}`}
-              data-e2e="account-name"
-            >
-              <bdi>{account.name}</bdi>
-            </span>
+        {
+          /* An asset's or a liability's value date sits under its name, never beside the badges:
+            it says how old the balance on the right is. */
+        }
+        <div class="flex min-w-0 flex-col gap-1">
+          {canWrite
+            ? (
+              <Link
+                href={ACCOUNT_PATHS.account(account.id)}
+                navigate={navigate}
+                class={`min-w-0 line-clamp-2 break-words rounded-sm font-medium focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus ${muted}`}
+                data-e2e="account-name"
+              >
+                <bdi>{account.name}</bdi>
+              </Link>
+            )
+            : (
+              <span
+                class={`min-w-0 line-clamp-2 break-words font-medium ${muted}`}
+                data-e2e="account-name"
+              >
+                <bdi>{account.name}</bdi>
+              </span>
+            )}
+          {valueDate !== null && (
+            <span class="text-sm text-muted" data-e2e="account-value-date">{valueDate}</span>
           )}
+        </div>
         <div
           class="flex flex-wrap items-center gap-2 sm:ms-auto sm:shrink-0"
           data-e2e="account-meta"
