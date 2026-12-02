@@ -28,7 +28,7 @@ import { expectVersion7Ids } from "./ids.ts"
 
 /**
  * The job that makes repeating entries, against a real Postgres built from schema.sql: each rule of
- * spy4x/financy#219 is a step. Every step's rules are deleted when it ends, so one step's rules are
+ * spy4x/pursekin#219 is a step. Every step's rules are deleted when it ends, so one step's rules are
  * not made by the next step's runs. Needs `DB_HOST`, `DB_USER`, `DB_PASS` and `DB_NAME` (recipe in
  * docs/handoff.md); it fails when they are missing rather than skipping.
  */

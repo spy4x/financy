@@ -1,8 +1,8 @@
 # What people need from a finance tracker
 
 This file ranks what people say they want from a personal or family finance app, and what is left
-when they give up on one. It closes with what Financy must have on the day it launches for someone
-to switch, and what can wait. Financy is a self-hosted (AGPL-3.0) or cloud finance tracker for a
+when they give up on one. It closes with what Pursekin must have on the day it launches for someone
+to switch, and what can wait. Pursekin is a self-hosted (AGPL-3.0) or cloud finance tracker for a
 person or household, in any mix of currencies, offline-first, aimed at expats.
 
 Every source was read on **2026-11-03**.
@@ -37,7 +37,7 @@ Every source was read on **2026-11-03**.
 | 9 | No double-entry homework | 33 | 8 | — |
 | 10 | Trust that a small app will still exist | 21 | 7 | Mint, Maybe, Ivy Wallet gone |
 
-For Financy's audience the order changes. Needs 7 and 8 are rare on HN, but for an expat household
+For Pursekin's audience the order changes. Needs 7 and 8 are rare on HN, but for an expat household
 they decide whether the app can be used at all. Rank 7 has the strongest per-person signal found:
 Actual's currency request is its most-reacted.
 
@@ -54,7 +54,7 @@ Actual's currency request is its most-reacted.
 - **Abroad, the problem is coverage, not reliability.** A user of Lunch Money's launch noted it
   only helped with American accounts and left EU accounts to manual entry
   ([HN](https://news.ycombinator.com/item?id=20832167)).
-- **For Financy.** Bank feeds are out of scope for version one (see `bank-sync.md`), so strong
+- **For Pursekin.** Bank feeds are out of scope for version one (see `bank-sync.md`), so strong
   statement import has to carry this need at launch.
 
 ### 2. Reports that answer a question
@@ -77,7 +77,7 @@ Actual's currency request is its most-reacted.
 - **What HN posters ask for.** One-time fees, offline use and open source
   ([HN](https://news.ycombinator.com/item?id=22901476)). Another said they would pay up to €70 a
   year for a self-hostable app ([HN](https://news.ycombinator.com/item?id=20841280)).
-- **For Financy.** $40 a year for a whole household sits well under every paid rival with
+- **For Pursekin.** $40 a year for a whole household sits well under every paid rival with
   sharing. A price lock (Lunch Money's answer) would directly answer this fear.
 
 ### 4. Fast entry by hand
@@ -86,7 +86,7 @@ Actual's currency request is its most-reacted.
   is crucial ([HN](https://news.ycombinator.com/item?id=20836285)).
 - **The bar.** Cashew, which is entry-first, has about 28,000 reviews at 4.9 on
   [Google Play](https://play.google.com/store/apps/details?id=com.budget.tracker_app&hl=en_US).
-- **For Financy.** This is the partner persona ("logs a coffee in five seconds") and the reason
+- **For Pursekin.** This is the partner persona ("logs a coffee in five seconds") and the reason
   for the Telegram bot.
 
 ### 5. Privacy and owning the data
@@ -142,7 +142,7 @@ Search signals:
 
 - **The split.** Double-entry tools win the technical user and lose the partner. Lemmy and HN users
   describe Firefly III as the detailed choice and Actual as the simple one.
-- **For Financy.** Financy deliberately does not compete on double-entry, which matches this split.
+- **For Pursekin.** Pursekin deliberately does not compete on double-entry, which matches this split.
 
 ### 10. Trust that a small app will last
 
@@ -178,13 +178,13 @@ Must exist for an expat household to switch:
 
 Can wait:
 
-- **Automatic bank sync.** Planned for later (`bank-sync.md`). HN ranks it first, but Financy's
+- **Automatic bank sync.** Planned for later (`bank-sync.md`). HN ranks it first, but Pursekin's
   expats are the people whose banks the aggregators cover worst.
 - **AI categorisation and chat answers.** Rivals are adding these (Sure, Pulse Local,
   ezBookkeeping, CoinKeeper's AI tier). This is a later edge, not a reason to switch.
 - **Investments beyond crypto holdings, net worth over time, receipts, goals and debts.**
 - **Native store apps**, as long as the PWA is good.
-- **Envelope or zero-based budgeting.** Financy's budgets are enough; YNAB and Actual own this
+- **Envelope or zero-based budgeting.** Pursekin's budgets are enough; YNAB and Actual own this
   method.
 
 ## HN threads used

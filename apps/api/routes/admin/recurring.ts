@@ -22,7 +22,7 @@ export function createAdminRecurringRoutes(
     .get(`/recurring`, dependencies.limit, async (c) => c.json(await dependencies.read()))
 }
 
-/** The repeating entries module: Financy's repeating rules counted across every household. */
+/** The repeating entries module: Pursekin's repeating rules counted across every household. */
 export const recurringAdminModule: AdminApiModule = {
   id: `recurring`,
   routes: ({ sql, limit }) =>

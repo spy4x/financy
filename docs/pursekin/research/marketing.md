@@ -1,4 +1,4 @@
-# Financy website: search, answer-engine and conversion plan
+# Pursekin website: search, answer-engine and conversion plan
 
 Prepared 2026-11-03 for the rebuild on Seed. Advice only; nothing here is built. Evidence labels:
 `documented` (an engine's or platform's own docs), `studied` (a named study with a method),
@@ -12,13 +12,13 @@ One entity description, word for word, on the home page's first sentence, the JS
 README, `llms.txt`, GitHub's "About" and every directory listing (`documented`: Microsoft's
 "Optimizing your content for inclusion in AI search answers", Oct 2025, asks for consistent facts):
 
-> Financy is a free, open-source (AGPL-3.0) finance tracker for a person or a family, in any mix
+> Pursekin is a free, open-source (AGPL-3.0) finance tracker for a person or a family, in any mix
 > of currencies: self-host it, or use the paid cloud.
 
 Rules for the copy:
 
 - "Free" means self-hosting. The cloud price sits on `/pricing` only, never right after "free"
-  in one sentence, so an engine does not quote "Financy is free" about the cloud.
+  in one sentence, so an engine does not quote "Pursekin is free" about the cloud.
 - One name per thing: "group" in the app vs "household" on the site is two names. Pick one
   (suggest: the site says "household (a group in the app)" once, then "household").
 - Status is stated, not hidden: until the rebuild is usable daily, every page carries the
@@ -35,15 +35,15 @@ cloud takes sign-ups; until then "Get notified" = newsletter).
 
 | Path | One job | Primary action | Question it answers |
 | --- | --- | --- | --- |
-| `/` | Say what Financy is in five seconds; show the multi-currency total | Self-host (secondary: Cloud) | "self-hosted finance tracker multiple currencies" |
-| `/features` | Index of built features, each linking to its page | Open a feature page | "what can Financy do" |
-| `/pricing` | Cloud vs self-host, both prices open, what each includes | Cloud sign-up | "Financy price", "is Financy free" |
-| `/docs/self-host` | Install with Docker Compose in one page | Copy the compose file | "how to self-host Financy" |
+| `/` | Say what Pursekin is in five seconds; show the multi-currency total | Self-host (secondary: Cloud) | "self-hosted finance tracker multiple currencies" |
+| `/features` | Index of built features, each linking to its page | Open a feature page | "what can Pursekin do" |
+| `/pricing` | Cloud vs self-host, both prices open, what each includes | Cloud sign-up | "Pursekin price", "is Pursekin free" |
+| `/docs/self-host` | Install with Docker Compose in one page | Copy the compose file | "how to self-host Pursekin" |
 | `/docs/*` | Backups, upgrades, exchange-rate source, Telegram bot setup, import | none (help) | one task each |
-| `/alternatives` | Hub of honest comparisons, dated | Open a comparison | "Financy alternatives" / "vs" |
+| `/alternatives` | Hub of honest comparisons, dated | Open a comparison | "Pursekin alternatives" / "vs" |
 | `/blog`, `/changelog`, `/subscribe` | Build in public; returning readers | Subscribe | — |
 | `/privacy`, `/terms` | Legal, written for real financial data | — | — |
-| `/admin` | Delete (Seed's page about its admin panel; Financy's operators are not buyers) | — | — |
+| `/admin` | Delete (Seed's page about its admin panel; Pursekin's operators are not buyers) | — | — |
 
 ### Feature pages (`/features/<slug>`, Seed's `features-data.tsx` page type)
 
@@ -62,7 +62,7 @@ Only for what is built at the time; add each in the PR that ships the feature.
 
 ### Use-case pages (`/for/<slug>`, new route sharing the feature page type)
 
-One kind of person each; the first paragraph names their situation, then how Financy handles it,
+One kind of person each; the first paragraph names their situation, then how Pursekin handles it,
 with one real screenshot. Ship three first (expats, couples, families); add the other two only
 where Search Console shows impressions for them (#82, point 4; `documented`: Google spam policy on
 scaled content abuse counts many near-identical pages).
@@ -84,7 +84,7 @@ months; change the date only when re-checked. Facts verified for this plan on 20
 
 | Page | Lead answer (draft) | Checked facts |
 | --- | --- | --- |
-| `ynab-multiple-currencies` "Alternatives to YNAB for multiple currencies" | YNAB keeps one currency per plan; Financy totals any mix in one household. | YNAB's own guide suggests a separate plan per currency ([support.ynab.com](https://support.ynab.com/en_us/using-multiple-currencies-in-ynab-a-guide-SyBF6PHno)) |
+| `ynab-multiple-currencies` "Alternatives to YNAB for multiple currencies" | YNAB keeps one currency per plan; Pursekin totals any mix in one household. | YNAB's own guide suggests a separate plan per currency ([support.ynab.com](https://support.ynab.com/en_us/using-multiple-currencies-in-ynab-a-guide-SyBF6PHno)) |
 | `firefly-iii` "Firefly III alternative for couples" | Firefly III is the mature choice for one person; it cannot share one administration between two logins today. | Firefly III FAQ: each administration is locked to one user; sharing means sharing the password; a sharing model is planned ([docs.firefly-iii.org FAQ](https://docs.firefly-iii.org/references/faq/firefly-iii/general/), [multi-user](https://docs.firefly-iii.org/how-to/firefly-iii/features/multi-user/)) |
 | `actual-budget` "Actual Budget with multiple currencies" | Actual is the best self-hosted envelope budget; it does not do multi-currency yet. | Actual docs: "currency agnostic and does not support multi-currency", workaround with rule templates ([actualbudget.org](https://actualbudget.org/docs/budgeting/multi-currency)) |
 
@@ -112,7 +112,7 @@ Each is a proposal, not an issue, until the owner says yes. "Scar" = honest fail
 
 1. **How to track expenses in two currencies and still see one total.** Reader: expat or couple
    with accounts in two currencies. Question: "track expenses in two currencies". Outline: why one
-   total needs a base currency and a rate date; original amount vs converted; how Financy and a
+   total needs a base currency and a rate date; original amount vs converted; how Pursekin and a
    spreadsheet each do it. Interactive: two-account calculator (amount, currency, rate date →
    total, with today's vs the day's rate). Highest priority: it is the product's core intent.
 2. **Why your net worth moved when you spent nothing.** Reader: anyone holding two currencies.
@@ -121,7 +121,7 @@ Each is a proposal, not an issue, until the owner says yes. "Scar" = honest fail
 3. **How to share a budget with your partner without sharing a password.** Reader: couple.
    Question: "share budget with partner self hosted". Outline: why shared logins break audit and
    privacy; roles (viewer, editor, admin); live sync. Interactive: a role table, "who can do what".
-4. **Scar: what the first Financy got wrong, and why I started over on Seed.** Reader: builders
+4. **Scar: what the first Pursekin got wrong, and why I started over on Seed.** Reader: builders
    and self-hosters. Question: none; build-in-public and HN fodder. Outline: the old structure and
    sync; what broke (#18 WebSocket drops, #19 stale balances); what the rebuild changes. Interactive:
    before/after architecture diagram. **Scar.**
@@ -134,7 +134,7 @@ Each is a proposal, not an issue, until the owner says yes. "Scar" = honest fail
    rule; tracking it monthly. Interactive: "a 5% rate move changes your month by X".
 7. **Which exchange rate should a personal finance app use?** Reader: technical self-hoster.
    Question: "which exchange rate for personal finance". Outline: transaction-day vs daily
-   reference vs the bank's rate; Financy's choice and why; **original data**: the owner's own bank
+   reference vs the bank's rate; Pursekin's choice and why; **original data**: the owner's own bank
    rates vs the reference rate on real transactions (`studied`: AI-citation studies by Ahrefs and
    Semrush find first-hand data overrepresented; only with numbers the owner supplies).
    Interactive: table of the measured gaps.
@@ -142,11 +142,11 @@ Each is a proposal, not an issue, until the owner says yes. "Scar" = honest fail
    developers. Question: none. Outline: what #76 did, how it was found, the fix and the test, and
    that no production users existed (#60). Interactive: none; a sequence diagram. **Scar**, after
    the fix ships and only with the owner's yes.
-9. **Self-host Financy on a small server, with backups.** Reader: self-hoster. Question: "self
+9. **Self-host Pursekin on a small server, with backups.** Reader: self-hoster. Question: "self
    hosted budget app docker". Outline: compose file; backups with restic or Litestream; upgrades.
    Interactive: copyable compose; a cost table self-host vs cloud (prices checked on the day).
    Distinct from `/docs/self-host`: the post is the story and the trade-off, the doc is the steps.
-10. **What's new in Financy** (monthly changelog post, Seed's blog rule). Reader: subscribers.
+10. **What's new in Pursekin** (monthly changelog post, Seed's blog rule). Reader: subscribers.
     Interactive: short video loops of new screens.
 
 Every post's social set includes a Telegram channel text (the owner's marketing rules).
@@ -160,7 +160,7 @@ already is), sitemap with real `lastmod` (Seed's `pages.ts` does this), hreflang
 | Page type | What gets it quoted | Label |
 | --- | --- | --- |
 | Home | First sentence = the entity description above; `SoftwareApplication` + `SoftwareSourceCode` JSON-LD with two `Offer`s (self-host 0, cloud at its price), `Organization`/`Person` with `sameAs` GitHub and the Telegram channel | documented (structured data gallery) |
-| Feature | Question as H2, answer in the first sentence ("Yes. Financy…"), quotable alone; one screenshot with alt text | documented (Google people-first content) / likely (answer-first shape) |
+| Feature | Question as H2, answer in the first sentence ("Yes. Pursekin…"), quotable alone; one screenshot with alt text | documented (Google people-first content) / likely (answer-first shape) |
 | Use case | Names the person's situation in the first sentence; links to the two features it uses | likely |
 | Alternative | Comparison table in HTML (not an image), "Checked on" date, source link per row; the lead names when the competitor wins | likely; freshness for comparisons: documented in Microsoft's guidance |
 | Pricing | Both prices in text, currency named, what each includes; never "free" next to the cloud price | documented (one set of facts) |
@@ -184,13 +184,13 @@ Corrections to the brief and to #82:
 
 | # | Channel | Honest ask | Must be true first |
 | --- | --- | --- | --- |
-| 1 | Owner's Telegram channel | "I'm rebuilding Financy in public; here is week N. Tell me which currencies you juggle." | Nothing; start now with build-in-public posts |
+| 1 | Owner's Telegram channel | "I'm rebuilding Pursekin in public; here is week N. Tell me which currencies you juggle." | Nothing; start now with build-in-public posts |
 | 2 | GitHub repo + README | Star if useful; open an issue with your use case | README matches site facts (#69, #51); demo screenshot |
 | 3 | Directories: AlternativeTo (as an alternative to YNAB, Firefly III, Actual), openalternative.co, selfh.st, selfhostyourself.com | Listing with the one-line description | Public site live; a tagged release |
 | 4 | r/selfhosted | Post on New Project Friday: what it does, what is not done, compose file, ask for feedback | Self-host works from the docs in ~10 minutes; project under 3 months old → Friday only; promoted apps must be production-ready with docs ([r/selfhosted rules](https://redlib.groet-infra.nl/r/selfhosted/wiki/rules); mods changed rules March 2026, check the sidebar) |
-| 5 | Hacker News, Show HN | "Show HN: Financy, a self-hosted finance tracker for households in many currencies"; owner answers every comment | Live demo or a cloud sign-up a visitor can try without installing; scar post 4 published to link from comments |
+| 5 | Hacker News, Show HN | "Show HN: Pursekin, a self-hosted finance tracker for households in many currencies"; owner answers every comment | Live demo or a cloud sign-up a visitor can try without installing; scar post 4 published to link from comments |
 | 6 | r/expats, r/digitalnomad, expat forums (InterNations, Toytown Germany), country subs (r/eupersonalfinance, r/PersonalFinanceNZ, r/AusFinance…) | No product posts. Answer real "how do I track two currencies" threads as the owner, disclose authorship, link a blog post only when it answers the thread | Posts 1, 5, 6 live. Read each sub's self-promotion rule first; r/personalfinance does not allow promotion (`likely`, check rules) |
-| 7 | Product Hunt | "We launched Financy Cloud: household finances in any mix of currencies" | Cloud takes payments; pricing page final; 5+ real users who can say what they think (owner's own supporters, never fake) |
+| 7 | Product Hunt | "We launched Pursekin Cloud: household finances in any mix of currencies" | Cloud takes payments; pricing page final; 5+ real users who can say what they think (owner's own supporters, never fake) |
 | 8 | awesome-selfhosted | PR to `awesome-selfhosted-data` | First tagged release more than 4 months old; FOSS licence; maintained ([CONTRIBUTING](https://github.com/awesome-selfhosted/awesome-selfhosted-data/blob/master/CONTRIBUTING.md)) |
 
 Gate before any launch from row 4 on: #76 (`p1-critical`, group changes pushed to every connected
@@ -203,7 +203,7 @@ Each issue: all nine languages written for that language's searchers, Lighthouse
 every page below home, design phase per the `design` skill, and nothing describing an unbuilt
 feature.
 
-1. **Make the site Financy's (Seed `docs/start-a-product.md`).** Work the whole checklist: brand,
+1. **Make the site Pursekin's (Seed `docs/start-a-product.md`).** Work the whole checklist: brand,
    author, delete hire, `/compare`, `/admin`, `/mvp`, Seed posts; replace `PERSON_JSON_LD`,
    `HOME_HEAD`, the newsletter voice, OG images, privacy and terms (financial data: what is
    stored, where, who sees it). New home page: entity sentence first, the multi-currency total
@@ -235,7 +235,7 @@ feature.
 
 ### Citation check (run before launch, then after each issue ships)
 
-Ask ChatGPT, Perplexity, Claude and Google AI Mode, record whether Financy is named and which page:
+Ask ChatGPT, Perplexity, Claude and Google AI Mode, record whether Pursekin is named and which page:
 "multi currency budget app self hosted"; "track expenses in two currencies"; "YNAB alternative
 multiple currencies"; "Firefly III alternative for couples"; "Actual Budget multiple currencies";
 "family budget app self hosted"; "expat budgeting app"; and one in ru: "семейный бюджет в нескольких
@@ -246,12 +246,12 @@ Performance" report shows Copilot citations, `documented`).
 
 - **The cloud's price, and whether the cloud takes sign-ups at site launch.** Issue 3 and the
   home page's secondary action wait on it.
-- **The domain** for Financy's site.
+- **The domain** for Pursekin's site.
 - **Search Console and Bing Webmaster Tools verification** once the domain is live.
 - **Language order** after English: suggested ru, de, es.
 - **Approve or drop each blog post** in section 2; post 8 discloses a security bug, post 7 needs
   your real bank-rate numbers.
-- **Whether to add a "where did you hear about Financy" field** to cloud sign-up; many answer
+- **Whether to add a "where did you hear about Pursekin" field** to cloud sign-up; many answer
   engines send no referrer.
 - **Training crawlers** (GPTBot, ClaudeBot, CCBot, Google-Extended): Seed's robots.txt allows them;
   keep or block.

@@ -51,7 +51,7 @@ for (const path of ["/changelog", "/docs", "/docs/self-host", "/docs/backups"]) 
 }
 
 for (const width of [390, 1440]) {
-  test(`a visitor at ${width} px opens Docs from the header and starts with Self-host Financy`, async ({ page }) => {
+  test(`a visitor at ${width} px opens Docs from the header and starts with Self-host Pursekin`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto("/features")
     if (width < 1024) await page.locator("header summary").last().click()
@@ -59,10 +59,10 @@ for (const width of [390, 1440]) {
     await nav.getByRole("link", { name: "Docs", exact: true }).click()
 
     await expect(page).toHaveURL(/\/docs$/)
-    await page.locator("[data-e2e=docs-first]").getByRole("link", { name: "Self-host Financy" })
+    await page.locator("[data-e2e=docs-first]").getByRole("link", { name: "Self-host Pursekin" })
       .click()
     await expect(page).toHaveURL(/\/docs\/self-host$/)
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Self-host Financy")
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Self-host Pursekin")
     if (width < 1024) await page.locator("header summary").last().click()
     await expect(nav.getByRole("link", { name: "Docs", exact: true })).toHaveAttribute(
       "aria-current",
@@ -74,10 +74,10 @@ for (const width of [390, 1440]) {
 test("a reader moves from the docs index to a guide, through its sections, to the next guide", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/docs")
-  await page.getByRole("link", { name: /^Upgrade Financy/ }).click()
+  await page.getByRole("link", { name: /^Upgrade Pursekin/ }).click()
 
   await expect(page).toHaveURL(/\/docs\/upgrade$/)
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upgrade Financy")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upgrade Pursekin")
   const sections = page.getByRole("navigation", { name: "On this page" })
   await sections.getByRole("link").filter({ visible: true }).first().click()
   await expect(page).toHaveURL(/\/docs\/upgrade#.+/)

@@ -1,5 +1,5 @@
 /**
- * Financy's own Telegram commands (docs/telegram.md): the one file a product edits to extend the
+ * Pursekin's own Telegram commands (docs/telegram.md): the one file a product edits to extend the
  * bot. Each handler runs as the linked person, with their `actor` on every message it dispatches,
  * so the buses check what it may read and do as they do for the app.
  *
@@ -15,10 +15,10 @@ import type { TelegramProduct } from "./extension.ts"
 import { createReadCommands, type ReadDeps } from "./reads.ts"
 import { createTransferCommands } from "./transfers.ts"
 
-/** What Financy's commands dispatch through, and where their talks are kept. */
+/** What Pursekin's commands dispatch through, and where their talks are kept. */
 export type TelegramProductDeps = EntryDeps & ReadDeps
 
-/** Financy's commands, button presses and conversations. */
+/** Pursekin's commands, button presses and conversations. */
 export function createTelegramProduct(deps: TelegramProductDeps): TelegramProduct {
   const entries = createEntryCommands(deps)
   const transfers = createTransferCommands(deps)

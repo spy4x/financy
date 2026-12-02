@@ -1,33 +1,33 @@
 # Positioning, prices and comparison pages
 
-Where Financy can win and where it cannot, how its price compares, and which "Alternatives to X"
+Where Pursekin can win and where it cannot, how its price compares, and which "Alternatives to X"
 and "X vs Y" pages to write first. The last part is a separate short list of comparison pages for
-Seed, the free SaaS starter Financy is built on.
+Seed, the free SaaS starter Pursekin is built on.
 
-This file extends `docs/financy/research/marketing.md` and does not repeat its site map or
+This file extends `docs/pursekin/research/marketing.md` and does not repeat its site map or
 blog plan. Every page was read on **2026-11-03**. **Unconfirmed** marks a fact I could not check
 on the vendor's own page. Details and links for each competitor are in `competitors.md`.
 
-Financy costs **$4 a month or $40 a year** (US dollars) per household of up to 6 members, as
-`docs/financy/product.md` says.
+Pursekin costs **$4 a month or $40 a year** (US dollars) per household of up to 6 members, as
+`docs/pursekin/product.md` says.
 
 ## In short
 
-- **Financy wins where two needs meet:** a household that shares money across several currencies.
+- **Pursekin wins where two needs meet:** a household that shares money across several currencies.
   - Firefly III has currencies but no sharing.
   - Actual Budget has sharing but no currencies.
   - The paid apps confirmed to have both (PocketSmith, Buxfer Prime) cost $10 to $24 a month and
     cannot be self-hosted.
 - **Sure is the one rival with the same shape:** AGPL, self-hosted or hosted, households, many
-  currencies. It has a free hosted tier, and its $50-a-year tier costs about what Financy does
-  while including bank sync. Financy must beat it on rates, offline use, entry speed and calm.
+  currencies. It has a free hosted tier, and its $50-a-year tier costs about what Pursekin does
+  while including bank sync. Pursekin must beat it on rates, offline use, entry speed and calm.
 - **Write the Firefly III, YNAB and Actual pages first**, as `marketing.md` plans. Then add Monarch
   for Europe, a neutral "Firefly III vs Actual Budget vs Sure" guide, and Copilot for Android.
 
-## Where Financy wins
+## Where Pursekin wins
 
 1. **One household, many currencies, separate logins.** Among open-source web apps, only Sure also
-   does all three, and Financy matches its price. Firefly III makes partners share a password; Actual
+   does all three, and Pursekin matches its price. Firefly III makes partners share a password; Actual
    needs an OpenID provider and has no currencies; ezBookkeeping has no sharing.
 2. **Exchange rates people can trust.** It keeps the original amount, uses the rate of the
    transaction's date, and lets the user override it. Firefly III treats a missing rate as 1, and
@@ -45,19 +45,19 @@ Financy costs **$4 a month or $40 a year** (US dollars) per household of up to 6
 6. **Languages and regions the US apps ignore.** Google suggests "monarch money alternative for
    europe", "copilot money alternative uk" and "copilot money alternative for android". In German
    it suggests "finanzguru alternative self hosted"; in Russian, "дзен мани альтернатива"
-   ("Zenmoney alternative"). Financy ships in nine languages.
+   ("Zenmoney alternative"). Pursekin ships in nine languages.
 
-## Where Financy cannot win, for now
+## Where Pursekin cannot win, for now
 
 Say so on the pages; it is also what earns an answer engine's citation.
 
 - **US bank feeds.** Monarch, Copilot, YNAB and Rocket Money connect thousands of US banks.
-  Financy has statement import until sync arrives (`bank-sync.md`).
+  Pursekin has statement import until sync arrives (`bank-sync.md`).
 - **Envelope or zero-based budgeting.** YNAB, Actual and Goodbudget own this method.
-- **Investments and net worth.** Sure, Ghostfolio, Wealthfolio and Monarch. Financy tracks crypto
+- **Investments and net worth.** Sure, Ghostfolio, Wealthfolio and Monarch. Pursekin tracks crypto
   holdings only.
 - **Native app reach.** Cashew has 500K+ installs at 4.9 stars; Wallet and Toshl have years in the
-  stores. Financy's PWA must feel native to compete on the phone.
+  stores. Pursekin's PWA must feel native to compete on the phone.
 - **Double-entry and plain-text accounting.** GnuCash, Beancount, hledger and Firefly III.
 - **The lowest price.** Sure's hosted tier is free (without bank sync), and PikaPods hosts Actual
   from $2.00 a month.
@@ -69,7 +69,7 @@ household sharing in the same plan.
 
 | App | Monthly | Yearly | Both? | Self-host | Source |
 | --- | --- | --- | --- | --- | --- |
-| **Financy cloud** | **$4** | **$40** | yes, up to 6 members | yes, free | `product.md` |
+| **Pursekin cloud** | **$4** | **$40** | yes, up to 6 members | yes, free | `product.md` |
 | Sure hosted "Better" / "Best" | $5 / $9 | $50 / $90 | yes | yes, free | [sure.am](https://sure.am/pricing) |
 | Actual on PikaPods | from $2.00 | — | no currencies | yes, free | [PikaPods](https://www.pikapods.com/apps/actual) |
 | Firefly III on PikaPods | from $2.66 | — | no sharing | yes, free | [PikaPods](https://www.pikapods.com/apps/firefly-iii) |
@@ -90,18 +90,18 @@ household sharing in the same plan.
 
 What it shows:
 
-- **Against the paid apps,** Financy at $40 a year is under half of YNAB, Monarch and Copilot,
+- **Against the paid apps,** Pursekin at $40 a year is under half of YNAB, Monarch and Copilot,
   which also lack currencies. It is about a third of PocketSmith's cheapest plan with both.
-- **Against Lunch Money,** the nearest paid product in spirit, Financy is cheaper and adds
+- **Against Lunch Money,** the nearest paid product in spirit, Pursekin is cheaper and adds
   self-hosting and offline use.
-- **Against Sure,** "Better" at $50 a year is close to Financy's $40, and Sure includes hosted bank
-  sync. Financy must show the household and currency difference plainly.
+- **Against Sure,** "Better" at $50 a year is close to Pursekin's $40, and Sure includes hosted bank
+  sync. Pursekin must show the household and currency difference plainly.
 - **Price rises in the last year** are a theme to use honestly (`needs.md`, rank 3). The examples:
   - Copilot now lists $18 a month, where third-party sites showed $13 a month or two ago.
   - Lunch Money's minimum reportedly rose to $60.
   - Monarch's top tier reportedly rose in May 2026.
 
-## Comparison pages for Financy, ranked
+## Comparison pages for Pursekin, ranked
 
 **Signals used.**
 
@@ -110,21 +110,21 @@ What it shows:
   mean an active search.
 - **Pages that already rank:** which competitors or review sites publish a page for the same
   query.
-- **Fit:** how directly Financy answers the searcher's reason to leave.
+- **Fit:** how directly Pursekin answers the searcher's reason to leave.
 - **Reddit thread counts are missing:** Reddit refuses automated readers, and I did not work around
   that. A "… reddit" suggestion is used as a proxy.
 
-| Rank | Page | Autocomplete evidence | Who already ranks | Why Financy fits |
+| Rank | Page | Autocomplete evidence | Who already ranks | Why Pursekin fits |
 | --- | --- | --- | --- | --- |
-| 1 | **Firefly III alternative** (planned: for couples) | "firefly iii alternative self hosted", "… reddit", "… price"; German "firefly iii alternativen" | [beancount.io](https://beancount.io/compare/firefly-iii-alternatives), [openalternative](https://openalternative.co/firefly-iii), [alternativeto](https://alternativeto.net/software/firefly-iii/) | same self-hosting audience; Financy adds sharing and reliable rates |
-| 2 | **YNAB alternative** (planned: for multiple currencies) | "ynab alternative free / open source / self hosted / reddit / canada / australia"; "does ynab support multiple currencies"; "ynab multi currency plugin" | [Monarch](https://www.monarch.com/compare/ynab-alternative), [Lunch Money](https://lunchmoney.app/compare/ynab-alternative), [beancount.io](https://beancount.io/compare/ynab-alternatives) | the largest query; currencies and price are Financy's answer |
+| 1 | **Firefly III alternative** (planned: for couples) | "firefly iii alternative self hosted", "… reddit", "… price"; German "firefly iii alternativen" | [beancount.io](https://beancount.io/compare/firefly-iii-alternatives), [openalternative](https://openalternative.co/firefly-iii), [alternativeto](https://alternativeto.net/software/firefly-iii/) | same self-hosting audience; Pursekin adds sharing and reliable rates |
+| 2 | **YNAB alternative** (planned: for multiple currencies) | "ynab alternative free / open source / self hosted / reddit / canada / australia"; "does ynab support multiple currencies"; "ynab multi currency plugin" | [Monarch](https://www.monarch.com/compare/ynab-alternative), [Lunch Money](https://lunchmoney.app/compare/ynab-alternative), [beancount.io](https://beancount.io/compare/ynab-alternatives) | the largest query; currencies and price are Pursekin's answer |
 | 3 | **Actual Budget alternative** (planned: with multiple currencies) | "actual budget alternative self hosted / open source / reddit", "actual budget gocardless alternative", "actual budget multi currency support", "actual budget foreign currency" | [Lunch Money](https://lunchmoney.app/compare/actual-budget-alternative), [beancount.io](https://beancount.io/compare/beancount-vs-actual-budget) | currencies; **re-check before publishing**, since Actual's currency PR (#9356) is open |
 | 4 | **Monarch Money alternative for Europe** (new) | "monarch money alternative for europe", "monarch money uk alternative", "… cheaper alternative", "… open source alternative", "does monarch money support multiple currencies" | [Lunch Money](https://lunchmoney.app/compare/monarch-alternative), [beancount.io](https://beancount.io/compare/monarch-alternatives) | Europe, currencies, a third of the price |
-| 5 | **Firefly III vs Actual Budget vs Sure** (new, a neutral guide with Financy as the fourth column) | "firefly iii vs actual budget" (the top "vs" suggestion for both), "actual budget vs firefly iii vs sure", "firefly iii vs sure", "actual budget vs sure" | [beancount.io blog](https://beancount.io/blog/2026/07/26/firefly-iii-vs-actual-budget-self-hosted-open-source-budgeting-guide) | the decision every self-hoster faces; answer engines quote such tables |
+| 5 | **Firefly III vs Actual Budget vs Sure** (new, a neutral guide with Pursekin as the fourth column) | "firefly iii vs actual budget" (the top "vs" suggestion for both), "actual budget vs firefly iii vs sure", "firefly iii vs sure", "actual budget vs sure" | [beancount.io blog](https://beancount.io/blog/2026/07/26/firefly-iii-vs-actual-budget-self-hosted-open-source-budgeting-guide) | the decision every self-hoster faces; answer engines quote such tables |
 | 6 | **Copilot Money alternative for Android and Europe** (new) | "copilot money alternative for android / europe / uk / canada", "copilot money free alternative reddit", "… open source alternative" | [beancount.io](https://beancount.io/compare/copilot-alternatives) | web and Android, households now, and the fresh price rise |
 | 7 | **Multi-currency budget app** (category question page) | "budget app multiple currencies reddit / at once / in one account", "best multi-currency budget app", "personal finance app multiple currencies" | Lunch Money's [multi-currency page](https://lunchmoney.app/features/multicurrency); vendor blogs such as getfinny.app | the core promise, stated as the searcher types it |
 | 8 | **Budget app for couples / family budget app** (category) | "budget app for couples free / reddit / to share", "budgeting app for couples with separate accounts", "family budget app multiple users free"; German "haushaltsbuch app für paare ohne kontoanbindung" | many listicles | the partner persona; the German query fits manual entry exactly |
-| 9 | **Sure vs Financy, or Maybe Finance alternative** (new) | "maybe finance alternative", "… reddit"; "sure finance github" | none found | the nearest rival; Maybe's former users still search |
+| 9 | **Sure vs Pursekin, or Maybe Finance alternative** (new) | "maybe finance alternative", "… reddit"; "sure finance github" | none found | the nearest rival; Maybe's former users still search |
 | 10 | **Zenmoney and CoinKeeper alternative** (Russian, new) | "дзен мани альтернатива", "zenmoney альтернатива google play", "coinkeeper альтернатива на пк", "дзен мани или coinkeeper" | none found | Russian-speaking expats; Zenmoney's EU sync rests on GoCardless |
 | 11 | **Toshl, Wallet and Spendee alternatives** (one page each, later) | "toshl alternatives reddit", "wallet budgetbakers alternative free / reddit", "spendee alternatives free / reddit" | none found | the same multi-currency mobile users; small volume |
 | 12 | **Finanzguru and MoneyMoney alternatives** (German, later) | "finanzguru alternative open source / self hosted / kostenlos", "moneymoney alternative linux / windows" | none found | German self-hosters; MoneyMoney is Mac-only |
@@ -168,9 +168,9 @@ from day one, with a 5-day refund. [Why not just AI](https://antonshubin.com/why
 shows the process: a separate reviewer with a security review, agent rules public in
 spy4x/dotfiles, and a public track record.
 
-**Suggested answer for Financy,** one short section on `/pricing` and the self-hosting page:
+**Suggested answer for Pursekin,** one short section on `/pricing` and the self-hosting page:
 
-1. The code is AGPL on GitHub. If Financy stops, anyone can run it, as Sure's community did after
+1. The code is AGPL on GitHub. If Pursekin stops, anyone can run it, as Sure's community did after
    Maybe.
 2. The cloud runs the same code you can self-host. Moving is an export and an import, and the docs
    show the one command.

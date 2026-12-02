@@ -10,7 +10,7 @@ import type { MovableAggregate, MoveAllContext } from "@server/groups/movable.ts
  * go with the source household.
  *
  * The target keeps its own default: when it has one, the moved accounts arrive without the flag.
- * The target's caps, Financy's own (`ACCOUNT_MAX_PER_GROUP`) and its plan's `maxAccounts`, are
+ * The target's caps, Pursekin's own (`ACCOUNT_MAX_PER_GROUP`) and its plan's `maxAccounts`, are
  * counted after the move, under the lock on the target that an `account.create` there waits for. A
  * move that would pass one is refused whole, with `ACCOUNT_LIMIT_REACHED` or the plan's
  * `PLAN_LIMIT_REACHED`, and the caller's transaction takes everything back.

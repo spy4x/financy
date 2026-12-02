@@ -28,7 +28,7 @@ import {
 } from "./handlers.ts"
 
 /**
- * Financy's own plan catalog over the repeating rule commands: a household without the paid plan
+ * Pursekin's own plan catalog over the repeating rule commands: a household without the paid plan
  * keeps editing, skipping and deleting its rules but adds none and brings none back, the Household
  * plan has no cap, and with billing off nothing is capped.
  */
@@ -88,7 +88,7 @@ function stack(
 const createCommand = () =>
   new RecurringRuleCreateCommand({ actor, groupId, id: uuidV7(), ...fields })
 
-describe(`repeating rules under Financy's plans`, () => {
+describe(`repeating rules under Pursekin's plans`, () => {
   it(`refuses a new rule in a household without the paid plan`, async () => {
     const s = stack(FREE_PLAN_ID)
     await expect(s.commands.execute(createCommand())).rejects.toThrow(PlanError)

@@ -45,7 +45,7 @@ The ZIP has three kinds of file:
 
 A group's owner downloads the group's own spreadsheets apart from this, from the group's "More
 actions" menu: one CSV per aggregate, also in UTF-8 with a byte order mark, its headings in the
-person's language ([Make it exportable](aggregate-lifecycle.md#make-it-exportable)). Financy adds
+person's language ([Make it exportable](aggregate-lifecycle.md#make-it-exportable)). Pursekin adds
 five:
 
 - `accounts.csv`: each live account with its starting balance and its balance today, the one the

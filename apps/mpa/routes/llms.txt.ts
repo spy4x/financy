@@ -11,14 +11,14 @@ import { SITE_PAGES, type SitePage } from "../pages.ts"
 import { define } from "../utils.ts"
 
 /**
- * The website for AI assistants (llmstxt.org): what Financy is, in the home page's entity sentence
+ * The website for AI assistants (llmstxt.org): what Pursekin is, in the home page's entity sentence
  * and with its status, then every public page with its
  * description, on this website's own origin. The newsletter page is left out while subscriptions
  * are off, and the API reference while the notes are off. The published guides follow in a Docs section. The blog's live posts follow in a section of their own, which is left out while no post
  * is live or the API cannot answer. A Catalog section names the catalog's page and each category's,
  * and is left out while the catalog is off, has no published item, or the API cannot answer.
  */
-/** What Financy is and where it stands, in English: the summary under the title. */
+/** What Pursekin is and where it stands, in English: the summary under the title. */
 export const LLMS_SUMMARY = `${siteEnglishText().t(`HomeHero.title`)} ` +
   `Status: being rebuilt, not ready to use yet.`
 

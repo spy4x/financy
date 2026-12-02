@@ -109,7 +109,7 @@ function Hero(): JSX.Element {
 }
 
 /**
- * `/features`: what works in Financy today, each with what people notice, what a developer gets
+ * `/features`: what works in Pursekin today, each with what people notice, what a developer gets
  * and a link to the code, a feature with a page of its own linking to it, then the questions.
  */
 export default define.page(function Features({ state }) {

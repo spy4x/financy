@@ -61,9 +61,9 @@ Deno.test("history format: a zip, Firefly III's header and YNAB's header are tol
   expect(detectHistoryFormat(encode(`Date,Amount\n2024-01-01,1\n`))).toBe(`unknown`)
 })
 
-Deno.test("history read: a file of no app Financy reads is refused, quoting nothing from it", async () => {
+Deno.test("history read: a file of no app Pursekin reads is refused, quoting nothing from it", async () => {
   const error = await refusalOf(encode(`Secret,Columns\n1,2\n`))
-  expect(error).toContain(`not an export Financy reads`)
+  expect(error).toContain(`not an export Pursekin reads`)
   expect(error).not.toContain(`Secret`)
 })
 
@@ -229,7 +229,7 @@ Deno.test("history read: an Actual Budget database that inflates past 32 MiB is 
   const bomb = zipSync({ "db.sqlite": new Uint8Array(ACTUAL_DATABASE_MAX_BYTES + 1) })
   expect(bomb.length).toBeLessThan(APP_HISTORY_IMPORT_KIND.maxBytes)
   const error = await refusalOf(bomb)
-  expect(error).toContain(`larger than Financy reads`)
+  expect(error).toContain(`larger than Pursekin reads`)
 })
 
 Deno.test("history read: two Actual Budget reads at once run one after the other", async () => {

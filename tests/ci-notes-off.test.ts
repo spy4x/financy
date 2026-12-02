@@ -1,6 +1,6 @@
 /// <reference lib="deno.ns" />
 /**
- * Financy runs with Seed's notes example off (`NOTES=false`, `SPA_NOTES=false`), so a pull request
+ * Pursekin runs with Seed's notes example off (`NOTES=false`, `SPA_NOTES=false`), so a pull request
  * must run `e2e/notes-off.e2e.ts` on a stack started that way. The spec skips on any other stack,
  * so a command without both variables would show green and check nothing. Seed's CI never runs it.
  */

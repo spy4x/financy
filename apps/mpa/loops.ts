@@ -1,5 +1,5 @@
 /**
- * The website's feature loops: short silent clips of Financy's real app, recorded once, in the
+ * The website's feature loops: short silent clips of Pursekin's real app, recorded once, in the
  * light theme, by `deno task loops` (`screenshots/loops.ts`), and shown in both page themes. The
  * clips are in `media/video/` (served by `routes/video/[file].ts`), the posters in `static/video/`.
  */

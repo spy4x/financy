@@ -22,7 +22,7 @@ export function createAdminTransfersRoutes(
     .get(`/transfers`, dependencies.limit, async (c) => c.json(await dependencies.read()))
 }
 
-/** The transfers module: Financy's transfers counted across every household. */
+/** The transfers module: Pursekin's transfers counted across every household. */
 export const transfersAdminModule: AdminApiModule = {
   id: `transfers`,
   routes: ({ sql, limit }) =>

@@ -1,6 +1,6 @@
-# Music for the Financy demo video
+# Music for the Pursekin demo video
 
-`music.opus` is the music the Financy demo video's encoder lays under the video. No other video of
+`music.opus` is the music the Pursekin demo video's encoder lays under the video. No other video of
 the owner's uses this track.
 
 - Title: Sakura

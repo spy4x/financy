@@ -118,7 +118,7 @@ export class PostgresAccountRepository implements AccountRepository {
   }
 
   /**
-   * Refuses a write that just added a live account to a household past its caps: Financy's own
+   * Refuses a write that just added a live account to a household past its caps: Pursekin's own
    * (`ACCOUNT_MAX_PER_GROUP`) and the plan's `allowance`. It runs after the write, under the lock
    * on the household that every other account write takes.
    */

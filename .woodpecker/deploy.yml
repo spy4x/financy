@@ -12,7 +12,7 @@
 # Docker socket, no privileged step.
 #
 # After production, the same step deploys the public demo (`infra/envs/.env.demo`, project
-# `financy-demo`, docs/demo.md) to its own directory on the same server, with the same two keys. A
+# `pursekin-demo`, docs/demo.md) to its own directory on the same server, with the same two keys. A
 # failed production deploy stops the step, so the demo never runs ahead of production.
 #
 # Every runtime variable is written `$$`, so Woodpecker leaves it for the shell. The image is

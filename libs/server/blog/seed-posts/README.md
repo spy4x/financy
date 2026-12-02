@@ -2,7 +2,7 @@
 
 <!-- Seed's own site: see docs/start-a-product.md -->
 
-This folder held the posts of seedsaas.com's blog. Financy deleted them
+This folder held the posts of seedsaas.com's blog. Pursekin deleted them
 ([docs/start-a-product.md](../../../../docs/start-a-product.md)) and writes its own posts in the
 admin app, so it holds no post. `.seed/skip` keeps Seed's later posts, covers and cards out of a
 sync, and `seed-posts.test.ts` fails if a post file comes back.

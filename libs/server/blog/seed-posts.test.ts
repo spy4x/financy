@@ -48,8 +48,8 @@ function folder(files: [string, string][]) {
 }
 
 describe(`Seed's post files`, () => {
-  it(`reads Financy's empty seed-posts/ as no posts, so a Seed sync brought none`, async () => {
-    // Financy writes its posts in the admin app; Seed's files stay out (`.seed/skip`).
+  it(`reads Pursekin's empty seed-posts/ as no posts, so a Seed sync brought none`, async () => {
+    // Pursekin writes its posts in the admin app; Seed's files stay out (`.seed/skip`).
     await expect(readSeedPosts(denoFileSystem)).resolves.toEqual([])
   })
 
