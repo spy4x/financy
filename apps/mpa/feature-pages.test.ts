@@ -137,7 +137,9 @@ describe("the feature pages", () => {
       expect(onThisPage(html), page.slug).toContain(`limits`)
       expect(limits.match(/<li/g)?.length, page.slug).toBe(notYet.length)
       const links = [
-        ...limits.matchAll(/href="(https:\/\/github\.com\/spy4x\/(?:pursekin|seed)\/issues\/\d+)"/g),
+        ...limits.matchAll(
+          /href="(https:\/\/github\.com\/spy4x\/(?:pursekin|seed)\/issues\/\d+)"/g,
+        ),
       ].map((match) => match[1])
       expect(links, page.slug).toEqual(notYet.flatMap(({ issue }) => issue ? [issue] : []))
     }
