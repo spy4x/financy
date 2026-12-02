@@ -2207,6 +2207,9 @@ export default {
     "毎日のジョブが16:00 UTCに取得します。今すぐ取得するには、ジョブで「Exchange rates」を実行してください。",
   "AdminRates.loadError": "レートを読み込めませんでした。接続を確認して、もう一度お試しください。",
   "AdminRates.coinsTitle": "暗号資産の価格",
+  "AdminRates.coinsOffTitle": "暗号資産の価格はオフです",
+  "AdminRates.coinsOffText":
+    "CoinGeckoのキーが設定されていないため、新しい価格は取得されません。オンにする方法は為替レートのガイドにあります。",
   "AdminRates.coinPrice": "{date}時点で{price}",
   "AdminRates.coinFetched": "{time}に取得",
   "AdminRates.coinsUnpriced":

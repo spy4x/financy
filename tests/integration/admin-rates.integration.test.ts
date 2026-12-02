@@ -45,13 +45,13 @@ async function store(sql: postgres.Sql, quote: string, date: string, source: str
 
 Deno.test("admin rates: a server with no rates and no fallback shows seven empty days", async () => {
   await withSchema(async (sql) => {
-    expect(await readAdminRates(sql, MONDAY, null)).toEqual({
+    expect(await readAdminRates(sql, MONDAY, null, false)).toEqual({
       lastRun: null,
       fetches: [],
       missing: { date: `2026-11-02`, currencies: [] },
       fallback: null,
       days: DAYS.map((date) => ({ date, rows: [] })),
-      coins: { prices: [], unpriced: [], calls: { used: 0, cap: 10_000, resetsOn: `2026-12-01` } },
+      coins: { prices: [], unpriced: [], calls: null },
     })
   })
 })
@@ -82,7 +82,7 @@ Deno.test("admin rates: the page shows the last run, each source's fetch, the cu
           ${new Date(`2026-11-01T16:00:00Z`)}, 'RatesFetchError')
     `
 
-    const page = await readAdminRates(sql, MONDAY, 10)
+    const page = await readAdminRates(sql, MONDAY, 10, true)
     expect(page.lastRun).toEqual({ at: `2026-11-01T16:00:00.000Z`, failed: true })
     expect(page.fetches.toSorted((a, b) => a.source.localeCompare(b.source))).toEqual([
       { source: RATE_SOURCES.fallback, fetchedAt: FETCHED.toISOString(), count: 1 },
@@ -120,7 +120,7 @@ Deno.test("admin rates: the page shows each stored coin price, the coins in use 
     await rates.reserveCall(COIN_PRICE_SOURCE, `2026-11-01`, 10)
     await rates.reserveCall(COIN_PRICE_SOURCE, `2026-10-01`, 10)
 
-    expect((await readAdminRates(sql, MONDAY, null)).coins).toEqual({
+    expect((await readAdminRates(sql, MONDAY, null, true)).coins).toEqual({
       prices: [
         { coin: `BTC`, price: `69608.45`, date: `2026-11-02`, fetchedAt: FETCHED.toISOString() },
       ],

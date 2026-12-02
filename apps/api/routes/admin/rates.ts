@@ -26,5 +26,8 @@ export function createAdminRatesRoutes(
 export const ratesAdminModule: AdminApiModule = {
   id: `rates`,
   routes: ({ sql, limit, now, rates }) =>
-    createAdminRatesRoutes({ limit, read: () => readAdminRates(sql, now(), rates.fallbackCap) }),
+    createAdminRatesRoutes({
+      limit,
+      read: () => readAdminRates(sql, now(), rates.fallbackCap, rates.coinPrices),
+    }),
 }

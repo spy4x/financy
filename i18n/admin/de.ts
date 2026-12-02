@@ -2358,6 +2358,9 @@ export default {
   "AdminRates.loadError":
     "Die Kurse konnten nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal.",
   "AdminRates.coinsTitle": "Krypto-Preise",
+  "AdminRates.coinsOffTitle": "Krypto-Preise sind aus",
+  "AdminRates.coinsOffText":
+    "Es ist kein CoinGecko-Schlüssel gesetzt, also werden keine neuen Preise abgerufen. Wie du sie einschaltest, steht in der Anleitung zu Wechselkursen.",
   "AdminRates.coinPrice": "{price} am {date}",
   "AdminRates.coinFetched": "Abgerufen {time}",
   "AdminRates.coinsUnpriced":

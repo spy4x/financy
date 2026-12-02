@@ -2501,6 +2501,9 @@ export default {
     "Ежедневная задача получает их в 16:00 UTC. Чтобы получить их сейчас, запустите «Exchange rates» в разделе «Задачи».",
   "AdminRates.loadError": "Не удалось загрузить курсы. Проверьте подключение и попробуйте ещё раз.",
   "AdminRates.coinsTitle": "Цены криптовалют",
+  "AdminRates.coinsOffTitle": "Цены криптовалют выключены",
+  "AdminRates.coinsOffText":
+    "Ключ CoinGecko не задан, поэтому новые цены не загружаются. Как их включить, написано в руководстве по курсам валют.",
   "AdminRates.coinPrice": "{price} на {date}",
   "AdminRates.coinFetched": "Получено {time}",
   "AdminRates.coinsUnpriced":

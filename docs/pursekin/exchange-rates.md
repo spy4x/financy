@@ -30,7 +30,8 @@ A crypto account holds a listed coin (`COINS` in `libs/domain/money/+lib.ts`). W
 `RATES_COINGECKO_KEY` set, the same `rates.fetch` job first asks
 [CoinGecko](https://www.coingecko.com) for today's price in euros of each listed coin an account
 holds (a deleted account or group does not count, an archived account does). `RATES_COINGECKO_PLAN`
-is `demo` (the default) or `pro`.
+is `demo` (the default) or `pro`. Without a key, the admin's Exchange rates page says coin prices
+are off; the API gets only `RATES_COINGECKO_ON`, set by compose, never the key.
 
 - **Only today's price is kept.** `coin_prices` holds one row per coin, replaced each day, never a
   history. A coin no account holds loses its row. CoinGecko's terms ask for stored prices to be
