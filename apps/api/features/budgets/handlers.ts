@@ -5,6 +5,7 @@ import {
   assertCanSetBudgetMethod,
   assertCanWriteBudgets,
   type Budget,
+  type BudgetCategory,
   type BudgetLimit,
   BudgetMethod,
   budgetMethodAt,
@@ -215,7 +216,7 @@ export function createBudgetMonthHandler(
     const start = envelopeRunStart(methods, month)
     if (start === null) return { budgets: read }
     return {
-      budgets: await withEnvelopes(read, start, today, {
+      budgets: await withEnvelopes(read, categories, start, today, {
         ...dependencies,
         groupId: data.groupId,
       }),
@@ -264,10 +265,12 @@ export function createBudgetWidgetHandler(
 /**
  * Adds the envelopes to a month read: the run's assignments, moves and ledger, each in one read
  * from `start` to the month, then {@link envelopeMonth}. A month's assignments and moves convert
- * at the rate of its last day, or of `today` while it runs, as a parent's limit does.
+ * at the rate of its last day, or of `today` while it runs, as a parent's limit does. The run
+ * covers every expense category, archived ones included, so archiving one changes no month.
  */
 async function withEnvelopes(
   read: BudgetMonth,
+  categories: readonly BudgetCategory[],
   start: string,
   today: string,
   dependencies: BudgetHandlerDependencies & { groupId: string },
@@ -285,11 +288,7 @@ async function withEnvelopes(
   })
   const envelopes = await envelopeMonth({
     baseCurrency: read.baseCurrency,
-    categories: read.rows.map((row) => ({
-      id: row.categoryId,
-      parentId: row.parentId,
-      archived: false,
-    })),
+    categories,
     months,
     assignments,
     moves,
@@ -299,5 +298,6 @@ async function withEnvelopes(
     rows: read.rows.map((row) => ({ ...row, envelope: envelopes.envelopes.get(row.categoryId) })),
     readyToAssign: envelopes.readyToAssign,
     envelopeLeftOut: envelopes.leftOut,
+    archivedEnvelopes: envelopes.archived,
   }
 }

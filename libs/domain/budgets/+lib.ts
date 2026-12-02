@@ -505,6 +505,18 @@ export interface BudgetMonth {
   readyToAssign?: number | null
   /** Under envelopes only: currencies the envelope figures left out for lack of a rate (R8). */
   envelopeLeftOut?: string[]
+  /**
+   * Under envelopes only: each archived category whose envelope, with its children's, has a figure
+   * other than zero this month, in the categories' order. Archiving never changes a month's
+   * figures, so what such an envelope still holds stays in view; one that is all zeros is left out.
+   */
+  archivedEnvelopes?: ArchivedEnvelope[]
+}
+
+/** An archived category's envelope in an envelope month. */
+export interface ArchivedEnvelope {
+  categoryId: string
+  envelope: BudgetEnvelope
 }
 
 /**
@@ -826,8 +838,10 @@ export interface EnvelopeRunMonth {
 
 /** The envelopes of the last month of a run. */
 export interface EnvelopeMonth {
-  /** Each listed category's envelope, a parent's with its children's. */
+  /** Each category's envelope, archived ones included, a parent's with its children's. */
   envelopes: Map<string, BudgetEnvelope>
+  /** The archived categories whose envelope has a figure other than zero, in the given order. */
+  archived: ArchivedEnvelope[]
   readyToAssign: number | null
   leftOut: string[]
 }
@@ -849,6 +863,9 @@ interface EnvelopeSums {
  * next one at zero, and the excess comes out of the next month's ready to assign: last month's,
  * plus income, less everything assigned, less last month's overspending. The run's first month
  * starts from zero.
+ *
+ * `categories` are every expense category, archived ones included, so archiving one changes no
+ * month: its assignments still count against ready to assign and its balance still rolls over.
  *
  * Every figure is in `baseCurrency`. An assignment or a move in another currency is converted at
  * its month's `rateDate`; one with no rate is left out and its currency named, never counted at a
@@ -951,7 +968,18 @@ export async function envelopeMonth(
       available: total("available"),
     })
   }
-  return { envelopes, readyToAssign: safe(readyToAssign), leftOut: [...leftOut].sort() }
+  const archived = categories.flatMap((category) => {
+    const envelope = category.archived ? envelopes.get(category.id) : undefined
+    return envelope && Object.values(envelope).some((figure) => figure !== 0)
+      ? [{ categoryId: category.id, envelope }]
+      : []
+  })
+  return {
+    envelopes,
+    archived,
+    readyToAssign: safe(readyToAssign),
+    leftOut: [...leftOut].sort(),
+  }
 }
 // #endregion Month
 
