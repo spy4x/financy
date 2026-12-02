@@ -1644,6 +1644,8 @@ AdminRates.coinPrice	60738f9db53d244f
 AdminRates.coinsCapped	604ffc96dfabf35b
 AdminRates.coinsCredit	41241791667d1bc9
 AdminRates.coinsNone	23782f0bcd2c308a
+AdminRates.coinsOffText	7656a3841ec22bdb
+AdminRates.coinsOffTitle	2ca628dc20575843
 AdminRates.coinsTitle	7de02c4b83297ce0
 AdminRates.coinsUnpriced	c0101de1472e6ba9
 AdminRates.currencies	d079ee92c1cb3559

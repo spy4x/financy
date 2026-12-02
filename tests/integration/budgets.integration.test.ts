@@ -805,6 +805,92 @@ Deno.test("budget methods and moves against Postgres", async (t) => {
         expect(december).toMatchObject({ readyToAssign: 48000, methodVersion: null })
       },
     )
+
+    await t.step(
+      "reads every envelope month as before once a category with a positive balance is archived (#212)",
+      async () => {
+        const h = await household(sql)
+        const gifts = await h.category("Gifts", CategoryKind.EXPENSE)
+        const { transactions, entry } = await ledgerOf(sql, h)
+        await budgets.setMethod(
+          {
+            groupId: h.groupId,
+            month: "2026-11",
+            method: BudgetMethod.ENVELOPES,
+            expectedVersion: null,
+          },
+          h.owner,
+        )
+        for (const [categoryId, amount] of [[h.food, 10000], [h.groceries, 8000], [gifts, 5000]]) {
+          await budgets.set({
+            groupId: h.groupId,
+            categoryId: categoryId as string,
+            month: "2026-11",
+            amount: amount as number,
+            currency: "USD",
+            expectedVersion: null,
+          }, h.editor)
+        }
+        await entry(h.salary, TransactionKind.INCOME, 50000, "2026-11-01")
+        await entry(h.groceries, TransactionKind.EXPENSE, 3000, "2026-11-10")
+        await entry(gifts, TransactionKind.EXPENSE, 1000, "2026-12-02")
+        const handler = createBudgetMonthHandler({
+          budgets,
+          groups: {
+            roleOf: async (groupId, userId) =>
+              (await h.repository.getForMember(groupId, userId))?.role ?? null,
+          },
+          settings: { get: () => Promise.resolve({ baseCurrency: "USD" }) },
+          ledger: (groupId, currency, from, to) => transactions.ledger(groupId, currency, from, to),
+          ledgerMonths: (groupId, currency, from, to) =>
+            transactions.ledgerMonths(groupId, currency, from, to),
+          rate: () => Promise.resolve(null),
+          now: () => new Date("2026-12-10T12:00:00Z"),
+        })
+        const read = async (month: string) =>
+          (await handler(
+            new BudgetMonthQuery({
+              actor: { userId: h.viewer, userMfa: UserMFAStatus.NOT_CONFIGURED } as never,
+              groupId: h.groupId,
+              month,
+            }),
+          )).budgets
+        /** A month's envelope figures by category, and its ready to assign. */
+        const figures = (month: Awaited<ReturnType<typeof read>>) => ({
+          readyToAssign: month.readyToAssign,
+          envelopes: Object.fromEntries([
+            ...month.rows.map((row) => [row.categoryId, row.envelope]),
+            ...(month.archivedEnvelopes ?? []).map((held) => [held.categoryId, held.envelope]),
+          ]),
+        })
+        const before = [figures(await read("2026-11")), figures(await read("2026-12"))]
+
+        for (const id of [gifts, h.groceries]) {
+          await h.categories.archive(
+            { groupId: h.groupId, id, expectedVersion: 1, archived: true, allowance: null },
+            h.owner,
+          )
+        }
+        const november = await read("2026-11")
+        const december = await read("2026-12")
+
+        expect([figures(november), figures(december)]).toEqual(before)
+        // 500 earned, 230 assigned; Gifts still holds 40 and Groceries 50, Food 150 with Groceries'.
+        expect(december.readyToAssign).toBe(27000)
+        expect(december.rows.map((row) => row.categoryId)).toEqual([h.food])
+        expect(december.archivedEnvelopes).toEqual([
+          {
+            categoryId: gifts,
+            envelope: expect.objectContaining({ spent: 1000, available: 4000 }),
+          },
+          {
+            categoryId: h.groceries,
+            envelope: expect.objectContaining({ assigned: 0, available: 5000 }),
+          },
+        ])
+        expect(december.rows[0].envelope).toMatchObject({ available: 15000 })
+      },
+    )
   })
 })
 

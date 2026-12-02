@@ -2282,6 +2282,9 @@ export default {
     'The daily job fetches them at 16:00 UTC. To fetch them now, run "Exchange rates" in Jobs.',
   "AdminRates.loadError": "Couldn't load the rates. Check your connection and try again.",
   "AdminRates.coinsTitle": "Coin prices",
+  "AdminRates.coinsOffTitle": "Coin prices are off",
+  "AdminRates.coinsOffText":
+    "No CoinGecko key is set, so no new prices are fetched. The exchange rates guide says how to turn them on.",
   "AdminRates.coinPrice": "{price} on {date}",
   "AdminRates.coinFetched": "Fetched {time}",
   "AdminRates.coinsUnpriced":

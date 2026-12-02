@@ -2421,6 +2421,9 @@ export default {
   "AdminRates.loadError":
     "Não foi possível carregar as cotações. Verifique sua conexão e tente de novo.",
   "AdminRates.coinsTitle": "Preços de cripto",
+  "AdminRates.coinsOffTitle": "Preços de cripto desativados",
+  "AdminRates.coinsOffText":
+    "Nenhuma chave da CoinGecko está definida, então nenhum preço novo é obtido. O guia de cotações explica como ativá-los.",
   "AdminRates.coinPrice": "{price} em {date}",
   "AdminRates.coinFetched": "Obtido {time}",
   "AdminRates.coinsUnpriced":

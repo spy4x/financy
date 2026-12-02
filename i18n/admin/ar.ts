@@ -2609,6 +2609,9 @@ export default {
     "تجلبها المهمة اليومية في 16:00 UTC. لجلبها الآن، شغّل «Exchange rates» في المهام.",
   "AdminRates.loadError": "تعذّر تحميل الأسعار. تحقّق من اتصالك وحاول مرة أخرى.",
   "AdminRates.coinsTitle": "أسعار العملات الرقمية",
+  "AdminRates.coinsOffTitle": "أسعار العملات الرقمية متوقفة",
+  "AdminRates.coinsOffText":
+    "لم يُضبط مفتاح CoinGecko، لذا لا تُجلب أسعار جديدة. يشرح دليل أسعار الصرف كيفية تشغيلها.",
   "AdminRates.coinPrice": "{price} في {date}",
   "AdminRates.coinFetched": "جُلب {time}",
   "AdminRates.coinsUnpriced":

@@ -19,12 +19,14 @@ function dayOf(at: Date, days = 0): string {
 /**
  * Reads the admin's Exchange rates page at `now`. `fallbackCap` is the paid fallback's monthly
  * cap, or `null` while it is off; the API reads it from `RATES_FALLBACK_MONTHLY_CAP`, since the
- * key stays with the worker.
+ * key stays with the worker. `coinPrices` is whether CoinGecko's key is set
+ * ({@link readAdminCoinPrices}); while it is not, the snapshot's coin calls are `null`.
  */
 export async function readAdminRates(
   sql: postgres.Sql,
   now: Date,
   fallbackCap: number | null,
+  coinPrices: boolean,
 ): Promise<AdminRatesSnapshot> {
   const rates = new PostgresRateRepository(sql)
   const today = dayOf(now)
@@ -67,9 +69,20 @@ export async function readAdminRates(
     coins: {
       prices: prices.map((price) => ({ ...price, fetchedAt: price.fetchedAt.toISOString() })),
       unpriced: coins.filter((coin) => !priced.has(coin)),
-      calls: { used: coinCalls, cap: COIN_PRICE_MONTHLY_CAP, resetsOn: dayOf(nextMonth) },
+      calls: coinPrices
+        ? { used: coinCalls, cap: COIN_PRICE_MONTHLY_CAP, resetsOn: dayOf(nextMonth) }
+        : null,
     },
   }
+}
+
+/**
+ * Whether coin prices are on, as the API sees it: `RATES_COINGECKO_ON`, which compose sets to
+ * `on` while `RATES_COINGECKO_KEY` is set and leaves empty otherwise. The worker holds the key;
+ * the API learns only that one exists.
+ */
+export function readAdminCoinPrices(env: { get(name: string): string | undefined }): boolean {
+  return (env.get(`RATES_COINGECKO_ON`)?.trim() ?? ``) !== ``
 }
 
 /**

@@ -701,6 +701,7 @@ describe("a month of envelopes", () => {
     assignments?: BudgetAssignment[]
     moves?: BudgetMoveTotal[]
     rates?: Record<string, string>
+    categories?: BudgetCategory[]
   }) {
     const lookup: EntryRateLookup = (base, quote, date) => {
       const value = input.rates?.[`${base}:${quote}:${date}`]
@@ -714,7 +715,7 @@ describe("a month of envelopes", () => {
     }, lookup)
     return await envelopeMonth({
       baseCurrency: "EUR",
-      categories: CATEGORIES,
+      categories: input.categories ?? CATEGORIES,
       months: ledgers.map((ledger) => ({
         month: ledger.from.slice(0, 7),
         ledger,
@@ -819,6 +820,45 @@ describe("a month of envelopes", () => {
     expect(december.envelopes.get(groceries)).toMatchObject({ available: 0 })
     expect(december.envelopes.get(food)).toMatchObject({ available: 10000 })
     expect(december.readyToAssign).toBe(-16000)
+  })
+
+  it("reads every month as before when a category with a positive balance is archived (#212)", async () => {
+    const input = {
+      rows: [earned(100000), spent(rent, 10000), spent(groceries, 2000, "EUR", "2026-12-05")],
+      assignments: [assigned(rent, 30000), assigned(groceries, 5000), assigned(food, 1000)],
+    }
+    const months = ["2026-11", "2026-12"]
+    const before = await Promise.all(months.map((to) => run({ ...input, to })))
+    const after = await Promise.all(
+      months.map((to) => run({ ...input, to, categories: archiving(rent, groceries) })),
+    )
+
+    for (const [index, month] of after.entries()) {
+      expect(month.readyToAssign).toBe(before[index].readyToAssign)
+      expect(month.envelopes).toEqual(before[index].envelopes)
+    }
+    expect(after[1].readyToAssign).toBe(64000)
+    // Rent still holds 200 and Groceries 30, and Food's envelope still counts Groceries'.
+    expect(after[1].archived).toEqual([
+      { categoryId: groceries, envelope: before[1].envelopes.get(groceries) },
+      { categoryId: rent, envelope: before[1].envelopes.get(rent) },
+    ])
+    expect(after[1].envelopes.get(food)).toMatchObject({ spent: 2000, available: 4000 })
+    expect(before[1].archived).toEqual([])
+  })
+
+  it("leaves out an archived envelope whose every figure is zero", async () => {
+    const input = {
+      rows: [spent(rent, 10000)],
+      assignments: [assigned(rent, 10000)],
+      categories: archiving(rent, cafes),
+    }
+
+    const november = await run(input)
+    const december = await run({ ...input, to: "2026-12" })
+
+    expect(november.archived.map((held) => held.categoryId)).toEqual([rent])
+    expect(december.archived).toEqual([])
   })
 
   it("makes every figure null when a sum in the run is past the safe range", async () => {

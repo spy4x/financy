@@ -924,8 +924,10 @@ services:
       - TELEGRAM_POLLING=${TELEGRAM_POLLING:-}
       - TELEGRAM_API_URL=${TELEGRAM_API_URL:-}
       # The admin's rates page shows the fallback's calls this month against its cap. The API never
-      # calls a rate source, so it gets no key.
+      # calls a rate source, so it gets no key. For coin prices it gets only `on` while CoinGecko's
+      # key is set, and nothing otherwise.
       - RATES_FALLBACK_MONTHLY_CAP=${RATES_FALLBACK_MONTHLY_CAP:-}
+      - RATES_COINGECKO_ON=${RATES_COINGECKO_KEY:+on}
       # The AI review (docs/settings.md, "AI"): off while AI_PROVIDER is empty. Only the API calls
       # the provider, so only it receives the key.
       - AI_PROVIDER=${AI_PROVIDER:-}

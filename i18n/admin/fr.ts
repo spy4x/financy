@@ -2448,6 +2448,9 @@ export default {
     "La tâche quotidienne les récupère à 16 h 00 UTC. Pour les récupérer maintenant, lancez « Exchange rates » dans Tâches.",
   "AdminRates.loadError": "Impossible de charger les taux. Vérifiez votre connexion et réessayez.",
   "AdminRates.coinsTitle": "Prix des crypto",
+  "AdminRates.coinsOffTitle": "Les prix des crypto sont désactivés",
+  "AdminRates.coinsOffText":
+    "Aucune clé CoinGecko n’est définie, donc aucun nouveau prix n’est récupéré. Le guide des taux de change explique comment les activer.",
   "AdminRates.coinPrice": "{price} le {date}",
   "AdminRates.coinFetched": "Récupéré {time}",
   "AdminRates.coinsUnpriced":
