@@ -327,14 +327,16 @@ An export leaves both new columns out; a move between households keeps them.
 A household's `payee_memory` table (`libs/server/transactions/payee-memory.ts`) holds, per payee,
 the category it chose last. The payee's key is `payeeKey` from `@spy4x/bank-statements` (lower
 case, spacing collapsed, card and reference numbers removed), cut to 200 characters. A payee with
-an empty key is never remembered or looked up.
+an empty key, or a key holding a control or invisible character (the row's own check sees only the
+payee's first 500 characters), is never remembered or looked up.
 
 - **Review.** Each row left to save gets the remembered category of its payee as its `category`
   suggestion, when that category is not archived and fits the row's sign. A person's own choice
   overrides it. All rows are looked up in one query, scoped to the household.
 - **Save.** Each saved row with a `category` choice, suggested or picked, remembers that category
   for its payee, the last row of a payee winning, as one batched upsert in the save's
-  transaction. A row that took the upload's default category remembers nothing. Cancel, a refused
+  transaction. A row that took the upload's default category remembers nothing, and neither does
+  a choice of an archived category: the entry is saved with it, as any entry may be. Cancel, a refused
   save and a preview write nothing.
 - **Undo** leaves the memory as it is.
 - **Elsewhere.** The memory goes into a household's export file (`payeeMemory`), moves with "move

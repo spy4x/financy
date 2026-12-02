@@ -323,12 +323,14 @@ export class PostgresTransactionRepository implements TransactionRepository {
     return await this.sql.begin(async (transaction: postgres.TransactionSql) => {
       const repository = new PostgresTransactionRepository(transaction, this.rates)
       await assertWriterNow(transaction, input.groupId, actorId)
+      // A person's own delete is not an import's: the import's Undo never brings the entry back.
       const [row] = await transaction<{ id: string }[]>`
         UPDATE transactions
         SET deleted_at = CURRENT_TIMESTAMP,
             version = version + 1,
             updated_by_user_id = ${actorId},
-            updated_at = CURRENT_TIMESTAMP
+            updated_at = CURRENT_TIMESTAMP,
+            replaced_by_import_id = NULL
         WHERE id = ${input.id} AND group_id = ${input.groupId} AND deleted_at IS NULL
           AND version = ${input.expectedVersion}
         RETURNING id
@@ -355,12 +357,15 @@ export class PostgresTransactionRepository implements TransactionRepository {
     return await this.sql.begin(async (transaction: postgres.TransactionSql) => {
       const repository = new PostgresTransactionRepository(transaction, this.rates)
       const role = await assertWriterNow(transaction, input.groupId, actorId)
+      // Restored by hand, the entry no longer waits on the import that replaced it, so a later
+      // delete by hand is not undone by that import's Undo.
       const [row] = await transaction<{ id: string }[]>`
         UPDATE transactions
         SET deleted_at = NULL,
             version = version + 1,
             updated_by_user_id = ${actorId},
-            updated_at = CURRENT_TIMESTAMP
+            updated_at = CURRENT_TIMESTAMP,
+            replaced_by_import_id = NULL
         WHERE id = ${input.id} AND group_id = ${input.groupId} AND deleted_at IS NOT NULL
         RETURNING id
       `

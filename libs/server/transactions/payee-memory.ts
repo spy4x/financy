@@ -11,6 +11,7 @@ import type postgres from "postgres"
 import type { CategoryKind } from "@domain/categories"
 import { PAYEE_KEY_MAX_LENGTH } from "@domain/transactions"
 import { payeeKey } from "@spy4x/bank-statements"
+import { hasUnsafeTextCharacters } from "@spy4x/platform/universal/text"
 import { uuidV7 } from "@spy4x/platform/universal/uuid"
 
 /** Payees one statement remembers: well under Postgres's 65,535 parameters at five columns a row. */
@@ -19,7 +20,8 @@ const WRITE_BATCH = 1_000
 /**
  * The key a payee is remembered by: `payeeKey`, cut to {@link PAYEE_KEY_MAX_LENGTH} UTF-16 code
  * units without splitting a character. `""` for a payee that leaves nothing, which is never
- * remembered or looked up.
+ * remembered or looked up, and for a key holding a control or invisible character: the memo's check
+ * sees only the payee's first 500 characters, and a household's export refuses such a key.
  */
 export function memoryKey(payee: string): string {
   let key = ``
@@ -27,7 +29,8 @@ export function memoryKey(payee: string): string {
     if (key.length + char.length > PAYEE_KEY_MAX_LENGTH) break
     key += char
   }
-  return key.trimEnd()
+  key = key.trimEnd()
+  return hasUnsafeTextCharacters(key) ? `` : key
 }
 
 /**
