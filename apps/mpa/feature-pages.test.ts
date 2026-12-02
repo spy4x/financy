@@ -11,7 +11,9 @@ import {
   type FeaturePage,
   featurePageIn,
   featurePageSections,
+  tiers,
 } from "./features-data.tsx"
+import type { Site } from "./use-site.tsx"
 import { SITE_LANGUAGES, siteTranslator } from "./languages.ts"
 import { pageMiddleware } from "./middleware.ts"
 import type { State } from "./utils.ts"
@@ -123,16 +125,23 @@ describe("the feature pages", () => {
     }
   })
 
-  it("draws each page's Not built yet items under Limits, with their issue links", async () => {
+  it("draws each page's Not built yet items under Limits, each with its issue link when it has one", async () => {
+    // `tiers` reads only the translator and the language.
+    const features = tiers({ t: english, language: `en` } as Site).flatMap((tier) => tier.features)
     for (const page of FEATURE_PAGES) {
       const { html } = await get(`/features/${page.slug}`)
       const limits = html.match(/<section id="limits"[\s\S]*?<\/section>/)?.[0] ?? ``
+      const notYet = features.find((feature) => feature.id === (page.feature ?? page.slug))!
+        .notYet ?? []
 
       expect(onThisPage(html), page.slug).toContain(`limits`)
-      expect(limits, page.slug).toMatch(/<li/)
-      expect(limits, page.slug).toMatch(
-        /href="https:\/\/github\.com\/spy4x\/(pursekin|seed)\/issues\/\d+"/,
-      )
+      expect(limits.match(/<li/g)?.length, page.slug).toBe(notYet.length)
+      const links = [
+        ...limits.matchAll(
+          /href="(https:\/\/github\.com\/spy4x\/(?:pursekin|seed)\/issues\/\d+)"/g,
+        ),
+      ].map((match) => match[1])
+      expect(links, page.slug).toEqual(notYet.flatMap(({ issue }) => issue ? [issue] : []))
     }
   })
 

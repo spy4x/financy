@@ -28,7 +28,7 @@ export const PRIVACY_HEAD = {
   title: `Privacy: what is kept about your household`,
   description: `What Pursekin's cloud stores about your household's money, who sees it, which ` +
     `companies handle it, how long it stays and how to delete it.`,
-  updated: `2026-11-15`,
+  updated: `2026-12-01`,
 } as const
 
 /** A group's heading inside a section: `LegalPage` styles `h2` only. */
@@ -68,7 +68,7 @@ export default define.page(function Privacy({ state }) {
       title="Privacy"
       headTitle={PRIVACY_HEAD.title}
       description={PRIVACY_HEAD.description}
-      updated="15 November 2026"
+      updated="1 December 2026"
       sections={PRIVACY_SECTIONS}
       lead={
         <TldrBox
@@ -166,8 +166,33 @@ export default define.page(function Privacy({ state }) {
       <h3 class={GROUP}>Imports</h3>
       <ul>
         <li>
-          A bank statement you upload, until its import is saved or abandoned. Then the file is
-          deleted and only the transactions you saved stay.
+          A bank statement you upload, until its import is saved or fails. Then the file is deleted.
+          A file whose import is never saved is deleted, with everything read from it, by the
+          nightly cleanup once it is a day old, so within two days of the upload. There is no button
+          that deletes it sooner. A backup made while the file was waiting keeps it until that
+          backup expires.
+        </li>
+        <li>
+          Each import's own record, which stays after the file is gone so that Undo import keeps
+          working: the file's name and size, its column names, its first 20 rows as Pursekin read
+          them, the account and the default categories you chose, your choice for each row, how many
+          rows were saved or skipped, and when each step happened. It is deleted with its household,
+          or with the member who uploaded it.
+        </li>
+        <li>
+          Every entry an import saves, like any other, with the bank's own reference for that
+          payment and which import it came from, so a second import of the same statement skips it
+          and Undo import removes exactly that import. A transfer an import makes from a row records
+          the import too.
+        </li>
+        <li>
+          The payee memory: for each payee, with card and reference numbers removed from its name,
+          the category last chosen for it and who chose it, so the next statement suggests it. It is
+          deleted with its household.
+        </li>
+        <li>
+          In the admin panel, the operators see each import's household, who uploaded it, its
+          status, its row counts, its times and why it failed, never the file, its name or its rows.
         </li>
       </ul>
       <h3 class={GROUP}>Connections</h3>
@@ -399,6 +424,9 @@ export default define.page(function Privacy({ state }) {
       <h2 id="changes">Changes and questions</h2>
       <ul>
         <li>6 November 2026: the first version, for Pursekin's cloud.</li>
+        <li>
+          1 December 2026: what a bank statement import keeps, and when its file is deleted.
+        </li>
       </ul>
       <p>
         When this page changes, the new text appears here with its date, and the full history is

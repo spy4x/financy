@@ -302,6 +302,19 @@ export default {
   "FeatureTelegramBot.notYetVoice": "Voice notes and receipt photos that become entries",
   "FeatureTelegramBot.notYetSentences": "Typing a whole sentence instead of a command",
   "FeatureTelegramBot.code": "Read the bot's code",
+  "FeatureImport.nav": "Statement import",
+  "FeatureImport.title": "Bring in your bank statement",
+  "FeatureImport.lead":
+    "Upload the file your bank exports for one account, check every row, and save it as one import you can undo.",
+  "FeatureImport.fact1": "Reads CSV from banks it knows, OFX, QFX, QIF, CAMT.053 and MT940",
+  "FeatureImport.fact2": "Rows already in the account are skipped, so nothing is saved twice",
+  "FeatureImport.fact3":
+    "Each row gets a category from its payee, and a match in another account becomes a transfer",
+  "FeatureImport.fact4": "One Undo removes the whole import",
+  "FeatureImport.notYetPdf": "PDF statements and bank layouts Pursekin does not know",
+  "FeatureImport.notYetHistory": "Your history from Firefly III, YNAB or Actual Budget",
+  "FeatureImport.notYetPhoneApps": "CSV exports of phone apps such as Wallet, Toshl and Spendee",
+  "FeatureImport.code": "Read the statement import",
   "FeatureDeploy.nav": "Self-hosting",
   "FeatureDeploy.title": "Runs on your own server",
   "FeatureDeploy.lead":
@@ -598,7 +611,7 @@ export default {
     "Not yet. A repeating rule makes an expense or an income, so for now you add each transfer yourself.",
   "FeaturePageTransfers.statementQuestion": "Can Pursekin find transfers in my bank statement?",
   "FeaturePageTransfers.statementAnswer":
-    "Not yet. The app has no screen for importing a bank statement, so it cannot propose transfers from one.",
+    "Yes. When you import a statement, a row whose opposite amount is in another of your accounts in the same currency within 3 days is proposed as a transfer between the two, and you can keep it or save the row as an entry.",
   "FeaturePageTransfers.alt":
     "Pursekin's transfer screen: 500.00 EUR sent from Salary account and 18250.00 THB received in Bangkok account, at your own rate of 1 EUR = 36.5 THB.",
   "FeaturePageTransfers.caption":
@@ -664,6 +677,40 @@ export default {
     "Pursekin's Link Telegram dialog, with an Open Telegram button, a one-time link message to copy and a note that the code works once, for 10 minutes.",
   "FeaturePageTelegramBot.caption":
     "Sample screen. Link once here, then add entries in the Telegram chat.",
+  "FeaturePageImport.name": "Statement import",
+  "FeaturePageImport.title": "Import bank statements: CSV, OFX, QIF and more",
+  "FeaturePageImport.description":
+    "Import your bank's CSV, OFX, QIF, CAMT.053 or MT940 file. Check every row, skip duplicates and undo the whole import in one step.",
+  "FeaturePageImport.h1": "Can I import my bank statement into Pursekin?",
+  "FeaturePageImport.answer":
+    "Yes. Open an account, choose Import a statement and pick the file your bank exported. Pursekin suggests a category for each row and spots transfers to your other accounts, and you check every row before anything is saved.",
+  "FeaturePageImport.summary":
+    "Bring in a bank statement, check every row, and undo it in one step.",
+  "FeaturePageImport.how1":
+    "Choose the account the statement is from, and a category for money out and one for money in. Pursekin reads the file and matches its columns to the date, the amount, the payee, the memo and the bank's reference. You can change that match, and every row shows whether it will be imported or skipped.",
+  "FeaturePageImport.how2":
+    "A row takes the category you last chose for its payee, or else the one you picked for money out or in. When another of your accounts has the opposite amount in the same currency within 3 days, the row is proposed as a transfer, so the money counts once. Import saves the rows together, and Undo import removes them together.",
+  "FeaturePageImport.duplicatesQuestion":
+    "Will importing the same statement twice make duplicates?",
+  "FeaturePageImport.duplicatesAnswer":
+    "No. A row is skipped as Saved before when the account already has an entry with its bank reference, or else with the same date, amount and memo.",
+  "FeaturePageImport.undoQuestion": "Can I undo an import?",
+  "FeaturePageImport.undoAnswer":
+    "Yes. Undo import moves every entry and transfer of that import to deleted transactions, where they can be restored for 30 days, and brings back any entry the import turned into a transfer.",
+  "FeaturePageImport.categoriesQuestion": "Does Pursekin guess the category of each row?",
+  "FeaturePageImport.categoriesAnswer":
+    "Yes. It remembers the category you chose for each payee and suggests it the next time that payee appears. You can change any row's category before you import.",
+  "FeaturePageImport.historyQuestion":
+    "Can I bring my history from Firefly III, YNAB or Actual Budget?",
+  "FeaturePageImport.historyAnswer":
+    "Not yet. The app imports one account's bank statement at a time. A screen for those apps' exports is still to come.",
+  "FeaturePageImport.pdfQuestion": "Can I import a PDF statement?",
+  "FeaturePageImport.pdfAnswer":
+    "No. Pursekin refuses a PDF and asks for the file your bank exports as CSV, OFX, QFX, QIF, CAMT.053 or MT940.",
+  "FeaturePageImport.alt":
+    "Pursekin's transactions screen with sample spending, including a payment in another currency with both amounts.",
+  "FeaturePageImport.caption":
+    "Sample data. Imported rows land in your transactions, like any entry you type.",
   "FeaturePageMissing.title": "This feature page isn't here",
   "FeaturePageMissing.description": "It may have moved. Every feature is on the features page.",
   "FeaturePageMissing.action": "See all features",
@@ -1004,7 +1051,6 @@ export default {
   "FeatureTransfers.fact3":
     "A transfer added offline waits on your device and is sent when you are back online",
   "FeatureTransfers.fact4": "A deleted transfer can be restored for 30 days",
-  "FeatureTransfers.notYetStatement": "Transfers proposed from an imported bank statement",
   "FeatureTransfers.notYetRepeating": "Transfers that repeat on a schedule",
   "FeatureTransfers.code": "Read the transfers domain",
   "AudiencePage.demo": "Try the demo",

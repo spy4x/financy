@@ -54,8 +54,8 @@ import { memoryKey, rememberedCategories, rememberPayees } from "./payee-memory.
 import { countPlanTransactions } from "./plan-count.ts"
 
 /** The columns every statement reads into, whatever its format, and the mapping they take. */
-const COLUMNS = [`Date`, `Amount`, `Currency`, `Payee`, `Memo`, `Reference`]
-const MAPPING = { date: 0, amount: 1, currency: 2, payee: 3, memo: 4, reference: 5 }
+export const COLUMNS = [`Date`, `Amount`, `Currency`, `Payee`, `Memo`, `Reference`]
+export const MAPPING = { date: 0, amount: 1, currency: 2, payee: 3, memo: 4, reference: 5 }
 
 /**
  * QIF names no currency, and the read job does not know the account yet. Its amounts are read in

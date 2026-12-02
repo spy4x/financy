@@ -309,6 +309,19 @@ export default {
     "Des notes vocales et des photos de tickets transformées en opérations",
   "FeatureTelegramBot.notYetSentences": "Écrire une phrase entière au lieu d’une commande",
   "FeatureTelegramBot.code": "Lire le code source du bot",
+  "FeatureImport.nav": "Import de relevés",
+  "FeatureImport.title": "Importez votre relevé bancaire",
+  "FeatureImport.lead":
+    "Envoyez le fichier que votre banque exporte pour un compte, vérifiez chaque ligne et enregistrez le tout comme un seul import, que vous pouvez annuler.",
+  "FeatureImport.fact1": "Lit le CSV des banques qu’il connaît, OFX, QFX, QIF, CAMT.053 et MT940",
+  "FeatureImport.fact2": "Les lignes déjà présentes dans le compte sont ignorées : rien en double",
+  "FeatureImport.fact3":
+    "Chaque ligne reçoit une catégorie selon son bénéficiaire, et une correspondance dans un autre compte devient un virement",
+  "FeatureImport.fact4": "Une seule annulation retire tout l’import",
+  "FeatureImport.notYetPdf": "Les relevés PDF et les formats de banque que Pursekin ne connaît pas",
+  "FeatureImport.notYetHistory": "Votre historique depuis Firefly III, YNAB ou Actual Budget",
+  "FeatureImport.notYetPhoneApps": "Les exports CSV d’apps mobiles comme Wallet, Toshl et Spendee",
+  "FeatureImport.code": "Lire le code de l’import de relevés",
   "FeatureDeploy.nav": "Auto-hébergement",
   "FeatureDeploy.title": "Tourne sur votre propre serveur",
   "FeatureDeploy.lead":
@@ -618,7 +631,7 @@ export default {
   "FeaturePageTransfers.statementQuestion":
     "Pursekin peut-il repérer les virements dans mon relevé bancaire ?",
   "FeaturePageTransfers.statementAnswer":
-    "Pas encore. L’app n’a aucun écran pour importer un relevé bancaire, et ne peut donc pas vous proposer de virements à partir d’un relevé.",
+    "Oui. Lors de l’import d’un relevé, une ligne dont le montant opposé figure dans un autre de vos comptes, dans la même devise et à 3 jours près, est proposée comme virement entre les deux. Vous pouvez la garder ou enregistrer la ligne comme opération.",
   "FeaturePageTransfers.alt":
     "L’écran de virement de Pursekin : 500.00 EUR envoyés depuis Salary account et 18250.00 THB reçus sur Bangkok account, à votre propre taux de 1 EUR = 36.5 THB.",
   "FeaturePageTransfers.caption":
@@ -690,6 +703,40 @@ export default {
     "La fenêtre Associer Telegram de Pursekin, avec un bouton Ouvrir Telegram, un message d’association à usage unique à copier et une note précisant que le code fonctionne une fois, pendant 10 minutes.",
   "FeaturePageTelegramBot.caption":
     "Écran d’exemple. Associez Telegram une seule fois ici, puis ajoutez vos opérations depuis le chat.",
+  "FeaturePageImport.name": "Import de relevés",
+  "FeaturePageImport.title": "Importer un relevé bancaire : CSV, OFX, QIF…",
+  "FeaturePageImport.description":
+    "Importez le CSV, OFX, QIF, CAMT.053 ou MT940 de votre banque. Vérifiez chaque ligne, écartez les doublons et annulez l’import en une fois.",
+  "FeaturePageImport.h1": "Puis-je importer mon relevé bancaire dans Pursekin ?",
+  "FeaturePageImport.answer":
+    "Oui. Ouvrez un compte, choisissez Importer un relevé et sélectionnez le fichier exporté par votre banque. Pursekin propose une catégorie pour chaque ligne et repère les virements vers vos autres comptes, et vous vérifiez chaque ligne avant que rien ne soit enregistré.",
+  "FeaturePageImport.summary":
+    "Importez un relevé bancaire, vérifiez chaque ligne et annulez le tout en une fois.",
+  "FeaturePageImport.how1":
+    "Choisissez le compte du relevé, une catégorie pour l’argent qui sort et une pour celui qui entre. Pursekin lit le fichier et associe ses colonnes à la date, au montant, au bénéficiaire, au libellé et à la référence bancaire. Vous pouvez modifier cette association, et chaque ligne indique si elle sera importée ou ignorée.",
+  "FeaturePageImport.how2":
+    "Une ligne reprend la catégorie que vous avez choisie la dernière fois pour son bénéficiaire, sinon celle choisie pour l’argent qui sort ou qui entre. Quand un autre de vos comptes a le montant opposé dans la même devise à 3 jours près, la ligne est proposée comme virement, pour que l’argent ne compte qu’une fois. L’import enregistre les lignes ensemble, et Annuler l’import les retire ensemble.",
+  "FeaturePageImport.duplicatesQuestion":
+    "Importer deux fois le même relevé crée-t-il des doublons ?",
+  "FeaturePageImport.duplicatesAnswer":
+    "Non. Une ligne est ignorée quand le compte a déjà une opération avec sa référence bancaire, ou à défaut avec la même date, le même montant et le même libellé.",
+  "FeaturePageImport.undoQuestion": "Puis-je annuler un import ?",
+  "FeaturePageImport.undoAnswer":
+    "Oui. Annuler l’import déplace toutes ses opérations et tous ses virements dans les opérations supprimées, où vous pouvez les restaurer pendant 30 jours, et rétablit toute opération que l’import avait transformée en virement.",
+  "FeaturePageImport.categoriesQuestion": "Pursekin devine-t-il la catégorie de chaque ligne ?",
+  "FeaturePageImport.categoriesAnswer":
+    "Oui. Il retient la catégorie que vous avez choisie pour chaque bénéficiaire et vous la propose la fois suivante. Vous pouvez changer la catégorie de n’importe quelle ligne avant l’import.",
+  "FeaturePageImport.historyQuestion":
+    "Puis-je reprendre mon historique de Firefly III, YNAB ou Actual Budget ?",
+  "FeaturePageImport.historyAnswer":
+    "Pas encore. L’app importe le relevé d’un seul compte à la fois. Un écran pour les exports de ces apps reste à venir.",
+  "FeaturePageImport.pdfQuestion": "Puis-je importer un relevé en PDF ?",
+  "FeaturePageImport.pdfAnswer":
+    "Non. Pursekin refuse les PDF et vous demande le fichier que votre banque exporte en CSV, OFX, QFX, QIF, CAMT.053 ou MT940.",
+  "FeaturePageImport.alt":
+    "L’écran des opérations de Pursekin avec des dépenses d’exemple, dont un paiement dans une autre devise avec les deux montants.",
+  "FeaturePageImport.caption":
+    "Données d’exemple. Les lignes importées arrivent dans vos opérations, comme celles que vous saisissez.",
   "FeaturePageMissing.title": "Cette page de fonctionnalité est introuvable",
   "FeaturePageMissing.description":
     "Elle a peut-être changé d’adresse. Toutes les fonctionnalités sont sur la page des fonctionnalités.",
@@ -1056,8 +1103,6 @@ export default {
   "FeatureTransfers.fact3":
     "Un virement ajouté hors ligne attend sur votre appareil et part au retour de la connexion",
   "FeatureTransfers.fact4": "Un virement supprimé peut être restauré pendant 30 jours",
-  "FeatureTransfers.notYetStatement":
-    "Des virements proposés à partir d’un relevé bancaire importé",
   "FeatureTransfers.notYetRepeating": "Des virements récurrents",
   "FeatureTransfers.code": "Lire le code source des virements",
   "AudiencePage.demo": "Essayer la démo",

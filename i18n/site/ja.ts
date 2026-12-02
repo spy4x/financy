@@ -294,6 +294,19 @@ export default {
   "FeatureTelegramBot.notYetVoice": "音声メッセージやレシートの写真からの記録",
   "FeatureTelegramBot.notYetSentences": "コマンドの代わりに文章で入力すること",
   "FeatureTelegramBot.code": "ボットのコードを読む",
+  "FeatureImport.nav": "明細のインポート",
+  "FeatureImport.title": "銀行明細をそのまま取り込む",
+  "FeatureImport.lead":
+    "銀行が口座ごとに書き出すファイルをアップロードし、1 行ずつ確認して、取り消しできる 1 回のインポートとして保存します。",
+  "FeatureImport.fact1": "対応銀行の CSV、OFX、QFX、QIF、CAMT.053、MT940 を読み込みます",
+  "FeatureImport.fact2": "口座にすでにある行はスキップするので、二重に保存されません",
+  "FeatureImport.fact3":
+    "各行には支払先からカテゴリが付き、別の口座に対になる行があれば振替になります",
+  "FeatureImport.fact4": "1 回の取り消しでインポート全体を元に戻せます",
+  "FeatureImport.notYetPdf": "PDF の明細や、Pursekin が知らない銀行の形式",
+  "FeatureImport.notYetHistory": "Firefly III、YNAB、Actual Budget からの履歴の移行",
+  "FeatureImport.notYetPhoneApps": "Wallet、Toshl、Spendee などスマホアプリの CSV 書き出し",
+  "FeatureImport.code": "明細インポートのコードを読む",
   "FeatureDeploy.nav": "セルフホスト",
   "FeatureDeploy.title": "あなたのサーバーで動く",
   "FeatureDeploy.lead":
@@ -586,7 +599,7 @@ export default {
     "まだです。定期取引で作られるのは支出か収入だけなので、今は振替をその都度追加してください。",
   "FeaturePageTransfers.statementQuestion": "Pursekin は銀行明細から振替を見つけられますか？",
   "FeaturePageTransfers.statementAnswer":
-    "まだです。銀行明細を取り込む画面がないため、明細から振替を提案することはできません。",
+    "はい。明細をインポートするとき、ほかの口座に同じ通貨で逆の金額が 3 日以内にある行は、2 つの口座間の振替として提案されます。そのまま振替にするか、その行を記録として保存するかを選べます。",
   "FeaturePageTransfers.alt":
     "Pursekin の振替画面。Salary account から 500.00 EUR を送り、Bangkok account で 18250.00 THB を受け取っています。レートは自分で決めた 1 EUR = 36.5 THB です。",
   "FeaturePageTransfers.caption":
@@ -652,6 +665,37 @@ export default {
     "Pursekin の「Telegramと連携」ダイアログ。「Telegramを開く」ボタン、コピーできる1回限りの連携メッセージ、コードは10分間、1回だけ使えるという案内があります。",
   "FeaturePageTelegramBot.caption":
     "サンプル画面です。ここで一度連携すれば、あとは Telegram のチャットから記録できます。",
+  "FeaturePageImport.name": "明細のインポート",
+  "FeaturePageImport.title": "銀行明細のインポート：CSV、OFX、QIF など",
+  "FeaturePageImport.description":
+    "銀行の CSV、OFX、QIF、CAMT.053、MT940 ファイルを取り込めます。1 行ずつ確認し、重複はスキップ、インポート全体も 1 回で取り消せます。",
+  "FeaturePageImport.h1": "銀行明細を Pursekin に取り込めますか？",
+  "FeaturePageImport.answer":
+    "はい。口座を開いて「明細をインポート」を選び、銀行から書き出したファイルを選びます。Pursekin が各行のカテゴリを提案し、ほかの口座への振替も見つけます。保存する前に、すべての行を確認できます。",
+  "FeaturePageImport.summary": "銀行明細を取り込み、1 行ずつ確認して、1 回で取り消せます。",
+  "FeaturePageImport.how1":
+    "明細の口座と、出金用・入金用のカテゴリを 1 つずつ選びます。Pursekin がファイルを読み、列を日付、金額、支払先、メモ、銀行の照会番号に割り当てます。割り当ては変更でき、各行にはインポートするかスキップするかが表示されます。",
+  "FeaturePageImport.how2":
+    "各行には、その支払先に前回選んだカテゴリが付きます。なければ出金用か入金用に選んだカテゴリになります。ほかの口座に同じ通貨で逆の金額が 3 日以内にあれば、その行は振替として提案され、お金が二重に数えられません。インポートすると行はまとめて保存され、「インポートを取り消す」でまとめて削除されます。",
+  "FeaturePageImport.duplicatesQuestion": "同じ明細を 2 回インポートすると重複しますか？",
+  "FeaturePageImport.duplicatesAnswer":
+    "いいえ。口座に同じ銀行の照会番号の記録がある場合、照会番号がなければ日付・金額・メモが同じ記録がある場合、その行はスキップされます。",
+  "FeaturePageImport.undoQuestion": "インポートを取り消せますか？",
+  "FeaturePageImport.undoAnswer":
+    "はい。「インポートを取り消す」で、そのインポートの記録と振替はすべて「削除した取引」に移り、30 日間は元に戻せます。インポートで振替にした記録も元に戻ります。",
+  "FeaturePageImport.categoriesQuestion": "Pursekin は各行のカテゴリを推測しますか？",
+  "FeaturePageImport.categoriesAnswer":
+    "はい。支払先ごとに選んだカテゴリを覚えていて、次にその支払先が出てきたときに提案します。どの行のカテゴリも、インポート前に変更できます。",
+  "FeaturePageImport.historyQuestion": "Firefly III、YNAB、Actual Budget から履歴を移せますか？",
+  "FeaturePageImport.historyAnswer":
+    "まだです。今は 1 つの口座の銀行明細を 1 回ずつ取り込めます。これらのアプリの書き出しを取り込む画面はこれからです。",
+  "FeaturePageImport.pdfQuestion": "PDF の明細はインポートできますか？",
+  "FeaturePageImport.pdfAnswer":
+    "いいえ。Pursekin は PDF を受け付けず、銀行が CSV、OFX、QFX、QIF、CAMT.053、MT940 で書き出したファイルを求めます。",
+  "FeaturePageImport.alt":
+    "Pursekin の取引画面。サンプルの支出が並び、別の通貨での支払いは両方の金額で表示されています。",
+  "FeaturePageImport.caption":
+    "サンプルデータ。取り込んだ行は、手で入力した記録と同じように取引に並びます。",
   "FeaturePageMissing.title": "この機能ページは見つかりません",
   "FeaturePageMissing.description":
     "ページが移動した可能性があります。すべての機能は機能ページにまとめています。",
@@ -1002,7 +1046,6 @@ export default {
   "FeatureTransfers.fact3":
     "オフラインで追加した振替はデバイスで待機し、オンラインに戻ると送信されます",
   "FeatureTransfers.fact4": "削除した振替は 30 日間は元に戻せます",
-  "FeatureTransfers.notYetStatement": "取り込んだ銀行明細からの振替の提案",
   "FeatureTransfers.notYetRepeating": "スケジュールどおりに繰り返す振替",
   "FeatureTransfers.code": "振替のコードを読む",
   "AudiencePage.demo": "デモを試す",

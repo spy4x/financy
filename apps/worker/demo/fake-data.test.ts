@@ -30,6 +30,8 @@ import {
   fakeRates,
   fakeWorkspace,
   FOOD_LIMIT,
+  STATEMENT_ACCOUNT,
+  STATEMENT_ENTRIES,
   VIDEO_PERSON_INDEX,
   withStandIns,
 } from "./fake-data.ts"
@@ -73,6 +75,26 @@ Deno.test("the fake data has one writer's imported notes on every day", () => {
       )
       expect(imported.length).toBeGreaterThan(0)
       expect(new Set(imported.map((note) => note.author)).size).toBe(1)
+    }
+  }
+})
+
+Deno.test("a visitor's own sample household has the travel card's oldest entries as one statement import, on every day", () => {
+  for (let day = 0; day < 60; day++) {
+    const now = new Date(NOW.getTime() + day * DAY * 60_000)
+    for (const seed of [7, 42]) {
+      for (const group of fakeWorkspace(seed, now)) {
+        const imported = group.entries.filter((entry) => entry.fromStatement)
+        if (group.owner !== `you`) {
+          expect(imported).toEqual([])
+          continue
+        }
+        const card = group.entries.filter((entry) => entry.account === STATEMENT_ACCOUNT)
+        expect(imported).toEqual(card.slice(0, STATEMENT_ENTRIES))
+        expect(imported.length).toBeGreaterThan(0)
+        expect(imported.length).toBeLessThanOrEqual(STATEMENT_ENTRIES)
+        for (const entry of imported) expect(Number.isInteger(entry.amount)).toBe(true)
+      }
     }
   }
 })
