@@ -245,8 +245,8 @@ function RatesBody(
 
 /**
  * CoinGecko's coin prices: each stored price with its day and fetch time, the coins accounts hold
- * that have no price, and the calls this month against the monthly limit. CoinGecko's terms ask
- * for its credit next to its data.
+ * that have no price, and the calls this month against the monthly limit, or a notice that coin
+ * prices are off while no key is set. CoinGecko's terms ask for its credit next to its data.
  */
 function CoinPrices({ coins }: { coins: AdminRatesSnapshot["coins"] }): JSX.Element {
   const t = useAdminText()
