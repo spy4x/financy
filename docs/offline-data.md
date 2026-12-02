@@ -12,11 +12,13 @@ from the shared library `@spy4x/realtime`.
 
 | Piece                         | What it does                                                                                |
 | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `offline/index.ts`            | Starts and stops the layer for a user: the read cache, the notes, tags and entries copy, the queues. |
-| `offline/device-copy.ts`      | The device copy of every group's notes, tags and entries, kept by the changes pull.                  |
+| `offline/index.ts`            | Starts and stops the layer for a user: the read cache, the notes, tags, entries and transfers copy, the queues. |
+| `offline/device-copy.ts`      | The device copy of every group's notes, tags, entries, transfers and repeating rules, kept by the changes pull. |
 | `offline/notes-collection.ts` | The notes' commands, error codes and wording for the shared queue.                          |
 | `offline/tags-collection.ts`  | The same for tags.                                                                          |
 | `offline/transactions-collection.ts` | The same for a household's entries (transactions).                                  |
+| `offline/transfers-collection.ts` | The same for a household's transfers.                                               |
+| `offline/recurring-rules.ts`  | The device copy of a household's repeating rules. They are level 2, so they have no queue.  |
 | `offline/OfflineStatus.tsx`   | The sync line (offline, waiting, syncing, failed with Retry) and the conflict chooser.      |
 | `state/read-keys.ts`          | The key of every offline-readable list in the read cache.                                   |
 | `modules.ts`                  | The composition root: decides which modules run, and remembers who was signed in.           |
@@ -33,9 +35,9 @@ the device keeps. [aggregates.md](aggregates.md#choosing-the-offline-level) has 
 
 | Level               | What works with no network                         | Which lists                                                                                                                                              |
 | ------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Online only      | Nothing: the screen says the server is unreachable | Deleted notes, transactions and groups, sign-in, two-factor set-up, every write but a note's, a tag's or a transaction's                                |
+| 1. Online only      | Nothing: the screen says the server is unreachable | Deleted notes, transactions, transfers and groups, sign-in, two-factor set-up, every write but a note's, a tag's, a transaction's or a transfer's  |
 | 2. Offline-readable | The last list the server sent                      | Groups, members, invitations, notifications and the bell's count, activity, the overview's widgets, push devices, billing, API tokens, signed-in devices, budgets, repeating rules |
-| 3. Offline-writable | The last list, and create, edit and delete         | Notes, tags, transactions                                                                                                                                |
+| 3. Offline-writable | The last list, and create, edit and delete         | Notes, tags, transactions, transfers                                                                                                                     |
 
 The selected group can be switched offline only among groups already on the device.
 
