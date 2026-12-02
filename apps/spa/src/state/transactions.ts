@@ -34,6 +34,8 @@ export interface TransactionItem {
   converted: boolean
   memo: string
   date: string
+  /** The household's tags the entry carries; a tag deleted since is left out on the device. */
+  tagIds: string[]
   version: number
   changeSequence: string
   createdByUserId: number | null
@@ -55,6 +57,8 @@ export interface TransactionFormValue {
   categoryId: string | null
   date: string
   memo: string
+  /** The household's tags the entry carries, several or none. */
+  tagIds: string[]
 }
 
 /** The fields a write sends, as the server reads them. */
@@ -67,6 +71,8 @@ export interface TransactionFields {
   accountAmount?: number
   memo: string
   date: string
+  /** The whole set of the entry's tags: it replaces the one the server holds. */
+  tagIds: string[]
 }
 
 interface Versioned {
@@ -200,6 +206,7 @@ export function prefillEntry(source: PrefillSource): TransactionFormValue {
       categoryId: last.categoryId,
       date: last.date,
       memo: "",
+      tagIds: [],
     }
   }
   return {
@@ -211,6 +218,7 @@ export function prefillEntry(source: PrefillSource): TransactionFormValue {
     categoryId: null,
     date: source.today,
     memo: "",
+    tagIds: [],
   }
 }
 
@@ -239,7 +247,13 @@ function fieldsOf(entry: TransactionItem, references: TransactionReferences): Tr
     categoryId: entry.categoryId,
     date: entry.date,
     memo: entry.memo,
+    tagIds: [...entry.tagIds],
   }
+}
+
+/** Whether two tag sets hold the same tags, in any order. */
+function sameTags(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((id) => b.includes(id))
 }
 
 function formOf(entry: TransactionItem, references: TransactionReferences): TransactionForm {
@@ -250,7 +264,8 @@ function formOf(entry: TransactionItem, references: TransactionReferences): Tran
 function sameFields(a: TransactionFormValue, b: TransactionFormValue): boolean {
   return a.kind === b.kind && a.amount === b.amount && a.currency === b.currency &&
     a.accountAmount === b.accountAmount && a.accountId === b.accountId &&
-    a.categoryId === b.categoryId && a.date === b.date && a.memo === b.memo
+    a.categoryId === b.categoryId && a.date === b.date && a.memo === b.memo &&
+    sameTags(a.tagIds, b.tagIds)
 }
 
 /** What the store reads of the household's accounts and categories, which other stores keep. */
@@ -490,6 +505,7 @@ export function createTransactionsStore(
         : {}),
       memo,
       date: current.date,
+      tagIds: [...current.tagIds],
       accountCurrency,
     }
   }

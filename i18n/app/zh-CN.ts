@@ -1229,6 +1229,10 @@ export default {
   "OfflineStatus.tag": "标签{name}",
   "OfflineStatus.tagGone": "这个标签已不在这个群组中。",
   "OfflineStatus.tagNoName": "未命名标签",
+  "OfflineStatus.tagTakenOffEntries": {
+    "other":
+      "你离线时创建的一个标签无法保存，因此我们把它从 {count} 笔交易中移除了。这些交易已保存，只是不带这个标签。",
+  },
   "OfflineStatus.tagTakenOff": {
     "other":
       "你离线时创建的一个标签无法保存，因此我们把它从 {count} 条笔记中移除了。这些笔记已保存，只是不带这个标签。",
@@ -2570,6 +2574,8 @@ export default {
   "Transactions.allAccounts": "所有账户",
   "Transactions.category": "分类",
   "Transactions.allCategories": "所有分类",
+  "Transactions.tag": "标签",
+  "Transactions.allTags": "所有标签",
   "Transactions.kind": "类型",
   "Transactions.anyKind": "所有类型",
   "Transactions.expenses": "支出",
@@ -2634,6 +2640,7 @@ export default {
   "TransactionEditor.date": "日期",
   "TransactionEditor.memo": "备注（可选）",
   "TransactionEditor.memoLabel": "备注",
+  "TransactionEditor.tags": "标签",
   "TransactionEditor.memoCount": "{count}/{max} 个字符",
   "TransactionEditor.enterHint": "按 <key>{key}</key> 添加交易",
   "TransactionEditor.cancel": "取消",

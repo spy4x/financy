@@ -45,6 +45,10 @@ import {
 import { useAppText } from "./i18n.ts"
 import { type Message, messageText } from "./message.ts"
 import { PlanRefusalNotice } from "./plan-refusal.tsx"
+import { NoteTags, type TagRow } from "./tag-parts.tsx"
+
+/** The most tags a row shows before the rest fold into "+N". */
+const ROW_TAGS = 3
 
 export interface TransactionsScreenProps {
   /** `null` while the group is not known yet (loading), or when the person is not a member. */
@@ -57,6 +61,8 @@ export interface TransactionsScreenProps {
   deleted: readonly ListRow[] | null
   accounts: readonly TransactionAccount[]
   categories: readonly TransactionCategory[]
+  /** The household's tags: a row shows its own, and the filter bar offers them. Left out, none. */
+  tags?: readonly TagRow[]
   loading: boolean
   /** The list was read at least once, from the server or the device's copy. */
   loaded: boolean
@@ -349,6 +355,22 @@ function TransactionsFilterBar(
       onChange: (categoryId) => change({ categoryId }),
     })
   }
+  const tags = props.tags ?? []
+  if (tags.length > 0) {
+    const entries = props.rows.filter((row) => !isTransfer(row)) as TransactionRow[]
+    menus.push({
+      id: "tag",
+      label: t.t(`Transactions.tag`),
+      anyLabel: t.t(`Transactions.allTags`),
+      options: tags.map((tag) => ({
+        value: tag.id,
+        label: tag.name,
+        count: entries.filter((row) => row.tagIds?.includes(tag.id)).length,
+      })),
+      value: filters.tagId,
+      onChange: (tagId) => change({ tagId }),
+    })
+  }
   menus.push({
     id: "kind",
     label: t.t(`Transactions.kind`),
@@ -462,6 +484,7 @@ function Days(
                       key={row.id}
                       row={row}
                       today={props.today}
+                      tags={props.tags ?? []}
                       navigate={props.navigate}
                       discard={props.discard}
                     />
@@ -503,9 +526,10 @@ function money(amount: number, currency: string, locale: string): string {
  * a way to pick another one (its page) or to discard it.
  */
 function Row(
-  { row, today, navigate, discard }: {
+  { row, today, tags, navigate, discard }: {
     row: TransactionRow
     today: string
+    tags: readonly TagRow[]
     navigate?: Navigate
     discard?: DiscardControl
   },
@@ -514,13 +538,19 @@ function Row(
   const { locale } = useFormat()
   const meta = [row.memo, row.accountName, row.author].filter((part) => part)
   const problem = `transaction-problem-${row.id}`
+  const tagged = `transaction-tags-${row.id}`
+  // The link's name is the row's summary; its tags' names (and a refusal) are read after it. The
+  // labels' own list is named "Tags", which a description would read instead of the names.
+  const tagNames = tags.filter((tag) => row.tagIds?.includes(tag.id)).map((tag) => tag.name)
+  const shownTags = tagNames.length > 0
+  const describedBy = [shownTags && tagged, row.gone && problem].filter(Boolean).join(" ")
   return (
     <li data-e2e={`transaction-${row.id}`}>
       <Link
         href={TRANSACTION_PATHS.transaction(row.id)}
         navigate={navigate}
         aria-label={rowName(t, row, locale, today)}
-        aria-describedby={row.gone ? problem : undefined}
+        aria-describedby={describedBy || undefined}
         class="flex min-h-14 items-start gap-3 px-4 py-3 hover:bg-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus sm:px-6"
         data-e2e="transaction-row"
       >
@@ -537,6 +567,12 @@ function Row(
                 </Fragment>
               ))}
             </span>
+          )}
+          {shownTags && (
+            <div data-e2e="transaction-tags">
+              <span id={tagged} class="sr-only" translate={false}>{tagNames.join(", ")}</span>
+              <NoteTags tagIds={row.tagIds} tags={tags} max={ROW_TAGS} />
+            </div>
           )}
         </div>
         <div class="flex shrink-0 flex-col items-end gap-1 text-end">

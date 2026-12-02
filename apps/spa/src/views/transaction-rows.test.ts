@@ -40,6 +40,7 @@ const entry: TransactionItem = {
   converted: false,
   memo: "Latte",
   date: "2026-11-13",
+  tagIds: [],
   version: 1,
   changeSequence: "1",
   createdByUserId: 7,

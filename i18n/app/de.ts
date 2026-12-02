@@ -1483,6 +1483,12 @@ export default {
   "OfflineStatus.tag": "Tag {name}",
   "OfflineStatus.tagGone": "Der Tag ist nicht mehr in dieser Gruppe.",
   "OfflineStatus.tagNoName": "Tag ohne Namen",
+  "OfflineStatus.tagTakenOffEntries": {
+    "one":
+      "Ein Tag, den du offline erstellt hast, konnte nicht gespeichert werden. Wir haben ihn deshalb von {count} Buchung entfernt. Die Buchung ist ohne ihn gespeichert.",
+    "other":
+      "Ein Tag, den du offline erstellt hast, konnte nicht gespeichert werden. Wir haben ihn deshalb von {count} Buchungen entfernt. Die Buchungen sind ohne ihn gespeichert.",
+  },
   "OfflineStatus.tagTakenOff": {
     "one":
       "Ein Tag, den du offline erstellt hast, konnte nicht gespeichert werden. Wir haben ihn deshalb von {count} Notiz entfernt. Die Notiz ist ohne ihn gespeichert.",
@@ -3060,6 +3066,8 @@ export default {
   "Transactions.allAccounts": "Alle Konten",
   "Transactions.category": "Kategorie",
   "Transactions.allCategories": "Alle Kategorien",
+  "Transactions.tag": "Tag",
+  "Transactions.allTags": "Alle Tags",
   "Transactions.kind": "Art",
   "Transactions.anyKind": "Alle Arten",
   "Transactions.expenses": "Ausgaben",
@@ -3132,6 +3140,7 @@ export default {
   "TransactionEditor.date": "Datum",
   "TransactionEditor.memo": "Vermerk (optional)",
   "TransactionEditor.memoLabel": "Vermerk",
+  "TransactionEditor.tags": "Tags",
   "TransactionEditor.memoCount": "{count} von {max} Zeichen",
   "TransactionEditor.enterHint": "<key>{key}</key> fügt die Buchung hinzu",
   "TransactionEditor.cancel": "Abbrechen",

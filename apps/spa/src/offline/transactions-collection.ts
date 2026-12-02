@@ -14,11 +14,12 @@ import {
   transactionsQueueDatabase,
 } from "./transactions-cache.ts"
 import { type DeviceCopy, pullOrKeep } from "./device-copy.ts"
+import { TAGS_COLLECTION } from "./tags-collection.ts"
 
 /**
  * The entries adapter: what is the entries' own about being offline-writable (ADR 003, level 3),
  * as `notes-collection.ts` is for notes. The accounts and categories an entry names are level 2:
- * they are never queued, so an entry depends on no other queue. A queued entry whose account or
+ * they are never queued, so only the tags an entry names hold it back. A queued entry whose account or
  * category is gone by the time it is sent is the library's ordinary refusal, kept as a conflict
  * with its own reason ({@link goneReference}) so the list can offer another account or category.
  */
@@ -141,6 +142,7 @@ export function transactionsCollection(
         ...(payload.accountAmount === null ? {} : { accountAmount: payload.accountAmount }),
         memo: payload.memo,
         date: payload.date,
+        ...(payload.tagIds === undefined ? {} : { tagIds: payload.tagIds }),
       }
       return kind === "create"
         ? { name: "transaction.create", payload: { ...base, ...fields } }
@@ -176,6 +178,7 @@ export function transactionsCollection(
       currency: entry.payload.currency,
       memo: entry.payload.memo,
       date: entry.payload.date,
+      tagIds: entry.payload.tagIds ?? [],
       version: 0,
       changeSequence: "0",
       createdByUserId: userId,
@@ -193,7 +196,22 @@ export function transactionsCollection(
       currency: entry.payload.currency,
       memo: entry.payload.memo,
       date: entry.payload.date,
+      tagIds: entry.payload.tagIds ?? transaction.tagIds,
     }),
+    // An entry names its tags as a note does (ADR 003, section 5): it waits for a tag still in the
+    // queue, and loses the reference when that tag will never exist. A delete names none.
+    dependencies: {
+      parents: [TAGS_COLLECTION],
+      on: (entry) =>
+        entry.kind === "delete" ? [] : (entry.payload.tagIds ?? []).map((entityId) => ({
+          collection: TAGS_COLLECTION,
+          entityId,
+        })),
+      without: (payload, parent) =>
+        payload.tagIds === undefined
+          ? payload
+          : { ...payload, tagIds: payload.tagIds.filter((id) => id !== parent.entityId) },
+    },
     inScope: (entry, groupId) => entry.payload.groupId === groupId,
   })
 }
@@ -246,6 +264,7 @@ export function offlineTransactions(
       accountAmount: input.accountAmount ?? null,
       memo: input.memo,
       date: input.date,
+      tagIds: input.tagIds,
       accountCurrency: input.accountCurrency,
     }
   }

@@ -26,6 +26,7 @@ import {
   type TransactionCategory,
   type TransactionRow,
 } from "./transaction-parts.tsx"
+import type { TagRow } from "./tag-parts.tsx"
 
 const window = new Window({ url: "http://app.localhost/" })
 const own = {
@@ -154,6 +155,13 @@ const pay = row({
   categoryName: "Salary",
 })
 
+const householdTags: TagRow[] = [
+  { id: "tag-a", name: "Trip", color: "#2563eb" },
+  { id: "tag-b", name: "Work", color: "#16a34a" },
+  { id: "tag-c", name: "Gifts", color: "#db2777" },
+  { id: "tag-d", name: "Rent", color: "#4b5563" },
+]
+
 const listDefaults: TransactionsScreenProps = {
   group: home,
   rows: [latte, train, pay],
@@ -196,6 +204,7 @@ const editorDefaults: TransactionEditorScreenProps = {
     categoryId: coffee.id,
     date: "2026-11-13",
     memo: "",
+    tagIds: [],
   },
   errors: noErrors,
   accounts: [euros, dollars],
@@ -231,6 +240,25 @@ describe("filterTransactions", () => {
     expect(
       filterTransactions(rows, { ...NO_FILTERS, kind: TransactionKind.INCOME }).map((r) => r.id),
     ).toEqual([pay.id])
+  })
+
+  it("keeps only the entries that carry the chosen tag, and no transfer", () => {
+    // Only what `filterTransactions` reads of a transfer: its id, date, memo and accounts.
+    const transfer = {
+      id: "t-move",
+      date: "2026-11-13",
+      memo: "",
+      fromAccountId: euros.id,
+      toAccountId: dollars.id,
+    } as unknown as TransactionRow
+    const rows = [{ ...latte, tagIds: ["tag-trip", "tag-work"] }, train, transfer, {
+      ...pay,
+      tagIds: ["tag-work"],
+    }]
+    expect(filterTransactions(rows, { ...NO_FILTERS, tagId: "tag-trip" }).map((r) => r.id))
+      .toEqual([latte.id])
+    expect(filterTransactions(rows, { ...NO_FILTERS, tagId: "tag-work" }).map((r) => r.id))
+      .toEqual([latte.id, pay.id])
   })
 })
 
@@ -481,6 +509,29 @@ describe("TransactionsScreen", () => {
     expect(changes).toEqual([{ q: "" }])
   })
 
+  it("shows a row's first three tags and +N, reads their names after the row's name, and offers a Tag filter", async () => {
+    await mount(
+      <TransactionsScreen
+        {...listDefaults}
+        rows={[{ ...latte, tagIds: ["tag-a", "tag-b", "tag-c", "tag-d"] }, train, pay]}
+        tags={householdTags}
+      />,
+    )
+    const tagged = "[data-e2e=transaction-t-latte]"
+    expect(document.querySelectorAll(`${tagged} [data-e2e=note-tag]`)).toHaveLength(3)
+    expect(text(document.querySelector(`${tagged} [data-e2e=note-tags-more]`))).toContain("1")
+    const link = document.querySelector(`${tagged} a`)!
+    const described = document.getElementById(link.getAttribute("aria-describedby")!)
+    expect(text(described)).toBe("Trip, Work, Gifts, Rent")
+    expect(has("[data-e2e=transaction-t-train] [data-e2e=transaction-tags]")).toBe(false)
+    expect(has("[data-e2e=filter-tag]")).toBe(true)
+  })
+
+  it("offers no Tag filter to a household without tags", async () => {
+    await mount(<TransactionsScreen {...listDefaults} />)
+    expect(has("[data-e2e=filter-tag]")).toBe(false)
+  })
+
   it("says the filters match nothing and clears them on Clear filters", async () => {
     let cleared = 0
     await mount(
@@ -576,6 +627,28 @@ describe("TransactionEditorScreen", () => {
       "Food › Coffee",
       "Travel",
     ])
+  })
+
+  it("offers the household's tags under the memo, and a tap adds one to the entry", async () => {
+    const changes: unknown[] = []
+    await mount(
+      <TransactionEditorScreen
+        {...editorDefaults}
+        value={{ ...editorDefaults.value, tagIds: ["tag-a", "tag-gone"] }}
+        tags={householdTags}
+        onChange={(next) => changes.push(next)}
+      />,
+    )
+    const picker = document.querySelector("[data-e2e=transaction-tags-picker]")!
+    const chips = [...picker.querySelectorAll("button")]
+    expect(chips.map(text)).toEqual(["Trip", "Work", "Gifts", "Rent"])
+    await click(chips[1])
+    expect(changes).toEqual([{ tagIds: ["tag-a", "tag-b"] }])
+  })
+
+  it("offers no tag picker to a household without tags", async () => {
+    await mount(<TransactionEditorScreen {...editorDefaults} />)
+    expect(has("[data-e2e=transaction-tags-picker]")).toBe(false)
   })
 
   it("hides Save on a saved entry until something changes", async () => {

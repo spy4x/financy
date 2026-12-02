@@ -31,6 +31,7 @@ function entry(id: string, overrides: Partial<TransactionItem> = {}): Transactio
     converted: false,
     memo: "",
     date: "2026-11-10",
+    tagIds: [],
     version: 1,
     changeSequence: "1",
     createdByUserId: 1,
@@ -85,6 +86,7 @@ const blank = {
   categoryId: "c-food",
   date: "2026-11-12",
   memo: "",
+  tagIds: [] as string[],
 }
 
 async function newEntry(overrides: Partial<TransactionsDependencies> = {}) {
@@ -101,7 +103,7 @@ const accounts = [
 ]
 
 describe("prefillEntry", () => {
-  it("takes kind, account, currency, category and date from the person's last entry", () => {
+  it("takes kind, account, currency, category and date from the person's last entry, not its memo or tags", () => {
     const value = prefillEntry({
       accounts,
       userId: 1,
@@ -116,6 +118,7 @@ describe("prefillEntry", () => {
           kind: TransactionKind.INCOME,
           date: "2026-11-09",
           memo: "kept out",
+          tagIds: ["tag-trip"],
         }),
         entry("theirs", { createdAt: "2026-11-12T00:00:00.000Z", createdByUserId: 2 }),
       ],
@@ -130,6 +133,7 @@ describe("prefillEntry", () => {
       categoryId: "c-salary",
       date: "2026-11-09",
       memo: "",
+      tagIds: [],
     })
   })
 
@@ -145,6 +149,7 @@ describe("prefillEntry", () => {
       categoryId: null,
       date: "2026-11-13",
       memo: "",
+      tagIds: [],
     })
   })
 
@@ -460,6 +465,23 @@ describe("the transaction editor", () => {
     store.startEdit("t-1")
 
     expect(store.form.value?.accountAmount).toBe(500)
+  })
+
+  it("opens an entry with its tags, counts a tag change as unsaved, and sends the whole set", async () => {
+    const { store, calls } = harness({}, [entry("t-1", { tagIds: ["tag-trip"] })])
+    await store.open(groupId)
+    store.startEdit("t-1")
+
+    expect(store.form.value?.tagIds).toEqual(["tag-trip"])
+    expect(store.unsaved.value).toBe(false)
+    store.change({ tagIds: ["tag-work", "tag-trip"] })
+    expect(store.unsaved.value).toBe(true)
+    store.change({ tagIds: ["tag-trip"] })
+    expect(store.unsaved.value).toBe(false)
+    store.change({ tagIds: ["tag-trip", "tag-work"] })
+    await store.save()
+
+    expect(calls[0].input).toMatchObject({ id: "t-1", tagIds: ["tag-trip", "tag-work"] })
   })
 })
 

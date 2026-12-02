@@ -1537,6 +1537,14 @@ export default {
   "OfflineStatus.tag": "Etiqueta {name}",
   "OfflineStatus.tagGone": "A etiqueta não está mais neste grupo.",
   "OfflineStatus.tagNoName": "Etiqueta sem nome",
+  "OfflineStatus.tagTakenOffEntries": {
+    "one":
+      "Não foi possível salvar uma etiqueta que você criou offline, então nós a tiramos de {count} lançamento. O lançamento foi salvo sem ela.",
+    "many":
+      "Não foi possível salvar uma etiqueta que você criou offline, então nós a tiramos de {count} de lançamentos. Os lançamentos foram salvos sem ela.",
+    "other":
+      "Não foi possível salvar uma etiqueta que você criou offline, então nós a tiramos de {count} lançamentos. Os lançamentos foram salvos sem ela.",
+  },
   "OfflineStatus.tagTakenOff": {
     "one":
       "Não foi possível salvar uma etiqueta que você criou offline, então nós a tiramos de {count} nota. A nota foi salva sem ela.",
@@ -3142,6 +3150,8 @@ export default {
   "Transactions.allAccounts": "Todas as contas",
   "Transactions.category": "Categoria",
   "Transactions.allCategories": "Todas as categorias",
+  "Transactions.tag": "Etiqueta",
+  "Transactions.allTags": "Todas as etiquetas",
   "Transactions.kind": "Tipo",
   "Transactions.anyKind": "Todos os tipos",
   "Transactions.expenses": "Despesas",
@@ -3213,6 +3223,7 @@ export default {
   "TransactionEditor.date": "Data",
   "TransactionEditor.memo": "Descrição (opcional)",
   "TransactionEditor.memoLabel": "Descrição",
+  "TransactionEditor.tags": "Etiquetas",
   "TransactionEditor.memoCount": "{count} de {max} caracteres",
   "TransactionEditor.enterHint": "<key>{key}</key> adiciona o lançamento",
   "TransactionEditor.cancel": "Cancelar",

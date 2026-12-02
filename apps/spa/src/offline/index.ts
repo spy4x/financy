@@ -28,7 +28,11 @@ import type {
 import type { TransferEntry, TransferPayload, TransfersCache } from "./transfers-cache.ts"
 import { type TransfersCollection, transfersCollection } from "./transfers-collection.ts"
 import type { TransferItem } from "../state/transfers.ts"
-import { type TransactionsCollection, transactionsCollection } from "./transactions-collection.ts"
+import {
+  TRANSACTIONS_COLLECTION,
+  type TransactionsCollection,
+  transactionsCollection,
+} from "./transactions-collection.ts"
 import type { Message } from "@ui/message.ts"
 
 /**
@@ -256,15 +260,22 @@ export function startOffline(
     store: storage.openTransfersQueue?.(userId),
   })
   const collections = createCollections({
-    // Parents first (ADR 003, section 5): a note names tags, so tags go out before notes. Entries
-    // and transfers name no queued parent.
+    // Parents first (ADR 003, section 5): notes and entries name tags, so tags go out before
+    // them. Transfers name no queued parent.
     collections: [tagsDefinition, definition, transactionsDefinition, transfersDefinition],
     calls: transport.calls,
     canSend: () => transport.canSend(),
     lock: withBrowserLock(userId),
     onReferenceRemoved({ children }) {
-      const count = children.length
-      notices.value = [...notices.value, { key: `OfflineStatus.tagTakenOff`, values: { count } }]
+      const notes = children.filter((child) => child.collection !== TRANSACTIONS_COLLECTION).length
+      const entries = children.length - notes
+      notices.value = [
+        ...notices.value,
+        ...(notes > 0 ? [{ key: `OfflineStatus.tagTakenOff`, values: { count: notes } }] : []),
+        ...(entries > 0
+          ? [{ key: `OfflineStatus.tagTakenOffEntries`, values: { count: entries } }]
+          : []),
+      ]
     },
   })
   const tags = collections.get(tagsDefinition)
