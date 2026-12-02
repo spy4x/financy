@@ -2112,6 +2112,8 @@ export default {
     "每日任务会在 UTC 16:00 获取汇率。要立即获取，请在“任务”中运行“Exchange rates”。",
   "AdminRates.loadError": "无法加载汇率。请检查网络连接后重试。",
   "AdminRates.coinsTitle": "加密货币价格",
+  "AdminRates.coinsOffTitle": "加密货币价格已关闭",
+  "AdminRates.coinsOffText": "未设置 CoinGecko 密钥，因此不会获取新价格。汇率指南介绍了如何开启。",
   "AdminRates.coinPrice": "{date}：{price}",
   "AdminRates.coinFetched": "获取于 {time}",
   "AdminRates.coinsUnpriced":

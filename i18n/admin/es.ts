@@ -2430,6 +2430,9 @@ export default {
   "AdminRates.loadError":
     "No se pudieron cargar los tipos. Revisa tu conexión e inténtalo de nuevo.",
   "AdminRates.coinsTitle": "Precios de cripto",
+  "AdminRates.coinsOffTitle": "Los precios de cripto están desactivados",
+  "AdminRates.coinsOffText":
+    "No hay ninguna clave de CoinGecko configurada, así que no se obtienen precios nuevos. La guía de tipos de cambio explica cómo activarlos.",
   "AdminRates.coinPrice": "{price} el {date}",
   "AdminRates.coinFetched": "Obtenido {time}",
   "AdminRates.coinsUnpriced":

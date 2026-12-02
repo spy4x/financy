@@ -8,8 +8,21 @@ import { afterAll, afterEach, beforeAll, describe, it } from "@std/testing/bdd"
 import { Window } from "happy-dom"
 import { render } from "preact"
 import { act } from "preact/test-utils"
+import { createTranslator, type Translator } from "@spy4x/platform/universal/i18n"
+import { I18nContext } from "@spy4x/preact-ui/i18n"
+import app from "@i18n/app/en.ts"
+import appAr from "@i18n/app/ar.ts"
+import admin from "@i18n/admin/en.ts"
+import adminAr from "@i18n/admin/ar.ts"
 import type { AdminRatesSnapshot } from "@domain/money"
 import { AdminRatesScreen, type AdminRatesScreenProps } from "./admin-rates-screen.tsx"
+import { ADMIN_ENGLISH } from "./i18n-testing.ts"
+
+/** The operator area's words in Arabic, as the admin app loads them. */
+const AR = createTranslator({
+  language: `ar`,
+  catalogs: [{ source: app, translation: appAr }, { source: admin, translation: adminAr }],
+})
 
 const window = new Window({ url: "http://admin.localhost/rates" })
 const own = {
@@ -72,7 +85,10 @@ const SNAPSHOT: AdminRatesSnapshot = {
   },
 }
 
-async function draw(props: Partial<AdminRatesScreenProps> = {}): Promise<{ retries: number }> {
+async function draw(
+  props: Partial<AdminRatesScreenProps> = {},
+  words: Translator<string> = ADMIN_ENGLISH,
+): Promise<{ retries: number }> {
   const calls = { retries: 0 }
   if (!root) {
     root = document.createElement("div")
@@ -80,13 +96,15 @@ async function draw(props: Partial<AdminRatesScreenProps> = {}): Promise<{ retri
   }
   await act(() =>
     render(
-      <AdminRatesScreen
-        snapshot={SNAPSHOT}
-        error={null}
-        pending={false}
-        onRetry={() => void calls.retries++}
-        {...props}
-      />,
+      <I18nContext.Provider value={words}>
+        <AdminRatesScreen
+          snapshot={SNAPSHOT}
+          error={null}
+          pending={false}
+          onRetry={() => void calls.retries++}
+          {...props}
+        />
+      </I18nContext.Provider>,
       root!,
     )
   )
@@ -133,7 +151,7 @@ describe("AdminRatesScreen", () => {
     await draw()
     expect(text("[data-e2e=admin-rates-last-fetch]")).toContain("ECB, through Frankfurter")
     expect(text("[data-e2e=admin-rates-last-fetch]")).toContain("30")
-    expect(text("[data-e2e=admin-rates-missing]")).toContain("ARS, NGN")
+    expect(text("[data-e2e=admin-rates-missing]")).toContain("ARS and NGN")
     const meter = find("[data-e2e=admin-rates-fallback] [role=meter]")
     expect(meter.getAttribute("aria-valuenow")).toBe("12")
     expect(meter.getAttribute("aria-valuemax")).toBe("1000")
@@ -246,6 +264,30 @@ describe("AdminRatesScreen", () => {
     await draw()
     expect(text("[data-e2e=admin-rates-coins-unpriced]")).toContain("ETH")
     expect(text("[data-e2e=admin-rates-coins-unpriced]")).toContain("they have no price")
+  })
+
+  it("says coin prices are off without a CoinGecko key, with no count of calls", async () => {
+    await draw({ snapshot: { ...SNAPSHOT, coins: { ...SNAPSHOT.coins, calls: null } } })
+    expect(text("[data-e2e=admin-rates-coins]")).toContain("Coin prices are off")
+    expect(text("[data-e2e=admin-rates-coins]")).not.toContain("CoinGecko calls this month")
+    expect(has("[data-e2e=admin-rates-coins] [role=meter]")).toBe(false)
+  })
+
+  it("does not say coin prices are off while a key is set", async () => {
+    await draw()
+    expect(text("[data-e2e=admin-rates-coins]")).not.toContain("Coin prices are off")
+  })
+
+  it("joins both lists as Arabic does, with no Latin comma", async () => {
+    await draw({
+      snapshot: {
+        ...SNAPSHOT,
+        missing: { date: "2026-11-12", currencies: ["ARS", "EGP", "NGN"] },
+        coins: { ...SNAPSHOT.coins, unpriced: ["BTC", "ETH"] },
+      },
+    }, AR)
+    expect(text("[data-e2e=admin-rates-missing]")).toContain("ARS وEGP وNGN")
+    expect(text("[data-e2e=admin-rates-coins-unpriced]")).toContain("BTC وETH")
   })
 
   it("says no account holds a coin when there is no price and none is missing", async () => {
