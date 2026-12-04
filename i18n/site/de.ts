@@ -294,14 +294,13 @@ export default {
   "FeatureTelegramBot.nav": "Telegram-Bot",
   "FeatureTelegramBot.title": "Ausgaben direkt im Telegram-Chat eintragen",
   "FeatureTelegramBot.lead":
-    "Verknüpfe dein Telegram-Konto einmal, dann trägst du mit /expense oder /income Buchungen ein und rufst mit /balance und /month deine Zahlen ab. Der Bot handelt in deinem Namen, mit deiner Rolle im Haushalt.",
+    "Verknüpfe dein Telegram-Konto einmal, dann trägst du mit /expense oder /income Buchungen ein, verschiebst mit /transfer Geld zwischen deinen Konten und rufst mit /balance und /month deine Zahlen ab. Der Bot handelt in deinem Namen, mit deiner Rolle im Haushalt.",
   "FeatureTelegramBot.fact1":
     "/expense 12,50 speichert sofort, wenn deine letzte Ausgabe die Kategorie vorgibt",
   "FeatureTelegramBot.fact2": "/balance und /month ändern nichts und stehen auch Betrachtern offen",
   "FeatureTelegramBot.fact3":
-    "/expense, /income, /balance und /month funktionieren nur im privaten Chat; in einer Gruppe bittet dich der Bot, ihm privat zu schreiben",
+    "/expense, /income, /transfer, /balance und /month funktionieren nur im privaten Chat; in einer Gruppe bittet dich der Bot, ihm privat zu schreiben",
   "FeatureTelegramBot.fact4": "Zum Verknüpfen dient ein Einmalcode, der 10 Minuten gilt",
-  "FeatureTelegramBot.notYetTransfer": "Umbuchungen über den Bot eintragen",
   "FeatureTelegramBot.notYetVoice": "Sprachnachrichten und Belegfotos, aus denen Buchungen werden",
   "FeatureTelegramBot.notYetSentences": "Ganze Sätze statt eines Befehls eintippen",
   "FeatureTelegramBot.code": "Code des Bots lesen",
@@ -657,25 +656,25 @@ export default {
   "FeaturePageTelegramBot.name": "Telegram-Bot",
   "FeaturePageTelegramBot.title": "Telegram-Bot für Ausgaben und Kontostände",
   "FeaturePageTelegramBot.description":
-    "Trag Ausgaben und Einnahmen im privaten Telegram-Chat ein und frag Kontostände und Monatszahlen ab. Alles landet direkt in deinem Haushalt.",
+    "Trag Ausgaben, Einnahmen und Umbuchungen im privaten Telegram-Chat ein und frag Kontostände und Monatszahlen ab.",
   "FeaturePageTelegramBot.h1": "Kann ich Ausgaben per Telegram eintragen?",
   "FeaturePageTelegramBot.answer":
     "Ja. Verknüpfe dein Telegram-Konto in deinem Pursekin-Profil und sende dann /expense im privaten Chat. Der Bot fragt nach dem Betrag, zeigt Konto und Kategorie und speichert die Buchung, sobald du auf „Speichern“ tippst.",
   "FeaturePageTelegramBot.summary":
-    "Buchungen eintragen und Kontostände abrufen, direkt im privaten Chat.",
+    "Buchungen und Umbuchungen eintragen und Kontostände abrufen, direkt im privaten Chat.",
   "FeaturePageTelegramBot.how1":
     "Tippe in deinem Pursekin-Profil auf „Telegram verknüpfen“ und öffne den Chat. Der Code gilt 10 Minuten und funktioniert einmal, und der Bot nennt das Benutzerkonto, zu dem der Code gehört, bevor du auf „Verknüpfen“ tippst.",
   "FeaturePageTelegramBot.how2":
-    "Sende /expense oder /income, und der Bot fragt nach dem Betrag. Über Buttons änderst du Konto oder Kategorie, und „Speichern“ legt die Buchung an. /balance und /month zeigen deine Zahlen und ändern nichts.",
+    "Sende /expense oder /income, und der Bot fragt nach dem Betrag. Über Buttons änderst du Konto oder Kategorie, und „Speichern“ legt die Buchung an. /transfer fragt nach den beiden Konten und dem Betrag. /balance und /month zeigen deine Zahlen und ändern nichts.",
   "FeaturePageTelegramBot.selfHostQuestion": "Funktioniert der Bot auch auf meinem eigenen Server?",
   "FeaturePageTelegramBot.selfHostAnswer":
     "Ja. Erstelle mit dem BotFather von Telegram einen Bot und trag sein Token, seinen Benutzernamen und ein Webhook-Secret in die Einstellungen deines Servers ein. Solange kein Token gesetzt ist, bleibt der Bot aus, und der Rest von Pursekin läuft ohne ihn.",
   "FeaturePageTelegramBot.groupQuestion": "Kann ich den Bot in einem Gruppenchat nutzen?",
   "FeaturePageTelegramBot.groupAnswer":
-    "Nein. /expense, /income, /balance und /month funktionieren nur im privaten Chat, denn sonst sähen alle in der Gruppe die Zahlen deines Haushalts.",
+    "Nein. /expense, /income, /transfer, /balance und /month funktionieren nur im privaten Chat, denn sonst sähen alle in der Gruppe die Zahlen deines Haushalts.",
   "FeaturePageTelegramBot.transferQuestion": "Kann ich mit dem Bot eine Umbuchung eintragen?",
   "FeaturePageTelegramBot.transferAnswer":
-    "Noch nicht. Der Bot trägt Ausgaben und Einnahmen ein. Umbuchungen zwischen Konten erfasst du in der Pursekin-App.",
+    "Ja. Sende /transfer, wähle das Konto, von dem das Geld abgeht, und das, auf dem es ankommt, und gib den abgebuchten Betrag ein. Bei zwei Währungen gibst du den angekommenen Betrag ein oder tippst auf „Tageskurs verwenden“. „Speichern“ legt die Umbuchung mit dem heutigen Datum an. Wer den Haushalt nur ansehen darf, kann keine Umbuchung eintragen.",
   "FeaturePageTelegramBot.voiceQuestion":
     "Kann ich eine Sprachnachricht oder ein Belegfoto schicken?",
   "FeaturePageTelegramBot.voiceAnswer":

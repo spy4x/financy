@@ -292,16 +292,15 @@ export default {
   "FeatureTelegramBot.nav": "Bot de Telegram",
   "FeatureTelegramBot.title": "Añade un gasto desde un chat de Telegram",
   "FeatureTelegramBot.lead":
-    "Vincula tu Telegram una sola vez y envía /expense o /income para añadir un movimiento, o /balance y /month para consultar tus cifras. El bot actúa en tu nombre, con tu rol en el hogar.",
+    "Vincula tu Telegram una sola vez y envía /expense o /income para añadir un movimiento, /transfer para mover dinero entre tus cuentas, o /balance y /month para consultar tus cifras. El bot actúa en tu nombre, con tu rol en el hogar.",
   "FeatureTelegramBot.fact1":
     "/expense 12,50 guarda al momento cuando tu último gasto ya indica la categoría",
   "FeatureTelegramBot.fact2":
     "/balance y /month no cambian nada, y también puede usarlos un lector",
   "FeatureTelegramBot.fact3":
-    "/expense, /income, /balance y /month solo funcionan en un chat privado; en un grupo, el bot te pide que le escribas en privado",
+    "/expense, /income, /transfer, /balance y /month solo funcionan en un chat privado; en un grupo, el bot te pide que le escribas en privado",
   "FeatureTelegramBot.fact4":
     "Para vincularlo hace falta un código de un solo uso que dura 10 minutos",
-  "FeatureTelegramBot.notYetTransfer": "Registrar una transferencia desde el bot",
   "FeatureTelegramBot.notYetVoice":
     "Notas de voz y fotos de recibos que se convierten en movimientos",
   "FeatureTelegramBot.notYetSentences": "Escribir una frase entera en lugar de un comando",
@@ -663,25 +662,25 @@ export default {
   "FeaturePageTelegramBot.name": "Bot de Telegram",
   "FeaturePageTelegramBot.title": "Añade gastos y consulta saldos desde Telegram",
   "FeaturePageTelegramBot.description":
-    "Añade un gasto o un ingreso desde un chat privado de Telegram y consulta tus saldos y el dinero de este mes. Todo va directo a tu hogar.",
+    "Añade gastos, ingresos y transferencias desde un chat privado de Telegram y consulta tus saldos y el dinero de este mes.",
   "FeaturePageTelegramBot.h1": "¿Puedo añadir un gasto desde Telegram?",
   "FeaturePageTelegramBot.answer":
     "Sí. Vincula tu Telegram desde tu perfil de Pursekin y envía /expense en un chat privado. El bot te pide el importe, te muestra la cuenta y la categoría, y guarda el movimiento cuando pulsas «Guardar».",
   "FeaturePageTelegramBot.summary":
-    "Añade movimientos y consulta tus saldos desde un chat privado.",
+    "Añade movimientos y transferencias, y consulta tus saldos desde un chat privado.",
   "FeaturePageTelegramBot.how1":
     "En tu perfil de Pursekin, pulsa «Vincular Telegram» y abre el chat. El código sirve una sola vez, durante 10 minutos, y el bot te dice a qué cuenta de usuario pertenece ese código antes de que pulses «Vincular».",
   "FeaturePageTelegramBot.how2":
-    "Envía /expense o /income y el bot te pide el importe. Con los botones cambias la cuenta o la categoría, y «Guardar» anota el movimiento. /balance y /month consultan tus cifras y no cambian nada.",
+    "Envía /expense o /income y el bot te pide el importe. Con los botones cambias la cuenta o la categoría, y «Guardar» anota el movimiento. /transfer te pide las dos cuentas y el importe. /balance y /month consultan tus cifras y no cambian nada.",
   "FeaturePageTelegramBot.selfHostQuestion": "¿El bot funciona en un servidor propio?",
   "FeaturePageTelegramBot.selfHostAnswer":
     "Sí. Crea un bot con BotFather, de Telegram, y pon su token, su nombre de usuario y un secreto de webhook en los ajustes de tu servidor. Mientras no haya un token, el bot sigue apagado y el resto de Pursekin funciona sin él.",
   "FeaturePageTelegramBot.groupQuestion": "¿Puedo usar el bot en un chat de grupo?",
   "FeaturePageTelegramBot.groupAnswer":
-    "No. /expense, /income, /balance y /month solo funcionan en un chat privado, porque una respuesta mostraría las cifras de tu hogar a todo el grupo.",
+    "No. /expense, /income, /transfer, /balance y /month solo funcionan en un chat privado, porque una respuesta mostraría las cifras de tu hogar a todo el grupo.",
   "FeaturePageTelegramBot.transferQuestion": "¿Puedo registrar una transferencia desde el bot?",
   "FeaturePageTelegramBot.transferAnswer":
-    "Todavía no. El bot añade gastos e ingresos. Las transferencias entre cuentas se registran en la app de Pursekin.",
+    "Sí. Envía /transfer, elige la cuenta de la que sale el dinero y la cuenta a la que llega, y escribe el importe que salió. Entre dos monedas, escribe el importe que llegó o pulsa «Usar tipo de cambio del día». «Guardar» registra la transferencia con la fecha de hoy. Quien solo puede ver el hogar no puede registrar transferencias.",
   "FeaturePageTelegramBot.voiceQuestion": "¿Puedo enviar una nota de voz o la foto de un recibo?",
   "FeaturePageTelegramBot.voiceAnswer":
     "Todavía no. El bot lee importes escritos y pulsaciones de botones, así que una nota de voz o una foto no añaden nada.",

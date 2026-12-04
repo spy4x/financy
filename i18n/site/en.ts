@@ -291,14 +291,13 @@ export default {
   "FeatureTelegramBot.nav": "Telegram bot",
   "FeatureTelegramBot.title": "Add an expense from a Telegram chat",
   "FeatureTelegramBot.lead":
-    "Link your Telegram account once, then send /expense or /income to add an entry, or /balance and /month to read your figures. The bot acts as you, with your role in the household.",
+    "Link your Telegram account once, then send /expense or /income to add an entry, /transfer to move money between your accounts, or /balance and /month to read your figures. The bot acts as you, with your role in the household.",
   "FeatureTelegramBot.fact1":
     "/expense 12.50 saves at once when your last expense gives the category",
   "FeatureTelegramBot.fact2": "/balance and /month change nothing, and a viewer can use them too",
   "FeatureTelegramBot.fact3":
-    "/expense, /income, /balance and /month work only in a private chat; in a group the bot asks you to message it privately",
+    "/expense, /income, /transfer, /balance and /month work only in a private chat; in a group the bot asks you to message it privately",
   "FeatureTelegramBot.fact4": "Linking takes a one-time code that lasts 10 minutes",
-  "FeatureTelegramBot.notYetTransfer": "Recording a transfer from the bot",
   "FeatureTelegramBot.notYetVoice": "Voice notes and receipt photos that become entries",
   "FeatureTelegramBot.notYetSentences": "Typing a whole sentence instead of a command",
   "FeatureTelegramBot.code": "Read the bot's code",
@@ -649,24 +648,25 @@ export default {
   "FeaturePageTelegramBot.name": "Telegram bot",
   "FeaturePageTelegramBot.title": "Add expenses and check balances from Telegram",
   "FeaturePageTelegramBot.description":
-    "Add an expense or income from a private Telegram chat, and ask for your balances and this month's money. Entries go straight into your household.",
+    "Add expenses, income and transfers from a private Telegram chat, and ask for your balances and this month's money.",
   "FeaturePageTelegramBot.h1": "Can I add an expense from Telegram?",
   "FeaturePageTelegramBot.answer":
     "Yes. Link your Telegram account from your Pursekin profile, then send /expense in a private chat. The bot asks for the amount, shows the account and category, and saves the entry when you press Save.",
-  "FeaturePageTelegramBot.summary": "Add entries and read your balances from a private chat.",
+  "FeaturePageTelegramBot.summary":
+    "Add entries and transfers, and read your balances, from a private chat.",
   "FeaturePageTelegramBot.how1":
     "On your Pursekin profile, press Link Telegram and open the chat. The code lasts 10 minutes and works once, and the bot names the account it belongs to before you press Link.",
   "FeaturePageTelegramBot.how2":
-    "Send /expense or /income and the bot asks for the amount. Buttons change the account or the category, and Save writes the entry. /balance and /month read your figures and change nothing.",
+    "Send /expense or /income and the bot asks for the amount. Buttons change the account or the category, and Save writes the entry. /transfer asks for the two accounts and the amount. /balance and /month read your figures and change nothing.",
   "FeaturePageTelegramBot.selfHostQuestion": "Does the bot work on a server I host myself?",
   "FeaturePageTelegramBot.selfHostAnswer":
     "Yes. Create a bot with Telegram's BotFather, then put its token, its username and a webhook secret in your server's settings. Until a token is set, the bot stays off and the rest of Pursekin works without it.",
   "FeaturePageTelegramBot.groupQuestion": "Can I use the bot in a group chat?",
   "FeaturePageTelegramBot.groupAnswer":
-    "No. /expense, /income, /balance and /month work only in a private chat, because a reply would show your household's figures to everyone in the group.",
+    "No. /expense, /income, /transfer, /balance and /month work only in a private chat, because a reply would show your household's figures to everyone in the group.",
   "FeaturePageTelegramBot.transferQuestion": "Can I record a transfer from the bot?",
   "FeaturePageTelegramBot.transferAnswer":
-    "Not yet. The bot adds expenses and income. Record a transfer between accounts in the Pursekin app.",
+    "Yes. Send /transfer, pick the account the money leaves and the one it reaches, and type the amount that left. Between two currencies, type the amount that arrived or press Use the day's rate. Save records the transfer, dated today. A member who can only view the household cannot record one.",
   "FeaturePageTelegramBot.voiceQuestion": "Can I send a voice note or a receipt photo?",
   "FeaturePageTelegramBot.voiceAnswer":
     "Not yet. The bot reads typed amounts and button presses, so a voice note or a photo adds nothing.",

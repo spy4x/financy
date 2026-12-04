@@ -258,13 +258,12 @@ export default {
   "FeatureTelegramBot.nav": "Telegram 机器人",
   "FeatureTelegramBot.title": "在 Telegram 聊天里记一笔支出",
   "FeatureTelegramBot.lead":
-    "只需关联一次 Telegram 账号，之后发送 /expense 或 /income 就能记一笔，发送 /balance 或 /month 就能查看你的余额和本月收支。机器人以你的身份操作，权限与你在家庭中的角色相同。",
+    "只需关联一次 Telegram 账号，之后发送 /expense 或 /income 就能记一笔，发送 /transfer 就能在账户之间转账，发送 /balance 或 /month 就能查看你的余额和本月收支。机器人以你的身份操作，权限与你在家庭中的角色相同。",
   "FeatureTelegramBot.fact1": "上一笔支出能确定分类时，/expense 12.50 会立即保存",
   "FeatureTelegramBot.fact2": "/balance 和 /month 不会改动任何内容，查看者也能使用",
   "FeatureTelegramBot.fact3":
-    "/expense、 /income、 /balance 和 /month 只能在私聊中使用，在群聊中机器人会提示你改用私聊",
+    "/expense、 /income、 /transfer、 /balance 和 /month 只能在私聊中使用，在群聊中机器人会提示你改用私聊",
   "FeatureTelegramBot.fact4": "关联码只能使用一次，10 分钟内有效",
-  "FeatureTelegramBot.notYetTransfer": "通过机器人记录转账",
   "FeatureTelegramBot.notYetVoice": "把语音消息和小票照片变成交易",
   "FeatureTelegramBot.notYetSentences": "直接输入一整句话，不用命令",
   "FeatureTelegramBot.code": "阅读机器人代码",
@@ -586,24 +585,24 @@ export default {
   "FeaturePageTelegramBot.name": "Telegram 机器人",
   "FeaturePageTelegramBot.title": "在 Telegram 里记账、查余额",
   "FeaturePageTelegramBot.description":
-    "在 Telegram 私聊中添加支出或收入，查询余额和本月收支。每一笔都会直接记入你的家庭账本。",
+    "在 Telegram 私聊中添加支出、收入和转账，查询余额和本月收支。",
   "FeaturePageTelegramBot.h1": "能在 Telegram 里记一笔支出吗？",
   "FeaturePageTelegramBot.answer":
     "可以。在 Pursekin 的个人资料中关联 Telegram 账号，然后在私聊中发送 /expense。机器人会询问金额，并显示账户和分类，你点击“保存”后这笔交易就记好了。",
-  "FeaturePageTelegramBot.summary": "在私聊中记账、查看余额。",
+  "FeaturePageTelegramBot.summary": "在私聊中记账、记录转账、查看余额。",
   "FeaturePageTelegramBot.how1":
     "在 Pursekin 的个人资料中点击“关联 Telegram”，然后打开聊天。关联码 10 分钟内有效，只能使用一次；在你点击“关联”之前，机器人会告诉你这个关联码属于哪个账号。",
   "FeaturePageTelegramBot.how2":
-    "发送 /expense 或 /income，机器人会询问金额。用按钮可以更换账户或分类，点击“保存”就记好了。/balance 和 /month 只读取你的数字，不会改动任何内容。",
+    "发送 /expense 或 /income，机器人会询问金额。用按钮可以更换账户或分类，点击“保存”就记好了。/transfer 会询问转出账户、转入账户和金额。/balance 和 /month 只读取你的数字，不会改动任何内容。",
   "FeaturePageTelegramBot.selfHostQuestion": "在自己托管的服务器上也能用机器人吗？",
   "FeaturePageTelegramBot.selfHostAnswer":
     "可以。用 Telegram 的 BotFather 创建一个机器人，把它的令牌、用户名和 Webhook 密钥填入服务器的设置。设置令牌之前，机器人保持关闭，Pursekin 的其他功能照常可用。",
   "FeaturePageTelegramBot.groupQuestion": "能在群聊里使用机器人吗？",
   "FeaturePageTelegramBot.groupAnswer":
-    "不能。/expense、 /income、 /balance 和 /month 只能在私聊中使用，因为在群聊里回复会让所有群成员看到你家庭的财务数字。",
+    "不能。/expense、 /income、 /transfer、 /balance 和 /month 只能在私聊中使用，因为在群聊里回复会让所有群成员看到你家庭的财务数字。",
   "FeaturePageTelegramBot.transferQuestion": "能通过机器人记录转账吗？",
   "FeaturePageTelegramBot.transferAnswer":
-    "还不能。机器人可以添加支出和收入。账户之间的转账请在 Pursekin 应用中记录。",
+    "能。发送 /transfer，选择转出账户和转入账户，再输入转出的金额。如果两个账户币种不同，可以输入实际到账的金额，或点击“使用当日汇率”。点击“保存”即记下这笔转账，日期为今天。只能查看家庭账本的成员无法记录转账。",
   "FeaturePageTelegramBot.voiceQuestion": "能发语音消息或小票照片吗？",
   "FeaturePageTelegramBot.voiceAnswer":
     "还不能。机器人只读取输入的金额和按钮操作，发送语音消息或照片不会添加任何内容。",
