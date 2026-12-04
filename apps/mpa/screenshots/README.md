@@ -19,6 +19,9 @@ is committed: the website serves the files, nothing builds them at deploy time.
 2. Have `cwebp` (libwebp), `magick` (ImageMagick 7) and `tar` on the `PATH`.
 3. From `apps/mpa`: `deno task screenshots`.
    `deno task screenshots --og-only` renders only the social cards, from the shots already there.
+   `deno task screenshots --play` makes only Google Play's six phone screenshots, in light, on a
+   432×768 phone at device scale 2.5, with dates as dd/mm/yyyy, as 1080×1920 PNGs in `docs/pursekin/google-play/`
+   ([google-play.md](../../../docs/pursekin/google-play.md)).
 4. Look at every picture before you commit it.
 
 A screen that fails is listed at the end and the run exits 1; the others are still written.

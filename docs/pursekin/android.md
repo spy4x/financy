@@ -2,7 +2,9 @@
 
 The Android app in `apps/android` is Seed's Capacitor wrapper, branded as Pursekin. Building it,
 testing it on a phone and publishing it on Google Play are in [docs/android.md](../android.md),
-which syncs from Seed; this page holds only what makes the app Pursekin's.
+which syncs from Seed; this page holds only what makes the app Pursekin's. The store listing, the
+data safety and content rating answers and the listing's pictures are in
+[google-play.md](google-play.md).
 
 | What                | Value                                                                          |
 | ------------------- | ------------------------------------------------------------------------------ |
