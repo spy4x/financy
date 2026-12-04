@@ -305,10 +305,10 @@ export async function seedHousehold(ada: Page, adaId: number, now: Date): Promis
   await account("Dollar savings", 4, "USD", 1_250_000)
   await account("London account", 2, "GBP", 184_000)
   const bangkok = await account("Bangkok account", 2, "THB", 8_650_000)
-  const income = await category("Salary", 2, "shopping-cart", "#16a34a")
-  const home = await category("Rent", 1, "shopping-cart", "#2563eb")
+  const income = await category("Salary", 2, "briefcase", "#16a34a")
+  const home = await category("Rent", 1, "house", "#2563eb")
   const groceriesId = await category("Groceries", 1, "shopping-cart", "#d97706")
-  const travel = await category("Travel", 1, "shopping-cart", "#9333ea")
+  const travel = await category("Travel", 1, "plane", "#9333ea")
   const entries = [
     { categoryId: income, kind: 2, amount: 380_000, currency: "EUR", memo: "Monthly salary" },
     { categoryId: home, kind: 1, amount: 110_000, currency: "EUR", memo: "Rent" },
@@ -852,6 +852,7 @@ async function capturePlay(browser: Browser, contexts: BrowserContext[], seeded:
         await page.screenshot({ path, animations: `disabled`, caret: `hide` })
         await run(`magick`, [path, `-strip`, `-define`, `png:exclude-chunks=date,time`, path])
       } finally {
+        await screen.after?.(seeded)
         await page.context().close()
       }
     })
@@ -1018,7 +1019,9 @@ async function main(): Promise<void> {
   const ogOnly = Deno.args.includes("--og-only")
   const play = Deno.args.includes(`--play`)
   for (const dir of [MASTERS, CACHE, SHOTS, OG, PLAY]) await Deno.mkdir(dir, { recursive: true })
-  const browser = await chromium.launch()
+  // A date field follows the process's language, not the context's locale: dd/mm/yyyy for Play.
+  const british = { env: { ...Deno.env.toObject(), LANG: `en_GB.UTF-8`, LANGUAGE: `en_GB` } }
+  const browser = await chromium.launch(play ? british : {})
   const contexts: BrowserContext[] = []
   try {
     if (!ogOnly) {
