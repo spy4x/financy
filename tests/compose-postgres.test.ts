@@ -25,6 +25,7 @@ const IMAGE_PLACES = [
   "infra/postgres/Dockerfile",
   ".woodpecker/ci.yml",
   ".woodpecker/ci-browser.yml",
+  ".woodpecker/e2e-full.yml",
   "infra/scripts/e2e-local.sh",
   "docs/handoff.md",
   "docs/woodpecker-ci-setup.md",

@@ -2,7 +2,8 @@
 /**
  * Holds which browser tests CI runs. CI is two workflows that run at the same time:
  * `.woodpecker/ci.yml` (`check`, `secrets`, the stack's steps and the images) and
- * `.woodpecker/ci-browser.yml` (`browser`, `lighthouse`, `e2e-smoke`, `e2e-full`). A merge is
+ * `.woodpecker/ci-browser.yml` (`browser`, `lighthouse`, `e2e-smoke`), and in the nightly run a
+ * third, `.woodpecker/e2e-full.yml`, after ci-browser in two shards. A merge is
  * allowed on their pull-request checks alone, so ci-browser must run the smoke set (`SMOKE_SPECS` of `infra/scripts/e2e-local-plan.ts`), and the set
  * must keep the sign-in and the notes specs: without either, a pull request that breaks that
  * screen shows green again. The one exception is a pull request that changes only Markdown
@@ -42,9 +43,11 @@ const read = (path: string) => Deno.readTextFile(fromFileUrl(new URL(path, ROOT)
 
 const CI = ".woodpecker/ci.yml"
 const BROWSER = ".woodpecker/ci-browser.yml"
+const E2E_FULL = ".woodpecker/e2e-full.yml"
 // Both stop after a few failed tests: with sign-in broken every test fails slowly, and a red
-// check must not take the step's whole limit.
-const SUITE = "deno task e2e:local --max-failures=10"
+// check must not take the step's whole limit. Woodpecker puts each shard of the matrix in for
+// `${SHARD}` before it reads the file.
+const SUITE = "deno task e2e:local --max-failures=10 --shard=${SHARD}"
 const SMOKE = `deno task e2e:local ${SMOKE_FLAG} --max-failures=3`
 
 /** A `path` condition: the list form holds include patterns only. */
@@ -189,7 +192,7 @@ const browserWorkflow = () => workflow(BROWSER)
  */
 async function ranInCi(event: string, changed: string[] = []): Promise<string[]> {
   const ran: string[] = []
-  for (const ci of [await workflow(), await browserWorkflow()]) {
+  for (const ci of [await workflow(), await browserWorkflow(), await workflow(E2E_FULL)]) {
     if (runsFor(ci, event, `main`, changed)) ran.push(...stages(ci, event, `main`, changed).flat())
   }
   return ran
@@ -427,15 +430,31 @@ Deno.test("a pull request runs the smoke set in a step that fails the pipeline",
 
 Deno.test("only the nightly run runs the whole suite, and it skips the smoke set", async () => {
   const ci = await browserWorkflow()
-  expect(blockingSteps(ci, SUITE, "cron", "main")).toEqual(["e2e-full"])
+  const full = await workflow(E2E_FULL)
+  expect(blockingSteps(full, SUITE, "cron", "main")).toEqual(["e2e-full"])
+  expect(blockingSteps(ci, SUITE, "cron", "main")).toEqual([])
   expect(blockingSteps(ci, SMOKE, "cron", "main")).toEqual([])
   // A push to main would be cancelled by the next merge before the suite ends.
-  expect(blockingSteps(ci, SUITE, "push", "main")).toEqual([])
-  expect(blockingSteps(ci, SUITE, "pull_request", "main")).toEqual([])
+  for (const event of [`push`, `pull_request`, `pull_request_metadata`, `tag`]) {
+    expect({ event, ran: blockingSteps(full, SUITE, event, "main") }).toEqual({ event, ran: [] })
+  }
   // A release waits for ci-browser: the whole suite must not stand between a tag and its images,
   // and the smoke set must.
-  expect(blockingSteps(ci, SUITE, "tag", "main")).toEqual([])
   expect(blockingSteps(ci, SMOKE, "tag", "main")).toEqual(["e2e-smoke"])
+})
+
+Deno.test("the whole suite runs in two shards after ci-browser, whether ci-browser passed or failed", async () => {
+  // One shard on one worker took longer than its deadline (#481); each shard is a workflow with
+  // its own checkout and services. Lighthouse in ci-browser measures with no suite beside it.
+  const full = (await workflow(E2E_FULL)) as Workflow & {
+    matrix?: { SHARD?: string[] }
+    when?: (Condition & { status?: string[] })[]
+  }
+  expect(full.matrix).toEqual({ SHARD: [`1/2`, `2/2`] })
+  expect(full.depends_on).toEqual([`ci-browser`])
+  expect(list(full.when).map(({ status }) => [...(status ?? [])].sort())).toEqual([
+    [`failure`, `success`],
+  ])
 })
 
 Deno.test("a push to main runs only install, check, secrets, the four images and the Android build, whatever it changes", async () => {
@@ -739,6 +758,7 @@ Deno.test("ci-browser.yml's Markdown list and services are copies of ci.yml's", 
   const ci = await services(CI)
   expect(browser).toEqual(ci)
   expect(smoke).toEqual(ci.valkey)
+  expect(await services(E2E_FULL)).toEqual(ci)
   const markdown = async (path: string) =>
     (parse(await read(path)) as { variables?: unknown[] }).variables?.[0]
   expect(await markdown(BROWSER)).toEqual(await markdown(CI))
@@ -756,7 +776,7 @@ Deno.test("a release waits for both CI workflows, and a deploy on a push for ci 
 Deno.test("no CI Valkey saves a snapshot, since the services share the checkout folder", async () => {
   // Two Valkeys saving at once in one folder collide on the same temporary file name, and the
   // loser refuses every write until its next save: the warm-up's cleanup then answered 500 (#1270).
-  for (const path of [CI, BROWSER]) {
+  for (const path of [CI, BROWSER, E2E_FULL]) {
     const services = (await workflow(path)).services ?? {}
     const valkeys = Object.entries(services).filter(([name]) => name.startsWith(`valkey`))
     expect(valkeys.length).toBeGreaterThan(0)

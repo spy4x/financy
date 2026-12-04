@@ -1,0 +1,77 @@
+# Every browser test of the product (`e2e/*.e2e.ts`), split into two Playwright shards that run at
+# the same time, each in a workflow of its own with its own checkout and services. Only the nightly
+# run on `main` runs it, so it never stands between a pull request and its merge, nor between a
+# tag and its images (release.yml waits for ci.yml and ci-browser.yml only), and no push cancels
+# it. A red run here is the sign that a merge broke a screen the smoke set (`e2e-smoke` in
+# ci-browser.yml) does not open.
+#
+# It starts after ci-browser.yml has ended, so the full Lighthouse run there measures with no
+# browser tests beside it (lab performance falls when other work shares the CPU; see `lighthouse`
+# there), and it runs whether ci-browser passed or failed (`status`).
+#
+# YAML anchors do not cross files, so `postgres` and `valkey` are copies of ci.yml's: ci.yml is the
+# source.
+
+when:
+  - event: cron
+    status: [success, failure]
+
+depends_on:
+  - ci-browser
+
+# One workflow per shard. Woodpecker puts each value in for `${SHARD}` before it reads the file.
+matrix:
+  SHARD:
+    - 1/2
+    - 2/2
+
+steps:
+  e2e-full:
+    # Every argument that is not a spec goes to both passes of `e2e:local`
+    # (infra/scripts/e2e-local-plan.ts), so a shard runs its half of the specs on the dev server
+    # and its half of the offline specs on the built SPA. Those need the built SPA behind nginx; a
+    # step has no container tool, so `E2E_BUILT=nginx` installs the build into this container's own
+    # nginx, as e2e/spa/run.sh does.
+    image: antonshubin/template-ci:1@sha256:6d174ea92c9434daf036f0d9b25cffa7b60c0b56c8563e9f6e8bae200215000d
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: tester
+      DB_PASS: ci-throwaway
+      DB_NAME: template_test
+      KV_HOSTNAME: valkey
+      KV_PORT: "6379"
+      KV_PASSWORD: ci-throwaway
+      E2E_SERVICES: environment
+      E2E_BUILT: nginx
+      # The deadline of one Playwright pass, in seconds. Unsharded, the dev-server pass of nightly
+      # pipelines 1157 and 1182 ran 188 test results summing to about 46 minutes on one worker
+      # and hit the old 3000 s deadline. A shard runs about half: 23 minutes, plus 12 to spare
+      # for retries (about 3 minutes per test that keeps failing). The workflow starts when
+      # ci-browser ends, 18 to 20 minutes in (nightly 1157 and 1182); with setup and the offline
+      # pass, a run to this deadline ends by about minute 63. The repository's Woodpecker timeout, set on the CI
+      # server rather than in this file, is 90 minutes (#751).
+      E2E_LOCAL_TIMEOUT: "2100"
+    commands:
+      - deno --version
+      # Chromium resolves *.localhost itself. The requests a spec makes outside the browser ask the
+      # system resolver, which in this container does not know the name.
+      - echo "127.0.0.1 app.localhost" >> /etc/hosts
+      # Playwright stops after ten failed tests in a pass: with sign-in broken every test fails,
+      # each after 30 s, and the step would otherwise run into its deadline.
+      - deno task e2e:local --max-failures=10 --shard=${SHARD}
+
+services:
+  # Copies of ci.yml's services; the reasons for the Postgres and Valkey settings are there.
+  postgres:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: tester
+      POSTGRES_PASSWORD: ci-throwaway
+      POSTGRES_DB: template_test
+    commands:
+      - docker-entrypoint.sh postgres -c fsync=off -c synchronous_commit=off -c full_page_writes=off
+  valkey:
+    image: valkey/valkey:8.1
+    commands:
+      - valkey-server --requirepass ci-throwaway --save ""

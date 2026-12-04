@@ -2,8 +2,8 @@
 # `v<digit>*` (release.yml waits for it) and the nightly cron run on main
 # (docs/woodpecker-ci-setup.md, "The nightly run").
 # A push to main runs only `install`, `check`, `secrets`, the images and `android`: its pull
-# request already ran the rest. The browser steps (`browser`, `lighthouse`, `e2e-smoke`,
-# `e2e-full`) are in ci-browser.yml, a workflow of its own that runs at the same time as this one,
+# request already ran the rest. The browser steps (`browser`, `lighthouse`, `e2e-smoke`) are in
+# ci-browser.yml, a workflow of its own that runs at the same time as this one,
 # in its own checkout with its own services, on every event here but a push to main
 # (https://github.com/spy4x/ringmaster-prototype/issues/297).
 #
