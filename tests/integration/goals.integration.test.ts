@@ -3,6 +3,7 @@ import { expect } from "@std/expect"
 import type postgres from "postgres"
 import {
   GOAL_MAX_PER_GROUP,
+  GOAL_RESTORE_DAYS,
   GoalCreateCommand,
   type GoalCreateInput,
   GoalError,
@@ -11,6 +12,8 @@ import {
 import type { GroupRole } from "@domain/groups"
 import { UserMFAStatus } from "@domain/identity"
 import { PostgresGoalRepository } from "@server/goals/postgres-goal-repository.ts"
+import { purgeDeletedGoals } from "@server/goals/purge-deleted-goals.ts"
+import { cleanupSteps } from "@server/jobs/cleanup.ts"
 import { PostgresHouseholdSettingsRepository } from "@server/money/postgres-household-settings-repository.ts"
 import { uuidV7 } from "@spy4x/platform/universal/uuid"
 import { createGoalCreateHandler } from "../../apps/api/features/goals/handlers.ts"
@@ -286,6 +289,77 @@ Deno.test("goals against Postgres", async (t) => {
       )
 
       expect(goal).toMatchObject({ currency: "NZD", targetDate: null })
+    })
+
+    await t.step(
+      "a delete records a tombstone at the delete's sequence, holding no name or amount",
+      async () => {
+        const h = await team(sql)
+        const input = fields(h.groupId, { name: "Secret van fund" })
+        await goals.create(input, h.editor)
+
+        const deleted = await goals.delete(
+          { groupId: h.groupId, id: input.id, expectedVersion: 1 },
+          h.editor,
+        )
+
+        const tombstones = await sql`
+          SELECT * FROM group_change_tombstones WHERE group_id = ${h.groupId}
+        `
+        expect(tombstones.map(({ kind, entityId, changeSequence }) => ({
+          kind,
+          entityId,
+          changeSequence: String(changeSequence),
+        }))).toEqual([{
+          kind: "goals",
+          entityId: input.id,
+          changeSequence: deleted.changeSequence,
+        }])
+        expect(JSON.stringify(tombstones)).not.toContain("Secret van fund")
+      },
+    )
+
+    await t.step(
+      `purges a goal ${GOAL_RESTORE_DAYS} days after its delete, not a moment sooner, and never a live one`,
+      async () => {
+        const h = await team(sql)
+        const gone = fields(h.groupId)
+        const live = fields(h.groupId)
+        await goals.create(gone, h.editor)
+        await goals.create(live, h.editor)
+        await goals.delete({ groupId: h.groupId, id: gone.id, expectedVersion: 1 }, h.editor)
+        const [{ deletedAt }] = await sql<{ deletedAt: Date }[]>`
+          SELECT deleted_at FROM goals WHERE id = ${gone.id}
+        `
+        const boundary = new Date(deletedAt.getTime() + GOAL_RESTORE_DAYS * 86_400_000)
+        const left = async () =>
+          (await sql<{ id: string }[]>`
+            SELECT id FROM goals WHERE group_id = ${h.groupId} ORDER BY id
+          `).map((row) => row.id)
+
+        // Other steps' deleted goals share the schema, so the rows are checked, not the counts.
+        await purgeDeletedGoals(sql, boundary)
+        expect(await left()).toEqual([gone.id, live.id].sort())
+
+        await purgeDeletedGoals(sql, new Date(boundary.getTime() + 1))
+        expect(await left()).toEqual([live.id])
+      },
+    )
+
+    await t.step("the nightly cleanup purges a goal deleted long ago", async () => {
+      const h = await team(sql)
+      const gone = fields(h.groupId)
+      await goals.create(gone, h.editor)
+      await goals.delete({ groupId: h.groupId, id: gone.id, expectedVersion: 1 }, h.editor)
+      await sql`
+        UPDATE goals SET deleted_at = now() - make_interval(days => 400) WHERE id = ${gone.id}
+      `
+
+      for (const [name, run] of cleanupSteps(sql, null, () => {})) {
+        if (name.startsWith("purge deleted")) await run()
+      }
+
+      expect(await sql`SELECT id FROM goals WHERE id = ${gone.id}`).toEqual([])
     })
   })
 })

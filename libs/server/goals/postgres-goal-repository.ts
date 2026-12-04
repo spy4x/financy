@@ -17,6 +17,7 @@ import {
   lockActorRole,
   recordGroupChange,
 } from "@server/groups/group-change-log.ts"
+import { recordTombstones } from "@server/groups/group-changes.ts"
 
 /** A row as postgres.js reads it: the BIGINT amounts come as decimal text. */
 interface GoalRow extends postgres.Row, Omit<Goal, "targetAmount" | "savedAmount"> {
@@ -64,6 +65,19 @@ export class PostgresGoalRepository implements GoalRepository {
       SELECT ${this.columns()} FROM goals
       WHERE group_id = ${groupId} AND deleted_at IS NULL
       ORDER BY created_at, id
+    `
+    return rows.map(toGoal)
+  }
+
+  /** The group's live goals with `after < change_sequence <= through`, for the changes pull. */
+  async listChanged(groupId: string, after: number, through: number): Promise<Goal[]> {
+    const rows = await this.sql<GoalRow[]>`
+      SELECT ${this.columns()} FROM goals
+      WHERE group_id = ${groupId}
+        AND deleted_at IS NULL
+        AND change_sequence > ${after}
+        AND change_sequence <= ${through}
+      ORDER BY change_sequence, id
     `
     return rows.map(toGoal)
   }
@@ -147,7 +161,15 @@ export class PostgresGoalRepository implements GoalRepository {
         RETURNING id
       `
       if (!row) return await repository.refuseStaleWrite(input.groupId, input.id)
-      return await repository.stamp(input, actorId, GOAL_EVENTS.deleted)
+      const deleted = await repository.stamp(input, actorId, GOAL_EVENTS.deleted)
+      await recordTombstones(
+        transaction,
+        input.groupId,
+        `goals`,
+        [input.id],
+        deleted.changeSequence,
+      )
+      return deleted
     })
   }
 

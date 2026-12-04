@@ -10,6 +10,7 @@ import { purgeDeletedAccounts } from "../accounts/purge-deleted-accounts.ts"
 import { purgeDeletedTransactions } from "../transactions/purge-deleted-transactions.ts"
 import { purgeDeletedTransfers } from "../transfers/purge-deleted-transfers.ts"
 import { purgeDeletedRecurringRules } from "../recurring/purge-deleted-recurring-rules.ts"
+import { purgeDeletedGoals } from "../goals/purge-deleted-goals.ts"
 import { purgeDeletedGroups } from "../groups/purge-deleted-groups.ts"
 import { purgeNotifications } from "../notifications/purge-notifications.ts"
 import { purgeOldAuditEvents } from "../groups/purge-audit-events.ts"
@@ -115,6 +116,10 @@ export function cleanupSteps(
       if (rules.removed > 0) {
         console.log(`Removed ${rules.removed} deleted repeating rule(s) for good`)
       }
+    }],
+    ["purge deleted goals", async () => {
+      const goals = await purgeDeletedGoals(sql)
+      if (goals.removed > 0) console.log(`Removed ${goals.removed} deleted goal(s) for good`)
     }],
     ["purge deleted finance accounts", async () => {
       const accounts = await purgeDeletedAccounts(sql)

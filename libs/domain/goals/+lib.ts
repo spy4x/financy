@@ -31,6 +31,12 @@ export const GOAL_MAX_PER_GROUP = 100
  */
 export const GOAL_AMOUNT_MAX = Number.MAX_SAFE_INTEGER
 
+/**
+ * How long a deleted goal waits to be restored: the worker removes it for good once it has been
+ * deleted for more days than this, as it does notes and repeating rules.
+ */
+export const GOAL_RESTORE_DAYS = 30
+
 /** The outbox event kinds a goal change is recorded under, on the group's change log. */
 export const GOAL_EVENTS = {
   created: "goal.created",
