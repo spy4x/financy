@@ -27,6 +27,7 @@ export const MASTERS = `${MPA}screenshots/.out/masters`
 export const CACHE = `${MPA}screenshots/.out/cache`
 const SHOTS = `${MPA}static/shots`
 const OG = `${MPA}static/og`
+const PLAY = new URL(`../../../docs/pursekin/google-play`, import.meta.url).pathname
 
 /**
  * The fonts of the Open Graph images: the `geist` npm package at an exact version, checked against
@@ -815,6 +816,48 @@ async function captureScreens(browser: Browser, contexts: BrowserContext[], seed
   }
 }
 
+/** Google Play's phone screenshots, in their order: a file name and the screen of `SCREENS` it shows. */
+const PLAY_SCREENS = [
+  [`overview`, `for-couples`],
+  [`accounts`, `for-expats`],
+  [`transactions`, `for-small-business`],
+  [`budgets`, `feature-budgets`],
+  [`transfer`, `feature-transfers`],
+  [`members`, `for-families`],
+] as const
+
+/**
+ * Photographs `PLAY_SCREENS` in light on a 432×768 phone at device scale 2.5, the whole viewport,
+ * as 1080×1920 PNGs without metadata: Play refuses a picture whose long side is over twice the
+ * short. At 360 px wide the app cuts account names and the tab bar's labels short.
+ */
+async function capturePlay(browser: Browser, contexts: BrowserContext[], seeded: Seeded) {
+  for (const [index, [file, screenName]] of PLAY_SCREENS.entries()) {
+    const screen = SCREENS.find((candidate) => candidate.name === screenName)!
+    const name = `phone-${index + 1}-${file}`
+    await attempt(name, async () => {
+      const page = await openPage(browser, contexts, seeded, {
+        theme: `light`,
+        state: seeded.appState,
+        baseURL: APP,
+        device: { viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 },
+      })
+      try {
+        await selectGroup(page, seeded.householdId)
+        await screen.open(page, seeded)
+        await expectRates(page)
+        await screen.check(page)
+        await settle(page)
+        const path = `${PLAY}/${name}.png`
+        await page.screenshot({ path, animations: `disabled`, caret: `hide` })
+        await run(`magick`, [path, `-strip`, `-define`, `png:exclude-chunks=date,time`, path])
+      } finally {
+        await page.context().close()
+      }
+    })
+  }
+}
+
 /** Runs a command and throws with its error output when it fails. */
 export async function run(command: string, args: string[]): Promise<void> {
   const { code, stderr } = await new Deno.Command(command, { args, stdout: "null" }).output()
@@ -973,7 +1016,8 @@ async function renderOgImages(browser: Browser, contexts: BrowserContext[]): Pro
 
 async function main(): Promise<void> {
   const ogOnly = Deno.args.includes("--og-only")
-  for (const dir of [MASTERS, CACHE, SHOTS, OG]) await Deno.mkdir(dir, { recursive: true })
+  const play = Deno.args.includes(`--play`)
+  for (const dir of [MASTERS, CACHE, SHOTS, OG, PLAY]) await Deno.mkdir(dir, { recursive: true })
   const browser = await chromium.launch()
   const contexts: BrowserContext[] = []
   try {
@@ -984,13 +1028,13 @@ async function main(): Promise<void> {
       await cleanupPeople(ada)
       try {
         const seeded = await seed(browser, contexts, ada)
-        await captureScreens(browser, contexts, seeded)
+        await (play ? capturePlay : captureScreens)(browser, contexts, seeded)
       } finally {
         await cleanupPeople(ada)
       }
-      await encodeShots()
+      if (!play) await encodeShots()
     }
-    await renderOgImages(browser, contexts)
+    if (!play) await renderOgImages(browser, contexts)
   } finally {
     for (const context of contexts) await context.close().catch(() => {})
     await browser.close()
@@ -999,7 +1043,7 @@ async function main(): Promise<void> {
     console.error(`\n${failures.length} failed:\n${failures.join("\n")}`)
     Deno.exit(1)
   }
-  console.log(`Done: ${SHOTS} and ${OG}`)
+  console.log(play ? `Done: ${PLAY}` : `Done: ${SHOTS} and ${OG}`)
 }
 
 if (import.meta.main) await main()
