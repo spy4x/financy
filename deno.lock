@@ -27,6 +27,7 @@
     "jsr:@spy4x/preact-cn@17": "17.0.0",
     "jsr:@spy4x/preact-icons@17": "17.0.0",
     "jsr:@spy4x/preact-icons@17.0.0": "17.0.0",
+    "jsr:@spy4x/preact-playwright@17": "17.0.0",
     "jsr:@spy4x/preact-server@17.0.0": "17.0.0",
     "jsr:@spy4x/preact-signals@17.0.0": "17.0.0",
     "jsr:@spy4x/preact-system@17.0.0": "17.0.0",
@@ -43,9 +44,10 @@
     "jsr:@spy4x/server@1.137.0": "1.137.0",
     "jsr:@spy4x/time@1.137.0": "1.137.0",
     "jsr:@spy4x/time@^1.126.0": "1.139.0",
-    "jsr:@spy4x/time@^1.137.0": "1.137.0",
+    "jsr:@spy4x/time@^1.137.0": "1.139.0",
     "jsr:@spy4x/time@^1.139.0": "1.139.0",
     "jsr:@spy4x/validation@1.137.0": "1.137.0",
+    "jsr:@spy4x/validation@^1.126.0": "1.137.0",
     "jsr:@spy4x/validation@^1.137.0": "1.137.0",
     "jsr:@std/assert@^1.0.14": "1.0.19",
     "jsr:@std/assert@^1.0.15": "1.0.19",
@@ -59,12 +61,14 @@
     "jsr:@std/crypto@1.1.0": "1.1.0",
     "jsr:@std/csv@1.0.6": "1.0.6",
     "jsr:@std/data-structures@^1.0.9": "1.1.3",
+    "jsr:@std/data-structures@^1.1.3": "1.1.3",
     "jsr:@std/encoding@1": "1.0.11",
     "jsr:@std/encoding@1.0.11": "1.0.11",
     "jsr:@std/expect@1.0.17": "1.0.17",
     "jsr:@std/fmt@~0.222.1": "0.222.1",
     "jsr:@std/front-matter@1.0.9": "1.0.9",
     "jsr:@std/fs@1.0.24": "1.0.24",
+    "jsr:@std/fs@^1.0.19": "1.0.24",
     "jsr:@std/fs@~0.222.1": "0.222.1",
     "jsr:@std/html@1.0.7": "1.0.7",
     "jsr:@std/internal@^1.0.10": "1.0.14",
@@ -76,6 +80,7 @@
     "jsr:@std/jsonc@~0.222.1": "0.222.1",
     "jsr:@std/media-types@1.1.0": "1.1.0",
     "jsr:@std/path@1.1.6": "1.1.6",
+    "jsr:@std/path@^1.1.2": "1.1.6",
     "jsr:@std/path@^1.1.5": "1.1.6",
     "jsr:@std/path@~0.222.1": "0.222.1",
     "jsr:@std/semver@1.0.8": "1.0.8",
@@ -106,6 +111,7 @@
     "npm:@playwright/test@1.57.0": "1.57.0",
     "npm:@preact/preset-vite@2.10.2": "2.10.2_@babel+core@7.29.7_vite@7.3.6_preact@10.29.8_preact-render-to-string@6.7.0",
     "npm:@preact/signals-core@1.12.1": "1.12.1",
+    "npm:@preact/signals-core@^1.12.1": "1.12.1",
     "npm:@preact/signals@2.5.1": "2.5.1_preact@10.29.8",
     "npm:@preact/signals@^2.5.1": "2.5.1_preact@10.29.8",
     "npm:@scure/base@2": "2.4.0",
@@ -127,6 +133,7 @@
     "npm:sql.js@1.16.0": "1.16.0",
     "npm:tailwind-merge@3.7.0": "3.7.0",
     "npm:tailwindcss@4.1.12": "4.1.12",
+    "npm:unpdf@2.1.0": "2.1.0",
     "npm:vite@7.3.6": "7.3.6",
     "npm:wouter-preact@3.9.0": "3.9.0_preact@10.29.8",
     "npm:ws@8.22.1": "8.22.1"
@@ -202,7 +209,8 @@
         "jsr:@spy4x/platform@^1.137.0",
         "jsr:@spy4x/time@^1.137.0",
         "npm:arktype",
-        "npm:sql.js"
+        "npm:sql.js",
+        "npm:unpdf"
       ]
     },
     "@spy4x/billing@1.137.0": {
@@ -223,6 +231,7 @@
     "@spy4x/email@1.137.0": {
       "integrity": "a94b5a57e2e895650e5ecbead1408ee7549dec0a09be154c3f3f03d8397af3df",
       "dependencies": [
+        "jsr:@spy4x/net@^1.137.0",
         "jsr:@spy4x/time@^1.137.0",
         "jsr:@std/encoding@1.0.11",
         "npm:nodemailer"
@@ -270,6 +279,7 @@
         "jsr:@spy4x/preact-icons@17",
         "jsr:@spy4x/preact-ui@17",
         "jsr:@spy4x/time@^1.126.0",
+        "npm:arktype",
         "npm:preact@^10.29.8",
         "npm:tailwind-merge"
       ]
@@ -286,6 +296,9 @@
         "npm:preact@^10.29.8"
       ]
     },
+    "@spy4x/preact-playwright@17.0.0": {
+      "integrity": "f3ce5bcaa326b9cc6d4618583a685e7bdb8c1dc8ba9d427d0c82dcad9977a8d8"
+    },
     "@spy4x/preact-server@17.0.0": {
       "integrity": "90c8a4e25109e45236cc1741a6bd964d2e6ec105709c9d1065c5d32fb1da574f",
       "dependencies": [
@@ -300,7 +313,12 @@
       "integrity": "da570872543acc23458d995c71572b2b422bfdecfcb64b49c2836afe1d2bed89",
       "dependencies": [
         "jsr:@spy4x/platform@^1.126.0",
+        "jsr:@spy4x/time@^1.126.0",
+        "jsr:@spy4x/validation@^1.126.0",
+        "jsr:@std/encoding@1.0.11",
+        "npm:@preact/signals-core@^1.12.1",
         "npm:@preact/signals@^2.5.1",
+        "npm:arktype",
         "npm:preact@^10.29.8",
         "npm:wouter-preact"
       ]
@@ -311,8 +329,10 @@
         "jsr:@spy4x/platform@^1.126.0",
         "jsr:@spy4x/preact-cn",
         "jsr:@spy4x/preact-icons@17",
+        "jsr:@spy4x/preact-playwright",
         "jsr:@spy4x/preact-theme@17",
         "jsr:@spy4x/preact-ui@17",
+        "jsr:@spy4x/time@^1.126.0",
         "npm:@preact/signals@^2.5.1",
         "npm:preact@^10.29.8"
       ]
@@ -412,7 +432,10 @@
       ]
     },
     "@std/async@1.5.1": {
-      "integrity": "c82455dc70cab29a0adf3ac8075db934785bffdd3902af5afcf25d21a74cfd86"
+      "integrity": "c82455dc70cab29a0adf3ac8075db934785bffdd3902af5afcf25d21a74cfd86",
+      "dependencies": [
+        "jsr:@std/data-structures@^1.1.3"
+      ]
     },
     "@std/bytes@1.0.6": {
       "integrity": "f6ac6adbd8ccd99314045f5703e23af0a68d7f7e58364b47d2c7f408aeb5820a"
@@ -525,8 +548,10 @@
       "dependencies": [
         "jsr:@std/assert@^1.0.15",
         "jsr:@std/async@^1.0.15",
-        "jsr:@std/data-structures",
-        "jsr:@std/internal@^1.0.12"
+        "jsr:@std/data-structures@^1.0.9",
+        "jsr:@std/fs@^1.0.19",
+        "jsr:@std/internal@^1.0.12",
+        "jsr:@std/path@^1.1.2"
       ]
     },
     "@std/toml@1.0.11": {
@@ -2133,6 +2158,9 @@
     },
     "undici-types@8.9.0": {
       "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="
+    },
+    "unpdf@2.1.0": {
+      "integrity": "sha512-G/Hsrm++g0EoubUhV8TDFItq6oQ+FUu9EMvIRtHUwseKXB0iJoCvaLvBGOpYUBqyvggv/XfxhYYtohL2QpE3xQ=="
     },
     "update-browserslist-db@1.3.4_browserslist@4.29.5": {
       "integrity": "sha512-t8wonIOdQyOjtPd2VktlBu6QjTVTks6v8bSi7kd0r2Vll8TK1JYDZtRRdbmCHOAMphkZgrzK+L+vXK4pyZ8t4A==",
