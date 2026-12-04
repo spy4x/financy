@@ -50,19 +50,35 @@ function text(selector: string): string {
 }
 
 const groupId = "019a0000-0000-7000-8000-000000000001"
+const plainId = "019a0000-0000-7000-8000-000000000002"
 const months = [`2026-06`, `2026-07`, `2026-08`, `2026-09`, `2026-10`, `2026-11`]
 const overview: AdminEntriesOverview = {
   entries: 1234,
   households: 2,
+  taggedEntries: 1021,
   lastEntryDate: `2026-11-01`,
   months: months.map((month, index) => ({ month, entries: index, households: index ? 1 : 0 })),
   topHouseholds: [{
     groupId,
     groupName: "Home",
     entries: 1230,
+    taggedEntries: 1021,
     months: [0, 1, 2, 3, 4, 5],
     lastEntryDate: `2026-11-01`,
+  }, {
+    groupId: plainId,
+    groupName: "Plain",
+    entries: 4,
+    taggedEntries: 0,
+    months: [0, 0, 0, 0, 0, 4],
+    lastEntryDate: `2026-11-01`,
   }],
+}
+
+/** The text of each listed household's row, in order. */
+function householdRows(): string[] {
+  return [...document.querySelectorAll("[data-e2e=admin-entries-household]")]
+    .map((row) => row.textContent ?? "")
 }
 
 describe("AdminEntriesScreen", () => {
@@ -89,7 +105,9 @@ describe("AdminEntriesScreen", () => {
     const households = text("[data-e2e=admin-entries-households]")
     expect(households).toContain("1,230 entries")
     expect(households).toContain("Latest entry 1 Nov 2026")
-    const cells = [...document.querySelectorAll("[data-e2e=admin-entries-households] ol li")]
+    const cells = [
+      ...document.querySelectorAll("[data-e2e=admin-entries-household]:first-child ol li"),
+    ]
     expect(cells.map((cell) => cell.querySelector(".sr-only")?.textContent)).toEqual([
       "June 2026: 0 entries",
       "July 2026: 1 entry",
@@ -102,6 +120,37 @@ describe("AdminEntriesScreen", () => {
     const link = document.querySelector("[data-e2e=admin-entries-households] a")
     expect(link?.getAttribute("href")).toBe(`/groups/${groupId}`)
     expect(link?.textContent).toBe("Home")
+  })
+
+  it("shows the tagged entries as a key number, and a tagged line only for a household with one", async () => {
+    await mount(<AdminEntriesScreen overview={overview} error={null} onRetry={() => {}} />)
+
+    const stats = text("[data-e2e=admin-entries-stats]")
+    expect(stats).toContain("Tagged entries1,021With at least one tag")
+    const [home, plain] = householdRows()
+    expect(home).toContain("1,021 tagged")
+    expect(plain).toContain("4 entries")
+    expect(plain).not.toContain("tagged")
+    expect(document.querySelectorAll("[data-e2e=admin-entries-household-tagged]").length).toBe(1)
+  })
+
+  it("shows zero tagged entries and no tagged line when no entry has a tag", async () => {
+    await mount(
+      <AdminEntriesScreen
+        overview={{
+          ...overview,
+          taggedEntries: 0,
+          topHouseholds: overview.topHouseholds.map((row) => ({ ...row, taggedEntries: 0 })),
+        }}
+        error={null}
+        onRetry={() => {}}
+      />,
+    )
+
+    expect(text("[data-e2e=admin-entries-stats]")).toContain("Tagged entries0")
+    expect(householdRows()).toHaveLength(2)
+    for (const row of householdRows()) expect(row).not.toContain("tagged")
+    expect(document.querySelector("[data-e2e=admin-entries-household-tagged]")).toBe(null)
   })
 
   it("draws no amount, currency or memo, even when the answer carries them", async () => {
@@ -141,6 +190,7 @@ describe("AdminEntriesScreen", () => {
         overview={{
           entries: 0,
           households: 0,
+          taggedEntries: 0,
           lastEntryDate: null,
           months: months.map((month) => ({ month, entries: 0, households: 0 })),
           topHouseholds: [],

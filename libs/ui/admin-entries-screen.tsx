@@ -28,9 +28,9 @@ export interface AdminEntriesScreenProps {
 }
 
 /**
- * How households use the ledger: how many entries, per month and per household, and the latest
- * entry day. Counts and dates only: never an amount, a currency or a memo, since they say what a
- * household spends and on what.
+ * How households use the ledger: how many entries, per month and per household, how many have a
+ * tag, and the latest entry day. Counts and dates only: never an amount, a currency, a memo or a
+ * tag's name, since they say what a household spends and on what.
  */
 export function AdminEntriesScreen(props: AdminEntriesScreenProps): JSX.Element {
   const t = useAdminText()
@@ -105,6 +105,12 @@ function Body(
             tone="neutral"
           />
           <Kpi
+            label={t.t(`AdminEntries.taggedEntries`)}
+            value={format.number(overview.taggedEntries)}
+            sub={t.t(`AdminEntries.taggedEntriesHint`)}
+            tone="neutral"
+          />
+          <Kpi
             label={t.t(`AdminEntries.lastEntry`)}
             value={overview.lastEntryDate ? utc.date(overview.lastEntryDate) : `-`}
             sub={t.t(`AdminEntries.lastEntryHint`)}
@@ -141,7 +147,11 @@ function Body(
           <CardBody>
             <ul class="flex flex-col divide-y divide-subtle">
               {overview.topHouseholds.map((household) => (
-                <li key={household.groupId} class="flex flex-col gap-2 py-3">
+                <li
+                  key={household.groupId}
+                  class="flex flex-col gap-2 py-3"
+                  data-e2e="admin-entries-household"
+                >
                   <div class="flex min-w-0 items-center gap-3">
                     <Link
                       href={ADMIN_GROUP_PATHS.group(household.groupId)}
@@ -183,10 +193,17 @@ function Body(
                       </li>
                     ))}
                   </ol>
-                  <p class="text-xs text-muted">
-                    {t.t(`AdminEntries.householdLastEntry`, {
-                      date: utc.date(household.lastEntryDate),
-                    })}
+                  <p class="flex flex-wrap gap-x-3 text-xs text-muted">
+                    <span>
+                      {t.t(`AdminEntries.householdLastEntry`, {
+                        date: utc.date(household.lastEntryDate),
+                      })}
+                    </span>
+                    {household.taggedEntries > 0 && (
+                      <span data-e2e="admin-entries-household-tagged">
+                        {t.t(`AdminEntries.taggedCount`, { count: household.taggedEntries })}
+                      </span>
+                    )}
                   </p>
                 </li>
               ))}
