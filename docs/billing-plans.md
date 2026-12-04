@@ -116,15 +116,15 @@ says what it needs, and the plan answers.
 | `budgets`        | no   | yes       | A budget limit is set, envelopes are switched on or money moves between them; removing a limit, switching back to limits, and moving or importing a household's budgets pass on every plan |
 | `maxNotes`       | 0    | no cap    | A note is created, or notes move into the group              |
 | `maxMembers`     | 1    | 6         | An invitation is created or accepted                         |
-| `maxAttachments` | 0    | no cap    | A note attachment is signed or confirmed: files of all notes |
+| `maxAttachments` | 0    | no cap    | An attachment is signed or confirmed: files of every kind    |
 | `storageBytes`   | 0    | 10 GiB    | The same: the bytes of those files                           |
 | `maxAccounts`    | 0    | no cap    | An account is created or restored, or imported with a file   |
 | `maxCategories`  | 0    | no cap    | A category is created or unarchived, or imported with a file |
 | `maxTransactions` | 0   | no cap    | An entry or a transfer is created, restored, moved in or imported with a file; both count |
 | `maxRecurringRules` | 0 | no cap    | A repeating entry's rule is created or restored, or imported with a file |
 
-A limit of `null` means no cap. Each plan also has `attachments` rules for one file and one note
-(`maxFileBytes` 2 MiB, `maxPerNote` 10 on both plans). They are not sold by a plan, so they hold
+A limit of `null` means no cap. Each plan also has `attachments` rules for one file and one record
+(`maxFileBytes` 2 MiB, `maxPerRecord` 10 on both plans). They are not sold by a plan, so they hold
 with billing off too ([Limits](attachments-and-pictures.md#limits)).
 
 **Only a promotion is a paid feature.** Any plan may give a member a lower role or remove them. A

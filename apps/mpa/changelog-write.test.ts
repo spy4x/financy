@@ -4,7 +4,7 @@ import { type Git, readChangelog } from "./changelog-write.ts"
 import { PUBLISHED_GUIDES } from "./docs-site.ts"
 
 const SEP = `\x1f`
-/** A guide the website publishes, whichever the product lists first. */
+/** A published guide's file, the one whose last commit the fake `git` knows. */
 const GUIDE = PUBLISHED_GUIDES[0].file
 
 /** A `git` that answers from `log` and records every command it was asked to run. */

@@ -14,7 +14,7 @@ import {
   type ShareResultsSetup,
   sharesToRead,
 } from "@server/blog/blog-share-results-job.ts"
-import { applyMigrations, migrationNames } from "./migrations.ts"
+import { createTestDatabase, dropTestDatabase } from "./test-database.ts"
 
 /**
  * The sharing results job against a real Postgres: which copies it picks, and what it stores for a
@@ -35,16 +35,15 @@ async function withSchema(body: (sql: postgres.Sql) => Promise<void>): Promise<v
     ...settings,
     max: 5,
     transform: postgres.camel,
-    connection: { options: `-c search_path=${schema}` },
+    database: schema,
     onnotice: () => {},
   })
   try {
-    await admin`CREATE SCHEMA ${admin(schema)}`
-    await applyMigrations(sql, migrationNames())
+    await createTestDatabase(admin, schema)
     await body(sql)
   } finally {
     await sql.end({ timeout: 5 })
-    await admin`DROP SCHEMA IF EXISTS ${admin(schema)} CASCADE`
+    await dropTestDatabase(admin, schema)
     await admin.end({ timeout: 5 })
   }
 }
@@ -203,6 +202,33 @@ Deno.test(`share results: a good read stores a job row with unknown numbers left
       await sql`SELECT read_error, read_failed_at FROM blog_post_shares WHERE id = ${id}`
     expect(row).toEqual({ readError: null, readFailedAt: null })
     expect(await sharesToRead(sql, NOW)).toEqual([])
+  })
+})
+
+Deno.test(`share results: a Bluesky link that names the account by handle reads its numbers`, async () => {
+  await withSchema(async (sql) => {
+    const post = await livePost(sql, `handle`)
+    const id = await share(sql, post, await channel(sql, `bluesky`, `bluesky`), {
+      url: `https://bsky.app/profile/seed.bsky.social/post/3kxyz`,
+    })
+    const asked: unknown[] = []
+    await run(sql, {
+      siteUrl: null,
+      missing: {},
+      readers: {
+        bluesky: (target) => {
+          asked.push(target)
+          return Promise.resolve(ok({ reactions: 5, comments: 2 }))
+        },
+      },
+    })
+    expect(asked).toEqual([
+      { kind: `bluesky`, uri: `at://seed.bsky.social/app.bsky.feed.post/3kxyz` },
+    ])
+    const rows = await sql`
+      SELECT source, reactions, comments FROM blog_share_results WHERE share_id = ${id}
+    `
+    expect(rows).toEqual([{ source: `job`, reactions: 5, comments: 2 }])
   })
 })
 

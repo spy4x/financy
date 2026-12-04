@@ -21,7 +21,8 @@ The SPA's two pages name no kind, so a product's kind reuses them:
   counts them (the header is line 1). The save button names the count of rows a save writes. A
   saved import offers the kind's list and an undo behind a confirmation.
 
-A kind's `ImportKindView` may add two parts; the notes kind uses neither:
+A kind's `ImportKindView` may add two parts. The notes kind adds neither, yet its server review
+shows the "Check the rows" section below, with no choice fields:
 
 - **`options`** draws the kind's own form above the picker, such as the account a statement
   belongs to: `initial`, `render({ value, onChange, disabled })` and `ready(value)`. A file chosen
@@ -57,6 +58,7 @@ never shows the file, its name, its cells, or the options and choices a person g
 | ------------ | ------------------------------------------------------------------------------- |
 | `READING`    | Uploaded. The read job has not finished.                                        |
 | `READY`      | Read: the header, the first 20 rows, the row count and a guessed mapping.       |
+| `NEEDS_INPUT` | The kind's read asked the person for something. `input` says what; the file stays. |
 | `FAILED`     | The file could not be read, or the save was refused. `failure` says why.        |
 | `COMMITTING` | The person saved it. The commit job is writing the records.                     |
 | `COMMITTED`  | The records are written, as one batch. Rows left out are counted.               |
@@ -64,7 +66,7 @@ never shows the file, its name, its cells, or the options and choices a person g
 
 The file's bytes are kept in `imports.file` only while they are needed. They are dropped when the
 import is saved or fails, and the nightly cleanup deletes every import not saved a day after its
-upload, with its file. Saved and undone imports stay until their group or their uploader goes.
+upload, with its file, one waiting in `NEEDS_INPUT` included. Saved and undone imports stay until their group or their uploader goes.
 
 ## The API
 
@@ -77,6 +79,7 @@ Under `/api/groups/:groupId/imports`, over HTTP only, because a file is an uploa
 | `GET /:importId`                                     | One import, with its preview.                                  |
 | `POST /:importId/check`, `{ mapping }`               | Every refused row (up to 100, 10 errors each). Saves nothing.  |
 | `POST /:importId/commit`, `{ mapping, choices?, keep? }` | 202 with the import. The commit job saves it.              |
+| `POST /:importId/options`, `{ options }`             | 202 with the import, reading again. Only from `NEEDS_INPUT`.   |
 | `POST /:importId/undo`                               | The import, undone, in the same request.                       |
 
 A mapping is the field's key to the zero-based column: `{ "title": 0, "body": 1 }`. A field the
@@ -85,7 +88,8 @@ anything is queued. `options`, `choices` and `keep` are optional, and a check of
 answers `reviews`: see "Options, review and choices" below.
 
 Every step records a change on the group's change log (`import.created`, `import.read`,
-`import.failed`, `import.committing`, `import.committed`, `import.undone`). Each member's socket
+`import.needs-input`, `import.rereading`, `import.failed`, `import.committing`,
+`import.committed`, `import.undone`). Each member's socket
 gets the hint; the import's screen then reads the import again with `GET /:importId`. Imports are
 not part of the changes pull, because it would show them to every member.
 
@@ -98,7 +102,8 @@ The message names the exact problem.
 ## Who may do what
 
 - **Upload, check, save and undo**: a member whose role may create the kind's records. For notes,
-  an editor or above.
+  an editor or above. Answering what a read asked for (`/options`) follows the same rule as a save:
+  the uploader, or an admin whose role may create the kind's records.
 - **See an import**: the person who started it, and the group's admins and owner. Anyone else, a
   member of another group included, gets the API's usual not-found answer.
 - Every write checks the role again inside its own transaction, on the locked group. The commit
@@ -121,7 +126,7 @@ removes them through the aggregate's own delete. An id already gone is skipped.
 
 Three optional parts of a kind, for files that land in one parent record or repeat what the group
 has already, such as a bank statement: it belongs to one account, and a second import of it must
-not save its rows twice. The notes kind uses none of them.
+not save its rows twice. The notes kind uses only the review ("The notes kind" below).
 
 - **Options at the upload.** `options` is a JSON object of text, at most 2048 bytes and 20 keys,
   each key a field key such as `accountId`. A kind with `readOptions` reads them inside the
@@ -160,6 +165,37 @@ not save its rows twice. The notes kind uses none of them.
   overridable, is ignored. The job reviews again, so a skip that became final since the preview
   (the same row saved by another import meanwhile) wins over `keep`.
 
+## The read's context, and asking the person
+
+A kind's `read(bytes, context)` gets the import it reads: `context.groupId`, `context.importId`,
+`context.actorId` (the uploader), `context.options` (what `readOptions` answered, or `null`) and
+`context.tx`, for a read that needs the group's data, such as matching a statement's account
+number to an account. In the read job and the save job `tx` is the job's transaction; when a
+person checks or saves a file, the read runs inside that request in a read-only transaction. So a
+read only looks up data and never writes. The jobs build the context from the import's own row,
+so a kind only ever sees its own import's group. The notes kind ignores it.
+
+A read that cannot go on without the person answers `needsInput(reason, payload)` instead of a
+`Result`. `reason` is a short code (`^[a-z][a-z0-9_-]{0,63}$`, such as `pick-account`) and
+`payload` any JSON of at most 16 KiB, such as the accounts to choose from. The import moves to
+`NEEDS_INPUT` with `input: { reason, payload }` and keeps its file; a bad code or a payload past
+the cap is a fault in the kind and throws, so the job tries again. Only the person's own screen and
+the admin list show it: the screen draws the kind's form for the reason, the admin list only the
+code, never the payload.
+
+The person answers with `POST /:importId/options`, `{ options }`: the same object and limits as an
+upload's `options`, read again by the kind's `readOptions` in the request's transaction. The import
+goes back to `READING`, its `input` is cleared and the read job runs again with the new options. A
+second request while it reads answers the import as it is. A kind without `readOptions` refuses it
+with `INVALID_REQUEST`, and any other step with `VERSION_CONFLICT`. A check or save of an import
+whose read asks for input is refused in words.
+
+On the screen, the kind's `ImportKindView.input` draws the answer: `describe(t, reason, payload)`
+is the sentence above the form, `initial(reason, payload)` the form's first value,
+`render({ reason, payload, value, onChange, disabled })` the form and `ready(value)` whether "Read
+again" may send it. Without `input`, the screen says the file needs an answer and names the code,
+with "Choose another file".
+
 ## The batch table
 
 `import_records` holds one row per record a save made: the import's id and the record's id. It is a
@@ -178,8 +214,9 @@ undo still takes its ids from `import_records`.
    - `label`, the file endings it takes (`accept`) and its size cap (`maxBytes`, at most 5 MiB);
    - `fields`: `{ key, label, required?, choice? }`;
    - `canCreate(role)`: whether a role may create these records;
-   - `read(bytes)`: the header or `null`, every row as text cells and a guessed mapping, or why
-     the file cannot be read, in words. Read CSV with `@spy4x/platform/universal/csv`
+   - `read(bytes, context)`: the header or `null`, every row as text cells and a guessed mapping,
+     or why the file cannot be read, in words, or `needsInput(reason, payload)` ("The read's
+     context, and asking the person" above). Read CSV with `@spy4x/platform/universal/csv`
      (`decodeTextFile`, `sniffCsv`, `parseCsv` with limits), never by hand, and refuse text that
      `hasUnstorableTextCharacters` (`@spy4x/platform/universal/text`) finds, such as the NUL bytes
      of a binary file, which Postgres cannot store;
@@ -195,7 +232,8 @@ undo still takes its ids from `import_records`.
 4. Add its case to `importKindView` (`libs/ui/import-kinds.ts`), with its words as catalog keys,
    `href` (where "Go to" leads) and `removed`: the address that lists the records an undo removed,
    and an optional `show` step before going there (the notes turn on their deleted notes).
-   Optionally add `options` and `review` ("The screens" above).
+   Optionally add `options` and `review` ("The screens" above), and `input` for a read that asks
+   the person.
 5. A kind whose options or choices list the app's data (accounts, categories) reads it from
    `importKindView`'s second argument, `ImportKindApp`: add the kind's optional field to that
    interface, and fill it in `useImportKindApp` (`apps/spa/src/views/import-kind-app.ts`), which
@@ -214,6 +252,12 @@ UTF-8, UTF-16 with its byte-order mark, or a single-byte encoding (read as Windo
 delimiter is guessed. A first row that names a field (`title`, `name`, `subject`, `heading`) is the
 header. A file that is not text, such as a picture renamed `.csv`, fails with "The file is not a
 text file." A row needs a title; its body is optional. Undo moves the batch's notes to the trash.
+
+Its review skips a row whose title a live note of the same group already has, as "A note with
+this title exists". Two notes may share a title, so the skip is overridable: "Import anyway" saves
+it. A note of another group or in the trash skips nothing, and the commit job reviews again under
+the group's lock, so importing the same file twice adds nothing the second time. The reason is
+English, like the kind's other row messages.
 
 With `NOTES=false` (docs/start-a-product.md) the API and the worker leave this kind out: an upload
 of `kind=notes` is refused, and a notes import made before the switch fails when its job runs.
