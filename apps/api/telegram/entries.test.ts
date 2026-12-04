@@ -880,8 +880,10 @@ describe(`/expense and /income in the Telegram bot`, () => {
 
       await Promise.all([bot.press(save), bot.press(save)])
 
+      // The bot runs one person's updates in order, so the second press finds the talk saved.
       expect(bot.entries()).toHaveLength(2)
-      expect(bot.shown().filter((text) => text.endsWith(EN.saved))).toHaveLength(2)
+      expect(bot.shown().filter((text) => text.endsWith(EN.saved))).toHaveLength(1)
+      expect(bot.shown().at(-1)).toBe(EN.stale)
     })
 
     it(`answers a second Save after the first as stale, and saves once`, async () => {
