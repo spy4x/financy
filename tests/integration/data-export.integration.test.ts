@@ -552,6 +552,57 @@ Deno.test("data export: lists the repeating entries the person created, deleted 
   })
 })
 
+Deno.test("data export: lists the goals the person created, deleted ones included, never another member's or a former household's", async () => {
+  await withSchema(async (sql) => {
+    const { groupId, editor, owner } = await team(sql)
+    const left = uuidV7()
+    // A household the editor never joined or has left: only the owner belongs to it.
+    await sql`
+      INSERT INTO groups (id, name, owner_user_id) VALUES (${left}, 'Former household', ${owner})
+    `
+    const goal = async (inGroup: string, userId: number, name: string, deleted = false) => {
+      const id = uuidV7()
+      await sql`
+        INSERT INTO goals (id, group_id, name, target_amount, saved_amount, currency, target_date,
+          change_sequence, created_by_user_id, deleted_at)
+        VALUES (${id}, ${inGroup}, ${name}, 2000000, 150000, 'NZD', '2027-06-30', 1, ${userId},
+          ${deleted ? new Date() : null})
+      `
+      return id
+    }
+    const mine = await goal(groupId, editor, `Editor's van fund`)
+    const binned = await goal(groupId, editor, `Editor's binned goal`, true)
+    await goal(groupId, owner, `Owner's goal`)
+    await goal(left, editor, `Former household's goal`)
+
+    const files = unzip(await buildDataExport(sql, editor, new Date()))
+
+    const rows: { id: string }[] = JSON.parse(files[`data.json`]).sections.finance_goals
+    expect(rows.map((row) => row.id).sort()).toEqual([mine, binned].sort())
+    expect(rows.find((row) => row.id === mine)).toEqual({
+      id: mine,
+      groupId,
+      name: `Editor's van fund`,
+      targetAmount: `2000000`,
+      savedAmount: `150000`,
+      currency: `NZD`,
+      targetDate: `2027-06-30`,
+      createdAt: expect.stringMatching(/^\d{4}-/),
+      updatedAt: expect.stringMatching(/^\d{4}-/),
+      deletedAt: null,
+    })
+    expect(rows.find((row) => row.id === binned)).toMatchObject({
+      deletedAt: expect.stringMatching(/^\d{4}-/),
+    })
+    const everything = Object.values(files).join(`\n`)
+    expect(everything).not.toContain(`Owner's goal`)
+    expect(everything).not.toContain(`Former household's goal`)
+    expect(files[`finance_goals.csv`].split(`\r\n`)[0]).toBe(
+      `﻿id,groupId,name,targetAmount,savedAmount,currency,targetDate,createdAt,updatedAt,deletedAt`,
+    )
+  })
+})
+
 Deno.test("data export: lists the payees whose category the person chose last, never another member's or a former household's", async () => {
   await withSchema(async (sql) => {
     const { groupId, editor, owner } = await team(sql)

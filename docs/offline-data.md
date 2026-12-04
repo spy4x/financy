@@ -121,6 +121,9 @@ SPA keeps them next to the transfers, oldest first, as the server lists them. Ru
 their writes go to the server only, and the rule a write answers with is put in the copy
 (`offline/recurring-rules.ts`).
 
+Savings goals come the same way: live ones in `upserts.goals`, a deleted one as a tombstone of kind
+`goals`. The SPA does not keep them yet, so the pull leaves them out on the device.
+
 ## Which answers count as "unreachable"
 
 The copy answers when there is no answer at all: no network, a failed connection, a closed socket.

@@ -61,6 +61,7 @@ import { budgetPortables } from "@server/budgets/budget-portable.ts"
 import { PostgresGoalRepository } from "@server/goals/postgres-goal-repository.ts"
 import { goalChanges } from "@server/goals/goal-changes.ts"
 import { goalMovable } from "@server/goals/goal-movable.ts"
+import { goalPortable } from "@server/goals/goal-portable.ts"
 import { categoryMovable } from "@server/categories/category-movable.ts"
 import { categoryPortable } from "@server/categories/category-portable.ts"
 import { transactionMovable } from "@server/transactions/transaction-movable.ts"
@@ -251,6 +252,7 @@ export const PORTABLE_AGGREGATES: readonly PortableAggregate[] = [
   categoryPortable,
   payeeMemoryPortable,
   ...budgetPortables,
+  goalPortable,
   recurringRulePortable,
   transactionPortable,
   transferPortable,
