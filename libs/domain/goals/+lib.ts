@@ -318,3 +318,42 @@ export interface GoalRepository {
   delete(input: GoalDeleteInput, actorId: number): Promise<Goal>
 }
 // #endregion Ports
+
+// #region Admin
+/** How many households the operator's savings goals page lists, most live goals first. */
+export const ADMIN_GOALS_HOUSEHOLD_LIMIT = 20
+
+/** One household of {@link AdminGoalsOverview}: how many goals it keeps, never what they are. */
+export interface AdminGoalsHousehold {
+  groupId: string
+  groupName: string
+  /** Its live goals: not deleted. */
+  goals: number
+  /** Its live goals whose saved amount reached the target. */
+  reached: number
+  /** Its live goals with a target date. */
+  dated: number
+  /** `YYYY-MM-DD` in UTC, the latest change to any of its goals, a delete included. */
+  lastChangeDate: string
+}
+
+/**
+ * What the operator's savings goals page shows: counts and days only. Never a goal's name, an
+ * amount, a currency or a target date: they say what a household saves for and how much.
+ */
+export interface AdminGoalsOverview {
+  /** Households with at least one live goal. */
+  households: number
+  /** Live goals across every household. */
+  goals: number
+  /** Live goals that reached their target, across every household. */
+  reached: number
+  /** Live goals with a target date, across every household. */
+  dated: number
+  /**
+   * At most {@link ADMIN_GOALS_HOUSEHOLD_LIMIT} households that have a goal, live or deleted:
+   * the most live goals first, then by id.
+   */
+  topHouseholds: AdminGoalsHousehold[]
+}
+// #endregion Admin
