@@ -167,8 +167,7 @@ test.describe("group billing inside the iOS app", () => {
       }, { keepFree: true })
       expect(signUp.ok()).toBe(true)
       await signIn(page, email, password)
-      await page.getByRole("navigation", { name: "Main navigation" })
-        .getByRole("link", { name: "Groups" }).click()
+      await openGroups(page)
       await createGroup(page, "Club", { keepFree: true })
       const groupId = new URL(page.url()).pathname.replace("/groups/", "")
 
