@@ -1,5 +1,5 @@
-# The image of the browser steps in .woodpecker/ci-browser.yml (`browser`, `lighthouse`,
-# `e2e-smoke`, `e2e-full`): the Playwright image with everything those steps would otherwise
+# The image of the browser steps (`browser`, `lighthouse` and `e2e-smoke` in
+# .woodpecker/ci-browser.yml, `e2e-full` in .woodpecker/e2e-full.yml): the Playwright image with everything those steps would otherwise
 # download on every run. .woodpecker/ci-image.yml builds and publishes it on a `ci-image-<n>` tag
 # (docs/woodpecker-ci-setup.md, "The CI image").
 #

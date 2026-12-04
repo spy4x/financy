@@ -4,7 +4,7 @@
 
 The pipeline is two workflows: `.woodpecker/ci.yml` (`install`, `check`, `secrets`, the steps that start the
 stack and the four image steps) and `.woodpecker/ci-browser.yml` (`browser`, `lighthouse`,
-`e2e-smoke`, `e2e-full`). Woodpecker reads every `*.yml` file in the `.woodpecker/` folder at the
+`e2e-smoke`), plus `.woodpecker/e2e-full.yml` in the nightly run only (below). Woodpecker reads every `*.yml` file in the `.woodpecker/` folder at the
 repository root as its own workflow and runs them at the same time, each in its own checkout with
 its own services, with no setting to change in its web interface. Every product copied from the
 template gets the pipeline the moment its repository is activated in Woodpecker. They report
@@ -40,10 +40,14 @@ install ─┬── check                          browser (build,          e2e
          ├── integration                      e2e-mpa, e2e-spa)      (pull request, tag)
          ├── backup-restore                     └──────────┬───────────┘
          ├── alert-rules                    lighthouse (website changes, nightly, tag)
-         └── runtimes                                  │
-image-node, image-bun,                      e2e-full (nightly)
+         └── runtimes
+image-node, image-bun,
 image-mpa-node, image-mpa-bun
 android (Android app changes, main)
+
+e2e-full.yml (nightly only, after ci-browser.yml; two shards, each with its own Postgres and Valkey)
+
+e2e-full (shard 1/2)    e2e-full (shard 2/2)
 ```
 
 `browser` and `e2e-smoke` start together, and `lighthouse` starts when both have ended. A pull
@@ -136,11 +140,14 @@ the host with it.
   `infra/scripts/e2e-local-plan.ts`: `auth-profile-ws-push.e2e.ts`, `sign-in-next.e2e.ts`,
   `notes.e2e.ts`, `profile-two-tabs.e2e.ts`, `groups-pages.e2e.ts` and `url-filters.e2e.ts`. A pull
   request that breaks sign-in, the profile, notes or the groups pages in a browser fails here.
-- `e2e-full` runs every `e2e/*.e2e.ts` in the nightly run only: `deno task e2e:local
-  --max-failures=10`, with the built SPA in the container's own nginx for the specs that start the
-  app with no network (`E2E_BUILT=nginx`). It is not part of the pull-request check, so it blocks no
+- `e2e-full` (in `e2e-full.yml`) runs every `e2e/*.e2e.ts` in the nightly run only, split into
+  two Playwright shards that run at the same time, each a workflow with its own checkout and
+  services: `deno task e2e:local --max-failures=10 --shard=1/2` and `--shard=2/2`, with the built
+  SPA in the container's own nginx for the specs that start the app with no network
+  (`E2E_BUILT=nginx`). It starts when `ci-browser.yml` has ended, so Lighthouse measures alone, and
+  runs whether that passed or failed. It is not part of the pull-request check, so it blocks no
   merge; a red nightly run says a merge broke a screen outside the smoke set.
-- The four browser steps run in the CI image ("The CI image" below), built on
+- The browser steps run in the CI image ("The CI image" below), built on
   `mcr.microsoft.com/playwright`, which ships Chromium and its system libraries, with the pinned
   Deno release in it. Playwright's own browser download, run through Deno in the plain Deno image,
   hangs. The Playwright tag in `infra/ci/playwright.dockerfile` must equal the Playwright version in
@@ -148,8 +155,8 @@ the host with it.
 - `browser` and `e2e-smoke` run at the same time in the checkout of `ci-browser.yml`. `browser`'s
   scripts keep the API's `vapid.json` in the checkout's root and use the `valkey` service;
   `e2e-smoke` keeps its keys in a scratch folder (`VAPID_KEYS_PATH`) and uses `valkey-smoke`, so
-  neither worker takes the other's jobs. `e2e-full` runs after `browser`, on `valkey`. `ci.yml`'s
-  steps have a checkout and services of their own, so they never meet.
+  neither worker takes the other's jobs. `ci.yml`'s steps, and each shard of `e2e-full`, have a
+  checkout and services of their own, so they never meet.
 - Both steps stop after that many failed tests. With sign-in broken every test fails, each after
   30 s, and a step would otherwise run into the script's limit of 25 minutes.
 - A failed test is not retried: one failure fails the step, so a test that fails every second run
@@ -163,11 +170,11 @@ does not match `deno.jsonc` fails the pipeline instead of being rewritten.
 
 ## The nightly run
 
-A cron run on `main` every night runs both workflows: `install`, `check`, `secrets`, the stack's steps
-(`integration`, `backup-restore`, `alert-rules`, `runtimes`), and in `ci-browser.yml` `browser`,
-the full `lighthouse` run and `e2e-full`. It skips the images, which the push to `main` built, and `e2e-smoke`, whose specs
-`e2e-full` runs too. The slow steps, `e2e-full` (about 40 minutes) and the full Lighthouse run
-(about 15), run here rather than on each push to `main` for two reasons: the repository cancels a
+A cron run on `main` every night runs all three workflows: `install`, `check`, `secrets`, the stack's steps
+(`integration`, `backup-restore`, `alert-rules`, `runtimes`), in `ci-browser.yml` `browser` and
+the full `lighthouse` run, and after that `e2e-full.yml`'s two shards. It skips the images, which the push to `main` built, and `e2e-smoke`, whose specs
+`e2e-full` runs too. The slow steps, `e2e-full` (about 46 minutes of tests, about half in each
+shard) and the full Lighthouse run (about 15), run here rather than on each push to `main` for two reasons: the repository cancels a
 running push or pull-request pipeline when a newer one starts, but never a cron one, so the run
 finishes; and a merge, and a deploy that waits for `ci.yml`, no longer waits about 55 minutes. A red
 nightly run is the sign that a merge broke something pull requests do not test. It blocks nothing.
@@ -251,8 +258,8 @@ image, so there is no worker image. How to cut a release: [Publish a release](re
 
 ## The CI image
 
-`infra/ci/playwright.dockerfile` is the image of the four browser steps of `ci-browser.yml`
-(`browser`, `lighthouse`, `e2e-smoke`, `e2e-full`): the Playwright image, plus `unzip`, `nginx`,
+`infra/ci/playwright.dockerfile` is the image of the browser steps (`browser`, `lighthouse` and
+`e2e-smoke` in `ci-browser.yml`, `e2e-full` in `e2e-full.yml`): the Playwright image, plus `unzip`, `nginx`,
 Deno and a Deno cache (`DENO_DIR=/opt/deno`) that already holds Lighthouse CI. A step that runs in
 it downloads none of them. For those steps, the Dockerfile is the one place that holds the
 versions of Playwright, Deno and Lighthouse CI.
