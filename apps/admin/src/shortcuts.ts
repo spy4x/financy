@@ -19,6 +19,7 @@ export const ADMIN_GO_KEYS: Readonly<Record<string, string>> = {
   transfers: "x",
   budgets: "v",
   recurring: "y",
+  goals: "z",
   billing: "b",
   newsletter: "m",
   blog: "p",
