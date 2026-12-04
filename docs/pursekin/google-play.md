@@ -44,7 +44,7 @@ Short description (78):
 Your household's money in any mix of currencies, shared live with your family.
 ```
 
-Full description (1925):
+Full description (1993):
 
 ```text
 Pursekin is a finance tracker for a person or a family whose money lives in more than one currency. Every account keeps its own currency, and you see one honest total.
@@ -62,7 +62,7 @@ Pursekin is a finance tracker for a person or a family whose money lives in more
 • Nine languages: English, Russian, Spanish, German, Portuguese, Arabic, French, Japanese and Chinese.
 
 Your data
-Pursekin shows no ads and sells no data. Only the members of your household see its accounts and transactions. The privacy policy at pursekin.com/privacy says what is kept and for how long, and you can delete your account in the app.
+Pursekin shows no ads and sells no data. Your household's accounts and transactions are for its members: nobody else looks at them unless you ask for help or the law requires it. The privacy policy at pursekin.com/privacy says what is kept and for how long, and you can delete your account in the app.
 
 Open source
 Pursekin is free and open source under AGPL-3.0. This app connects to Pursekin's cloud at app.pursekin.com; you can also run Pursekin on your own server and use it in a browser.
@@ -84,7 +84,7 @@ Short description (68):
 Семейный бюджет в разных валютах: все видят одни и те же цифры сразу
 ```
 
-Full description (1894):
+Full description (1980):
 
 ```text
 Pursekin — учёт личных финансов для человека или семьи, у которых деньги лежат в разных валютах. Каждый счёт ведётся в своей валюте, а итог вы видите один.
@@ -102,7 +102,7 @@ Pursekin — учёт личных финансов для человека ил
 • Девять языков: русский, английский, испанский, немецкий, португальский, арабский, французский, японский и китайский.
 
 Ваши данные
-В Pursekin нет рекламы, и мы не продаём данные. Счета и операции семьи видят только её участники. Политика конфиденциальности на pursekin.com/privacy (на английском) объясняет, что хранится и как долго, а удалить аккаунт можно прямо в приложении.
+В Pursekin нет рекламы, и мы не продаём данные. Счета и операции семьи видят её участники; больше никто их не смотрит, если вы сами не попросите о помощи или этого не потребует закон. Политика конфиденциальности на pursekin.com/privacy (на английском) объясняет, что хранится и как долго, а удалить аккаунт можно прямо в приложении.
 
 Открытый код
 Pursekin бесплатен и открыт под лицензией AGPL-3.0. Это приложение работает с облаком Pursekin на app.pursekin.com; Pursekin можно также запустить на своём сервере и пользоваться им в браузере.
@@ -118,13 +118,13 @@ Name (30):
 Pursekin: presupuesto familiar
 ```
 
-Short description (78):
+Short description (77):
 
 ```text
 El dinero de tu hogar en varias monedas, compartido al momento con tu familia
 ```
 
-Full description (2013):
+Full description (2074):
 
 ```text
 Pursekin es una app de finanzas personales para una persona o una familia cuyo dinero está en más de una moneda. Cada cuenta lleva su propia moneda y tú ves un único total.
@@ -142,7 +142,7 @@ Pursekin es una app de finanzas personales para una persona o una familia cuyo d
 • Nueve idiomas: español, inglés, ruso, alemán, portugués, árabe, francés, japonés y chino.
 
 Tus datos
-Pursekin no muestra anuncios ni vende datos. Solo los miembros de tu hogar ven sus cuentas y movimientos. La política de privacidad (en inglés) en pursekin.com/privacy explica qué se guarda y durante cuánto tiempo, y puedes eliminar tu cuenta desde la app.
+Pursekin no muestra anuncios ni vende datos. Las cuentas y movimientos de tu hogar son para sus miembros: nadie más los mira, salvo que pidas ayuda o lo exija la ley. La política de privacidad (en inglés) en pursekin.com/privacy explica qué se guarda y durante cuánto tiempo, y puedes eliminar tu cuenta desde la app.
 
 Código abierto
 Pursekin es gratuito y de código abierto, con licencia AGPL-3.0. Esta app se conecta a la nube de Pursekin en app.pursekin.com; también puedes instalar Pursekin en tu propio servidor y usarlo en el navegador.
@@ -164,7 +164,7 @@ Short description (77):
 Das Geld deines Haushalts in mehreren Währungen, live mit der Familie geteilt
 ```
 
-Full description (2212):
+Full description (2294):
 
 ```text
 Pursekin ist ein Haushaltsbuch für eine Person oder eine Familie, deren Geld in mehr als einer Währung liegt. Jedes Konto bleibt in seiner eigenen Währung, und du siehst eine ehrliche Summe.
@@ -182,7 +182,7 @@ Pursekin ist ein Haushaltsbuch für eine Person oder eine Familie, deren Geld in
 • Neun Sprachen: Deutsch, Englisch, Russisch, Spanisch, Portugiesisch, Arabisch, Französisch, Japanisch und Chinesisch.
 
 Deine Daten
-Pursekin zeigt keine Werbung und verkauft keine Daten. Nur die Mitglieder deines Haushalts sehen seine Konten und Buchungen. Die Datenschutzerklärung (auf Englisch) unter pursekin.com/privacy sagt, was gespeichert wird und wie lange, und dein Benutzerkonto kannst du in der App löschen.
+Pursekin zeigt keine Werbung und verkauft keine Daten. Die Konten und Buchungen deines Haushalts sind für seine Mitglieder: Niemand sonst sieht sie an, außer du bittest um Hilfe oder das Gesetz verlangt es. Die Datenschutzerklärung (auf Englisch) unter pursekin.com/privacy sagt, was gespeichert wird und wie lange, und dein Benutzerkonto kannst du in der App löschen.
 
 Open Source
 Pursekin ist kostenlos und Open Source unter AGPL-3.0. Diese App verbindet sich mit Pursekins Cloud unter app.pursekin.com; du kannst Pursekin auch auf deinem eigenen Server betreiben und im Browser nutzen.
@@ -204,7 +204,7 @@ Short description (71):
 O dinheiro da família em várias moedas, compartilhado na hora com todos
 ```
 
-Full description (2016):
+Full description (2088):
 
 ```text
 O Pursekin é um app de controle financeiro para uma pessoa ou uma família com dinheiro em mais de uma moeda. Cada conta fica na própria moeda, e você vê um único total.
@@ -222,7 +222,7 @@ O Pursekin é um app de controle financeiro para uma pessoa ou uma família com 
 • Nove idiomas: português, inglês, russo, espanhol, alemão, árabe, francês, japonês e chinês.
 
 Seus dados
-O Pursekin não mostra anúncios e não vende dados. Só os membros da sua família veem as contas e os lançamentos. A política de privacidade (em inglês) em pursekin.com/privacy explica o que é guardado e por quanto tempo, e você pode excluir sua conta no próprio app.
+O Pursekin não mostra anúncios e não vende dados. As contas e os lançamentos da sua família são para os membros dela: ninguém mais os vê, a não ser que você peça ajuda ou a lei exija. A política de privacidade (em inglês) em pursekin.com/privacy explica o que é guardado e por quanto tempo, e você pode excluir sua conta no próprio app.
 
 Código aberto
 O Pursekin é gratuito e de código aberto, sob a licença AGPL-3.0. Este app se conecta à nuvem do Pursekin em app.pursekin.com; você também pode rodar o Pursekin no seu próprio servidor e usá-lo no navegador.
@@ -244,7 +244,7 @@ Short description (55):
 أموال أسرتك بعدة عملات، مشتركة مع العائلة وتتحدّث فورًا
 ```
 
-Full description (1658):
+Full description (1717):
 
 ```text
 Pursekin تطبيق لإدارة الأموال الشخصية لفرد أو أسرة تتوزع أموالها على أكثر من عملة. يحتفظ كل حساب بعملته، وترى أنت مجموعًا واحدًا.
@@ -262,7 +262,7 @@ Pursekin تطبيق لإدارة الأموال الشخصية لفرد أو أ�
 • تسع لغات: العربية والإنجليزية والروسية والإسبانية والألمانية والبرتغالية والفرنسية واليابانية والصينية.
 
 بياناتك
-لا يعرض Pursekin إعلانات ولا يبيع البيانات. لا يرى حسابات الأسرة ومعاملاتها إلا أعضاؤها. توضح سياسة الخصوصية (بالإنجليزية) على pursekin.com/privacy ما يُحفظ ومدة حفظه، ويمكنك حذف حساب المستخدم الخاص بك من داخل التطبيق.
+لا يعرض Pursekin إعلانات ولا يبيع البيانات. حسابات الأسرة ومعاملاتها لأعضائها: لا يطّلع عليها أحد غيرهم إلا إذا طلبت المساعدة أو اقتضى القانون ذلك. توضح سياسة الخصوصية (بالإنجليزية) على pursekin.com/privacy ما يُحفظ ومدة حفظه، ويمكنك حذف حساب المستخدم الخاص بك من داخل التطبيق.
 
 مفتوح المصدر
 Pursekin مجاني ومفتوح المصدر بترخيص AGPL-3.0. يتصل هذا التطبيق بسحابة Pursekin على app.pursekin.com، ويمكنك أيضًا تشغيل Pursekin على خادمك الخاص واستخدامه في المتصفح.
@@ -284,7 +284,7 @@ Short description (75):
 L’argent du foyer dans plusieurs devises, partagé en direct avec la famille
 ```
 
-Full description (2181):
+Full description (2261):
 
 ```text
 Pursekin est une app de finances personnelles pour une personne ou une famille dont l’argent est dans plusieurs devises. Chaque compte garde sa devise, et vous voyez un seul total.
@@ -302,7 +302,7 @@ Pursekin est une app de finances personnelles pour une personne ou une famille d
 • Neuf langues : français, anglais, russe, espagnol, allemand, portugais, arabe, japonais et chinois.
 
 Vos données
-Pursekin n’affiche aucune publicité et ne vend aucune donnée. Seuls les membres de votre foyer voient ses comptes et ses opérations. La politique de confidentialité (en anglais) sur pursekin.com/privacy dit ce qui est gardé et combien de temps, et vous pouvez supprimer votre compte dans l’app.
+Pursekin n’affiche aucune publicité et ne vend aucune donnée. Les comptes et les opérations du foyer sont pour ses membres : personne d’autre ne les consulte, sauf si vous demandez de l’aide ou si la loi l’exige. La politique de confidentialité (en anglais) sur pursekin.com/privacy dit ce qui est gardé et combien de temps, et vous pouvez supprimer votre compte dans l’app.
 
 Open source
 Pursekin est gratuit et open source, sous licence AGPL-3.0. Cette app se connecte au cloud de Pursekin sur app.pursekin.com ; vous pouvez aussi installer Pursekin sur votre propre serveur et l’utiliser dans un navigateur.
@@ -324,7 +324,7 @@ Short description (31):
 複数の通貨で動くお金を一つの家計簿に。家族とリアルタイムで共有
 ```
 
-Full description (971):
+Full description (1009):
 
 ```text
 Pursekin は、お金が複数の通貨にまたがる個人や家族のための家計簿アプリです。口座はそれぞれの通貨のまま、合計は一つにまとめて表示します。
@@ -342,7 +342,7 @@ Pursekin は、お金が複数の通貨にまたがる個人や家族のため�
 ・9 か国語に対応：日本語、英語、ロシア語、スペイン語、ドイツ語、ポルトガル語、アラビア語、フランス語、中国語。
 
 データについて
-Pursekin には広告がなく、データを販売することもありません。世帯の口座と取引を見られるのはそのメンバーだけです。何をどれだけの期間保存するかは pursekin.com/privacy のプライバシーポリシー（英語）に記載しています。アカウントはアプリ内で削除できます。
+Pursekin には広告がなく、データを販売することもありません。世帯の口座と取引はメンバーのためのものです。サポートを依頼された場合や法律で求められた場合を除き、他の人が見ることはありません。何をどれだけの期間保存するかは pursekin.com/privacy のプライバシーポリシー（英語）に記載しています。アカウントはアプリ内で削除できます。
 
 オープンソース
 Pursekin は無料のオープンソースソフトウェアです（AGPL-3.0）。このアプリは app.pursekin.com の Pursekin クラウドに接続します。自分のサーバーで Pursekin を動かし、ブラウザで使うこともできます。
@@ -364,7 +364,7 @@ Short description (19):
 多币种家庭记账，全家共享，改动实时同步
 ```
 
-Full description (732):
+Full description (752):
 
 ```text
 Pursekin 是一款记账应用，适合资金分布在多种货币中的个人或家庭。每个账户保留自己的币种，你看到的是一个统一的总额。
@@ -382,7 +382,7 @@ Pursekin 是一款记账应用，适合资金分布在多种货币中的个人�
 • 支持九种语言：简体中文、英语、俄语、西班牙语、德语、葡萄牙语、阿拉伯语、法语和日语。
 
 你的数据
-Pursekin 没有广告，也不出售数据。只有家庭成员能看到家庭的账户和交易。pursekin.com/privacy 上的隐私政策（英文）说明了保存哪些数据、保存多久。你可以在应用内删除自己的账号。
+Pursekin 没有广告，也不出售数据。家庭的账户和交易只供家庭成员查看：除非你请求帮助或法律要求，其他人不会查看。pursekin.com/privacy 上的隐私政策（英文）说明了保存哪些数据、保存多久。你可以在应用内删除自己的账号。
 
 开源
 Pursekin 免费且开源，采用 AGPL-3.0 许可证。此应用连接 app.pursekin.com 上的 Pursekin 云服务；你也可以在自己的服务器上运行 Pursekin，并在浏览器中使用。
@@ -419,7 +419,7 @@ sed '/<rect/d' "$logo" | magick -background '#1853C6' -density 1536 svg:- -resiz
   "${png[@]}" PNG32:"$out/icon-512.png"
 # The wallet and the name side by side, centred on the brand blue.
 sed '/<rect/d' "$logo" | magick -background none -density 900 svg:- -resize 300x300 \
-  \( -density 72 -fill white -font "$font" -pointsize 132 label:Pursekin \) -gravity center +append \
+  \( -density 72 -fill white -font "$font" -pointsize 132 label:Pursekin \) -gravity center +append -trim +repage \
   \( -size 1024x500 xc:'#1853C6' \) +swap -composite -alpha off "${png[@]}" \
   PNG24:"$out/feature-graphic.png"
 ```
@@ -428,7 +428,7 @@ The screenshots come from the screenshot script, against the development stack
 ([apps/mpa/screenshots/README.md](../../apps/mpa/screenshots/README.md)): start it with
 `deno task proxy:start` and `deno task dev` from the repository root, then run
 `deno task screenshots --play` from `apps/mpa`. It photographs each screen on a 432×768 phone at
-device scale 2.5 and writes `phone-<n>-<screen>.png` here. Look at every picture before you commit
+device scale 2.5, with dates as dd/mm/yyyy, and writes `phone-<n>-<screen>.png` here. Look at every picture before you commit
 it.
 
 ## App content
@@ -499,8 +499,8 @@ purpose to another service (the Telegram bot they link) as not shared.
 | Does the app collect or share any required user data types?    | Yes    | An account needs an email address, and the app stores the finances people enter.                                                     |
 | Is all collected data encrypted in transit?                    | Yes    | The app talks only to `https://app.pursekin.com` (privacy policy, `#protection`).                                                    |
 | Which ways of creating an account does the app support?        | Username (email) and password; other: a code sent by email | Sign-in with Google, GitHub or a passkey does not work in the app (docs/android.md, "Known gaps"). |
-| Can users ask for their data to be deleted?                    | Yes    | Profile → Delete account → Delete my account (`/profile/danger-zone`), or by email to privacy@pursekin.com (privacy policy, `#rights`). |
-| Delete-account URL                                             | `https://pursekin.com/privacy#rights` | Play needs a web page that names the app and says how to delete an account; this section does, and it names the email address for a request without the app. |
+| Can users ask for their data to be deleted?                    | Yes    | Profile → Delete account → Delete my account (`/profile/danger-zone`), or by email to privacy@pursekin.com (privacy policy: the in-app path in `#rights`, the address in `#changes`). |
+| Delete-account URL                                             | `https://pursekin.com/privacy` | Play needs a web page that names the app and says how to delete an account. The whole page is needed: `#rights` gives the in-app path, and `#changes` gives the email address for a request without the app. |
 | Can users ask to delete some data without deleting the account? | Yes   | Every entry, account, category and household can be deleted in the app (privacy policy, `#retention`).                                |
 | Is any data shared with third parties?                         | No     | Pursekin sells nothing and shows no ads; the companies it uses are service providers (privacy policy, `#processors`).                 |
 | Independent security review                                    | No     |                                                                                                                                      |
