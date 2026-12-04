@@ -11,6 +11,7 @@ import { entriesAdminModule } from "./entries.ts"
 import { transfersAdminModule } from "./transfers.ts"
 import { budgetsAdminModule } from "./budgets.ts"
 import { recurringAdminModule } from "./recurring.ts"
+import { goalsAdminModule } from "./goals.ts"
 import { billingAdminModule } from "./billing.ts"
 import { newsletterAdminModule } from "./newsletter.ts"
 import { blogAdminModule } from "./blog.ts"
@@ -38,6 +39,7 @@ export const ADMIN_API_MODULES: readonly AdminApiModule[] = [
   transfersAdminModule,
   budgetsAdminModule,
   recurringAdminModule,
+  goalsAdminModule,
   billingAdminModule,
   newsletterAdminModule,
   blogAdminModule,
