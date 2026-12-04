@@ -1,7 +1,7 @@
 /// <reference lib="deno.ns" />
 import { expect } from "@std/expect"
 import { BANK_STATEMENT_IMPORT_KIND } from "@domain/transactions"
-import { checkRows } from "@server/imports/import-kind.ts"
+import { checkRows, type ImportReadContext, readRows } from "@server/imports/import-kind.ts"
 import {
   type Counterpart,
   counterpartFits,
@@ -23,8 +23,21 @@ const EUR: StatementOptions = {
 
 const SIGNED_HEADER = `Date,Description,Amount,Currency,Balance`
 
+/** What the flow hands a read; the statement kind reads only the bytes, so no transaction is needed. */
+const CONTEXT: ImportReadContext = {
+  tx: null as unknown as ImportReadContext[`tx`],
+  importId: `0199a000-0000-7000-8000-000000000001`,
+  groupId: `0199a000-0000-7000-8000-000000000002`,
+  actorId: 1,
+  options: null,
+}
+
 async function read(text: string | Uint8Array) {
-  return await statementImportKind.read(typeof text === `string` ? encode(text) : text)
+  return await readRows(
+    statementImportKind,
+    typeof text === `string` ? encode(text) : text,
+    CONTEXT,
+  )
 }
 
 async function rowsOf(text: string) {

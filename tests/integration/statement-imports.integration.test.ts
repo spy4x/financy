@@ -1335,6 +1335,7 @@ function route(sql: postgres.Sql, userId: number) {
       check: api.check,
       commit: api.commit,
       undo: api.undo,
+      options: () => Promise.reject(new Error(`not used`)),
     }),
   )
   return hono
