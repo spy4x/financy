@@ -35,14 +35,17 @@ async function settle(): Promise<void> {
   for (let turn = 0; turn < 20; turn++) await new Promise((resolve) => setTimeout(resolve, 0))
 }
 
+/** Every queue the offline layer opens a channel for, in name order. */
+const QUEUES = [`notes`, `tags`, `transactions`, `transfers`]
+
 /**
  * A device whose queues each have a second tab on the other end of their channel: `tab(name)` is
- * that tab's end for the `notes` or `tags` queue.
+ * that tab's end for the queue `name`.
  */
 function twoTabs() {
   const storage = createMemoryStorage()
   const ends = new Map<string, [ClosingChannel, ClosingChannel]>()
-  for (const name of [`notes`, `tags`]) {
+  for (const name of QUEUES) {
     const here = new ClosingChannel()
     const there = new ClosingChannel()
     here.peer = there
@@ -86,7 +89,7 @@ describe(`the queue shared by the tabs of one browser`, () => {
     const { storage, device, opened, tab } = twoTabs()
     const layer = startOffline(7, offline, storage)
     await layer.loaded
-    expect(opened.toSorted()).toEqual([`7:notes`, `7:tags`])
+    expect(opened.toSorted()).toEqual(QUEUES.map((name) => `7:${name}`))
     expect(layer.entries.value).toEqual([])
 
     // The other tab writes to the store both tabs share, then tells this one.
@@ -121,7 +124,7 @@ describe(`the queue shared by the tabs of one browser`, () => {
     await layer.loaded
 
     await stopOffline()
-    expect([here(`notes`).closed, here(`tags`).closed]).toEqual([true, true])
+    expect(QUEUES.map((name) => here(name).closed)).toEqual(QUEUES.map(() => true))
 
     // A write that was in flight at the sign-out lands in the store and posts to a closed channel.
     const written = layer.notes.outbox.submit({
