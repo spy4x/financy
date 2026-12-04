@@ -1,7 +1,13 @@
 import { type Type, type } from "arktype"
 import type { Command, Query } from "@spy4x/platform/cqrs"
 import type { Actor } from "@domain/identity"
-import { canMutateNotes, canRead, type GroupRole } from "@domain/groups"
+import {
+  canMutateNotes,
+  canRead,
+  type GroupImportIssue,
+  type GroupRole,
+  plainEntryProblem,
+} from "@domain/groups"
 import { calendarDate } from "@domain/transactions"
 import { currencyCode } from "@spy4x/platform/universal/money"
 import { hasUnsafeTextCharacters } from "@spy4x/platform/universal/text"
@@ -30,6 +36,12 @@ export const GOAL_MAX_PER_GROUP = 100
  * with a `CHECK` on the same bound, so an amount always crosses JSON as an exact number.
  */
 export const GOAL_AMOUNT_MAX = Number.MAX_SAFE_INTEGER
+
+/**
+ * How long a deleted goal waits to be restored: the worker removes it for good once it has been
+ * deleted for more days than this, as it does notes and repeating rules.
+ */
+export const GOAL_RESTORE_DAYS = 30
 
 /** The outbox event kinds a goal change is recorded under, on the group's change log. */
 export const GOAL_EVENTS = {
@@ -318,3 +330,65 @@ export interface GoalRepository {
   delete(input: GoalDeleteInput, actorId: number): Promise<Goal>
 }
 // #endregion Ports
+
+// #region Export file
+/**
+ * One goal in a household's export file: what the household wrote and when. Every field is
+ * required, a missing target date as `null`. Never a person, a version or a deleted goal.
+ */
+export const goalExportEntrySchema = type({
+  ...goalIdField,
+  ...goalFields,
+  currency: currencyCode,
+  targetDate: calendarDate.or("null"),
+  createdAt: "string.date.iso.parse",
+  updatedAt: "string.date.iso.parse",
+  "+": "reject",
+})
+export type GoalExportEntry = typeof goalExportEntrySchema.infer
+
+/** What a refusal calls each field of a goal in a file. */
+const GOAL_EXPORT_LABELS = {
+  id: "id",
+  name: "name",
+  targetAmount: "target amount",
+  savedAmount: "saved amount",
+  currency: "currency",
+  targetDate: "target date",
+  createdAt: "creation date",
+  updatedAt: "last change date",
+}
+
+/**
+ * Checks one goal of a file with the rules of a create: the name trimmed, 1 to
+ * {@link GOAL_NAME_MAX_LENGTH} characters with no control or invisible one, and both amounts in
+ * range. Throws `GoalError("INVALID_REQUEST")` in plain words.
+ */
+export function parseGoalExportEntry(entry: unknown): GoalExportEntry {
+  const shape = goalExportEntrySchema(entry)
+  if (shape instanceof type.errors) {
+    throw new GoalError(
+      "INVALID_REQUEST",
+      plainEntryProblem(shape, "goal", GOAL_EXPORT_LABELS),
+      fieldErrors(shape),
+    )
+  }
+  return parseGoalRequest(goalExportEntrySchema, entry) as GoalExportEntry
+}
+
+/**
+ * What is wrong across a file's goals: more than {@link GOAL_MAX_PER_GROUP}, which a household
+ * cannot hold (index `null`: the goals as a whole).
+ */
+export function goalExportProblems(
+  goals: readonly unknown[],
+): { index: number | null; problem: string; issue: GroupImportIssue }[] {
+  if (goals.length <= GOAL_MAX_PER_GROUP) return []
+  return [{
+    index: null,
+    problem:
+      `the file holds ${goals.length} goals, and a household holds at most ${GOAL_MAX_PER_GROUP}`,
+    issue: { code: "tooManyGoals", values: { count: goals.length, max: GOAL_MAX_PER_GROUP } },
+  }]
+}
+// #endregion Export file

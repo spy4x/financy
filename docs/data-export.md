@@ -71,6 +71,9 @@ five:
 - `transfers.csv`: each live transfer, oldest first, with both amounts and, between two currencies,
   how much of the received currency one unit of the sent currency bought.
 
+Savings goals are in the group's export file but have no spreadsheet yet; the ZIP's `README.txt`
+names them.
+
 Every amount is an exact decimal in its currency's own decimals. A balance too large for a safe
 integer is left empty rather than rounded.
 
@@ -91,6 +94,8 @@ It holds only what is about the person or made by them, never another person's d
   to, never the ones others set;
 - the repeating entries they created in households they still belong to, deleted ones included,
   never the ones others made;
+- the savings goals they created in households they still belong to, deleted ones included, never
+  the ones others made;
 - the payees whose category they chose last when saving a bank statement, in households they
   still belong to;
 - the files they attached to those notes: name, type, size and note, never the bytes or the

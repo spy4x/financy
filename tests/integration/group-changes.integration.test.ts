@@ -14,6 +14,8 @@ import { type CategoryIcon, CategoryKind } from "@domain/categories"
 import { type Transaction, TransactionKind } from "@domain/transactions"
 import type { Transfer } from "@domain/transfers"
 import type { RecurringRule } from "@domain/recurring"
+import type { Goal } from "@domain/goals"
+import { PostgresGoalRepository } from "@server/goals/postgres-goal-repository.ts"
 import { PostgresRecurringRuleRepository } from "@server/recurring/postgres-recurring-rule-repository.ts"
 import { PostgresAccountRepository } from "@server/accounts/postgres-account-repository.ts"
 import { PostgresCategoryRepository } from "@server/categories/postgres-category-repository.ts"
@@ -180,9 +182,9 @@ Deno.test("group changes against Postgres", async (t) => {
       "with the notes off a page holds the tags and their tombstones, and no note or tombstone of one",
       async () => {
         const off = new AppDbBase({ sql, notes: NOTES_OFF }).groupChanges
-        // Entries, transfers and repeating rules are not notes: they stay in the pull, and this
-        // group has none.
-        const none = { transactions: [], transfers: [], recurring_rules: [] }
+        // Entries, transfers, repeating rules and goals are not notes: they stay in the pull, and
+        // this group has none.
+        const none = { transactions: [], transfers: [], recurring_rules: [], goals: [] }
         const fromZero = page(await off.read(groupId, 0))
         expect(Object.keys(fromZero.upserts).sort()).toEqual([...Object.keys(none), "tags"].sort())
         expect(fromZero.upserts).toMatchObject(none)
@@ -753,6 +755,103 @@ Deno.test("repeating rules in the changes pull against Postgres", async (t) => {
         expect(ids(target.upserts.recurring_rules)).toEqual(ids([kept, edited, deleted, added]))
         expect(target.tombstones).toEqual([])
         expect(JSON.stringify(target)).not.toContain(gone.id)
+      },
+    )
+  })
+})
+
+Deno.test("goals in the changes pull against Postgres", async (t) => {
+  await withSchema(async (sql) => {
+    const { repository: groups, groupId, owner, viewer } = await team(sql)
+    const goals = new PostgresGoalRepository(sql)
+    const { call } = changesOf(sql, groups)
+    const other = (await groups.create({ id: uuidV7(), name: "Other" }, owner)).group.id
+    const fields = (name: string) => ({
+      name,
+      targetAmount: 2_000_000,
+      savedAmount: 150_000,
+      currency: "NZD",
+      targetDate: "2027-06-30",
+    })
+    const goal = async (group: string, name: string): Promise<Goal> =>
+      (await goals.create({ groupId: group, id: uuidV7(), ...fields(name) }, owner)).goal
+    const kept = await goal(groupId, "Kept")
+    const edited = await goal(groupId, "Edited")
+    const deleted = await goal(groupId, "Secret goal name")
+    const elsewhere = await goal(other, "In another household")
+    const cursor = await current(sql, groupId)
+
+    await t.step(
+      "from 0 a member gets every live goal of the household and no tombstones",
+      async () => {
+        const answer = page(await call(viewer, { groupId, after: 0 }))
+        expect(ids(answer.upserts.goals)).toEqual(ids([kept, edited, deleted]))
+        expect(answer.tombstones).toEqual([])
+        expect(JSON.stringify(answer)).not.toContain(elsewhere.id)
+      },
+    )
+
+    await goals.update(
+      { groupId, id: edited.id, ...fields("Edited again"), expectedVersion: edited.version },
+      owner,
+    )
+    await goals.delete({ groupId, id: deleted.id, expectedVersion: deleted.version }, owner)
+    const added = await goal(groupId, "Added")
+    await goal(other, "Also in another household")
+
+    await t.step(
+      "after a cursor the page holds the goals written since and a tombstone for the deleted one",
+      async () => {
+        const answer = page(await call(viewer, { groupId, after: cursor }))
+        expect(ids(answer.upserts.goals)).toEqual(ids([edited, added]))
+        const row = (answer.upserts.goals as Goal[]).find((goal) => goal.id === edited.id)
+        expect(row).toMatchObject({ ...fields("Edited again"), version: 2 })
+        expect(answer.tombstones).toEqual([{ kind: "goals", id: deleted.id }])
+        expect(answer.through).toBe(await current(sql, groupId))
+      },
+    )
+
+    await t.step("a deleted goal's name never reaches the page", async () => {
+      for (const after of [0, cursor]) {
+        expect(JSON.stringify(await call(viewer, { groupId, after }))).not.toContain(
+          "Secret goal name",
+        )
+      }
+    })
+
+    await t.step("another household's goals never reach the page", async () => {
+      for (const after of [0, cursor]) {
+        const text = JSON.stringify(await call(viewer, { groupId, after }))
+        expect(text).not.toContain("another household")
+        expect(text).not.toContain(elsewhere.id)
+      }
+    })
+
+    await t.step("with the notes off goals are still pulled", async () => {
+      const off = new AppDbBase({ sql, notes: NOTES_OFF }).groupChanges
+      const answer = page(await off.read(groupId, cursor))
+      expect(ids(answer.upserts.goals)).toEqual(ids([edited, added]))
+      expect(answer.tombstones).toEqual([{ kind: "goals", id: deleted.id }])
+    })
+
+    await t.step(
+      "moving all data makes the source's cursors too old and gives the target the live goals as rows",
+      async () => {
+        const sourceCursor = await current(sql, groupId)
+        const targetCursor = await current(sql, other)
+        await new PostgresGroupDataMover(sql, MOVABLE_AGGREGATES).moveAll(
+          { fromGroupId: groupId, toGroupId: other },
+          owner,
+          {},
+        )
+        expect(await call(viewer, { groupId, after: sourceCursor })).toMatchObject({
+          status: "too-old",
+        })
+        expect(page(await call(viewer, { groupId, after: 0 })).upserts.goals).toEqual([])
+        const target = page(await call(owner, { groupId: other, after: targetCursor }))
+        expect(ids(target.upserts.goals)).toEqual(ids([kept, edited, added]))
+        expect(target.tombstones).toEqual([])
+        expect(JSON.stringify(target)).not.toContain("Secret goal name")
       },
     )
   })

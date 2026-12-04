@@ -363,6 +363,31 @@ export const DATA_EXPORT_SECTIONS: readonly DataExportSection[] = [
       ORDER BY created_at, id`,
   },
   {
+    // The savings goals the person created, in households they still belong to, deleted ones
+    // waiting to be purged included: the target and the saved amount in `currency`'s smallest unit
+    // as decimal text, and the target date as YYYY-MM-DD, empty for none.
+    name: `finance_goals`,
+    columns: [
+      `id`,
+      `groupId`,
+      `name`,
+      `targetAmount`,
+      `savedAmount`,
+      `currency`,
+      `targetDate`,
+      `createdAt`,
+      `updatedAt`,
+      `deletedAt`,
+    ],
+    rows: (sql, userId) =>
+      sql`SELECT id, group_id, name, target_amount::text AS target_amount,
+        saved_amount::text AS saved_amount, currency,
+        to_char(target_date, 'YYYY-MM-DD') AS target_date, created_at, updated_at, deleted_at
+      FROM goals
+      WHERE created_by_user_id = ${userId} AND group_id IN (${memberOf(sql, userId)})
+      ORDER BY created_at, id`,
+  },
+  {
     // The repeating entries the person created, in households they still belong to, deleted ones
     // waiting in the trash included: the entry each makes, as `finance_entries` has it, and when,
     // with dates as YYYY-MM-DD. `rrule` is the repeat as RFC 5545 text, `madeThrough` the last day

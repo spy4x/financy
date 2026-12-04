@@ -59,6 +59,9 @@ import { PostgresBudgetRepository } from "@server/budgets/postgres-budget-reposi
 import { budgetMovable, budgetMoveMovable } from "@server/budgets/budget-movable.ts"
 import { budgetPortables } from "@server/budgets/budget-portable.ts"
 import { PostgresGoalRepository } from "@server/goals/postgres-goal-repository.ts"
+import { goalChanges } from "@server/goals/goal-changes.ts"
+import { goalMovable } from "@server/goals/goal-movable.ts"
+import { goalPortable } from "@server/goals/goal-portable.ts"
 import { categoryMovable } from "@server/categories/category-movable.ts"
 import { categoryPortable } from "@server/categories/category-portable.ts"
 import { transactionMovable } from "@server/transactions/transaction-movable.ts"
@@ -231,6 +234,7 @@ export const MOVABLE_AGGREGATES: readonly MovableAggregate[] = [
   recurringRuleMovable,
   budgetMovable,
   budgetMoveMovable,
+  goalMovable,
   payeeMemoryMovable,
   accountMovable,
   categoryMovable,
@@ -248,6 +252,7 @@ export const PORTABLE_AGGREGATES: readonly PortableAggregate[] = [
   categoryPortable,
   payeeMemoryPortable,
   ...budgetPortables,
+  goalPortable,
   recurringRulePortable,
   transactionPortable,
   transferPortable,
@@ -277,6 +282,7 @@ export const CHANGES_AGGREGATES: readonly ChangesAggregate[] = [
   transactionChanges,
   transferChanges,
   recurringRuleChanges,
+  goalChanges,
 ]
 
 /** The aggregates the changes pull reads: with the notes off (`NOTES=false`), tags but no notes. */

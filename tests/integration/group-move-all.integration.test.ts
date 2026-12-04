@@ -9,6 +9,7 @@ import { noteMovable } from "@server/notes/note-movable.ts"
 import { PostgresNoteRepository } from "@server/notes/postgres-note-repository.ts"
 import { TAG_MAX_PER_GROUP } from "@domain/tags"
 import { ACCOUNT_MAX_PER_GROUP } from "@domain/accounts"
+import { GOAL_MAX_PER_GROUP } from "@domain/goals"
 import { AppDbBase, MOVABLE_AGGREGATES } from "../../apps/api/services/db-base.ts"
 import { NOTES_OFF } from "@server/notes/setup.ts"
 import { insertUser, runBlockedOnLock, withSchema } from "./group-team.ts"
@@ -345,6 +346,37 @@ async function tagIdsOf(sql: postgres.Sql, noteId: string): Promise<string[]> {
   `).map((row) => row.tagId)
 }
 
+/** A goal of `groupId` written straight to the table, so filling a group to the cap is quick. */
+async function insertGoal(
+  sql: postgres.Sql,
+  groupId: string,
+  name: string,
+  userId: number,
+  { deleted = false } = {},
+): Promise<string> {
+  const id = uuidV7()
+  await sql`
+    INSERT INTO goals (id, group_id, name, target_amount, saved_amount, currency, target_date,
+      change_sequence, created_by_user_id, updated_by_user_id, deleted_at)
+    VALUES (${id}, ${groupId}, ${name}, 2000000, 150000, 'NZD', '2027-06-30', 1, ${userId},
+      ${userId}, ${deleted ? sql`now()` : null})
+  `
+  return id
+}
+
+/** The goals of `groupId`, by name, with whether each is deleted, its version and its stamp. */
+async function goalsOf(sql: postgres.Sql, groupId: string) {
+  return [
+    ...await sql<
+      { id: string; name: string; deleted: boolean; version: number; changeSequence: string }[]
+    >`
+      SELECT id, name, deleted_at IS NOT NULL AS deleted, version,
+        change_sequence::text AS change_sequence
+      FROM goals WHERE group_id = ${groupId} ORDER BY name
+    `,
+  ]
+}
+
 async function refusal(promise: Promise<unknown>): Promise<unknown> {
   try {
     await promise
@@ -536,6 +568,7 @@ Deno.test("moving all of a group's data", async (t) => {
             recurringRules: 0,
             budgets: 0,
             budgetMoves: 0,
+            goals: 0,
             payeeMemory: 0,
             transactionTags: 0,
             tags: 4,
@@ -577,6 +610,92 @@ Deno.test("moving all of a group's data", async (t) => {
         expect((await tagsOf(sql, from)).map((tag) => tag.id)).toEqual([idle])
         expect(await notes.count(from)).toBe(1)
         expect((await notes.list(from, { limit: 10 })).notes.map((note) => note.id)).toEqual(ids)
+      },
+    )
+
+    await t.step(
+      "the registered aggregates move every live goal with its fields, and leave the deleted ones behind",
+      async () => {
+        const app = new PostgresGroupDataMover(sql, MOVABLE_AGGREGATES)
+        const { editor, from, to } = await seed(sql, [])
+        const van = await insertGoal(sql, from, "Van", editor)
+        const trip = await insertGoal(sql, from, "Trip", editor)
+        const binned = await insertGoal(sql, from, "Binned", editor, { deleted: true })
+        const theirs = await insertGoal(sql, to, "Theirs", editor)
+        const stampedWith = await sequenceOf(sql, to)
+
+        const result = await app.moveAll({ fromGroupId: from, toGroupId: to }, editor, NO_CAP)
+
+        expect(result).toMatchObject({ moved: 2, counts: { goals: 2 } })
+        expect(await goalsOf(sql, from)).toEqual([
+          { id: binned, name: "Binned", deleted: true, version: 1, changeSequence: "1" },
+        ])
+        expect(await goalsOf(sql, to)).toEqual([
+          { id: theirs, name: "Theirs", deleted: false, version: 1, changeSequence: "1" },
+          { id: trip, name: "Trip", deleted: false, version: 2, changeSequence: `${stampedWith}` },
+          { id: van, name: "Van", deleted: false, version: 2, changeSequence: `${stampedWith}` },
+        ])
+        const [moved] = await sql`
+          SELECT target_amount::text AS target_amount, saved_amount::text AS saved_amount,
+            currency, to_char(target_date, 'YYYY-MM-DD') AS target_date, updated_by_user_id
+          FROM goals WHERE id = ${van}
+        `
+        expect({ ...moved }).toEqual({
+          targetAmount: "2000000",
+          savedAmount: "150000",
+          currency: "NZD",
+          targetDate: "2027-06-30",
+          updatedByUserId: editor,
+        })
+      },
+    )
+
+    await t.step(
+      `moves goals into a target that reaches exactly ${GOAL_MAX_PER_GROUP}, counting no deleted one`,
+      async () => {
+        const app = new PostgresGroupDataMover(sql, MOVABLE_AGGREGATES)
+        const { editor, from, to } = await seed(sql, [])
+        for (let index = 0; index < GOAL_MAX_PER_GROUP - 1; index++) {
+          await insertGoal(sql, to, `Full ${index}`, editor)
+        }
+        await insertGoal(sql, to, "Binned there", editor, { deleted: true })
+        await insertGoal(sql, from, "Last one", editor)
+        await insertGoal(sql, from, "Binned here", editor, { deleted: true })
+
+        const result = await app.moveAll({ fromGroupId: from, toGroupId: to }, editor, NO_CAP)
+
+        expect(result).toMatchObject({ counts: { goals: 1 } })
+        expect((await goalsOf(sql, to)).filter((goal) => !goal.deleted)).toHaveLength(
+          GOAL_MAX_PER_GROUP,
+        )
+      },
+    )
+
+    await t.step(
+      `refuses whole with GOAL_LIMIT_REACHED when the goals would take the target past ${GOAL_MAX_PER_GROUP}`,
+      async () => {
+        const app = new PostgresGroupDataMover(sql, MOVABLE_AGGREGATES)
+        const { editor, from, to, ids, notes } = await seed(sql, ["a"])
+        for (let index = 0; index < GOAL_MAX_PER_GROUP - 1; index++) {
+          await insertGoal(sql, to, `Full ${index}`, editor)
+        }
+        const first = await insertGoal(sql, from, "First", editor)
+        const second = await insertGoal(sql, from, "Second", editor)
+        const [fromBefore, toBefore] = [await sequenceOf(sql, from), await sequenceOf(sql, to)]
+
+        const refused = await refusal(
+          app.moveAll({ fromGroupId: from, toGroupId: to }, editor, NO_CAP),
+        )
+
+        expect(refused).toMatchObject({ code: "GOAL_LIMIT_REACHED" })
+        expect((await goalsOf(sql, from)).map((goal) => [goal.id, goal.version])).toEqual(
+          [[first, 1], [second, 1]],
+        )
+        expect(await goalsOf(sql, to)).toHaveLength(GOAL_MAX_PER_GROUP - 1)
+        // The note moved before the goals is taken back with them.
+        expect((await notes.list(from, { limit: 10 })).notes.map((note) => note.id)).toEqual(ids)
+        expect(await sequenceOf(sql, from)).toBe(fromBefore)
+        expect(await sequenceOf(sql, to)).toBe(toBefore)
       },
     )
 
@@ -1286,6 +1405,7 @@ Deno.test("moving all of a group's data", async (t) => {
             recurringRules: 0,
             budgets: 0,
             budgetMoves: 0,
+            goals: 0,
             payeeMemory: 0,
           },
         })

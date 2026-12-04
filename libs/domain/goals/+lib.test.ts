@@ -10,7 +10,9 @@ import {
   GOAL_NAME_MAX_LENGTH,
   goalCreatePayloadSchema,
   GoalError,
+  goalExportProblems,
   goalUpdatePayloadSchema,
+  parseGoalExportEntry,
   parseGoalRequest,
 } from "./+lib.ts"
 
@@ -131,5 +133,71 @@ describe("who may read and write goals", () => {
   it("lets a household reach the cap and refuses the goal past it", () => {
     expect(codeOf(() => assertGoalRoom(GOAL_MAX_PER_GROUP))).toBeNull()
     expect(codeOf(() => assertGoalRoom(GOAL_MAX_PER_GROUP + 1))).toBe("GOAL_LIMIT_REACHED")
+  })
+})
+
+describe("a goal in a household's export file", () => {
+  const entry = {
+    id,
+    name: "Van fund",
+    targetAmount: 2_000_000,
+    savedAmount: 150_000,
+    currency: "NZD",
+    targetDate: "2027-06-30",
+    createdAt: "2026-11-01T10:00:00.000Z",
+    updatedAt: "2026-11-02T10:00:00.000Z",
+  }
+  /** The plain sentence `parseGoalExportEntry` refuses `value` with, or `null` when it parses. */
+  const problem = (value: unknown): string | null => {
+    try {
+      parseGoalExportEntry(value)
+      return null
+    } catch (error) {
+      if (error instanceof GoalError && error.code === "INVALID_REQUEST") return error.message
+      throw error
+    }
+  }
+
+  it("reads every field, the dates as dates, and trims the name", () => {
+    expect(parseGoalExportEntry({ ...entry, name: "  Van fund  " })).toEqual({
+      ...entry,
+      createdAt: new Date(entry.createdAt),
+      updatedAt: new Date(entry.updatedAt),
+    })
+    expect(parseGoalExportEntry({ ...entry, targetDate: null }).targetDate).toBeNull()
+  })
+
+  it("refuses what a create refuses, in plain words", () => {
+    expect(problem({ ...entry, targetAmount: 0 })).toBe("the target amount is not valid")
+    expect(problem({ ...entry, savedAmount: -1 })).toBe("the saved amount is not valid")
+    expect(problem({ ...entry, targetAmount: 1.5 })).not.toBeNull()
+    expect(problem({ ...entry, savedAmount: GOAL_AMOUNT_MAX + 1 })).not.toBeNull()
+    expect(problem({ ...entry, currency: "nzd" })).not.toBeNull()
+    expect(problem({ ...entry, targetDate: "2027-02-30" })).not.toBeNull()
+    expect(problem({ ...entry, name: "   " })).not.toBeNull()
+    expect(problem({ ...entry, name: "x".repeat(GOAL_NAME_MAX_LENGTH + 1) })).not.toBeNull()
+    expect(problem({ ...entry, name: "Van\u0000fund" })).not.toBeNull()
+    expect(problem({ ...entry, id: "not-a-uuid" })).not.toBeNull()
+    const { targetDate: _, ...noDate } = entry
+    expect(problem(noDate)).toBe("the target date is missing")
+  })
+
+  it("refuses a field a goal does not have, such as a version or an author", () => {
+    expect(problem({ ...entry, version: 3 })).toBe(`it holds "version", which a goal does not have`)
+    expect(problem({ ...entry, createdByUserId: 1 })).not.toBeNull()
+  })
+
+  it(`lets a file hold ${GOAL_MAX_PER_GROUP} goals and refuses one more as a whole`, () => {
+    expect(goalExportProblems(Array(GOAL_MAX_PER_GROUP).fill(entry))).toEqual([])
+    expect(goalExportProblems(Array(GOAL_MAX_PER_GROUP + 1).fill(entry))).toEqual([{
+      index: null,
+      problem: `the file holds ${
+        GOAL_MAX_PER_GROUP + 1
+      } goals, and a household holds at most ${GOAL_MAX_PER_GROUP}`,
+      issue: {
+        code: "tooManyGoals",
+        values: { count: GOAL_MAX_PER_GROUP + 1, max: GOAL_MAX_PER_GROUP },
+      },
+    }])
   })
 })
