@@ -2256,6 +2256,8 @@ export default {
   "AdminEntries.entries": "取引",
   "AdminEntries.households": "世帯",
   "AdminEntries.householdsHint": "取引が1件以上ある世帯",
+  "AdminEntries.taggedEntries": "タグ付きの取引",
+  "AdminEntries.taggedEntriesHint": "タグが1つ以上ある取引",
   "AdminEntries.lastEntry": "最新の取引",
   "AdminEntries.lastEntryHint": "取引そのものの日付",
   "AdminEntries.byMonth": "直近6か月",
@@ -2265,6 +2267,7 @@ export default {
   "AdminEntries.householdCount": { "other": "{count} 世帯" },
   "AdminEntries.monthCount": { "other": "{month}：取引 {count} 件" },
   "AdminEntries.householdLastEntry": "最新の取引：{date}",
+  "AdminEntries.taggedCount": { "other": "タグ付き {count} 件" },
   "AdminNav.transfers": "振替",
   "AdminTransfers.title": "振替",
   "AdminTransfers.subtitle":

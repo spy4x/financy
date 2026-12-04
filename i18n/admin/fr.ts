@@ -2503,6 +2503,8 @@ export default {
   "AdminEntries.entries": "Opérations",
   "AdminEntries.households": "Foyers",
   "AdminEntries.householdsHint": "Avec au moins une opération",
+  "AdminEntries.taggedEntries": "Opérations étiquetées",
+  "AdminEntries.taggedEntriesHint": "Avec au moins une étiquette",
   "AdminEntries.lastEntry": "Dernière opération",
   "AdminEntries.lastEntryHint": "D’après la date de l’opération",
   "AdminEntries.byMonth": "6 derniers mois",
@@ -2524,6 +2526,11 @@ export default {
     "other": "{month} : {count} opérations",
   },
   "AdminEntries.householdLastEntry": "Dernière opération le {date}",
+  "AdminEntries.taggedCount": {
+    "one": "{count} opération étiquetée",
+    "many": "{count} d’opérations étiquetées",
+    "other": "{count} opérations étiquetées",
+  },
   "AdminNav.transfers": "Virements",
   "AdminTransfers.title": "Virements",
   "AdminTransfers.subtitle":

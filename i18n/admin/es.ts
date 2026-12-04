@@ -2485,6 +2485,8 @@ export default {
   "AdminEntries.entries": "Movimientos",
   "AdminEntries.households": "Hogares",
   "AdminEntries.householdsHint": "Con al menos un movimiento",
+  "AdminEntries.taggedEntries": "Movimientos etiquetados",
+  "AdminEntries.taggedEntriesHint": "Con al menos una etiqueta",
   "AdminEntries.lastEntry": "Último movimiento",
   "AdminEntries.lastEntryHint": "Según la fecha del movimiento",
   "AdminEntries.byMonth": "Últimos 6 meses",
@@ -2506,6 +2508,11 @@ export default {
     "other": "{month}: {count} movimientos",
   },
   "AdminEntries.householdLastEntry": "Último movimiento: {date}",
+  "AdminEntries.taggedCount": {
+    "one": "{count} movimiento etiquetado",
+    "many": "{count} de movimientos etiquetados",
+    "other": "{count} movimientos etiquetados",
+  },
   "AdminNav.transfers": "Transferencias",
   "AdminTransfers.title": "Transferencias",
   "AdminTransfers.subtitle":

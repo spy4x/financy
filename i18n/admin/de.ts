@@ -2408,6 +2408,8 @@ export default {
   "AdminEntries.entries": "Buchungen",
   "AdminEntries.households": "Haushalte",
   "AdminEntries.householdsHint": "Mit mindestens einer Buchung",
+  "AdminEntries.taggedEntries": "Buchungen mit Tags",
+  "AdminEntries.taggedEntriesHint": "Mit mindestens einem Tag",
   "AdminEntries.lastEntry": "Letzte Buchung",
   "AdminEntries.lastEntryHint": "Nach dem Datum der Buchung",
   "AdminEntries.byMonth": "Letzte 6 Monate",
@@ -2420,6 +2422,10 @@ export default {
     "other": "{month}: {count} Buchungen",
   },
   "AdminEntries.householdLastEntry": "Letzte Buchung am {date}",
+  "AdminEntries.taggedCount": {
+    "one": "{count} Buchung mit Tags",
+    "other": "{count} Buchungen mit Tags",
+  },
   "AdminNav.transfers": "Umbuchungen",
   "AdminTransfers.title": "Umbuchungen",
   "AdminTransfers.subtitle":

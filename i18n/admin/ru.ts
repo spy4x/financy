@@ -2556,6 +2556,8 @@ export default {
   "AdminEntries.entries": "Операции",
   "AdminEntries.households": "Семьи",
   "AdminEntries.householdsHint": "Хотя бы с одной операцией",
+  "AdminEntries.taggedEntries": "Операции с метками",
+  "AdminEntries.taggedEntriesHint": "Хотя бы с одной меткой",
   "AdminEntries.lastEntry": "Последняя операция",
   "AdminEntries.lastEntryHint": "По дате самой операции",
   "AdminEntries.byMonth": "Последние 6 месяцев",
@@ -2580,6 +2582,12 @@ export default {
     "other": "{month}: {count} операции",
   },
   "AdminEntries.householdLastEntry": "Последняя операция {date}",
+  "AdminEntries.taggedCount": {
+    "one": "{count} операция с метками",
+    "few": "{count} операции с метками",
+    "many": "{count} операций с метками",
+    "other": "{count} операции с метками",
+  },
   "AdminNav.transfers": "Переводы",
   "AdminTransfers.title": "Переводы",
   "AdminTransfers.subtitle":
