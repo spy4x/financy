@@ -48,8 +48,8 @@ steps:
       # pipelines 1157 and 1182 ran 188 test results summing to about 46 minutes on one worker
       # and hit the old 3000 s deadline. A shard runs about half: 23 minutes, plus 12 to spare
       # for retries (about 3 minutes per test that keeps failing). The workflow starts when
-      # ci-browser ends, 22 to 28 minutes in; with setup and the offline pass, a run to this
-      # deadline ends by about minute 71. The repository's Woodpecker timeout, set on the CI
+      # ci-browser ends, 18 to 20 minutes in (nightly 1157 and 1182); with setup and the offline
+      # pass, a run to this deadline ends by about minute 63. The repository's Woodpecker timeout, set on the CI
       # server rather than in this file, is 90 minutes (#751).
       E2E_LOCAL_TIMEOUT: "2100"
     commands:
