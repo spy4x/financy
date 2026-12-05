@@ -1470,6 +1470,11 @@ export default {
     "Kopieren hat nicht geklappt. Markiere den Text oben und kopiere ihn selbst.",
   "OfflineStatus.deletedNote": "Gelöschte Notiz",
   "OfflineStatus.deletedTag": "Gelöschter Tag",
+  "OfflineStatus.discardCancel": "Behalten",
+  "OfflineStatus.discardConfirm": "Änderung verwerfen",
+  "OfflineStatus.discardMessage":
+    "Diese Änderung existiert nur auf diesem Gerät. Einmal verworfen, lässt sie sich nicht zurückholen.",
+  "OfflineStatus.discardTitle": "Diese Änderung verwerfen?",
   "OfflineStatus.dismiss": "Schließen",
   "OfflineStatus.held": {
     "one":
@@ -3133,6 +3138,7 @@ export default {
   "TransactionEditor.ownRate": "Dein eigener Kurs: 1 {currency} = {rate} {accountCurrency}.",
   "TransactionEditor.account": "Konto",
   "TransactionEditor.category": "Kategorie",
+  "TransactionEditor.chooseAccount": "Konto wählen",
   "TransactionEditor.chooseCategory": "Kategorie wählen",
   "TransactionEditor.refundGroup": "Erstattung in eine Ausgabenkategorie",
   "TransactionEditor.refundHint":

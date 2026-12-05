@@ -1523,6 +1523,11 @@ export default {
     "Não foi possível copiar. Selecione o texto acima e copie você mesmo.",
   "OfflineStatus.deletedNote": "Nota excluída",
   "OfflineStatus.deletedTag": "Etiqueta excluída",
+  "OfflineStatus.discardCancel": "Manter",
+  "OfflineStatus.discardConfirm": "Descartar alteração",
+  "OfflineStatus.discardMessage":
+    "Esta alteração só existe neste dispositivo. Depois de descartada, não dá para recuperá-la.",
+  "OfflineStatus.discardTitle": "Descartar esta alteração?",
   "OfflineStatus.dismiss": "Fechar",
   "OfflineStatus.held": {
     "one": "Uma nota está esperando você decidir sobre uma etiqueta abaixo. Nada foi perdido.",
@@ -3216,6 +3221,7 @@ export default {
   "TransactionEditor.ownRate": "Sua própria cotação: 1 {currency} = {rate} {accountCurrency}.",
   "TransactionEditor.account": "Conta",
   "TransactionEditor.category": "Categoria",
+  "TransactionEditor.chooseAccount": "Escolha uma conta",
   "TransactionEditor.chooseCategory": "Escolha uma categoria",
   "TransactionEditor.refundGroup": "Reembolso em uma categoria de despesa",
   "TransactionEditor.refundHint":

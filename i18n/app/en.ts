@@ -1425,6 +1425,11 @@ export default {
   "OfflineStatus.copyFailed": "Could not copy. Select the text above and copy it yourself.",
   "OfflineStatus.deletedNote": "Deleted note",
   "OfflineStatus.deletedTag": "Deleted tag",
+  "OfflineStatus.discardCancel": "Keep it",
+  "OfflineStatus.discardConfirm": "Discard change",
+  "OfflineStatus.discardMessage":
+    "This change exists only on this device. Once discarded, it can't be brought back.",
+  "OfflineStatus.discardTitle": "Discard this change?",
   "OfflineStatus.dismiss": "Dismiss",
   "OfflineStatus.held": {
     "one": "A note is waiting for you to decide about a tag below. Nothing is lost.",
@@ -2972,6 +2977,7 @@ export default {
   "TransactionEditor.ownRate": "Your own rate: 1 {currency} = {rate} {accountCurrency}.",
   "TransactionEditor.account": "Account",
   "TransactionEditor.category": "Category",
+  "TransactionEditor.chooseAccount": "Choose an account",
   "TransactionEditor.chooseCategory": "Choose a category",
   "TransactionEditor.refundGroup": "Refund to an expense category",
   "TransactionEditor.refundHint":

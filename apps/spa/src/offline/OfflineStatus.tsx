@@ -4,6 +4,7 @@ import { createOnlineStatus } from "@spy4x/preact-signals/online"
 import { ConflictChooser, type ConflictItem } from "@spy4x/preact-system/conflict-chooser"
 import { SyncStatus } from "@spy4x/preact-system/sync-status"
 import { Button } from "@spy4x/preact-ui/button"
+import { ConfirmDialog } from "@spy4x/preact-ui/confirm-dialog"
 import type { Translator } from "@spy4x/platform/universal/i18n"
 import { colorName } from "@ui/tag-parts.tsx"
 import { useAppText } from "@ui/i18n.ts"
@@ -271,6 +272,10 @@ export function OfflineStatus(
     }
   }, [layer])
   const strip = useRef<HTMLElement>(null)
+  /** The conflict whose "Discard mine" waits on the question, and how to end the chooser's wait. */
+  const [discarding, setDiscarding] = useState<
+    { id: string; settle: (outcome: unknown) => void } | null
+  >(null)
   const reviewing = layer !== null && conflictsToReview.value === groupId
   useEffect(() => {
     if (!reviewing) return
@@ -388,8 +393,34 @@ export function OfflineStatus(
         <ConflictChooser
           conflicts={items}
           onKeepMine={(id) => choose(id, "keepMine")}
-          onUseTheirs={(id) => choose(id, "useTheirs")}
+          onUseTheirs={(id) =>
+            items.find((item) => item.id === id)?.reason === "version"
+              ? choose(id, "useTheirs")
+              // "Discard mine" drops a change only this device has, so it asks first. The promise
+              // keeps the button busy, and focusable for the dialog to give focus back, until the
+              // person answers: "Keep it" ends it, a confirm hands it the discard's own outcome.
+              : new Promise((settle) => setDiscarding({ id, settle }))}
           labels={{ useTheirs: { version: t.t(`OfflineStatus.useServers`) } }}
+        />
+      )}
+      {discarding && (
+        <ConfirmDialog
+          title={t.t(`OfflineStatus.discardTitle`)}
+          message={t.t(`OfflineStatus.discardMessage`)}
+          confirmLabel={t.t(`OfflineStatus.discardConfirm`)}
+          cancelLabel={t.t(`OfflineStatus.discardCancel`)}
+          tone="danger"
+          onConfirm={() => {
+            discarding.settle(choose(discarding.id, "useTheirs"))
+            setDiscarding(null)
+          }}
+          onCancel={() => {
+            discarding.settle(undefined)
+            setDiscarding(null)
+          }}
+          dataE2E="conflict-discard-dialog"
+          confirmDataE2E="conflict-discard-confirm"
+          cancelDataE2E="conflict-discard-cancel"
         />
       )}
     </section>

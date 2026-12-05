@@ -1613,6 +1613,11 @@ export default {
   "OfflineStatus.copyFailed": "Не удалось скопировать. Выделите текст выше и скопируйте вручную.",
   "OfflineStatus.deletedNote": "Удалённая заметка",
   "OfflineStatus.deletedTag": "Удалённая метка",
+  "OfflineStatus.discardCancel": "Оставить",
+  "OfflineStatus.discardConfirm": "Удалить изменение",
+  "OfflineStatus.discardMessage":
+    "Это изменение есть только на этом устройстве. После удаления его не вернуть.",
+  "OfflineStatus.discardTitle": "Удалить это изменение?",
   "OfflineStatus.dismiss": "Скрыть",
   "OfflineStatus.held": {
     "one": "{count} заметка ждёт вашего решения насчёт метки ниже. Ничего не потеряно.",
@@ -3352,6 +3357,7 @@ export default {
   "TransactionEditor.ownRate": "Ваш курс: 1 {currency} = {rate} {accountCurrency}.",
   "TransactionEditor.account": "Счёт",
   "TransactionEditor.category": "Категория",
+  "TransactionEditor.chooseAccount": "Выберите счёт",
   "TransactionEditor.chooseCategory": "Выберите категорию",
   "TransactionEditor.refundGroup": "Возврат в категорию расходов",
   "TransactionEditor.refundHint":
