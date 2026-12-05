@@ -227,7 +227,7 @@ describe("GroupEditorView", () => {
 })
 
 describe("GroupCurrency offline", () => {
-  it("shows the main currency from the device's copy, with its rates and coin prices with their dates, when the server is unreachable", async () => {
+  it("shows the main currency from the device's copy and keeps its rates and coin prices when the server is unreachable", async () => {
     const answer = {
       settings: {
         groupId: known.id,
@@ -266,7 +266,8 @@ describe("GroupCurrency offline", () => {
     expect(html).not.toContain(`data-e2e="group-currency-value">…<`)
     expect(html).not.toContain(`disabled data-e2e="group-currency-change"`)
     expect(html).not.toContain("group-currency-load-error")
-    // The section draws the rates and prices it is handed; this is what it was handed offline.
+    // The section shows only the main currency; the view it was handed offline still carries the
+    // rates and coin prices with their dates.
     expect(household.view.value?.rates).toEqual(answer.rates)
     expect(household.view.value?.coinPrices).toEqual(answer.coinPrices)
   })
