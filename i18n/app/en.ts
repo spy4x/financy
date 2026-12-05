@@ -2840,6 +2840,7 @@ export default {
       "<who>{who}</who> unarchived the category “<value>{name}</value>” with {count} subcategories",
   },
   "GroupImport.categories": { "one": "{count} category", "other": "{count} categories" },
+  "GroupImport.transactions": { "one": "{count} entry", "other": "{count} entries" },
   "PlanRefusalNotice.categoriesTitle": "{group} has reached its category limit",
   "PlanRefusalNotice.categoriesTitleUnnamed": "This group has reached its category limit",
   "PlanRefusalNotice.categoriesText": {
