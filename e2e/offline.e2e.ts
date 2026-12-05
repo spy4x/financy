@@ -337,4 +337,58 @@ test.describe("offline notes", () => {
       await cleanup(request, user)
     }
   })
+
+  test("Discard mine on a note deleted elsewhere asks first, and Escape keeps the edit", async ({ browser, request }) => {
+    const user = "e2e_offline_discard@example.com"
+    await cleanup(request, user)
+    const baseURL = test.info().project.use.baseURL
+    const contextA = await browser.newContext({ baseURL })
+    const contextB = await browser.newContext({ baseURL })
+    try {
+      await signUp(request, user)
+      const a = await contextA.newPage()
+      const b = await contextB.newPage()
+      await signInOnline(a, user)
+      await signInOnline(b, user)
+      const { groupId, noteId } = await groupWithNote(a, "Discard team", "Shared note")
+      for (const page of [a, b]) await openNotesAndCacheShell(page, groupId, "Shared note")
+      await reloadOffline(contextB, b)
+
+      await b.getByRole("link", { name: "Shared note" }).click()
+      await b.locator("[data-e2e=note-title]").fill("Edited on B")
+      await b.locator("[data-e2e=note-save]").click()
+
+      // Device A, online, deletes the note: B's edit now exists only on B.
+      const deleted = await a.request.delete(`${apiBase}/api/groups/${groupId}/notes/${noteId}`, {
+        headers,
+        data: { version: 1 },
+      })
+      expect(deleted.ok(), await deleted.text()).toBe(true)
+
+      await contextB.setOffline(false)
+      const conflict = b.locator("[data-e2e=offline-status] li")
+      await expect(conflict).toHaveCount(1, { timeout: 20_000 })
+      const discard = conflict.getByRole("button", { name: "Discard mine" })
+      const dialog = b.locator("[data-e2e=conflict-discard-dialog]")
+
+      // From the keyboard: the question opens, and Escape closes it with focus back on the button.
+      await discard.focus()
+      await b.keyboard.press("Space")
+      await expect(dialog).toBeVisible()
+      await expect(dialog).toContainText("This change exists only on this device.")
+      await b.keyboard.press("Escape")
+      await expect(dialog).toHaveCount(0)
+      await expect(discard).toBeFocused()
+      await expect(conflict).toHaveCount(1)
+
+      // Confirmed, the edit leaves the device.
+      await discard.click()
+      await b.locator("[data-e2e=conflict-discard-confirm]").click()
+      await expect(conflict).toHaveCount(0)
+    } finally {
+      await contextA.close()
+      await contextB.close()
+      await cleanup(request, user)
+    }
+  })
 })
