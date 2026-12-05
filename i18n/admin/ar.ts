@@ -2663,6 +2663,8 @@ export default {
   "AdminEntries.entries": "المعاملات",
   "AdminEntries.households": "الأُسر",
   "AdminEntries.householdsHint": "لديها معاملة واحدة على الأقل",
+  "AdminEntries.taggedEntries": "المعاملات الموسومة",
+  "AdminEntries.taggedEntriesHint": "لها وسم واحد على الأقل",
   "AdminEntries.lastEntry": "آخر معاملة",
   "AdminEntries.lastEntryHint": "حسب تاريخ المعاملة نفسها",
   "AdminEntries.byMonth": "آخر 6 أشهر",
@@ -2693,6 +2695,14 @@ export default {
     "other": "{month}: {count} معاملة",
   },
   "AdminEntries.householdLastEntry": "آخر معاملة في {date}",
+  "AdminEntries.taggedCount": {
+    "zero": "لا معاملات موسومة",
+    "one": "معاملة موسومة واحدة",
+    "two": "معاملتان موسومتان",
+    "few": "{count} معاملات موسومة",
+    "many": "{count} معاملة موسومة",
+    "other": "{count} معاملة موسومة",
+  },
   "AdminNav.transfers": "التحويلات",
   "AdminTransfers.title": "التحويلات",
   "AdminTransfers.subtitle":

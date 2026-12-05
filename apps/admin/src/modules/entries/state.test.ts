@@ -7,6 +7,7 @@ import { createEntriesState } from "./state.ts"
 const overview: AdminEntriesOverview = {
   entries: 3,
   households: 1,
+  taggedEntries: 2,
   lastEntryDate: `2026-11-05`,
   months: [{ month: `2026-11`, entries: 3, households: 1 }],
   topHouseholds: [],

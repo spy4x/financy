@@ -19,6 +19,7 @@ const TODAY = `2027-01-13`
 const MONTHS = [`2026-08`, `2026-09`, `2026-10`, `2026-11`, `2026-12`, `2027-01`]
 const MEMO = `SECRET-MEMO-197`
 const AMOUNT = 987654321
+const TAG = `SECRET-TAG-417`
 
 /** A household with one account and one category, written straight to the tables. */
 async function household(sql: postgres.Sql, name: string) {
@@ -35,9 +36,9 @@ async function household(sql: postgres.Sql, name: string) {
     INSERT INTO categories (id, group_id, name, kind, icon, color, change_sequence)
     VALUES (${categoryId}, ${groupId}, 'Therapy', 1, 'utensils', '#c2410c', 1)
   `
-  /** Writes `count` expenses dated `date`, deleted ones when told so. */
+  /** Writes `count` expenses dated `date`, deleted ones when told so, and returns their ids. */
   const entries = async (date: string, count = 1, deleted = false) => {
-    await sql`
+    const rows = await sql<{ id: string }[]>`
       INSERT INTO transactions (
         id, group_id, account_id, category_id, kind, account_amount, amount, currency, memo, date,
         change_sequence, created_by_user_id, deleted_at
@@ -47,9 +48,26 @@ async function household(sql: postgres.Sql, name: string) {
         ${-AMOUNT}, 'USD', ${MEMO}, ${date}::date, n, ${owner},
         CASE WHEN ${deleted}::boolean THEN now() END
       FROM generate_series(1, ${count}::int) AS n
+      RETURNING id
     `
+    return rows.map((row) => row.id)
   }
-  return { groupId, accountId, categoryId, owner, entries }
+  let tags = 0
+  /** Writes `count` new tags named after `TAG` and links each to every entry of `ids`. */
+  const tag = async (ids: string[], count = 1) => {
+    for (let i = 0; i < count; i++) {
+      const n = ++tags
+      const tagId = uuidV7()
+      await sql`
+        INSERT INTO tags (id, group_id, name, change_sequence)
+        VALUES (${tagId}, ${groupId}, ${`${TAG} ${n}`}, ${n})
+      `
+      for (const id of ids) {
+        await sql`INSERT INTO transaction_tags (transaction_id, tag_id) VALUES (${id}, ${tagId})`
+      }
+    }
+  }
+  return { groupId, accountId, categoryId, owner, entries, tag }
 }
 
 Deno.test("the operator's entries read of an empty ledger has six zero months, no household and no last entry", async () => {
@@ -59,6 +77,7 @@ Deno.test("the operator's entries read of an empty ledger has six zero months, n
     expect(await readAdminEntries(sql, TODAY)).toEqual({
       entries: 0,
       households: 0,
+      taggedEntries: 0,
       lastEntryDate: null,
       months: MONTHS.map((month) => ({ month, entries: 0, households: 0 })),
       topHouseholds: [],
@@ -86,6 +105,8 @@ Deno.test("the operator's entries read counts live entries by month and househol
     expect(overview).toEqual({
       entries: 9,
       households: 2,
+      // No entry here has a tag.
+      taggedEntries: 0,
       lastEntryDate: `2027-01-10`,
       months: MONTHS.map((month) => ({
         month,
@@ -97,6 +118,7 @@ Deno.test("the operator's entries read counts live entries by month and househol
           groupId: home.groupId,
           groupName: "Home",
           entries: 5,
+          taggedEntries: 0,
           months: [0, 0, 3, 0, 0, 2],
           lastEntryDate: `2027-01-10`,
         },
@@ -104,6 +126,7 @@ Deno.test("the operator's entries read counts live entries by month and househol
           groupId: old.groupId,
           groupName: "Old",
           entries: 4,
+          taggedEntries: 0,
           months: [0, 0, 0, 0, 0, 0],
           lastEntryDate: `2026-07-31`,
         },
@@ -127,6 +150,58 @@ Deno.test("the operator's entries read counts live entries by month and househol
         expect(text).not.toContain(categoryId)
       }
     }
+  })
+})
+
+/** The tagged counts of the whole read and of each listed household, by group id. */
+async function taggedCounts(sql: postgres.Sql) {
+  const overview = await readAdminEntries(sql, TODAY)
+  return {
+    total: overview.taggedEntries,
+    byHousehold: Object.fromEntries(
+      overview.topHouseholds.map((row) => [row.groupId, row.taggedEntries]),
+    ),
+  }
+}
+
+Deno.test("the operator's entries read counts an entry with three tags once, and carries no tag name", async () => {
+  await withSchema(async (sql) => {
+    const home = await household(sql, "Home")
+    await home.tag(await home.entries(`2027-01-05`), 3)
+    await home.entries(`2027-01-06`, 2)
+
+    const overview = await readAdminEntries(sql, TODAY)
+
+    expect(overview.entries).toBe(3)
+    expect(await taggedCounts(sql)).toEqual({ total: 1, byHousehold: { [home.groupId]: 1 } })
+    expect(JSON.stringify(overview)).not.toContain(TAG)
+  })
+})
+
+Deno.test("the operator's entries read never counts a tagged entry in the trash, though it keeps its links", async () => {
+  await withSchema(async (sql) => {
+    const home = await household(sql, "Home")
+    await home.entries(`2027-01-05`)
+    await home.tag(await home.entries(`2027-01-06`, 2, true), 2)
+
+    expect(await taggedCounts(sql)).toEqual({ total: 0, byHousehold: { [home.groupId]: 0 } })
+  })
+})
+
+Deno.test("the operator's entries read counts each household's tagged entries, older than the six months too", async () => {
+  await withSchema(async (sql) => {
+    const tagged = await household(sql, "Tagged")
+    await tagged.tag(await tagged.entries(`2027-01-05`, 2))
+    // Before the six months: still in the total and in the household's count.
+    await tagged.tag(await tagged.entries(`2026-03-01`))
+    await tagged.entries(`2027-01-07`)
+    const plain = await household(sql, "Plain")
+    await plain.entries(`2027-01-05`, 4)
+
+    expect(await taggedCounts(sql)).toEqual({
+      total: 3,
+      byHousehold: { [tagged.groupId]: 3, [plain.groupId]: 0 },
+    })
   })
 })
 

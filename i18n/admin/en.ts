@@ -2330,6 +2330,8 @@ export default {
   "AdminEntries.entries": "Entries",
   "AdminEntries.households": "Households",
   "AdminEntries.householdsHint": "With at least one entry",
+  "AdminEntries.taggedEntries": "Tagged entries",
+  "AdminEntries.taggedEntriesHint": "With at least one tag",
   "AdminEntries.lastEntry": "Latest entry",
   "AdminEntries.lastEntryHint": "By the entry's own date",
   "AdminEntries.byMonth": "Last 6 months",
@@ -2342,6 +2344,7 @@ export default {
     "other": "{month}: {count} entries",
   },
   "AdminEntries.householdLastEntry": "Latest entry {date}",
+  "AdminEntries.taggedCount": { "one": "{count} tagged", "other": "{count} tagged" },
   "AdminNav.transfers": "Transfers",
   "AdminTransfers.title": "Transfers",
   "AdminTransfers.subtitle":

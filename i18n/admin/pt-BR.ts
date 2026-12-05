@@ -2474,6 +2474,8 @@ export default {
   "AdminEntries.entries": "Lançamentos",
   "AdminEntries.households": "Famílias",
   "AdminEntries.householdsHint": "Com pelo menos um lançamento",
+  "AdminEntries.taggedEntries": "Lançamentos com etiqueta",
+  "AdminEntries.taggedEntriesHint": "Com pelo menos uma etiqueta",
   "AdminEntries.lastEntry": "Último lançamento",
   "AdminEntries.lastEntryHint": "Pela data do próprio lançamento",
   "AdminEntries.byMonth": "Últimos 6 meses",
@@ -2495,6 +2497,11 @@ export default {
     "other": "{month}: {count} lançamentos",
   },
   "AdminEntries.householdLastEntry": "Último lançamento em {date}",
+  "AdminEntries.taggedCount": {
+    "one": "{count} lançamento com etiqueta",
+    "many": "{count} de lançamentos com etiqueta",
+    "other": "{count} lançamentos com etiqueta",
+  },
   "AdminNav.transfers": "Transferências",
   "AdminTransfers.title": "Transferências",
   "AdminTransfers.subtitle":

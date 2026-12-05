@@ -1317,6 +1317,8 @@ export interface AdminEntriesHousehold {
   groupName: string
   /** Every live entry the household has, whatever its date. */
   entries: number
+  /** The household's live entries with at least one tag, whatever their date. */
+  taggedEntries: number
   /** Entries per month, aligned to {@link AdminEntriesOverview.months}. */
   months: number[]
   /** `YYYY-MM-DD`, the latest date among its live entries. */
@@ -1325,14 +1327,16 @@ export interface AdminEntriesHousehold {
 
 /**
  * What the operator's entries page shows: counts and dates only. Never an amount, a currency, a
- * memo, an account, a category or a person: they say what a household spends and on what. Deleted
- * entries count nowhere.
+ * memo, an account, a category, a tag's name or a person: they say what a household spends and on
+ * what. Deleted entries count nowhere.
  */
 export interface AdminEntriesOverview {
   /** Live entries across every household. */
   entries: number
   /** Households with at least one live entry. */
   households: number
+  /** Live entries with at least one tag, each counted once however many tags it has. */
+  taggedEntries: number
   /** `YYYY-MM-DD`, the latest date among live entries, or `null` when there are none. */
   lastEntryDate: string | null
   /** The last {@link ADMIN_ENTRIES_MONTHS} calendar months in UTC, oldest first, each present. */
