@@ -335,6 +335,20 @@ describe("the feature pages", () => {
     }
   })
 
+  it("names every bot command, /transfer included, on the Telegram bot page and its /features section, with transfers no longer under Limits (#348)", async () => {
+    const page = (await get(`/features/telegram-bot`)).html
+    const section = (await get(`/features`)).html
+      .match(/<section id="telegram-bot"[\s\S]*?<\/section>/)?.[0] ?? ``
+    const limits = page.match(/<section id="limits"[\s\S]*?<\/section>/)?.[0] ?? ``
+
+    for (const command of [`/expense`, `/income`, `/transfer`, `/balance`, `/month`]) {
+      expect(page, command).toContain(command)
+      expect(section, command).toContain(command)
+    }
+    expect(limits).not.toMatch(/transfer/i)
+    expect(section).not.toMatch(/Recording a transfer/)
+  })
+
   it("links every feature page from its section on /features, in the page's language", async () => {
     for (const [path, prefix] of [[`/features`, ``], [`/de/features`, `/de`]]) {
       const { html } = await get(path)

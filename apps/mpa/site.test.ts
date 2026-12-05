@@ -1036,7 +1036,7 @@ describe("the public website", () => {
     )
     expect(english).toEqual({
       "/": "2026-11-16T00:00:00.000Z",
-      "/features": "2026-11-19T00:00:00.000Z",
+      "/features": "2026-12-05T00:00:00.000Z",
       ...Object.fromEntries(
         FEATURE_PAGES.map(({ slug, updated }) => [`/features/${slug}`, `${updated}T00:00:00.000Z`]),
       ),
@@ -1057,7 +1057,7 @@ describe("the public website", () => {
       ...Object.fromEntries(DOC_SLUGS.map((slug) => [`/docs/${slug}`, "2026-11-01T00:00:00.000Z"])),
       "/changelog": "2026-11-01T00:00:00.000Z",
       "/subscribe": "2026-11-04T00:00:00.000Z",
-      "/privacy": "2026-12-01T00:00:00.000Z",
+      "/privacy": "2026-12-05T00:00:00.000Z",
       "/terms": "2026-11-07T00:00:00.000Z",
     })
   })
@@ -1109,6 +1109,25 @@ describe("the public website", () => {
     ) expect(html).toContain(record)
     expect(html).toContain(`Frankfurter`)
     expect(html).toContain(`It is not end-to-end encrypted`)
+  })
+
+  it("says on the privacy page what passes through Telegram's servers when you use the bot, and that Telegram keeps that chat (#348)", async () => {
+    const { html } = await page("/privacy")
+    const connections = html.slice(
+      html.indexOf(`>Connections</h3>`),
+      html.indexOf(`>Payments</h3>`),
+    )
+    const text = connections.replace(/\s+/g, ` `).replaceAll(`&#39;`, `'`)
+
+    for (
+      const fact of [
+        `pass through Telegram's servers`,
+        `the account and category names`,
+        `your balances and the month's totals`,
+        `under Telegram's own privacy policy`,
+        `does not remove it from the chat`,
+      ]
+    ) expect(text).toContain(fact)
   })
 
   it("says on the privacy page what a statement import keeps and when its file is deleted (#370)", async () => {

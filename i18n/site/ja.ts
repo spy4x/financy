@@ -283,14 +283,13 @@ export default {
   "FeatureTelegramBot.nav": "Telegram ボット",
   "FeatureTelegramBot.title": "Telegram のチャットから支出を追加",
   "FeatureTelegramBot.lead":
-    "Telegram アカウントを一度連携すれば、/expense や /income を送って記録を追加でき、/balance や /month で数字を確認できます。ボットは本人として動き、世帯でのロールもそのまま適用されます。",
+    "Telegram アカウントを一度連携すれば、/expense や /income を送って記録を追加でき、/transfer で口座の間の振替を記録し、/balance や /month で数字を確認できます。ボットは本人として動き、世帯でのロールもそのまま適用されます。",
   "FeatureTelegramBot.fact1":
     "/expense 1200 と送ると、直前の支出からカテゴリがわかる場合はすぐに保存します",
   "FeatureTelegramBot.fact2": "/balance と /month は何も変更しないので、閲覧者も使えます",
   "FeatureTelegramBot.fact3":
-    "/expense、 /income、 /balance、 /month を使えるのは個別チャットだけで、グループではボットが個別チャットへ案内します",
+    "/expense、 /income、 /transfer、 /balance、 /month を使えるのは個別チャットだけで、グループではボットが個別チャットへ案内します",
   "FeatureTelegramBot.fact4": "連携には、10分間有効なワンタイムコードを使います",
-  "FeatureTelegramBot.notYetTransfer": "ボットからの振替の記録",
   "FeatureTelegramBot.notYetVoice": "音声メッセージやレシートの写真からの記録",
   "FeatureTelegramBot.notYetSentences": "コマンドの代わりに文章で入力すること",
   "FeatureTelegramBot.code": "ボットのコードを読む",
@@ -637,24 +636,24 @@ export default {
   "FeaturePageTelegramBot.name": "Telegram ボット",
   "FeaturePageTelegramBot.title": "Telegram から支出を追加、残高も確認できる家計簿",
   "FeaturePageTelegramBot.description":
-    "Telegram の個別チャットから支出や収入を追加し、残高や今月の収支を確認できます。記録はそのまま世帯に反映されます。",
+    "Telegram の個別チャットから支出、収入、振替を記録し、残高や今月の収支を確認できます。",
   "FeaturePageTelegramBot.h1": "Telegram から支出を追加できますか？",
   "FeaturePageTelegramBot.answer":
     "はい。Pursekin のプロフィールで Telegram アカウントを連携し、個別チャットで /expense を送ります。ボットが金額を尋ねて口座とカテゴリを表示し、「保存」を押すと記録します。",
-  "FeaturePageTelegramBot.summary": "個別チャットで記録を追加し、残高を確認できます。",
+  "FeaturePageTelegramBot.summary": "個別チャットで記録や振替を追加し、残高を確認できます。",
   "FeaturePageTelegramBot.how1":
     "Pursekin のプロフィールで「Telegramと連携」を押し、チャットを開きます。コードは10分間、1回だけ有効です。「連携する」を押す前に、ボットが連携先のアカウントを表示します。",
   "FeaturePageTelegramBot.how2":
-    "/expense か /income を送ると、ボットが金額を尋ねます。ボタンで口座やカテゴリを変更でき、「保存」で記録します。/balance と /month は数字を表示するだけで、何も変更しません。",
+    "/expense か /income を送ると、ボットが金額を尋ねます。ボタンで口座やカテゴリを変更でき、「保存」で記録します。/transfer は移動元と移動先の口座、金額を尋ねます。/balance と /month は数字を表示するだけで、何も変更しません。",
   "FeaturePageTelegramBot.selfHostQuestion": "セルフホストしたサーバーでもボットを使えますか？",
   "FeaturePageTelegramBot.selfHostAnswer":
     "はい。Telegram の BotFather でボットを作成し、そのトークン、ユーザー名、Webhook シークレットをサーバーの設定に追加します。トークンを設定するまでボットはオフのままで、Pursekin のほかの機能はボットなしで動きます。",
   "FeaturePageTelegramBot.groupQuestion": "グループチャットでボットを使えますか？",
   "FeaturePageTelegramBot.groupAnswer":
-    "いいえ。/expense、 /income、 /balance、 /month を使えるのは個別チャットだけです。グループで返信すると、世帯の数字が全員に見えてしまうためです。",
+    "いいえ。/expense、 /income、 /transfer、 /balance、 /month を使えるのは個別チャットだけです。グループで返信すると、世帯の数字が全員に見えてしまうためです。",
   "FeaturePageTelegramBot.transferQuestion": "ボットから振替を記録できますか？",
   "FeaturePageTelegramBot.transferAnswer":
-    "まだです。ボットで追加できるのは支出と収入です。口座の間の振替は Pursekin のアプリで記録してください。",
+    "はい。/transfer を送り、お金が出ていく口座と入る口座を選んで、出ていった金額を入力します。通貨が異なる場合は、入ってきた金額を入力するか「その日の為替レートを使う」を押します。「保存」で今日の日付の振替として記録されます。世帯を閲覧するだけのメンバーは振替を記録できません。",
   "FeaturePageTelegramBot.voiceQuestion": "音声メッセージやレシートの写真を送って記録できますか？",
   "FeaturePageTelegramBot.voiceAnswer":
     "まだです。ボットが読み取るのは入力した金額とボタン操作だけなので、音声メッセージや写真を送っても記録は追加されません。",

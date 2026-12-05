@@ -30,7 +30,7 @@ paid cloud opens. Pre-launch versions can still change how things look and work;
 - **Made for households.** Share accounts and budgets with your partner or family, each with
   their own role, and see every change live on every device.
 - **Budgets, transfers and repeating payments**, spreadsheet export, and a Telegram bot to add
-  an expense on the go and ask for your balances.
+  an expense or a transfer on the go and ask for your balances.
 - **Works offline.** The app keeps your data on the device and syncs when you are back online.
 - **Yours to host, or ours.** Free and open source to run on your own server, with a paid cloud
   for people who would rather not.

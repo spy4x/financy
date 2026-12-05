@@ -28,7 +28,7 @@ export const PRIVACY_HEAD = {
   title: `Privacy: what is kept about your household`,
   description: `What Pursekin's cloud stores about your household's money, who sees it, which ` +
     `companies handle it, how long it stays and how to delete it.`,
-  updated: `2026-12-01`,
+  updated: `2026-12-05`,
 } as const
 
 /** A group's heading inside a section: `LegalPage` styles `h2` only. */
@@ -68,7 +68,7 @@ export default define.page(function Privacy({ state }) {
       title="Privacy"
       headTitle={PRIVACY_HEAD.title}
       description={PRIVACY_HEAD.description}
-      updated="1 December 2026"
+      updated="5 December 2026"
       sections={PRIVACY_SECTIONS}
       lead={
         <TldrBox
@@ -200,6 +200,13 @@ export default define.page(function Privacy({ state }) {
         <li>
           If you link the Telegram bot: your Telegram account's id and the messages the bot sends
           you, so it can add transactions and answer with balances.
+        </li>
+        <li>
+          What you type to the bot and what it answers pass through Telegram's servers: the amounts
+          you send, your household's name, the account and category names on its buttons and in its
+          replies, and your balances and the month's totals in its answers. Telegram, not Pursekin,
+          keeps that chat history, under Telegram's own privacy policy. Deleting an entry in
+          Pursekin does not remove it from the chat.
         </li>
       </ul>
       <h3 class={GROUP}>Payments</h3>
@@ -427,6 +434,7 @@ export default define.page(function Privacy({ state }) {
         <li>
           1 December 2026: what a bank statement import keeps, and when its file is deleted.
         </li>
+        <li>5 December 2026: what passes through Telegram when you use the bot.</li>
       </ul>
       <p>
         When this page changes, the new text appears here with its date, and the full history is
