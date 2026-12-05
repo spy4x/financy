@@ -1711,6 +1711,10 @@ export default {
   "OfflineStatus.copyFailed": "تعذّر النسخ. حدّد النص أعلاه وانسخه بنفسك.",
   "OfflineStatus.deletedNote": "ملاحظة محذوفة",
   "OfflineStatus.deletedTag": "وسم محذوف",
+  "OfflineStatus.discardCancel": "إبقاؤه",
+  "OfflineStatus.discardConfirm": "حذف التغيير",
+  "OfflineStatus.discardMessage": "هذا التغيير موجود على هذا الجهاز فقط. بعد حذفه لا يمكن استعادته.",
+  "OfflineStatus.discardTitle": "حذف هذا التغيير؟",
   "OfflineStatus.dismiss": "إخفاء",
   "OfflineStatus.held": {
     "zero": "لا ملاحظات تنتظر قرارك بشأن وسم أدناه. لم يضِع شيء.",
@@ -3478,6 +3482,7 @@ export default {
   "TransactionEditor.ownRate": "سعرك الخاص: 1 {currency} = {rate} {accountCurrency}.",
   "TransactionEditor.account": "الحساب",
   "TransactionEditor.category": "الفئة",
+  "TransactionEditor.chooseAccount": "اختر حسابًا",
   "TransactionEditor.chooseCategory": "اختر فئة",
   "TransactionEditor.refundGroup": "استرداد إلى فئة مصروفات",
   "TransactionEditor.refundHint": "الدخل في فئة مصروفات استرداد. يقلّل إنفاق تلك الفئة.",

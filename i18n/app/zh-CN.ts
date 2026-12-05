@@ -1219,6 +1219,10 @@ export default {
   "OfflineStatus.copyFailed": "无法复制。请选中上面的文字，自己复制。",
   "OfflineStatus.deletedNote": "已删除的笔记",
   "OfflineStatus.deletedTag": "已删除的标签",
+  "OfflineStatus.discardCancel": "保留",
+  "OfflineStatus.discardConfirm": "删除更改",
+  "OfflineStatus.discardMessage": "这项更改只存在于这台设备上。删除后无法恢复。",
+  "OfflineStatus.discardTitle": "删除这项更改？",
   "OfflineStatus.dismiss": "关闭",
   "OfflineStatus.held": {
     "other": "有 {count} 条笔记在等你对下方的标签做出决定。内容都没有丢失。",
@@ -2635,6 +2639,7 @@ export default {
   "TransactionEditor.ownRate": "你自己的汇率：1 {currency} = {rate} {accountCurrency}。",
   "TransactionEditor.account": "账户",
   "TransactionEditor.category": "分类",
+  "TransactionEditor.chooseAccount": "选择账户",
   "TransactionEditor.chooseCategory": "选择分类",
   "TransactionEditor.refundGroup": "退款到支出分类",
   "TransactionEditor.refundHint": "支出分类中的收入就是退款，会减少该分类的支出。",

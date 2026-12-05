@@ -1516,6 +1516,10 @@ OfflineStatus.deletedNote	9852f5a39390b6d0
 OfflineStatus.deletedTag	0730471150c3c974
 OfflineStatus.deletedTransaction	e1481990c84ec564
 OfflineStatus.deletedTransfer	b448e76274eccc8c
+OfflineStatus.discardCancel	fdce5da2cec2ff02
+OfflineStatus.discardConfirm	46be8fa7c0b5fa6b
+OfflineStatus.discardMessage	39119e814a29cb3b
+OfflineStatus.discardTitle	a0577b1b64e3c796
 OfflineStatus.dismiss	48845bff334a50a5
 OfflineStatus.held	07e61588db6db0c2
 OfflineStatus.mine	f06cf159ad184289
@@ -2250,6 +2254,7 @@ TransactionEditor.amountHint	3a63124a1fa23f19
 TransactionEditor.cancel	19766ed6ccb2f4a3
 TransactionEditor.category	292c06f0045a45d0
 TransactionEditor.changedBy	2305e5db3bc21cda
+TransactionEditor.chooseAccount	0e4dbf48c2e075e2
 TransactionEditor.chooseCategory	42d2f266dffd35c6
 TransactionEditor.convertedAt	13b026a82e891f81
 TransactionEditor.currency	3ac1a9ec4fa7a9fa

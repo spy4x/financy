@@ -1575,6 +1575,11 @@ export default {
     "Impossible de copier. Sélectionnez le texte ci-dessus et copiez-le vous-même.",
   "OfflineStatus.deletedNote": "Note supprimée",
   "OfflineStatus.deletedTag": "Étiquette supprimée",
+  "OfflineStatus.discardCancel": "La garder",
+  "OfflineStatus.discardConfirm": "Supprimer la modification",
+  "OfflineStatus.discardMessage":
+    "Cette modification n’existe que sur cet appareil. Une fois supprimée, elle ne peut plus être récupérée.",
+  "OfflineStatus.discardTitle": "Supprimer cette modification ?",
   "OfflineStatus.dismiss": "Fermer",
   "OfflineStatus.held": {
     "one": "Une note attend votre décision au sujet d’une étiquette ci-dessous. Rien n’est perdu.",
@@ -3331,6 +3336,7 @@ export default {
   "TransactionEditor.ownRate": "Votre propre taux : 1 {currency} = {rate} {accountCurrency}.",
   "TransactionEditor.account": "Compte",
   "TransactionEditor.category": "Catégorie",
+  "TransactionEditor.chooseAccount": "Choisissez un compte",
   "TransactionEditor.chooseCategory": "Choisissez une catégorie",
   "TransactionEditor.refundGroup": "Remboursement dans une catégorie de dépenses",
   "TransactionEditor.refundHint":

@@ -22,10 +22,14 @@ import { TRANSFER_ACCOUNT_GONE } from "./transfers-collection.ts"
 import { TransactionKind } from "@domain/transactions"
 
 const window = new Window({ url: "http://app.localhost/" })
-const own = { document: globalThis.document }
+const own = { document: globalThis.document, getComputedStyle: globalThis.getComputedStyle }
 
 beforeAll(() => {
-  Object.assign(globalThis, { document: window.document })
+  // The Discard question's dialog reads the page's styles to lock its scroll.
+  Object.assign(globalThis, {
+    document: window.document,
+    getComputedStyle: window.getComputedStyle.bind(window),
+  })
 })
 
 afterAll(async () => {
@@ -508,6 +512,164 @@ describe("OfflineStatus", () => {
     const theirs = root!.querySelector("[data-e2e=conflict-theirs]")
     expect(theirs?.textContent).toBe("Theirs (Blue)")
     expect(theirs?.classList.contains("text-muted")).toBe(false)
+  })
+
+  describe("Discard mine", () => {
+    const dialog = () => root!.querySelector("[data-e2e=conflict-discard-dialog]")
+    const theirsButton = () =>
+      root!.querySelector("[data-conflict-choice=theirs]") as HTMLElement | null
+
+    /** Focuses the chooser's "use theirs" button and presses it, as a person would. */
+    async function pressDiscard() {
+      const button = theirsButton()!
+      button.focus()
+      await act(() => button.click())
+    }
+
+    /** A device whose refused tag rename waits in the strip, and its tags outbox, spied on. */
+    async function refusedTag(
+      conflict: { reason: "version" | "gone" | "rejected"; message: string; server: unknown } = {
+        reason: "rejected",
+        message: "Your role no longer allows edits.",
+        server: null,
+      },
+    ) {
+      const storage = createMemoryStorage()
+      await storage.of(7).tagsQueue.putEntry({ ...TAG_CONFLICT, conflict } as never)
+      const layer = await mountStrip(storage)
+      const outbox = layer!.tags.outbox
+      const real = outbox.useTheirs.bind(outbox)
+      let calls = 0
+      let fail = false
+      outbox.useTheirs = ((entry: never) => {
+        calls++
+        return fail ? Promise.reject(new Error("storage full")) : real(entry)
+      }) as typeof outbox.useTheirs
+      return {
+        storage,
+        calls: () => calls,
+        failNext: () => fail = true,
+      }
+    }
+
+    it("asks before discarding a refused change, and discards nothing yet", async () => {
+      const { calls } = await refusedTag()
+
+      await pressDiscard()
+
+      expect(dialog()?.textContent).toContain(
+        "This change exists only on this device. Once discarded, it can't be brought back.",
+      )
+      expect(calls()).toBe(0)
+    })
+
+    it("discards the change once the person confirms, and the item leaves", async () => {
+      const { storage, calls } = await refusedTag()
+      await pressDiscard()
+
+      await act(() =>
+        (root!.querySelector("[data-e2e=conflict-discard-confirm]") as HTMLElement).click()
+      )
+      await settle()
+
+      expect(calls()).toBe(1)
+      expect(dialog()).toBe(null)
+      expect(await storage.of(7).tagsQueue.readOutbox()).toEqual([])
+      expect(theirsButton()).toBe(null)
+    })
+
+    it("keeps the change and puts focus back on Discard mine when the person picks Keep it", async () => {
+      const { storage, calls } = await refusedTag()
+      await pressDiscard()
+
+      await act(() =>
+        (root!.querySelector("[data-e2e=conflict-discard-cancel]") as HTMLElement).click()
+      )
+      await settle()
+
+      expect(dialog()).toBe(null)
+      expect(calls()).toBe(0)
+      expect(await storage.of(7).tagsQueue.readOutbox()).toHaveLength(1)
+      expect(window.document.activeElement).toBe(theirsButton() as never)
+      expect(theirsButton()?.getAttribute("aria-busy")).not.toBe("true")
+    })
+
+    it("keeps the change and puts focus back on Discard mine on Escape", async () => {
+      const { storage, calls } = await refusedTag()
+      await pressDiscard()
+
+      const element = root!.querySelector("dialog")!
+      await act(() => {
+        element.dispatchEvent(
+          new window.KeyboardEvent("keydown", {
+            key: "Escape",
+            bubbles: true,
+            cancelable: true,
+          }) as never,
+        )
+        element.dispatchEvent(new window.Event("cancel") as never)
+      })
+      await settle()
+
+      expect(dialog()).toBe(null)
+      expect(calls()).toBe(0)
+      expect(await storage.of(7).tagsQueue.readOutbox()).toHaveLength(1)
+      expect(window.document.activeElement).toBe(theirsButton() as never)
+    })
+
+    it("asks before discarding a note the server deleted", async () => {
+      const storage = createMemoryStorage()
+      await storage.of(7).queue.putEntry(noteConflict({ reason: "gone", message: "NoteSync.gone" }))
+      await mountStrip(storage)
+
+      await pressDiscard()
+
+      expect(dialog()).not.toBe(null)
+      expect(await storage.of(7).queue.readOutbox()).toHaveLength(1)
+    })
+
+    it("asks before discarding a version conflict that has no server copy", async () => {
+      const { calls } = await refusedTag({
+        reason: "version",
+        message: `TagSync.version`,
+        server: null,
+      })
+
+      await pressDiscard()
+
+      expect(dialog()).not.toBe(null)
+      expect(calls()).toBe(0)
+    })
+
+    it("takes the server's copy at once, with no question, when there is one", async () => {
+      const { storage, calls } = await refusedTag({
+        reason: "version",
+        message: `TagSync.version`,
+        server: SERVER_TAG,
+      })
+
+      await pressDiscard()
+      await settle()
+
+      expect(dialog()).toBe(null)
+      expect(calls()).toBe(1)
+      expect(await storage.of(7).tagsQueue.readOutbox()).toEqual([])
+    })
+
+    it("keeps the item and says the choice failed when the discard cannot be saved", async () => {
+      const { calls, failNext } = await refusedTag()
+      failNext()
+      await pressDiscard()
+
+      await act(() =>
+        (root!.querySelector("[data-e2e=conflict-discard-confirm]") as HTMLElement).click()
+      )
+      await settle()
+
+      expect(calls()).toBe(1)
+      expect(theirsButton()).not.toBe(null)
+      expect(text()).toContain("Couldn't save your choice. Try again.")
+    })
   })
 
   it("draws Copy my text with the look and size of the chooser's button, 44 px tall on a phone", async () => {

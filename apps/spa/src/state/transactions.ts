@@ -474,7 +474,11 @@ export function createTransactionsStore(
         : null,
       currency: current.currency === null ? TRANSACTION_MESSAGES.currencyRequired : null,
       account: accountCurrency === undefined ? TRANSACTION_MESSAGES.accountRequired : null,
-      category: current.categoryId === null ? TRANSACTION_MESSAGES.categoryRequired : null,
+      // A deleted category is no choice either: sending its id only brings the server's refusal.
+      category: current.categoryId === null ||
+          references.categoryKind(current.categoryId) === undefined
+        ? TRANSACTION_MESSAGES.categoryRequired
+        : null,
       memo: memo.length > TRANSACTION_MEMO_MAX_LENGTH
         ? {
           key: `TransactionMessages.memoTooLong`,

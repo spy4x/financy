@@ -592,6 +592,69 @@ describe("TransactionEditorScreen", () => {
     expect(document.activeElement?.id).toBe("transaction-category")
   })
 
+  /** The select's chosen option: its value, its words and whether it can be picked. */
+  const chosen = (selector: string) => {
+    const select = document.querySelector<HTMLSelectElement>(selector)!
+    const option = select.options[select.selectedIndex]
+    return { value: select.value, text: option?.textContent, disabled: option?.disabled }
+  }
+
+  it("shows a disabled Choose an account, focused, when the entry's account was deleted", async () => {
+    await mount(
+      <TransactionEditorScreen
+        {...editorDefaults}
+        value={{ ...editorDefaults.value, accountId: "a-gone" }}
+        focusField="account"
+      />,
+    )
+    expect(chosen("[data-e2e=transaction-account]")).toEqual({
+      value: "",
+      text: "Choose an account",
+      disabled: true,
+    })
+    expect(document.activeElement?.getAttribute("data-e2e")).toBe("transaction-account")
+  })
+
+  it("shows Choose an account on a new entry with no account yet", async () => {
+    await mount(
+      <TransactionEditorScreen
+        {...editorDefaults}
+        value={{ ...editorDefaults.value, accountId: null }}
+      />,
+    )
+    expect(chosen("[data-e2e=transaction-account]")).toEqual({
+      value: "",
+      text: "Choose an account",
+      disabled: true,
+    })
+  })
+
+  it("selects the entry's account and offers no placeholder when the account exists", async () => {
+    await mount(<TransactionEditorScreen {...editorDefaults} />)
+    expect(chosen("[data-e2e=transaction-account]").value).toBe(euros.id)
+    expect(has("[data-e2e=transaction-account] option[value='']")).toBe(false)
+  })
+
+  it("leaves the account check to the editor, not the browser's bubble, so Save says what to fix", async () => {
+    await mount(<TransactionEditorScreen {...editorDefaults} />)
+    const select = document.querySelector<HTMLSelectElement>("[data-e2e=transaction-account]")!
+    expect(select.required).toBe(false)
+    expect(select.getAttribute("aria-required")).toBe("true")
+  })
+
+  it("selects Choose a category when the entry's category was deleted", async () => {
+    await mount(
+      <TransactionEditorScreen
+        {...editorDefaults}
+        value={{ ...editorDefaults.value, categoryId: "c-gone" }}
+      />,
+    )
+    expect(chosen("[data-e2e=transaction-category]")).toMatchObject({
+      value: "",
+      text: "Choose a category",
+    })
+  })
+
   it("asks for no account amount in the account's own currency", async () => {
     await mount(<TransactionEditorScreen {...editorDefaults} />)
     expect(has("[data-e2e=transaction-account-amount-field]")).toBe(false)

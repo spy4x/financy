@@ -1325,6 +1325,10 @@ export default {
     "コピーできませんでした。上のテキストを選択して、手動でコピーしてください。",
   "OfflineStatus.deletedNote": "削除されたメモ",
   "OfflineStatus.deletedTag": "削除されたタグ",
+  "OfflineStatus.discardCancel": "残す",
+  "OfflineStatus.discardConfirm": "変更を破棄",
+  "OfflineStatus.discardMessage": "この変更はこの端末にしかありません。破棄すると元に戻せません。",
+  "OfflineStatus.discardTitle": "この変更を破棄しますか？",
   "OfflineStatus.dismiss": "閉じる",
   "OfflineStatus.held": {
     "other": "メモ{count}件が、下のタグについての判断を待っています。データは失われていません。",
@@ -2862,6 +2866,7 @@ export default {
   "TransactionEditor.ownRate": "自分のレート：1 {currency} = {rate} {accountCurrency}。",
   "TransactionEditor.account": "口座",
   "TransactionEditor.category": "カテゴリ",
+  "TransactionEditor.chooseAccount": "口座を選択",
   "TransactionEditor.chooseCategory": "カテゴリを選択",
   "TransactionEditor.refundGroup": "支出カテゴリへの返金",
   "TransactionEditor.refundHint":

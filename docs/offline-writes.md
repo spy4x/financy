@@ -71,9 +71,14 @@ notes screen shows both sides:
 | Why                                 | What the person can do                                                       |
 | ----------------------------------- | ---------------------------------------------------------------------------- |
 | The note changed on the server      | **Keep mine** sends their text on top, or **Use the server's** drops it.     |
-| The note was deleted on the server  | **Use the server's** removes it locally. Their text stays until they choose. |
+| The note was deleted on the server  | **Discard mine** removes it locally. Their text stays until they choose.     |
 | The note was moved to another group | The same as deleted. The message says "deleted, or moved".                   |
 | The server refused the write (role) | **Discard mine**.                                                            |
+
+**Discard mine** asks first, in a danger confirmation whose "Keep it" (or Escape) leaves the change
+and puts focus back on the button: the change exists only on this device, so nothing brings it
+back. A changed item with no server copy offers it too. **Use the server's**, when there is a
+server copy, takes it at once.
 
 The server's side shows the server's copy of a changed note or tag. A deleted one reads "The note is
 no longer in this group." Any other conflict without a copy reads "The server's version isn't
