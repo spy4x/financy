@@ -349,6 +349,20 @@ describe("the transaction editor", () => {
     expect(calls).toEqual([])
   })
 
+  it("asks for an account and a category, and sends nothing, when the entry's ones were deleted", async () => {
+    const { store, calls } = harness()
+    await store.open(groupId)
+    store.startCreate({ ...blank, amount: 450, accountId: "a-gone", categoryId: "c-gone" })
+
+    expect(await store.save()).toBe(null)
+
+    expect(store.formErrors.value).toMatchObject({
+      account: TRANSACTION_MESSAGES.accountRequired,
+      category: TRANSACTION_MESSAGES.categoryRequired,
+    })
+    expect(calls).toEqual([])
+  })
+
   it("refuses a memo with a hidden character", async () => {
     const { store } = await newEntry()
     store.change({ memo: "Coffee‮" })

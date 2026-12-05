@@ -230,8 +230,8 @@ test.describe("transactions offline", () => {
           { timeout: 20_000 },
         )
       }
-      // The list is the one place that handles them: the sync line, whose Discard mine does not
-      // ask first, leaves them out, and with nothing else to say it is not drawn.
+      // The list is the one place that handles them: the sync line, which offers no other account,
+      // leaves them out, and with nothing else to say it is not drawn.
       await expect(partnerPage.locator("[data-e2e=offline-status]")).toHaveCount(0)
 
       // Discard, from the keyboard, asks first. Tab goes from the entry to its two actions, and
@@ -256,8 +256,12 @@ test.describe("transactions offline", () => {
       await pick.focus()
       await partnerPage.keyboard.press("Enter")
       await expect(partnerPage).toHaveURL(/\/transactions\/[0-9a-f-]+\?field=account$/)
-      await expect(partnerPage.locator("select[data-e2e=transaction-account]")).toBeFocused()
-      await partnerPage.locator("select[data-e2e=transaction-account]").selectOption({
+      const account = partnerPage.locator("select[data-e2e=transaction-account]")
+      await expect(account).toBeFocused()
+      // The deleted account is no option: the field says what to do instead of showing nothing.
+      await expect(account).toHaveValue("")
+      await expect(account.locator("option:checked")).toHaveText("Choose an account")
+      await account.selectOption({
         label: "Wallet · EUR",
       })
       await partnerPage.locator("[data-e2e=transaction-save]").click()
