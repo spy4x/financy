@@ -307,6 +307,14 @@ export default {
   },
   "ImportPlace.categories": "Catégories",
   "ImportPlace.categoriesEntry": "Catégorie {index}",
+  "ImportIssue.notFound": "Cette valeur renvoie à un élément absent du fichier.",
+  "ImportIssue.kindMismatch": "Sa catégorie n’est pas du bon type.",
+  "ImportIssue.mismatch": "Cette valeur ne correspond pas aux autres champs.",
+  "ImportIssue.sign":
+    "Le signe est incorrect. Une dépense doit être inférieure à zéro, un revenu supérieur.",
+  "ImportIssue.union": "Ce n’est pas l’une des valeurs autorisées.",
+  "ImportPlace.transactions": "Opérations",
+  "ImportPlace.transactionsEntry": "Opération {index}",
   "Reason.BUDGET_INCOME_CATEGORY": "Seule une catégorie de dépenses peut avoir un budget.",
   "Reason.BUDGET_OVER_PARENT":
     "Ce plafond dépasse ce que laisse le plafond de sa catégorie parente.",

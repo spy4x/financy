@@ -3209,6 +3209,12 @@ export default {
     "many": "{count} категорий",
     "other": "{count} категории",
   },
+  "GroupImport.transactions": {
+    "one": "{count} операция",
+    "few": "{count} операции",
+    "many": "{count} операций",
+    "other": "{count} операции",
+  },
   "PlanRefusalNotice.categoriesTitle": "{group}: достигнут предел категорий",
   "PlanRefusalNotice.categoriesTitleUnnamed": "Группа достигла предела категорий",
   "PlanRefusalNotice.categoriesText": {

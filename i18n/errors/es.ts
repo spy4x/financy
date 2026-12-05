@@ -298,6 +298,14 @@ export default {
   },
   "ImportPlace.categories": "Categorías",
   "ImportPlace.categoriesEntry": "Categoría {index}",
+  "ImportIssue.notFound": "Apunta a algo que no está en el archivo.",
+  "ImportIssue.kindMismatch": "Su categoría no es del tipo que le corresponde.",
+  "ImportIssue.mismatch": "No coincide con los demás campos.",
+  "ImportIssue.sign":
+    "Su signo es incorrecto: un gasto va por debajo de cero y un ingreso, por encima.",
+  "ImportIssue.union": "No es uno de los valores permitidos.",
+  "ImportPlace.transactions": "Movimientos",
+  "ImportPlace.transactionsEntry": "Movimiento {index}",
   "Reason.BUDGET_INCOME_CATEGORY": "Solo una categoría de gastos puede tener presupuesto.",
   "Reason.BUDGET_OVER_PARENT":
     "Este límite supera lo que deja el límite de su categoría principal.",

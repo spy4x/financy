@@ -3103,6 +3103,11 @@ export default {
     "many": "{count} de categorías",
     "other": "{count} categorías",
   },
+  "GroupImport.transactions": {
+    "one": "{count} movimiento",
+    "many": "{count} de movimientos",
+    "other": "{count} movimientos",
+  },
   "PlanRefusalNotice.categoriesTitle": "{group} llegó a su límite de categorías",
   "PlanRefusalNotice.categoriesTitleUnnamed": "Este grupo llegó a su límite de categorías",
   "PlanRefusalNotice.categoriesText": {

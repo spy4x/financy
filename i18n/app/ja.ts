@@ -2736,6 +2736,7 @@ export default {
       "<who>{who}</who>がカテゴリ「<value>{name}</value>」と{count}件のサブカテゴリのアーカイブを解除しました",
   },
   "GroupImport.categories": { "other": "{count}件のカテゴリ" },
+  "GroupImport.transactions": { "other": "取引 {count} 件" },
   "PlanRefusalNotice.categoriesTitle": "{group}はカテゴリの上限に達しました",
   "PlanRefusalNotice.categoriesTitleUnnamed": "このグループはカテゴリの上限に達しました",
   "PlanRefusalNotice.categoriesText": {

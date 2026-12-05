@@ -383,6 +383,90 @@ describe("an account file's wording", () => {
   })
 })
 
+describe("an entry file's wording", () => {
+  const EN = createTranslator({
+    language: `en`,
+    catalogs: [{ source: appEn }, { source: errorsEn }],
+  })
+  // The Russian of this key comes with the translation pass; a stub stands in for it here.
+  const RU = createTranslator({
+    language: `ru`,
+    catalogs: [{
+      source: appEn,
+      translation: {
+        "GroupImport.transactions": {
+          one: `{count} запись`,
+          few: `{count} записи`,
+          many: `{count} записей`,
+          other: `{count} записи`,
+        },
+      },
+    }],
+  })
+  const entries = (count: number) => ({
+    kind: "transactions",
+    count,
+    one: "entry",
+    other: "entries",
+  })
+  const problem = (code: string, field: string) => ({
+    kind: "invalid" as const,
+    where: "Entry 3",
+    problem: "the server's words",
+    place: { part: "transactions", index: 3 },
+    issue: { code, field },
+  })
+
+  it("counts one entry in the person's language", () => {
+    expect(fileContents(RU, [entries(1)], "unit")).toBe("1 запись")
+  })
+
+  it("counts three entries in the person's language", () => {
+    expect(fileContents(RU, [entries(3)], "unit")).toBe("3 записи")
+  })
+
+  it("counts a part this app does not know in the server's words", () => {
+    expect(fileContents(RU, [{ kind: "goals", count: 3, one: "goal", other: "goals" }], "unit"))
+      .toBe("3 goals")
+  })
+
+  it("names an entry whose account the file lacks by its place and field", () => {
+    expect(problemText(EN, problem("notFound", "accountId"))).toBe(
+      "Entry 3, “accountId”: It points to something that isn't in the file.",
+    )
+  })
+
+  it("names an expense in an income category", () => {
+    expect(problemText(EN, problem("kindMismatch", "categoryId"))).toBe(
+      "Entry 3, “categoryId”: Its category is the wrong kind for it.",
+    )
+  })
+
+  it("names amounts that do not match", () => {
+    expect(problemText(EN, problem("mismatch", "accountAmount"))).toBe(
+      "Entry 3, “accountAmount”: It doesn't match the other fields.",
+    )
+  })
+
+  it("names an amount with the wrong sign", () => {
+    expect(problemText(EN, problem("sign", "amount"))).toBe(
+      "Entry 3, “amount”: Its sign is wrong: an expense is below zero, an income above.",
+    )
+  })
+
+  it("names a value that is none of the allowed ones", () => {
+    expect(problemText(EN, problem("union", "converted"))).toBe(
+      "Entry 3, “converted”: It isn't one of the allowed values.",
+    )
+  })
+
+  it("keeps the server's words for a code this app does not know", () => {
+    expect(problemText(EN, problem("somethingNew", "amount"))).toBe(
+      "Entry 3: the server's words.",
+    )
+  })
+})
+
 describe("group file menu items", () => {
   const groupId = "7b6d8d6c-1af5-4f04-8ae4-b1ee5d111001"
   const team = { id: groupId, name: "Team", role: GroupRole.OWNER }
