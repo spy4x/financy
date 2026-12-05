@@ -3324,6 +3324,14 @@ export default {
     "many": "{count} فئة",
     "other": "{count} فئة",
   },
+  "GroupImport.transactions": {
+    "zero": "لا معاملات",
+    "one": "معاملة واحدة",
+    "two": "معاملتان",
+    "few": "{count} معاملات",
+    "many": "{count} معاملة",
+    "other": "{count} معاملة",
+  },
   "PlanRefusalNotice.categoriesTitle": "بلغت {group} حدّ الفئات",
   "PlanRefusalNotice.categoriesTitleUnnamed": "بلغت هذه المجموعة حدّ الفئات",
   "PlanRefusalNotice.categoriesText": {

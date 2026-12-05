@@ -3078,6 +3078,11 @@ export default {
     "many": "{count} de categorias",
     "other": "{count} categorias",
   },
+  "GroupImport.transactions": {
+    "one": "{count} lançamento",
+    "many": "{count} de lançamentos",
+    "other": "{count} lançamentos",
+  },
   "PlanRefusalNotice.categoriesTitle": "{group} atingiu o limite de categorias",
   "PlanRefusalNotice.categoriesTitleUnnamed": "Este grupo atingiu o limite de categorias",
   "PlanRefusalNotice.categoriesText": {

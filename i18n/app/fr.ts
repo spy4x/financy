@@ -3183,6 +3183,11 @@ export default {
     "many": "{count} catégories",
     "other": "{count} catégories",
   },
+  "GroupImport.transactions": {
+    "one": "{count} opération",
+    "many": "{count} d’opérations",
+    "other": "{count} opérations",
+  },
   "PlanRefusalNotice.categoriesTitle": "{group} a atteint sa limite de catégories",
   "PlanRefusalNotice.categoriesTitleUnnamed": "Ce groupe a atteint sa limite de catégories",
   "PlanRefusalNotice.categoriesText": {

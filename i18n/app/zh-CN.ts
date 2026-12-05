@@ -2515,6 +2515,7 @@ export default {
     "other": "<who>{who}</who>取消归档了分类“<value>{name}</value>”及其 {count} 个子分类",
   },
   "GroupImport.categories": { "other": "{count} 个分类" },
+  "GroupImport.transactions": { "other": "{count} 笔交易" },
   "PlanRefusalNotice.categoriesTitle": "{group}的分类数量已达上限",
   "PlanRefusalNotice.categoriesTitleUnnamed": "此群组的分类数量已达上限",
   "PlanRefusalNotice.categoriesText": {
