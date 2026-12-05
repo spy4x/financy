@@ -245,7 +245,7 @@ export default {
   "ImportPlace.categories": "分类",
   "ImportPlace.categoriesEntry": "分类 {index}",
   "ImportIssue.notFound": "它指向的内容不在文件中。",
-  "ImportIssue.kindMismatch": "它的分类类型不对：收入要用收入分类，支出要用支出分类。",
+  "ImportIssue.kindMismatch": "它的分类类型不对。",
   "ImportIssue.mismatch": "它与其他字段不一致。",
   "ImportIssue.sign": "正负号不对：支出应小于零，收入应大于零。",
   "ImportIssue.union": "它不是允许的值之一。",
