@@ -22,12 +22,14 @@ import { PostgresCategoryRepository } from "@server/categories/postgres-category
 import { PostgresRateRepository } from "@server/money/postgres-rate-repository.ts"
 import { PostgresTransactionRepository } from "@server/transactions/postgres-transaction-repository.ts"
 import { uuidV7 } from "@spy4x/platform/universal/uuid"
+import { shiftMonth } from "@spy4x/time/date"
 import {
   createBudgetMonthHandler,
   createBudgetSetHandler,
 } from "../../apps/api/features/budgets/handlers.ts"
 import { holdMemberChange, stillWaiting, team, withSchema } from "./group-team.ts"
 import { expectVersion7Ids } from "./ids.ts"
+import { countQueries } from "./query-count.ts"
 
 /**
  * Budgets against a real Postgres built from schema.sql: the month's row and its version, the
@@ -363,6 +365,7 @@ Deno.test("budgets against Postgres", async (t) => {
             const lookup = await rates.lookup(base, quote, date)
             return lookup.found ? lookup.rate : null
           },
+          rateRun: (codes, quote, from, to) => rates.lookupRun(codes, quote, from, to),
           now: () => new Date("2026-12-10T12:00:00Z"),
         })
 
@@ -743,6 +746,7 @@ Deno.test("budget methods and moves against Postgres", async (t) => {
             const lookup = await rates.lookup(base, quote, date)
             return lookup.found ? lookup.rate : null
           },
+          rateRun: (codes, quote, from, to) => rates.lookupRun(codes, quote, from, to),
           now: () => new Date("2026-12-10T12:00:00Z"),
         })
         const read = async (month: string) =>
@@ -845,6 +849,7 @@ Deno.test("budget methods and moves against Postgres", async (t) => {
           ledgerMonths: (groupId, currency, from, to) =>
             transactions.ledgerMonths(groupId, currency, from, to),
           rate: () => Promise.resolve(null),
+          rateRun: () => Promise.resolve(() => Promise.resolve(null)),
           now: () => new Date("2026-12-10T12:00:00Z"),
         })
         const read = async (month: string) =>
@@ -894,6 +899,134 @@ Deno.test("budget methods and moves against Postgres", async (t) => {
   })
 })
 
+/**
+ * Rate queries one envelope month's read may send in the test below, however long its run. The
+ * run: one read of its rates for the ledgers plus at most one lookup before it per foreign
+ * currency (USD and GBP: three), and one read for the assignments plus one lookup before it (USD:
+ * two). The month's own bars, read per month as before: Food's USD assignment is its limit, so
+ * `budgetMonth` reads a USD ledger (its GBP rows: two) and converts the limit (a few lookups).
+ * The test measures four, as every rate it asks for lies inside the run.
+ */
+const ENVELOPE_READ_RATE_QUERIES_MAX = 10
+
+Deno.test("an envelope month reads its run's rates in a fixed number of queries, the same for a 12-month as for a 60-month run", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const budgets = new PostgresBudgetRepository(sql)
+    const counted = countQueries(sql, "exchange_rates")
+    const rates = new PostgresRateRepository(counted.sql)
+    const transactions = new PostgresTransactionRepository(sql, rates)
+    const accounts = new PostgresAccountRepository(sql)
+    const account = async (currency: string) =>
+      (await accounts.create({
+        groupId: h.groupId,
+        id: uuidV7(),
+        name: currency,
+        kind: AccountKind.BANK,
+        currency,
+        startingBalance: 0,
+        allowance: null,
+      }, h.owner)).account.id
+    const usd = await account("USD")
+    const gbp = await account("GBP")
+    await budgets.setMethod(
+      {
+        groupId: h.groupId,
+        month: "2022-01",
+        method: BudgetMethod.ENVELOPES,
+        expectedVersion: null,
+      },
+      h.owner,
+    )
+    const stored = []
+    for (let index = 0; index < 60; index++) {
+      const month = shiftMonth("2022-01-01", index).slice(0, 7)
+      stored.push(
+        { base: "EUR", quote: "USD", rate: "1.1", date: `${month}-10`, source: RATE_SOURCES.ecb },
+        { base: "EUR", quote: "GBP", rate: "0.85", date: `${month}-12`, source: RATE_SOURCES.ecb },
+      )
+      for (const [accountId, currency, day] of [[usd, "USD", 10], [gbp, "GBP", 12]] as const) {
+        await transactions.create({
+          groupId: h.groupId,
+          id: uuidV7(),
+          accountId,
+          categoryId: h.groceries,
+          kind: TransactionKind.EXPENSE,
+          amount: 1000,
+          currency,
+          memo: "",
+          date: `${month}-${day}`,
+          allowance: null,
+        }, h.owner)
+      }
+      await budgets.set({
+        groupId: h.groupId,
+        categoryId: h.food,
+        month,
+        amount: 5000,
+        currency: "USD",
+        expectedVersion: null,
+      }, h.editor)
+    }
+    await rates.insert(stored, new Date(), (_rate, problem) => {
+      throw new Error(problem)
+    })
+    const handler = createBudgetMonthHandler({
+      budgets,
+      groups: {
+        roleOf: async (groupId, userId) =>
+          (await h.repository.getForMember(groupId, userId))?.role ?? null,
+      },
+      settings: { get: () => Promise.resolve({ baseCurrency: "EUR" }) },
+      ledger: (groupId, currency, from, to) => transactions.ledger(groupId, currency, from, to),
+      ledgerMonths: (groupId, currency, from, to) =>
+        transactions.ledgerMonths(groupId, currency, from, to),
+      rate: async (base, quote, date) => {
+        const lookup = await rates.lookup(base, quote, date)
+        return lookup.found ? lookup.rate : null
+      },
+      rateRun: (codes, quote, from, to) => rates.lookupRun(codes, quote, from, to),
+      now: () => new Date("2027-01-10T12:00:00Z"),
+    })
+    /** The rate queries one read of `month` sends, and the month's ready to assign. */
+    const queriesOf = async (month: string) => {
+      counted.reset()
+      const { budgets: read } = await handler(
+        new BudgetMonthQuery({
+          actor: { userId: h.viewer, userMfa: UserMFAStatus.NOT_CONFIGURED } as never,
+          groupId: h.groupId,
+          month,
+        }),
+      )
+      expect(read.envelopeLeftOut).toEqual([])
+      return counted.count()
+    }
+
+    const twelve = await queriesOf("2022-12")
+    const sixty = await queriesOf("2026-12")
+
+    expect(sixty).toBe(twelve)
+    expect(sixty).toBeLessThanOrEqual(ENVELOPE_READ_RATE_QUERIES_MAX)
+  })
+})
+
+Deno.test("a ledger whose entries are all in its own currency sends no rate query", async () => {
+  await withSchema(async (sql) => {
+    const h = await household(sql)
+    const counted = countQueries(sql, "exchange_rates")
+    const { entry } = await ledgerOf(sql, h)
+    await entry(h.groceries, TransactionKind.EXPENSE, 1000, "2026-11-10")
+    const counting = new PostgresTransactionRepository(sql, new PostgresRateRepository(counted.sql))
+
+    const [month] = await counting.ledgerMonths(h.groupId, "USD", "2026-11-01", "2026-11-30")
+    const ledger = await counting.ledger(h.groupId, "USD", "2026-11-01", "2026-11-30")
+
+    expect(month.spending).toBe(1000)
+    expect(ledger).toEqual(month)
+    expect(counted.count()).toBe(0)
+  })
+})
+
 Deno.test("budget set: a subcategory's limit fits in its parent's, read from Postgres (R20)", async () => {
   await withSchema(async (sql) => {
     const h = await household(sql)
@@ -909,6 +1042,7 @@ Deno.test("budget set: a subcategory's limit fits in its parent's, read from Pos
       ledger: () => Promise.reject(new Error("a set reads no ledger")),
       ledgerMonths: () => Promise.reject(new Error("a set reads no ledger")),
       rate: () => Promise.resolve(null),
+      rateRun: () => Promise.reject(new Error("a set reads no run of rates")),
       now: () => new Date("2026-11-10T12:00:00Z"),
     })
     const limit = (categoryId: string, amount: number, expectedVersion: number | null = null) =>

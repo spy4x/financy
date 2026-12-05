@@ -803,7 +803,9 @@ function newer(a: string | null, b: string | null): string | null {
 /**
  * Sums `rows` into one {@link Ledger} per calendar month, from the month of `period.from` to the
  * month of `period.to`, oldest first. Each month reads exactly as {@link summarizeLedger} reads it
- * alone, so one database read of a run of months serves every month in it.
+ * alone, so one database read of a run of months serves every month in it. `lookupRate` is asked
+ * once per foreign currency and day of each month, so a run should pass a lookup that read the
+ * run's rates at once, as the transaction repository does.
  */
 export async function summarizeLedgerMonths(
   rows: readonly LedgerRow[],
@@ -814,7 +816,9 @@ export async function summarizeLedgerMonths(
   const byMonth = new Map<string, LedgerRow[]>()
   for (const row of rows) {
     const month = row.date.slice(0, 7)
-    byMonth.set(month, [...byMonth.get(month) ?? [], row])
+    const monthRows = byMonth.get(month)
+    if (monthRows) monthRows.push(row)
+    else byMonth.set(month, [row])
   }
   const ledgers: Ledger[] = []
   for (let first = startOfMonth(period.from);; first = shiftMonth(first, 1)) {

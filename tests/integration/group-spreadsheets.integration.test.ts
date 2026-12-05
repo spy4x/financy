@@ -234,6 +234,7 @@ function budgetsScreen(sql: postgres.Sql, h: Household, month: string) {
     ledgerMonths: (groupId, currency, from, to) =>
       transactions.ledgerMonths(groupId, currency, from, to),
     rate: () => Promise.resolve(null),
+    rateRun: () => Promise.resolve(() => Promise.resolve(null)),
     now: () => NOW,
   })
   return read(

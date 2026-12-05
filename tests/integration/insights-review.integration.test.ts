@@ -227,6 +227,7 @@ Deno.test(`AI review: the facts come from the household's figures, and the reque
         const lookup = await rates.lookup(base, quote, date)
         return lookup.found ? lookup.rate : null
       },
+      rateRun: (codes, quote, from, to) => rates.lookupRun(codes, quote, from, to),
       now,
     })
     const review = createInsightsReviewHandler({

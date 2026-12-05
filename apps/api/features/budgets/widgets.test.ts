@@ -116,6 +116,7 @@ function household(now = NOV_16) {
     ledgerMonths: (group: string, currency: string, from: string, to: string) =>
       transactions.ledgerMonths(group, currency, from, to),
     rate: () => Promise.resolve(null),
+    rateRun: () => Promise.resolve(() => Promise.resolve(null)),
     now: () => now,
   }
   const widget = createBudgetWidgetHandler({ ...dependencies, categories })
