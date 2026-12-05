@@ -18,6 +18,8 @@ export const READ_KEYS = {
   overviewWidget: (groupId: string, widgetId: string, request: string) =>
     `overview:${groupId}:${widgetId}:${request}`,
   billing: (groupId: string) => `billing:${groupId}`,
+  /** The main currency, latest ECB rates and coin prices with their dates; never fallback rates. */
+  householdSettings: (groupId: string) => `household-settings:${groupId}`,
   accounts: (groupId: string) => `accounts:${groupId}`,
   categories: (groupId: string) => `categories:${groupId}`,
   /** One month's bars of a household, `YYYY-MM`: each month keeps its own copy. */

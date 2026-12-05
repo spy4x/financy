@@ -11,8 +11,11 @@ import { billingStore } from "../state/billing.ts"
 import { groupsStore } from "../state/groups.ts"
 import { invitationsStore } from "../state/invitations.ts"
 import { membersStore } from "../state/members.ts"
+import { createHouseholdSettingsStore } from "../state/household-settings.ts"
+import { memoryReads } from "../state/memory-reads.ts"
 import {
   createAndOpen,
+  GroupCurrency,
   GroupEditorView,
   GroupTransfer,
   saveAndAnnounce,
@@ -220,6 +223,53 @@ describe("GroupEditorView", () => {
     expect(render(known.id)).not.toContain(blocked)
     billingStore.current.value = { groupId: known.id, billing: subscribed }
     expect(render(known.id)).toContain(blocked)
+  })
+})
+
+describe("GroupCurrency offline", () => {
+  it("shows the main currency from the device's copy and keeps its rates and coin prices when the server is unreachable", async () => {
+    const answer = {
+      settings: {
+        groupId: known.id,
+        baseCurrency: "USD",
+        version: 2,
+        chosen: true,
+        aiReview: false,
+        updatedAt: "2026-11-06T16:02:00.000Z",
+      },
+      rates: [{ base: "EUR", quote: "USD", rate: "1.08", date: "2026-11-05", source: "ecb" }],
+      ratedCurrencies: ["EUR", "USD"],
+      coinPrices: [{ coin: "BTC", price: "91000.5", date: "2026-11-06" }],
+      aiAvailable: false,
+      aiProvider: null,
+    }
+    const device = memoryReads()
+    const unused = () => Promise.reject(new Error("unused"))
+    await createHouseholdSettingsStore(
+      { read: () => Promise.resolve(answer), update: unused },
+      device,
+    )
+      .open(known.id)
+    const household = createHouseholdSettingsStore({
+      read: () => Promise.reject(new TypeError("Failed to fetch")),
+      update: unused,
+    }, device)
+    await household.open(known.id)
+
+    const html = renderToString(
+      <Router ssrPath="/">
+        <GroupCurrency groupId={known.id} group={known} household={household} />
+      </Router>,
+    )
+
+    // Before the settings are read the row shows "…" and "Change" is disabled.
+    expect(html).not.toContain(`data-e2e="group-currency-value">…<`)
+    expect(html).not.toContain(`disabled data-e2e="group-currency-change"`)
+    expect(html).not.toContain("group-currency-load-error")
+    // The section shows only the main currency; the view it was handed offline still carries the
+    // rates and coin prices with their dates.
+    expect(household.view.value?.rates).toEqual(answer.rates)
+    expect(household.view.value?.coinPrices).toEqual(answer.coinPrices)
   })
 })
 
