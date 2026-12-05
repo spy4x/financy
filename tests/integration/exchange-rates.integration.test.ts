@@ -16,6 +16,7 @@ import { PostgresRateRepository } from "@server/money/postgres-rate-repository.t
 import { openBackfillRequests, requestBackfillBefore } from "@server/money/rate-backfill.ts"
 import { type RatesSetup, readRatesSetup } from "@server/money/rates-setup.ts"
 import { team, withSchema } from "./group-team.ts"
+import { countQueries } from "./query-count.ts"
 import saturdayEcb from "../../libs/server/money/fixtures/frankfurter-saturday-ecb.json" with {
   type: "json",
 }
@@ -206,6 +207,148 @@ Deno.test("the demo's sample rates: a lookup and the rates sent to clients take 
       rate(`GBP`, `0.8338`, `2026-10-30`, RATE_SOURCES.demo),
       rate(`USD`, `1.1000`, `2026-10-30`),
     ])
+  })
+})
+
+/** A run of October and November 2026, the window every `lookupRun` test reads. */
+const RUN = { from: `2026-10-01`, to: `2026-11-30` }
+
+/**
+ * A run lookup over {@link RUN} on a counted connection, the plain `lookup` to compare it with, and
+ * the count of rate queries the run lookup sent.
+ */
+async function runAndLookup(sql: postgres.Sql, codes: string[], quote: string) {
+  const counted = countQueries(sql, `exchange_rates`)
+  const run = await new PostgresRateRepository(counted.sql).lookupRun(
+    codes,
+    quote,
+    RUN.from,
+    RUN.to,
+  )
+  const rates = new PostgresRateRepository(sql)
+  return {
+    run,
+    queries: counted.count,
+    /** Fails unless the run lookup answers each of `asks` as `lookup` does, `null` for none. */
+    async expectSameAsLookup(asks: [string, string, string][]) {
+      for (const [base, to, date] of asks) {
+        const lookup = await rates.lookup(base, to, date)
+        expect({ ask: [base, to, date], rate: await run(base, to, date) }).toEqual({
+          ask: [base, to, date],
+          rate: lookup.found ? lookup.rate : null,
+        })
+      }
+    },
+  }
+}
+
+Deno.test("run lookup: the same currency is a rate of 1 and sends no query", async () => {
+  await withSchema(async (sql) => {
+    const { run, queries } = await runAndLookup(sql, [], `EUR`)
+    expect(await run(`USD`, `USD`, `2026-10-15`)).toEqual({
+      base: `USD`,
+      quote: `USD`,
+      rate: `1`,
+      date: `2026-10-15`,
+      source: `same currency`,
+    })
+    expect(queries()).toBe(0)
+  })
+})
+
+Deno.test("run lookup: from the euro, the stored rate of the day asked", async () => {
+  await withSchema(async (sql) => {
+    await storeRates(sql, [
+      rate(`USD`, `1.1100`, `2026-10-29`),
+      rate(`USD`, `1.1172`, `2026-10-30`),
+    ])
+    const { run, expectSameAsLookup } = await runAndLookup(sql, [`EUR`], `USD`)
+    expect(await run(`EUR`, `USD`, `2026-10-29`)).toEqual(rate(`USD`, `1.1100`, `2026-10-29`))
+    await expectSameAsLookup([[`EUR`, `USD`, `2026-10-29`], [`EUR`, `USD`, `2026-10-30`]])
+  })
+})
+
+Deno.test("run lookup: to the euro on a weekend, Friday's rate with Friday's date", async () => {
+  await withSchema(async (sql) => {
+    await storeRates(sql, [rate(`USD`, `1.1172`, `2026-10-30`)])
+    const { run, expectSameAsLookup } = await runAndLookup(sql, [`USD`], `EUR`)
+    expect(await run(`USD`, `EUR`, `2026-11-01`)).toEqual(rate(`USD`, `1.1172`, `2026-10-30`))
+    await expectSameAsLookup([[`USD`, `EUR`, `2026-10-31`], [`USD`, `EUR`, `2026-11-01`]])
+  })
+})
+
+Deno.test("run lookup: a cross pair with both legs on the day is that day's cross rate", async () => {
+  await withSchema(async (sql) => {
+    await storeRates(sql, [
+      rate(`USD`, `1.1172`, `2026-10-30`),
+      rate(`GBP`, `0.8700`, `2026-10-30`),
+    ])
+    const { run, expectSameAsLookup } = await runAndLookup(sql, [`USD`], `GBP`)
+    const crossed = await run(`USD`, `GBP`, `2026-10-30`)
+    expect(crossed).toMatchObject({ base: `USD`, quote: `GBP`, date: `2026-10-30` })
+    expect(Number(crossed?.rate)).toBeCloseTo(0.87 / 1.1172, 6)
+    await expectSameAsLookup([[`USD`, `GBP`, `2026-10-30`]])
+  })
+})
+
+Deno.test("run lookup: a cross pair missing a leg on the day takes the latest day with both", async () => {
+  await withSchema(async (sql) => {
+    await storeRates(sql, [
+      rate(`USD`, `1.1100`, `2026-10-28`),
+      rate(`GBP`, `0.8600`, `2026-10-28`),
+      rate(`USD`, `1.1172`, `2026-10-30`),
+    ])
+    const { run, expectSameAsLookup } = await runAndLookup(sql, [`USD`], `GBP`)
+    expect(await run(`USD`, `GBP`, `2026-10-30`)).toMatchObject({ date: `2026-10-28` })
+    await expectSameAsLookup([[`USD`, `GBP`, `2026-10-29`], [`USD`, `GBP`, `2026-10-30`]])
+  })
+})
+
+Deno.test("run lookup: on a day both sources have, the ECB's rate is taken, alone or in a cross pair", async () => {
+  await withSchema(async (sql) => {
+    await storeRates(sql, [
+      rate(`USD`, `1.2000`, `2026-10-30`, RATE_SOURCES.fallback),
+      rate(`GBP`, `0.9000`, `2026-10-30`, RATE_SOURCES.fallback),
+      rate(`USD`, `1.1172`, `2026-10-30`),
+      rate(`GBP`, `0.8700`, `2026-10-30`),
+    ])
+    const { run, expectSameAsLookup } = await runAndLookup(sql, [`USD`, `EUR`], `GBP`)
+    expect(await run(`EUR`, `GBP`, `2026-10-30`)).toEqual(rate(`GBP`, `0.8700`, `2026-10-30`))
+    expect(await run(`USD`, `GBP`, `2026-10-30`)).toMatchObject({ source: RATE_SOURCES.ecb })
+    await expectSameAsLookup([[`EUR`, `GBP`, `2026-10-30`], [`USD`, `GBP`, `2026-10-31`]])
+  })
+})
+
+Deno.test("run lookup: days before the window's first rate take the rate before the window, one query per currency however many days", async () => {
+  await withSchema(async (sql) => {
+    await storeRates(sql, [
+      rate(`USD`, `1.0900`, `2026-09-25`),
+      rate(`GBP`, `0.8500`, `2026-09-28`),
+      rate(`USD`, `1.1172`, `2026-10-20`),
+      rate(`GBP`, `0.8700`, `2026-10-20`),
+    ])
+    const { run, queries, expectSameAsLookup } = await runAndLookup(sql, [`USD`, `GBP`], `EUR`)
+    const days = Array.from({ length: 19 }, (_, i) => `2026-10-${String(i + 1).padStart(2, `0`)}`)
+    for (const day of days) {
+      expect(await run(`USD`, `EUR`, day)).toEqual(rate(`USD`, `1.0900`, `2026-09-25`))
+      expect(await run(`GBP`, `EUR`, day)).toEqual(rate(`GBP`, `0.8500`, `2026-09-28`))
+    }
+    // One read of the window, then one lookup before it per currency.
+    expect(queries()).toBe(3)
+    await expectSameAsLookup([
+      [`USD`, `EUR`, `2026-10-01`],
+      [`GBP`, `EUR`, `2026-10-19`],
+      [`USD`, `EUR`, `2026-10-20`],
+    ])
+  })
+})
+
+Deno.test("run lookup: with no rate at all, no rate, never 0 or 1", async () => {
+  await withSchema(async (sql) => {
+    const { run, expectSameAsLookup } = await runAndLookup(sql, [`USD`], `GBP`)
+    expect(await run(`USD`, `GBP`, `2026-10-15`)).toBeNull()
+    expect(await run(`USD`, `EUR`, `2026-10-15`)).toBeNull()
+    await expectSameAsLookup([[`USD`, `GBP`, `2026-10-15`], [`USD`, `EUR`, `2026-10-15`]])
   })
 })
 
