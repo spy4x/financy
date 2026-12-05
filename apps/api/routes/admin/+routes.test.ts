@@ -33,6 +33,7 @@ import { createAdminEntriesRoutes } from "./entries.ts"
 import { createAdminTransfersRoutes } from "./transfers.ts"
 import { createAdminBudgetsRoutes } from "./budgets.ts"
 import { createAdminRecurringRoutes } from "./recurring.ts"
+import { createAdminGoalsRoutes } from "./goals.ts"
 import { ADMIN_API_MODULES } from "./registry.ts"
 import { CATALOG_DEFAULT_SETTINGS } from "@domain/catalog"
 import type { AdminRatesSnapshot } from "@domain/money"
@@ -173,6 +174,11 @@ function buildApp(
           limit: passThrough,
           read: () => (calls.push(["recurring"]), Promise.reject(new Error("not used"))),
         })
+      case `goals`:
+        return createAdminGoalsRoutes({
+          limit: passThrough,
+          read: () => (calls.push(["goals"]), Promise.reject(new Error("not used"))),
+        })
       case `rates`:
         return createAdminRatesRoutes({
           limit: passThrough,
@@ -262,6 +268,7 @@ const ROUTES = [
   { method: "GET", path: "/admin/transfers" },
   { method: "GET", path: "/admin/budgets" },
   { method: "GET", path: "/admin/recurring" },
+  { method: "GET", path: "/admin/goals" },
 ]
 
 function send(
@@ -368,6 +375,7 @@ describe("operator area routes", () => {
       "transfers",
       "budgets",
       "recurring",
+      "goals",
       "billing",
       "newsletter",
       "blog",
