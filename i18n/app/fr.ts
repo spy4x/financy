@@ -412,12 +412,18 @@ export default {
   "Import.statusReading": "Lecture",
   "Import.statusReady": "Colonnes à associer",
   "Import.statusFailed": "Échec",
+  "Import.statusNeedsInput": "Attend votre réponse",
   "Import.statusCommitting": "Import en cours",
   "Import.statusCommitted": "Importé",
   "Import.statusUndone": "Annulé",
   "Import.reading": "Lecture de {file}…",
   "Import.readFailed": "Impossible de lire ce fichier",
   "Import.chooseAnother": "Choisir un autre fichier",
+  "Import.needsInput": "Ce fichier a besoin de précisions de votre part",
+  "Import.needsInputCode":
+    "Le fichier ne peut pas être lu tant que vous n’avez pas répondu. Motif : {reason}",
+  "Import.readAgain": "Relire",
+  "Import.readingAgain": "Nouvelle lecture…",
   "Import.match": "Associez les colonnes",
   "Import.checked": {
     "one": "{valid} ligne sur {count} peut être importée.",
@@ -1868,6 +1874,8 @@ export default {
     "other": "En attente de Telegram… Le code fonctionne une seule fois, pendant {count} minutes.",
   },
   "ProfileView.codeMissing": "Saisissez le code de votre application d’authentification",
+  "ProfileView.nameInvalid":
+    "De 1 à {max} caractères sur une seule ligne, sans caractère invisible.",
   "ProfileView.telegramLinked": "Telegram associé",
   "ProfileView.telegramLinkedBody": "Vos notifications arrivent désormais sur Telegram.",
   "ProfileView.switched": "Connecté à votre compte utilisateur",
@@ -2183,6 +2191,7 @@ export default {
   "Tags.actions": "Actions pour {name}",
   "Tags.editTag": "Modifier l’étiquette",
   "Tags.deleteTag": "Supprimer l’étiquette",
+  "Tags.deleting": "Suppression…",
   "Tags.deleteTitle": "Supprimer l’étiquette « {name} » ?",
   "Tags.cancel": "Annuler",
   "TagToasts.deletedTitle": "Étiquette supprimée",
@@ -2420,6 +2429,10 @@ export default {
   "AuthScreen.invitedSignIn": "Connectez-vous pour voir l’invitation et rejoindre le groupe.",
   "AuthScreen.invitedSignUp":
     "Créez un compte pour voir l’invitation et rejoindre le groupe. Vous en avez déjà un ? Connectez-vous plutôt.",
+  "AuthScreen.inviteOnlyTitle": "Il vous faut une invitation",
+  "AuthScreen.inviteOnly":
+    "Sur ce serveur, on ne peut créer un compte que sur invitation. Demandez à un membre de vous envoyer un lien d’invitation.",
+  "AuthScreen.signIn": "Se connecter",
   "AuthScreen.loginOrUsername": "Adresse e-mail ou nom d’utilisateur",
   "AuthScreen.email": "Adresse e-mail",
   "AuthScreen.signInTitle": "Bon retour parmi nous",

@@ -4,7 +4,7 @@ import { zipSync } from "fflate"
 import { AccountKind } from "@domain/accounts"
 import { CategoryKind } from "@domain/categories"
 import { APP_HISTORY_IMPORT_KIND } from "@domain/transactions"
-import { checkRows } from "@server/imports/import-kind.ts"
+import { checkRows, type ImportReadContext, readRows } from "@server/imports/import-kind.ts"
 import {
   actualZip,
   FIREFLY_IBAN,
@@ -31,14 +31,28 @@ const MAPPING = Object.fromEntries(
   historyImportKind.fields.map((field, index) => [field.key, index]),
 )
 
+/** What the flow hands a read; the history kind reads only the bytes, so no transaction is needed. */
+const CONTEXT: ImportReadContext = {
+  tx: null as unknown as ImportReadContext[`tx`],
+  importId: `0199a000-0000-7000-8000-000000000001`,
+  groupId: `0199a000-0000-7000-8000-000000000002`,
+  actorId: 1,
+  options: null,
+}
+
+/** The kind's read of `bytes`, as the flow calls it. */
+function readFile(bytes: Uint8Array) {
+  return readRows(historyImportKind, bytes, CONTEXT)
+}
+
 async function rowsOf(bytes: Uint8Array) {
-  const read = await historyImportKind.read(bytes)
+  const read = await readFile(bytes)
   if (!read.ok) throw new Error(read.error)
   return read.value.rows
 }
 
 async function refusalOf(bytes: Uint8Array): Promise<string> {
-  const read = await historyImportKind.read(bytes)
+  const read = await readFile(bytes)
   if (read.ok) throw new Error(`the file was read`)
   return read.error
 }
@@ -290,8 +304,8 @@ Deno.test("history read: an Actual Budget database that inflates past 32 MiB is 
 
 Deno.test("history read: two Actual Budget reads at once run one after the other", async () => {
   const zip = actualZip()
-  const first = historyImportKind.read(zip)
-  const second = historyImportKind.read(zip)
+  const first = readFile(zip)
+  const second = readFile(zip)
   expect(historyReads.locked).toBe(true)
   expect(historyReads.queued).toBe(1)
   const reads = await Promise.all([first, second])
@@ -339,8 +353,8 @@ Deno.test("history read: two YNAB zip reads at once never parse at the same time
   const [small, large] = [ynabCsv(), ynabCsv(`$1,012.34`)]
   await withInflations(async (log) => {
     const reads = await Promise.all([
-      historyImportKind.read(ynabZip(small)),
-      historyImportKind.read(ynabZip(large)),
+      readFile(ynabZip(small)),
+      readFile(ynabZip(large)),
     ])
     expect(reads.map((read) => read.ok)).toEqual([true, true])
     const twice = (register: Uint8Array) => [`+`, register.length, `+`, register.length]
@@ -351,14 +365,14 @@ Deno.test("history read: two YNAB zip reads at once never parse at the same time
 Deno.test("history read: a Firefly III read waits until a YNAB zip read in flight has parsed its register twice", async () => {
   const register = ynabCsv()
   await withInflations(async (log) => {
-    const logged = async (name: string, read: ReturnType<typeof historyImportKind.read>) => {
+    const logged = async (name: string, read: ReturnType<typeof readFile>) => {
       const result = await read
       log.push(name)
       return result
     }
     const reads = await Promise.all([
-      logged(`ynab`, historyImportKind.read(ynabZip(register))),
-      logged(`firefly`, historyImportKind.read(fireflyCsv(FIREFLY_ROWS))),
+      logged(`ynab`, readFile(ynabZip(register))),
+      logged(`firefly`, readFile(fireflyCsv(FIREFLY_ROWS))),
     ])
     expect(reads.map((read) => read.ok)).toEqual([true, true])
     expect(log).toEqual([`+`, register.length, `+`, register.length, `ynab`, `firefly`])
@@ -383,7 +397,7 @@ Deno.test("history read: every app's export is read under the lock, and only its
     ]
     for (const file of files) {
       left.length = 0
-      const read = await historyImportKind.read(file)
+      const read = await readFile(file)
       expect(read.ok && read.value.rows.length).toBeGreaterThan(0)
       expect(left).toHaveLength(1)
       expect(left[0]).toBe(read)

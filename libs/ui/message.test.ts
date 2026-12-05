@@ -88,7 +88,6 @@ const REASONS: Record<ErrorReason, true> = {
   NO_RATE: true,
   NO_SUBSCRIPTION: true,
   NOT_DRAFT_OR_SCHEDULED: true,
-  NOTE_FULL: true,
   NOTE_NOT_FOUND: true,
   NOTHING_TO_MOVE: true,
   NOTIFICATION_NOT_FOUND: true,
@@ -111,6 +110,7 @@ const REASONS: Record<ErrorReason, true> = {
   POST_NOT_FOUND: true,
   PROVIDER_ERROR: true,
   provider_refused: true,
+  RECORD_FULL: true,
   REQUEST_ORIGIN_INVALID: true,
   result_unknown: true,
   REVISION_NOT_FOUND: true,
@@ -151,6 +151,8 @@ const REASONS: Record<ErrorReason, true> = {
   UTM_SOURCE_TAKEN: true,
   validation: true,
   VERSION_CONFLICT: true,
+  VIDEO_NOT_DRAFT: true,
+  VIDEO_NOT_FOUND: true,
 }
 
 describe(`errors`, () => {

@@ -29,8 +29,9 @@ import type { EmailMessage } from "@spy4x/email/message"
 import { createSignIn } from "../../apps/api/services/sign-in.ts"
 import { SignUpOutcome } from "../../apps/api/services/sign-up.ts"
 import type { APIContext } from "../../apps/api/_types.ts"
+import { createTestDatabase, dropTestDatabase } from "./test-database.ts"
 
-/** Runs `body` on a fresh schema built from schema.sql. */
+/** Runs `body` on a fresh database built from schema.sql. */
 async function withSchema(body: (sql: postgres.Sql) => Promise<void>): Promise<void> {
   const connection = buildPostgresOptions(requireDbConnection())
   const admin = postgres({ ...connection, max: 1 })
@@ -39,16 +40,15 @@ async function withSchema(body: (sql: postgres.Sql) => Promise<void>): Promise<v
     ...connection,
     max: 5,
     transform: postgres.camel,
-    connection: { options: `-c search_path=${schema}` },
+    database: schema,
     onnotice: () => {},
   })
   try {
-    await admin`CREATE SCHEMA ${admin(schema)}`
-    await sql.unsafe(await Deno.readTextFile("libs/server/db/schema.sql"))
+    await createTestDatabase(admin, schema, "schema.sql")
     await body(sql)
   } finally {
     await sql.end({ timeout: 5 })
-    await admin`DROP SCHEMA IF EXISTS ${admin(schema)} CASCADE`
+    await dropTestDatabase(admin, schema)
     await admin.end({ timeout: 5 })
   }
 }

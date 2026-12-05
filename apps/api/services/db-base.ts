@@ -1,5 +1,5 @@
 import type postgres from "postgres"
-import type { AttachmentUploadBudget } from "@domain/notes"
+import type { AttachmentUploadBudget } from "@domain/attachments"
 import type { GroupChangesReader } from "@domain/groups"
 import {
   anyPicture,
@@ -72,7 +72,9 @@ import { transactionPortable } from "@server/transactions/transaction-portable.t
 import { transferChanges } from "@server/transfers/transfer-changes.ts"
 import { PostgresHouseholdSettingsRepository } from "@server/money/postgres-household-settings-repository.ts"
 import { PostgresRateRepository } from "@server/money/postgres-rate-repository.ts"
-import { PostgresAttachmentRepository } from "@server/notes/postgres-attachment-repository.ts"
+import { PostgresAttachmentRepository } from "@server/attachments/postgres-attachment-repository.ts"
+import type { AttachmentKind } from "@server/attachments/kind.ts"
+import { attachmentKinds } from "@server/attachments/registry.ts"
 import { PostgresNoteRepository } from "@server/notes/postgres-note-repository.ts"
 import { PostgresNoteOverview } from "@server/notes/note-overview.ts"
 import { PostgresBillingRepository } from "@server/billing/postgres-billing-repository.ts"
@@ -132,6 +134,8 @@ import {
 } from "@server/auth/passkeys.ts"
 import { markOnboarding, readOnboarding } from "@server/auth/onboarding.ts"
 import { preferencesStore, recordFirstDevice } from "@server/auth/preferences.ts"
+import { readWeeklyDigest, saveWeeklyDigest } from "@server/notifications/weekly-digest.ts"
+import type { WeeklyDigestSetting, WeeklyDigestState } from "@domain/notifications"
 import { type ApiTokenRows, apiTokenRows } from "@server/api-tokens/api-tokens.ts"
 import { type BlogUploadTokenRows, blogUploadTokenRows } from "@server/blog/upload-tokens.ts"
 import { type PostVideoRows, postVideoRows } from "@server/blog/post-videos.ts"
@@ -468,8 +472,14 @@ export class AppDbBase extends DbServiceBase {
     return new PostgresRateRepository(this.sql)
   }
 
-  get attachment(): PostgresAttachmentRepository {
-    return new PostgresAttachmentRepository(this.sql)
+  /**
+   * The attachments of the kind named `name`, one of `kinds` (`attachmentKinds`), whose files the
+   * group's caps count together. Built per access, like `note`. Throws for a kind not in `kinds`.
+   */
+  attachments(kinds: readonly AttachmentKind[], name: string): PostgresAttachmentRepository {
+    const kind = kinds.find((candidate) => candidate.name === name)
+    if (!kind) throw new Error(`No attachment kind ${name}`)
+    return new PostgresAttachmentRepository(this.sql, kind, kinds)
   }
 
   /** Each group's subscription and customer. Built per access, like `group`. */
@@ -734,6 +744,16 @@ export class AppDbBase extends DbServiceBase {
     }
   }
 
+  /** A person's weekly digest setting (`@server/notifications/weekly-digest.ts`). Built per access. */
+  get weeklyDigest() {
+    const sql = this.sql
+    return {
+      read: (userId: number): Promise<WeeklyDigestState> => readWeeklyDigest(sql, userId),
+      save: (userId: number, setting: WeeklyDigestSetting): Promise<WeeklyDigestState> =>
+        saveWeeklyDigest(sql, userId, setting),
+    }
+  }
+
   /**
    * Profile pictures (`@server/auth/profile-pictures.ts`) and their signed uploads in the
    * ledger every feature shares (`@server/files/upload-ledger.ts`). Built per access, like `group`,
@@ -747,6 +767,10 @@ export class AppDbBase extends DbServiceBase {
       reserve: (upload: LedgerUpload, budget: AttachmentUploadBudget) =>
         reserveUpload(sql, upload, budget),
       claim: (id: string, userId: number) => settleUpload(sql, id, userId, `picture`),
+      /** Forgets a queued deletion once its object is gone. */
+      forgetDeletion: async (objectKey: string): Promise<void> => {
+        await sql`DELETE FROM file_deletions WHERE object_key = ${objectKey}`
+      },
       release: async (id: string, userId: number): Promise<void> => {
         await settleUpload(sql, id, userId, `picture`)
       },
@@ -812,7 +836,7 @@ export class AppDbBase extends DbServiceBase {
 
   /** The operator area's group reads and actions (`@server/groups/admin-groups.ts`). */
   get adminGroups(): ReturnType<typeof adminGroupRows> {
-    return adminGroupRows(this.sql)
+    return adminGroupRows(this.sql, attachmentKinds(this.notes))
   }
 
   /**

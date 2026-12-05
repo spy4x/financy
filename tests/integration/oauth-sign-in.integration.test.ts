@@ -48,6 +48,7 @@ import { createSignedPayloadCodec } from "@spy4x/platform/signed-payload"
 import { uuidV7 } from "@spy4x/platform/universal/uuid"
 import { checkedError } from "../../apps/api/_testing/api-error.ts"
 import { notified, sessionsOfRows, subscribeNewest } from "./push-rows.ts"
+import { createTestDatabase, dropTestDatabase } from "./test-database.ts"
 
 /**
  * Sign-in with Google and GitHub (#141) and the question before a provider signs anyone up (#142),
@@ -59,14 +60,13 @@ import { notified, sessionsOfRows, subscribeNewest } from "./push-rows.ts"
  * they are missing rather than skipping.
  */
 
-const MIGRATIONS_DIR = "libs/server/db/migrations"
 // Test-only secrets, long enough for the package's 32-character minimum.
 const PEPPER = "integration-test-only-pepper-0123456789"
 const COOKIE_SECRET = "integration-test-only-cookie-secret-0123456789"
 const PASSWORD = "Passw0rd!"
 const ORIGIN = "https://app.example.test"
 
-/** Runs `body` against a fresh schema with every migration applied, and drops the schema after. */
+/** Runs `body` against a fresh database with every migration applied, and drops it after. */
 async function withSchema(body: (sql: postgres.Sql) => Promise<void>): Promise<void> {
   const settings = buildPostgresOptions(requireDbConnection())
   const admin = postgres({ ...settings, max: 1, onnotice: () => {} })
@@ -75,19 +75,15 @@ async function withSchema(body: (sql: postgres.Sql) => Promise<void>): Promise<v
     ...settings,
     max: 10,
     transform: postgres.camel,
-    connection: { options: `-c search_path=${schema}` },
+    database: schema,
     onnotice: () => {},
   })
   try {
-    await admin`CREATE SCHEMA ${admin(schema)}`
-    const names = [...Deno.readDirSync(MIGRATIONS_DIR)].map((entry) => entry.name).sort()
-    for (const name of names) {
-      await sql.unsafe(await Deno.readTextFile(`${MIGRATIONS_DIR}/${name}`))
-    }
+    await createTestDatabase(admin, schema)
     await body(sql)
   } finally {
     await sql.end({ timeout: 5 })
-    await admin`DROP SCHEMA IF EXISTS ${admin(schema)} CASCADE`
+    await dropTestDatabase(admin, schema)
     await admin.end({ timeout: 5 })
   }
 }
@@ -1601,11 +1597,12 @@ Deno.test("a password key that holds no password does not count as a way in", as
       .toEqual([["password", false], ["google", true]])
 
     // The key stays, without a password anybody could sign in with. Its proven address goes too:
-    // a proven address is a way in through a sign-in link (seed#406), which is not this case.
-    await sql`UPDATE auth_keys SET secret = NULL WHERE user_id = ${ownerId} AND method = 'password'`
-    const password = (await app.db.authStore.listKeys(ownerId))
-      .find((key) => key.method === "password")!
-    expect(await app.db.authStore.releaseKeyEmail!(ownerId, password.id)).toBe(true)
+    // a proven address is a way in through a sign-in link (seed#406), which is not this case. The
+    // store refuses to release the address of a key named by it, so the row is changed directly.
+    await sql`
+      UPDATE auth_keys SET secret = NULL, email = NULL, proven_at = NULL
+      WHERE user_id = ${ownerId} AND method = 'password'
+    `
 
     const { methods } = await methodsOf(withGoogle)
     expect(methods.map((method) => [method.kind, method.canUnlink])).toEqual([["google", false]])

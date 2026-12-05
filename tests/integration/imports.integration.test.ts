@@ -13,12 +13,19 @@ import {
   ImportError,
   ImportGetQuery,
   ImportListQuery,
+  ImportOptionsCommand,
   ImportStatus,
   type ImportSummary,
   ImportUndoCommand,
   importUpload,
 } from "@domain/imports"
-import { type ImportKind, importKind, type ImportReview } from "@server/imports/import-kind.ts"
+import {
+  type ImportKind,
+  importKind,
+  type ImportReadContext,
+  type ImportReview,
+  needsInput,
+} from "@server/imports/import-kind.ts"
 import {
   deleteStaleImports,
   IMPORT_STALE_MS,
@@ -28,7 +35,7 @@ import {
 } from "@server/imports/import-jobs.ts"
 import { PostgresImportRepository } from "@server/imports/postgres-import-repository.ts"
 import { importKinds } from "@server/imports/registry.ts"
-import { noteImportKind } from "@server/notes/note-import.ts"
+import { NOTE_TITLE_TAKEN, noteImportKind } from "@server/notes/note-import.ts"
 import { NOTES_OFF } from "@server/notes/setup.ts"
 import {
   createImportCheckHandler,
@@ -36,6 +43,7 @@ import {
   createImportCreateHandler,
   createImportGetHandler,
   createImportListHandler,
+  createImportOptionsHandler,
   createImportUndoHandler,
   type ImportHandlerDependencies,
 } from "../../apps/api/features/imports/handlers.ts"
@@ -68,6 +76,7 @@ function handlers(sql: postgres.Sql, kinds: readonly ImportKind[] = KINDS) {
     list: createImportListHandler(dependencies),
     check: createImportCheckHandler(dependencies),
     commit: createImportCommitHandler(dependencies),
+    options: createImportOptionsHandler(dependencies),
     undo: createImportUndoHandler(dependencies),
   }
 }
@@ -687,7 +696,7 @@ Deno.test("imports with options: the stored options come back on the import, and
       status: ImportStatus.COMMITTED,
       savedCount: 1,
       options: null,
-      skippedCount: null,
+      skippedCount: 0,
     })
   })
 })
@@ -1043,3 +1052,241 @@ Deno.test("imports with keep: a row past the file or below 1 is refused before t
 })
 
 // #endregion A kind with options, a review and choices
+
+// #region A kind whose read asks the person
+
+/** What the asking kind's read was handed, per call, without the transaction. */
+type ReadSeen = Omit<ImportReadContext, "tx">
+
+/**
+ * Notes that need an `account` before they can be read, the shape of a bank statement whose
+ * account number matches no account: without one the read asks for it, offering the group's note
+ * titles, read through the context's transaction and group.
+ */
+function askingKind(seen: ReadSeen[]): ImportKind {
+  return importKind({
+    ...noteImportKind,
+    id: `asking`,
+    label: `Asking notes`,
+    readOptions: (_tx, raw) => Promise.resolve({ ...raw }),
+    async read(bytes, context) {
+      const { tx, ...rest } = context
+      seen.push(rest)
+      if ((context.options as { account?: string } | null)?.account) {
+        return noteImportKind.read(bytes, context)
+      }
+      const notes = await tx<{ title: string }[]>`
+        SELECT title FROM notes WHERE group_id = ${context.groupId} ORDER BY title
+      `
+      return needsInput(`pick-account`, { accounts: notes.map((note) => note.title) })
+    },
+  })
+}
+
+/** Uploads `titles` as the asking kind with `options` and runs the read job: the import. */
+async function uploadedAsking(
+  sql: postgres.Sql,
+  kinds: readonly ImportKind[],
+  groupId: string,
+  userId: number,
+  options: Record<string, string> | undefined,
+  ...titles: string[]
+): Promise<ImportSummary> {
+  const api = handlers(sql, kinds)
+  const created = await api.create(
+    new ImportCreateCommand({
+      actor: actor(userId),
+      groupId,
+      kind: `asking`,
+      fileName: `asking.csv`,
+      file: await importUpload(csv(...titles)),
+      options,
+    }),
+  )
+  await importReadJob(sql, kinds)(job(created.id))
+  return await api.get(new ImportGetQuery({ actor: actor(userId), groupId, importId: created.id }))
+}
+
+Deno.test("imports asking for input: a kind reads with its own import's group, uploader and options", async () => {
+  await withSchema(async (sql) => {
+    const { groupId, editor, stranger } = await team(sql)
+    const [own] = await sql<{ groupId: string }[]>`
+      SELECT group_id FROM group_members WHERE user_id = ${stranger}
+    `
+    await saved(sql, groupId, editor, `Ours`)
+    await saved(sql, own.groupId, stranger, `Theirs`)
+    const seen: ReadSeen[] = []
+    const kinds = [askingKind(seen)]
+    const mine = await uploadedAsking(sql, kinds, groupId, editor, { account: `Main` }, `A`)
+    const theirs = await uploadedAsking(sql, kinds, own.groupId, stranger, undefined, `B`)
+
+    expect(seen).toEqual([
+      { importId: mine.id, groupId, actorId: editor, options: { account: `Main` } },
+      { importId: theirs.id, groupId: own.groupId, actorId: stranger, options: {} },
+    ])
+    // The stranger's read saw only its own group's notes.
+    expect(theirs.input).toEqual({ reason: `pick-account`, payload: { accounts: [`Theirs`] } })
+  })
+})
+
+Deno.test("imports asking for input: a read that asks keeps the file and waits, and a rerun changes nothing", async () => {
+  await withSchema(async (sql) => {
+    const { groupId, editor } = await team(sql)
+    await saved(sql, groupId, editor, `Main`)
+    const kinds = [askingKind([])]
+    const asked = await uploadedAsking(sql, kinds, groupId, editor, undefined, `A`)
+
+    expect(asked.status).toBe(ImportStatus.NEEDS_INPUT)
+    expect(asked.input).toEqual({ reason: `pick-account`, payload: { accounts: [`Main`] } })
+    expect(asked.preview).toBeNull()
+    expect(await stored(sql, asked.id)).toEqual({
+      status: ImportStatus.NEEDS_INPUT,
+      hasFile: true,
+      failure: null,
+    })
+    await importReadJob(sql, kinds)(job(asked.id))
+    expect(await stored(sql, asked.id)).toMatchObject({ status: ImportStatus.NEEDS_INPUT })
+    // A check or a save of it is refused: it has no rows to match yet.
+    const ref = { actor: actor(editor), groupId, importId: asked.id, mapping: { title: 0 } }
+    expect(await codeOf(() => handlers(sql, kinds).commit(new ImportCommitCommand(ref))))
+      .toBe(`VERSION_CONFLICT`)
+  })
+})
+
+Deno.test("imports asking for input: new options read the file again and reach the preview", async () => {
+  await withSchema(async (sql) => {
+    const { groupId, editor } = await team(sql)
+    const kinds = [askingKind([])]
+    const api = handlers(sql, kinds)
+    const asked = await uploadedAsking(sql, kinds, groupId, editor, undefined, `A`, `B`)
+    const ref = { actor: actor(editor), groupId, importId: asked.id }
+
+    const answered = await api.options(
+      new ImportOptionsCommand({ ...ref, options: { account: `Main` } }),
+    )
+    expect([answered.status, answered.input, answered.options])
+      .toEqual([ImportStatus.READING, null, { account: `Main` }])
+    // A second answer while it reads queues nothing more.
+    await api.options(new ImportOptionsCommand({ ...ref, options: { account: `Other` } }))
+    await importReadJob(sql, kinds)(job(asked.id))
+
+    const read = await api.get(new ImportGetQuery(ref))
+    expect([read.status, read.rowCount, read.options])
+      .toEqual([ImportStatus.READY, 2, { account: `Main` }])
+    expect(read.preview?.sample).toEqual([[`A`, `Body of A`], [`B`, `Body of B`]])
+    const events = await sql<{ eventKind: string }[]>`
+      SELECT event_kind FROM outbox_events WHERE group_id = ${groupId} AND event_kind LIKE 'import.%'
+      ORDER BY aggregate_version
+    `
+    expect(events.map((row) => row.eventKind)).toEqual([
+      `import.created`,
+      `import.needs-input`,
+      `import.rereading`,
+      `import.read`,
+    ])
+    // Options of a read import are refused: the read is over.
+    expect(await codeOf(() => api.options(new ImportOptionsCommand({ ...ref, options: {} }))))
+      .toBe(`VERSION_CONFLICT`)
+  })
+})
+
+Deno.test("imports asking for input: nobody but the uploader and an admin can answer, and the notes kind takes no answer", async () => {
+  await withSchema(async (sql) => {
+    const { groupId, editor, onlyHere, viewer, stranger } = await team(sql)
+    const kinds = [askingKind([]), noteImportKind]
+    const api = handlers(sql, kinds)
+    const asked = await uploadedAsking(sql, kinds, groupId, editor, undefined, `A`)
+    const answer = (userId: number) =>
+      codeOf(() =>
+        api.options(
+          new ImportOptionsCommand({
+            actor: actor(userId),
+            groupId,
+            importId: asked.id,
+            options: { account: `Main` },
+          }),
+        )
+      )
+
+    expect(await answer(stranger)).toBe(`GROUP_NOT_FOUND`)
+    expect(await answer(onlyHere)).toBe(`ITEM_NOT_FOUND`)
+    expect(await answer(viewer)).toBe(`ITEM_NOT_FOUND`)
+    // The repository's own check, on the locked group, without the handler's in front of it.
+    const imports = new PostgresImportRepository(sql, kinds)
+    expect(await codeOf(() => imports.requestRead(groupId, asked.id, stranger, {})))
+      .toBe(`GROUP_NOT_FOUND`)
+    expect(await stored(sql, asked.id)).toMatchObject({ status: ImportStatus.NEEDS_INPUT })
+
+    const notes = await uploaded(sql, groupId, editor, csv(`N`))
+    expect(
+      await codeOf(() =>
+        api.options(
+          new ImportOptionsCommand({
+            actor: actor(editor),
+            groupId,
+            importId: notes.id,
+            options: {},
+          }),
+        )
+      ),
+    ).toBe(`INVALID_REQUEST`)
+  })
+})
+
+Deno.test("imports asking for input: the cleanup deletes an import still waiting a day after its upload", async () => {
+  await withSchema(async (sql) => {
+    const { groupId, editor } = await team(sql)
+    const asked = await uploadedAsking(sql, [askingKind([])], groupId, editor, undefined, `A`)
+    const old = new Date(Date.now() - IMPORT_STALE_MS - 60_000)
+    await sql`UPDATE imports SET created_at = ${old} WHERE id = ${asked.id}`
+
+    expect(await deleteStaleImports(sql)).toBe(1)
+    expect(await sql`SELECT id FROM imports WHERE id = ${asked.id}`).toHaveLength(0)
+  })
+})
+
+// #endregion A kind whose read asks the person
+
+// #region The notes kind's review
+
+Deno.test("imports of notes: a title a live note of the group has is skipped until kept; another group's or a deleted note's title skips nothing", async () => {
+  await withSchema(async (sql) => {
+    const { groupId, editor } = await team(sql)
+    const other = await team(sql)
+    await saved(sql, groupId, editor, `Taken`, `Trashed`)
+    await sql`UPDATE notes SET deleted_at = CURRENT_TIMESTAMP WHERE title = 'Trashed'`
+    await saved(sql, other.groupId, other.editor, `Elsewhere`)
+    const api = handlers(sql)
+    const mapping = { title: 0, body: 1 }
+
+    const read = await uploaded(sql, groupId, editor, csv(`Taken`, `Elsewhere`, `Trashed`, `New`))
+    const ref = { actor: actor(editor), groupId, importId: read.id, mapping }
+    const preview = await api.check(new ImportCheckQuery(ref))
+    expect(preview.reviews?.map(({ row, skip, overridable }) => ({ row, skip, overridable })))
+      .toEqual([
+        { row: 1, skip: NOTE_TITLE_TAKEN, overridable: true },
+        { row: 2, skip: null, overridable: false },
+        { row: 3, skip: null, overridable: false },
+        { row: 4, skip: null, overridable: false },
+      ])
+    await api.commit(new ImportCommitCommand(ref))
+    await importCommitJob(sql, NO_BILLING)(job(read.id))
+    expect(await api.get(new ImportGetQuery(ref))).toMatchObject({ savedCount: 3, skippedCount: 1 })
+
+    // The same titles again: both are taken now, and only the kept one is saved a second time.
+    const again = await uploaded(sql, groupId, editor, csv(`Taken`, `New`))
+    const second = { ...ref, importId: again.id }
+    await api.commit(new ImportCommitCommand({ ...second, keep: [1] }))
+    await importCommitJob(sql, NO_BILLING)(job(again.id))
+    expect(await api.get(new ImportGetQuery(second))).toMatchObject({
+      savedCount: 1,
+      skippedCount: 1,
+    })
+    expect(await liveTitles(sql, groupId)).toEqual(
+      [`Elsewhere`, `New`, `Taken`, `Taken`, `Trashed`],
+    )
+    expect(await liveTitles(sql, other.groupId)).toEqual([`Elsewhere`])
+  })
+})
+
+// #endregion The notes kind's review

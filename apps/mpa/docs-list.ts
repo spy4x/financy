@@ -16,6 +16,19 @@ import upgrade from "../../docs/pursekin/upgrade.md" with { type: "text" }
 export const DOCS_SITE_ORIGIN = `https://pursekin.com`
 
 /**
+ * The docs index's words: its title and description, which its head, the sitemap and `llms.txt`
+ * show, and the intro under its heading, where a part in backticks is drawn as code. The index puts
+ * the first guide of `PUBLISHED_DOCS` above the groups, as the way in for a new reader.
+ */
+export const DOCS_INDEX = {
+  title: `Pursekin docs: self-host it, upgrade it, back it up`,
+  description:
+    `How to run Pursekin on your own server, upgrade it and back it up. The same guides as the repository's docs folder, kept in step with main.`,
+  intro:
+    `How to run Pursekin on your own server, upgrade it and back it up. The same guides as the repository's \`docs\` folder, kept in step with \`main\`.`,
+}
+
+/**
  * The guides the website publishes, in reading order. Every other file under `docs/` stays in the
  * repository only. A file listed here needs its import above, its line in `.dockerignore` and
  * `infra/deploy/include.txt`, and the pointer line at its top (`docs-site.test.ts` and

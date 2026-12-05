@@ -75,7 +75,9 @@ export const OG_IMAGES: Record<OgImageKey, { headline: string; line: string }> =
 /** The alt text of a page's Open Graph image: the card's two lines, as a reader hears them. */
 export function ogImageAlt(key: OgImageKey): string {
   const { headline, line } = OG_IMAGES[key]
-  return `${SITE_NAME} card: ${headline} ${line}.`
+  // A headline without a full stop of its own gets one, so the two lines are heard apart.
+  const stop = /[.!?]$/.test(headline) ? `` : `.`
+  return `${SITE_NAME} card: ${headline}${stop} ${line}.`
 }
 
 /** The size of every Open Graph image, in pixels. */

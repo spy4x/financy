@@ -278,6 +278,7 @@ function summary(overrides: Partial<ImportSummary> = {}): ImportSummary {
     errorCount: null,
     skippedCount: null,
     options: null,
+    input: null,
     failure: null,
     createdAt: new Date(`2026-11-15T10:00:00Z`),
     readAt: new Date(`2026-11-15T10:00:01Z`),
@@ -517,7 +518,7 @@ describe("one import, ready to save", () => {
 })
 
 describe("one import's review", () => {
-  it("shows no review for a check without one, as the notes have", async () => {
+  it("shows no review for a check without one", async () => {
     await mount(screen())
     expect(has(`[data-e2e="import-review"]`)).toBe(false)
   })

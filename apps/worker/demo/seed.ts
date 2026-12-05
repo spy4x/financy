@@ -13,9 +13,10 @@ import { PostgresInvitationRepository } from "@server/groups/postgres-invitation
 import type { SubscribersSetup } from "@server/subscribers/subscribers.ts"
 import type { AppDbBase } from "../../api/services/db-base.ts"
 import type { ServerFiles } from "@server/files/files.ts"
-import { attachmentObjectKey } from "@domain/notes"
+import { attachmentObjectKey } from "@domain/attachments"
 import { PostgresRateRepository } from "@server/money/postgres-rate-repository.ts"
 import { NOTES_ON, type NotesSetup } from "@server/notes/setup.ts"
+import { noteAttachmentKind } from "@server/notes/attachment-kind.ts"
 import { ImportStatus } from "@domain/imports"
 import { parseRecurrence } from "@domain/recurring"
 import { BANK_STATEMENT_IMPORT_KIND, TransactionKind } from "@domain/transactions"
@@ -684,11 +685,12 @@ async function seedGroups(
         const key = attachmentObjectKey(fileId)
         const sample = sampleFile(file.kind, note.title)
         await files!.put(key, sample.bytes)
-        await db.attachment.add(
+        // No caps, so the other kinds' files need not be counted.
+        await db.attachments([noteAttachmentKind], noteAttachmentKind.name).add(
           groupId,
           {
             id: fileId,
-            noteId: id,
+            recordId: id,
             userId: author,
             stagingKey: key,
             name: file.name,
@@ -696,7 +698,7 @@ async function seedGroups(
             size: sample.bytes.length,
           },
           key,
-          { maxFiles: null, maxBytes: null, maxPerNote: Infinity },
+          { maxFiles: null, maxBytes: null, maxPerRecord: Infinity },
           author,
         )
         await sql`UPDATE note_attachments SET created_at = ${when} WHERE id = ${fileId}`
