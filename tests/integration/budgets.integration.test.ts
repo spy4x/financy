@@ -900,11 +900,12 @@ Deno.test("budget methods and moves against Postgres", async (t) => {
 })
 
 /**
- * Rate queries one envelope month's read may send, however long its run: one read of the run's
- * rates for the ledger and one for the assignments and moves, then at most one lookup before the
- * run per foreign currency of each (two here, so four), and the month's own limits read in their
- * currency, which `budgetMonth` converts and reads as before (one lookup and one USD ledger whose
- * GBP and EUR rows each convert, so at most four more).
+ * Rate queries one envelope month's read may send in the test below, however long its run. The
+ * run: one read of its rates for the ledgers plus at most one lookup before it per foreign
+ * currency (USD and GBP: three), and one read for the assignments plus one lookup before it (USD:
+ * two). The month's own bars, read per month as before: Food's USD assignment is its limit, so
+ * `budgetMonth` reads a USD ledger (its GBP rows: two) and converts the limit (a few lookups).
+ * The test measures four, as every rate it asks for lies inside the run.
  */
 const ENVELOPE_READ_RATE_QUERIES_MAX = 10
 
