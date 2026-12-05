@@ -7,7 +7,8 @@ import {
   readHouseholdSettingsView,
 } from "@domain/money"
 import { appText } from "../i18n.ts"
-import { callCommand, callQuery } from "../modules.ts"
+import { callCommand, callQuery, type LocalReads, localReads, noLocalReads } from "../modules.ts"
+import { READ_KEYS } from "./read-keys.ts"
 
 /** What the settings store needs from the outside. Injected so tests need no socket. */
 export interface HouseholdSettingsDependencies {
@@ -46,8 +47,16 @@ function conflictOf(cause: unknown): HouseholdSettings | null {
  * "Use", so saving over it is a choice. When it has not arrived yet, the server refuses the save
  * with the settings as they are now; the store takes them, and the dialog names what was chosen,
  * so the next "Use" saves over it.
+ *
+ * The settings are level 2, offline-readable (ADR 003): each read goes through `device`, which
+ * keeps the last answer per group (main currency, latest ECB rates and coin prices with their
+ * dates; fallback rates are never in it). With no server, that copy answers with no error; a
+ * section with nothing yet paints it before the server answers. A save stays online only.
  */
-export function createHouseholdSettingsStore(dependencies: HouseholdSettingsDependencies) {
+export function createHouseholdSettingsStore(
+  dependencies: HouseholdSettingsDependencies,
+  device: LocalReads = noLocalReads,
+) {
   const groupId = signal<string | null>(null)
   /** The last settings read for the open group; `null` until the first answer. */
   const view = signal<HouseholdSettingsView | null>(null)
@@ -76,14 +85,27 @@ export function createHouseholdSettingsStore(dependencies: HouseholdSettingsDepe
     const id = groupId.value
     if (id === null) return
     const read = ++reads
+    const current = () => read === reads && groupId.value === id
     try {
-      const answer = readHouseholdSettingsView(await dependencies.read(id))
-      if (read !== reads) return
-      if (!answer) throw new Error(`household.settings answered something else`)
-      view.value = answer
+      const answer = await device.through(
+        READ_KEYS.householdSettings(id),
+        async () => {
+          // An answer that is not a settings view throws here, so the device never keeps it.
+          const parsed = readHouseholdSettingsView(await dependencies.read(id))
+          if (!parsed) throw new Error(`household.settings answered something else`)
+          return parsed
+        },
+        (copy) => {
+          if (!current()) return false
+          if (copy && view.value !== null) return false
+          view.value = copy ? copy.value : null
+        },
+      )
+      if (!current()) return
+      view.value = answer.value
       loadError.value = null
     } catch (cause) {
-      if (read === reads) loadError.value = describeError(cause, appText(HOUSEHOLD_MESSAGES.load))
+      if (current()) loadError.value = describeError(cause, appText(HOUSEHOLD_MESSAGES.load))
     }
   }
 
@@ -179,4 +201,4 @@ export type HouseholdSettingsStore = ReturnType<typeof createHouseholdSettingsSt
 export const householdSettingsStore = createHouseholdSettingsStore({
   read: (groupId) => callQuery(`household.settings`, { groupId }),
   update: (input) => callCommand(`household.updateSettings`, input),
-})
+}, localReads)

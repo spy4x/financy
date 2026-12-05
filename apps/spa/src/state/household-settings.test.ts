@@ -1,10 +1,14 @@
 import { expect } from "@std/expect"
 import { describe, it } from "@std/testing/bdd"
 import { RealtimeRequestError } from "@spy4x/realtime"
+import type { HouseholdSettingsView } from "@domain/money"
+import type { LocalReads } from "../modules.ts"
 import {
   createHouseholdSettingsStore,
   type HouseholdSettingsDependencies,
 } from "./household-settings.ts"
+import { memoryReads } from "./memory-reads.ts"
+import { READ_KEYS } from "./read-keys.ts"
 
 const HOME = "019a5b0e-1af5-7f04-8ae4-b1ee5d111001"
 const WORK = "019a5b0e-1af5-7f04-8ae4-b1ee5d111002"
@@ -177,5 +181,80 @@ describe("the household settings store", () => {
     await store.open(HOME)
     expect(store.view.value).toBeNull()
     expect(store.loadError.value).not.toBeNull()
+  })
+})
+
+/** The settings view with one ECB rate and one coin price, each with its day. */
+const priced = (groupId: string) => ({
+  ...viewOf(groupId, "USD", 2),
+  rates: [{ base: "EUR", quote: "USD", rate: "1.08", date: "2026-11-05", source: "ecb" }],
+  coinPrices: [{ coin: "BTC", price: "91000.5", date: "2026-11-06" }],
+})
+
+const unreachable = () => Promise.reject(new TypeError("Failed to fetch"))
+
+/** A store over `device` whose server answers with `read`. */
+const storeOver = (device: LocalReads, read: () => Promise<unknown>) =>
+  createHouseholdSettingsStore({ read, update: () => Promise.reject(new Error("unused")) }, device)
+
+describe("the household settings store offline", () => {
+  it("shows the server's answer online and keeps a copy on the device", async () => {
+    const device = memoryReads(() => 1_000)
+    const store = storeOver(device, () => Promise.resolve(priced(HOME)))
+    await store.open(HOME)
+    expect(store.view.value?.rates[0].rate).toBe("1.08")
+    const copy = await device.copy<HouseholdSettingsView>(READ_KEYS.householdSettings(HOME))
+    expect(copy?.value.coinPrices).toEqual([{ coin: "BTC", price: "91000.5", date: "2026-11-06" }])
+  })
+
+  it("shows the device's copy, rates and coin prices with their dates, with no error when the server is unreachable", async () => {
+    const device = memoryReads(() => 1_000)
+    await storeOver(device, () => Promise.resolve(priced(HOME))).open(HOME)
+    const store = storeOver(device, unreachable)
+    await store.open(HOME)
+    expect(store.view.value?.settings.baseCurrency).toBe("USD")
+    expect(store.view.value?.settings.updatedAt).toBeInstanceOf(Date)
+    expect(store.view.value?.rates).toEqual([
+      { base: "EUR", quote: "USD", rate: "1.08", date: "2026-11-05", source: "ecb" },
+    ])
+    expect(store.view.value?.coinPrices).toEqual([
+      { coin: "BTC", price: "91000.5", date: "2026-11-06" },
+    ])
+    expect(store.loadError.value).toBeNull()
+  })
+
+  it("shows nothing and says why when the server is unreachable and the device has no copy", async () => {
+    const store = storeOver(memoryReads(), unreachable)
+    await store.open(HOME)
+    expect(store.view.value).toBeNull()
+    expect(store.loadError.value).not.toBeNull()
+  })
+
+  it("never shows one group's copy under another group", async () => {
+    const device = memoryReads()
+    await storeOver(device, () => Promise.resolve(priced(WORK))).open(WORK)
+    const store = storeOver(device, unreachable)
+    await store.open(HOME)
+    expect(store.view.value).toBeNull()
+    expect(store.loadError.value).not.toBeNull()
+  })
+
+  it("says the server refused the read, even with the device's copy painted first", async () => {
+    const device = memoryReads()
+    await storeOver(device, () => Promise.resolve(priced(HOME))).open(HOME)
+    const store = storeOver(
+      device,
+      () => Promise.reject(new RealtimeRequestError("forbidden", "Not a member")),
+    )
+    await store.open(HOME)
+    expect(store.loadError.value).toBe("Not a member")
+  })
+
+  it("keeps no copy of an answer that is not a settings view", async () => {
+    const device = memoryReads()
+    const store = storeOver(device, () => Promise.resolve({ settings: { baseCurrency: 1 } }))
+    await store.open(HOME)
+    expect(store.loadError.value).not.toBeNull()
+    expect(await device.copy(READ_KEYS.householdSettings(HOME))).toBeUndefined()
   })
 })
