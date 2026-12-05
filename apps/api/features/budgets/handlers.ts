@@ -44,6 +44,16 @@ export interface BudgetHandlerDependencies {
   /** `TransactionRepository.ledgerMonths`: one ledger per month of a run, from one read. */
   ledgerMonths(groupId: string, currency: string, from: string, to: string): Promise<Ledger[]>
   rate: EntryRateLookup
+  /**
+   * `PostgresRateRepository.lookupRun`: a lookup that answers as `rate` does for any day from
+   * `from` to `to`, from one read of the rates of `codes` and `quote` over those days.
+   */
+  rateRun(
+    codes: readonly string[],
+    quote: string,
+    from: string,
+    to: string,
+  ): Promise<EntryRateLookup>
   /** The current instant; a test passes a fixed one. */
   now: () => Date
 }
@@ -179,7 +189,7 @@ export function createBudgetMoveHandler(
 export function createBudgetMonthHandler(
   dependencies: BudgetHandlerDependencies,
 ): QueryHandler<BudgetMonthQuery> {
-  const { budgets, groups, settings, ledger, rate, now } = dependencies
+  const { budgets, groups, settings, ledger, ledgerMonths, rate, now } = dependencies
   return async ({ data }) => {
     assertCanReadBudgets(await groups.roleOf(data.groupId, data.actor.userId))
     const timeZone = groupTimeZone({ timeZone: await budgets.timeZoneOf(data.groupId) })
@@ -196,10 +206,18 @@ export function createBudgetMonthHandler(
     ])
     const limits = limitsOf(rows)
     const today = isoDateInTz(clock.now, timeZone)
+    const start = envelopeRunStart(methods, month)
+    // An envelope month reads the run's ledgers anyway: its own base-currency ledger is the last.
+    let run: Promise<Ledger[]> | undefined
+    const runLedgers = (first: string) =>
+      run ??= ledgerMonths(data.groupId, baseCurrency, `${first}-01`, period.to)
     const limitsMonth = await budgetMonth(
       { month, from: period.from, to: period.to, today, baseCurrency, categories, limits },
       {
-        ledger: (currency) => ledger(data.groupId, currency, period.from, period.to),
+        ledger: async (currency) =>
+          start !== null && currency === baseCurrency
+            ? (await runLedgers(start)).at(-1)!
+            : await ledger(data.groupId, currency, period.from, period.to),
         rate,
       },
     )
@@ -213,10 +231,9 @@ export function createBudgetMonthHandler(
       method,
       methodVersion: methods.find((row) => row.month === month)?.version ?? null,
     }
-    const start = envelopeRunStart(methods, month)
     if (start === null) return { budgets: read }
     return {
-      budgets: await withEnvelopes(read, categories, start, today, {
+      budgets: await withEnvelopes(read, categories, { start, today, ledgers: runLedgers(start) }, {
         ...dependencies,
         groupId: data.groupId,
       }),
@@ -263,24 +280,31 @@ export function createBudgetWidgetHandler(
 }
 
 /**
- * Adds the envelopes to a month read: the run's assignments, moves and ledger, each in one read
- * from `start` to the month, then {@link envelopeMonth}. A month's assignments and moves convert
- * at the rate of its last day, or of `today` while it runs, as a parent's limit does. The run
- * covers every expense category, archived ones included, so archiving one changes no month.
+ * Adds the envelopes to a month read: the run's assignments, moves and `ledgers` (one per month
+ * from `start` to the month), each in one read, then {@link envelopeMonth}. A month's assignments
+ * and moves convert at the rate of its last day, or of `today` while it runs, as a parent's limit
+ * does, from one read of the run's rates. The run covers every expense category, archived ones
+ * included, so archiving one changes no month.
  */
 async function withEnvelopes(
   read: BudgetMonth,
   categories: readonly BudgetCategory[],
-  start: string,
-  today: string,
+  run: { start: string; today: string; ledgers: Promise<Ledger[]> },
   dependencies: BudgetHandlerDependencies & { groupId: string },
 ): Promise<BudgetMonth> {
-  const { budgets, ledgerMonths, rate, groupId } = dependencies
+  const { budgets, rateRun, groupId } = dependencies
+  const { start, today } = run
   const [assignments, moves, ledgers] = await Promise.all([
     budgets.assignmentsIn(groupId, start, read.month),
     budgets.moveTotalsIn(groupId, start, read.month),
-    ledgerMonths(groupId, read.baseCurrency, `${start}-01`, read.to),
+    run.ledgers,
   ])
+  const foreign = [...new Set([...assignments, ...moves].map((row) => row.currency))]
+    .filter((code) => code !== read.baseCurrency)
+  // Nothing to convert, nothing to read: `rate` is then never asked.
+  const rate = foreign.length === 0
+    ? dependencies.rate
+    : await rateRun(foreign, read.baseCurrency, `${start}-01`, read.to)
   const months = ledgers.map((ledger, index) => {
     const first = shiftMonth(`${start}-01`, index)
     const last = endOfMonth(first)

@@ -636,6 +636,7 @@ Deno.test("the demo seed fills the database with the fake data", async () => {
         const lookup = await db.rates.lookup(base, quote, date)
         return lookup.found ? lookup.rate : null
       },
+      rateRun: (codes, quote, from, to) => db.rates.lookupRun(codes, quote, from, to),
       now: () => NOW,
     })
     const budgeted = await sql<{ groupId: string; userId: number }[]>`

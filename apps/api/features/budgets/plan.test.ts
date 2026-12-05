@@ -59,6 +59,7 @@ function stack(plan: string, billingEnabled = true, role = GroupRole.OWNER) {
     ledger: () => Promise.reject(new Error("a write reads no ledger")),
     ledgerMonths: () => Promise.reject(new Error("a write reads no ledger")),
     rate: () => Promise.resolve(null),
+    rateRun: () => Promise.reject(new Error("a write reads no run of rates")),
     now: () => new Date("2026-11-05T12:00:00Z"),
   }
   commands.register(BudgetSetCommand, createBudgetSetHandler(dependencies))

@@ -105,6 +105,7 @@ function stack() {
     ledgerMonths: (group: string, currency: string, from: string, to: string) =>
       transactions.ledgerMonths(group, currency, from, to),
     rate: () => Promise.resolve(null),
+    rateRun: () => Promise.resolve(() => Promise.resolve(null)),
     now: () => clock.now,
   }
   const commands = new CommandBus()

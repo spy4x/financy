@@ -100,6 +100,8 @@ Deno.test("the budgets widget's read against Postgres", async (t) => {
           const lookup = await rates.lookup(base, quote, date)
           return lookup.found ? lookup.rate : null
         },
+        rateRun: (codes: readonly string[], quote: string, from: string, to: string) =>
+          rates.lookupRun(codes, quote, from, to),
         now: () => now,
       }
       const actor = (userId: number): Actor => ({
